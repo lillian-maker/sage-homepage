@@ -5,6 +5,7 @@
 This workspace implements the redesigned **SageOS Official Website Homepage** as a standalone **Next.js (App Router) + TypeScript + Tailwind CSS v4** static-export project (`output: 'export'`).
 
 - **Primary Design Spec**: Always read and follow `DESIGN.md` in this directory before writing or editing UI code. Run `npx -y @google/design.md lint DESIGN.md` whenever tokens or sections change (must remain `0 errors`).
+- **Continuous Evolution Protocol**: Before starting any optimization/evolution round, always read [docs/EVOLUTION_PROTOCOL.md](./docs/EVOLUTION_PROTOCOL.md) and [docs/EVOLUTION_BACKLOG.md](./docs/EVOLUTION_BACKLOG.md) (one-slice-per-round, L0/L1 gating, 4 mandatory release gates, live `gh-pages` verification).
 - **Live Visual Baseline (Read-Only)**: `/Users/ll/Documents/Sage/Sage官网/Sage-2.0` (`https://sagegogo.com/`). Preserve the Hero dark cosmic atmosphere, 3D Earth (`earth-texture.webp`), two-line headline structure, `#396397` / `#FFFFFF` button system, open bottom collaboration relay strip, scrolled light frosted header, and two-line minimal footer.
 - **Anti-Reference (Never Copy)**: `/Users/ll/Documents/Sage/Sage官网/Sage-2.0-ui-norm/showcase/homepage-v2.html`. Never inherit its `6,898px` bloat, mid-page dark theater, closed Hero relay box, video-overlapping floating cards, fake buttons in static cards, right-side drawers, `920px` fullscreen modal, SVG connector flowcharts, or internal jargon.
 

@@ -36,6 +36,12 @@
     @media (min-width: 640px) {
       .dl-pkg-card { padding: 28px; }
     }
+    @media (min-width: 960px) {
+      .dl-pkg-card { padding: 24px; }
+    }
+    @media (min-width: 1180px) {
+      .dl-pkg-card { padding: 28px; }
+    }
     .dl-pkg-head {
       display: flex;
       align-items: center;
@@ -43,13 +49,28 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    @media (min-width: 960px) {
+      .dl-pkg-head {
+        flex-wrap: nowrap;
+        gap: 10px;
+      }
+      .dl-pkg-head .ds-tag {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
     .dl-pkg-title {
       margin: 0;
-      font-size: 22px;
+      font-size: clamp(18px, 1.5vw, 22px);
       line-height: 1.3;
       font-weight: 600;
       letter-spacing: -0.015em;
       color: var(--ink-primary);
+    }
+    @media (min-width: 960px) {
+      .dl-pkg-title {
+        white-space: nowrap;
+      }
     }
     .dl-meta-row {
       display: flex;
@@ -57,11 +78,27 @@
       gap: 8px;
       margin: 14px 0 20px;
     }
+    @media (min-width: 960px) and (max-width: 1180px) {
+      .dl-meta-row {
+        flex-wrap: nowrap;
+        gap: 5px;
+      }
+      .dl-meta-row .ds-tag {
+        padding: 2px 6.5px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+    }
     .dl-pkg-desc {
       margin: 0 0 20px;
       font-size: 14px;
       color: var(--ink-secondary);
       line-height: 1.65;
+    }
+    @media (min-width: 960px) {
+      .dl-pkg-desc {
+        min-height: 48px;
+      }
     }
     .dl-pkg-actions {
       display: flex;
@@ -73,7 +110,30 @@
     .dl-pkg-actions .ds-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+    }
+    @media (min-width: 960px) {
+      .dl-pkg-actions {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .dl-pkg-actions .ds-btn {
+        padding-inline: clamp(12px, 1.1vw, 18px);
+        font-size: clamp(13px, 1vw, 14px);
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 639px) {
+      .dl-pkg-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .dl-pkg-actions .ds-btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
     .dl-btn-disabled,
     .dl-btn-disabled:hover,
@@ -183,17 +243,55 @@
       word-break: break-all;
       line-height: 1.5;
     }
-    .dl-cmd {
+    .dl-cmd-wrap {
       margin-top: 10px;
-      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 12px;
       border-radius: 8px;
       background: #0f172a;
+      max-width: 100%;
+    }
+    .dl-cmd {
+      margin: 0;
+      padding: 0;
       color: #e2e8f0;
       font-family: var(--font-mono);
       font-size: 12px;
-      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
       white-space: nowrap;
+      scrollbar-width: thin;
+    }
+    .dl-cmd-copy {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .dl-cmd-copy:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .dl-cmd-copy:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+    .dl-cmd-copy.is-copied {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
     }
     .dl-copy-btn {
       height: 26px;
@@ -205,8 +303,18 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
     }
     .dl-copy-btn:hover { color: var(--sage-steel-deep); border-color: var(--sage-steel-rim); }
+    .dl-copy-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.18);
+    }
+    .dl-copy-btn.is-copied {
+      color: var(--sage-steel-deep);
+      border-color: var(--sage-steel-rim);
+      background: var(--sage-steel-soft);
+    }
 
     .dl-preview-card {
       display: flex;
@@ -326,7 +434,7 @@
             </p>
 
             <div class="dl-pkg-actions">
-              <a id="dl-dmg-btn" class="ds-btn ds-btn-primary ds-btn-lg" href="/downloads/Sage-0.3.0-arm64.dmg" download>
+              <a id="dl-dmg-btn" class="ds-btn ds-btn-primary ds-btn-lg" href="../downloads/Sage-0.3.0-arm64.dmg" download>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.01 1.1.08 2.21-.56 2.89-1.36Z"/></svg>
                 <span>下载 Sage-0.3.0-arm64.dmg</span>
               </a>
@@ -343,10 +451,13 @@
               <div class="dl-hash-body">
                 <div class="dl-hash-top">
                   <span>SHA-256</span>
-                  <button type="button" class="dl-copy-btn" data-copy="f00df9298fe3dc03383038cb6356771b53327a5f5a6a5d84f633888a754e9e98">复制摘要</button>
+                  <button type="button" class="dl-copy-btn" data-copy="f00df9298fe3dc03383038cb6356771b53327a5f5a6a5d84f633888a754e9e98" data-copy-label="复制摘要">复制摘要</button>
                 </div>
                 <code class="dl-hash-code">f00df9298fe3dc03383038cb6356771b53327a5f5a6a5d84f633888a754e9e98</code>
-                <div class="dl-cmd">shasum -a 256 ~/Downloads/Sage-0.3.0-arm64.dmg</div>
+                <div class="dl-cmd-wrap">
+                  <code class="dl-cmd">shasum -a 256 ~/Downloads/Sage-0.3.0-arm64.dmg</code>
+                  <button type="button" class="dl-cmd-copy" data-copy="shasum -a 256 ~/Downloads/Sage-0.3.0-arm64.dmg" data-copy-label="复制命令">复制命令</button>
+                </div>
               </div>
             </details>
           </div>
@@ -434,11 +545,19 @@
       }
 
       document.querySelectorAll("[data-copy]").forEach((btn) => {
+        let timer = null;
         btn.addEventListener("click", () => {
           const val = btn.dataset.copy || "";
+          const defaultLabel = btn.dataset.copyLabel || "复制摘要";
           const done = () => {
-            btn.textContent = "已复制";
-            setTimeout(() => { btn.textContent = "复制摘要"; }, 1400);
+            btn.textContent = "已复制 ✓";
+            btn.classList.add("is-copied");
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(() => {
+              btn.textContent = defaultLabel;
+              btn.classList.remove("is-copied");
+              timer = null;
+            }, 1400);
           };
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             navigator.clipboard.writeText(val).then(done).catch(() => {
