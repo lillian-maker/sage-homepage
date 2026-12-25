@@ -112,7 +112,62 @@ function assert(name, ok, detail = "") {
   assert("signup:name-row", nameRowVisible, String(nameRowVisible));
   assert("signup:agree-row", agreeVisible, String(agreeVisible));
 
-  // 6. Test legal links
+  // 6. Test Mainland China +86 phone Login & Sign-Up flow
+  await page.goto(BASE + "/pages/auth.html", { waitUntil: "networkidle" });
+  await page.click("#au-tab-phone");
+  await page.waitForTimeout(200);
+  const phoneFieldVisible = await page.isVisible("#au-phone-field");
+  const emailFieldHidden = await page.evaluate(() => document.getElementById("au-email-field").hidden);
+  const dialCode = (await page.textContent(".au-dial-code")).trim();
+  await page.screenshot({ path: path.join(OUT, "08-signin-phone-1440.png") });
+  assert("phone:tab-switches", phoneFieldVisible && emailFieldHidden && dialCode === "+86", `${phoneFieldVisible}/${emailFieldHidden}/${dialCode}`);
+
+  // Invalid phone rejected
+  await page.fill("#au-phone", "12345");
+  await page.click("#au-continue-btn");
+  const badPhoneErr = await page.isVisible("#au-phone-err");
+  assert("phone:reject-invalid", badPhoneErr, String(badPhoneErr));
+
+  // Valid phone -> Step 2 SMS code
+  await page.fill("#au-phone", "13800138000");
+  await page.click("#au-continue-btn");
+  await page.waitForTimeout(250);
+  const phoneEcho = await page.textContent("#au-echo-email");
+  const smsLabel = await page.textContent("#au-code-label");
+  const smsResendDisabled = await page.isDisabled("#au-resend-btn");
+  await page.screenshot({ path: path.join(OUT, "09-signin-phone-step2-1440.png") });
+  assert("phone:step2-echo", phoneEcho === "+86 138 0013 8000", phoneEcho);
+  assert("phone:step2-label", smsLabel.trim() === "短信验证码", smsLabel);
+  assert("phone:step2-countdown", smsResendDisabled, String(smsResendDisabled));
+
+  // Toggle password login on phone
+  await page.click("#au-method-toggle");
+  const smsToggleBack = await page.textContent("#au-method-toggle");
+  await page.click("#au-forgot-btn");
+  const smsForgotText = await page.textContent("#au-feedback-text");
+  assert("phone:pwd-toggle-back", smsToggleBack.trim() === "使用短信验证码登录", smsToggleBack);
+  assert("phone:forgot-sms-notice", smsForgotText.includes("短信"), smsForgotText);
+
+  // Switch to Sign-Up while preserving phone channel
+  await page.click("#au-switch-mode");
+  await page.waitForTimeout(250);
+  const signupPhoneVisible = await page.isVisible("#au-phone-field");
+  await page.screenshot({ path: path.join(OUT, "10-signup-phone-1440.png") });
+  assert("phone:signup-preserves-channel", signupPhoneVisible && page.url().includes("mode=signup") && page.url().includes("channel=phone"), page.url());
+
+  await page.check("#au-agree");
+  await page.click("#au-continue-btn");
+  await page.waitForTimeout(200);
+  await page.fill("#au-code", "123456");
+  await page.fill("#au-signup-pwd", "Sage2026!");
+  await page.click("#au-submit-btn");
+  await page.waitForTimeout(200);
+  const successVisible = await page.isVisible("#au-success");
+  const successTitle = (await page.textContent("#au-success-title")).trim();
+  const successDesc = await page.textContent("#au-success-desc");
+  assert("phone:signup-success", successVisible && successTitle === "注册成功" && successDesc.includes("+86 138****8000"), `${successTitle}: ${successDesc}`);
+
+  // 7. Test legal links
   await page.click('.au-legal a[href="terms.html"]');
   await page.waitForLoadState("networkidle");
   const termsOk = page.url().endsWith("/pages/terms.html");
@@ -159,6 +214,13 @@ function assert(name, ok, detail = "") {
     const ov = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(`ov:${w}x${h}`, ov === 0, String(ov));
     await p.screenshot({ path: path.join(OUT, shot) });
+    if (w === 390) {
+      await p.click("#au-tab-phone");
+      await p.waitForTimeout(200);
+      const ovPhone = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert("ov:390x844-phone", ovPhone === 0, String(ovPhone));
+      await p.screenshot({ path: path.join(OUT, "11-signin-phone-390.png") });
+    }
     await c.close();
   }
 

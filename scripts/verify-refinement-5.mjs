@@ -157,19 +157,79 @@ async function settlePage(page) {
   report.shots.push("01-home-topology-1440.png", "02-home-scenario-cards-1440.png");
 
   // 2. TEAM (1440)
+  const TEAM_OUT = path.join(ROOT, "tmp/review/team-redesign");
+  fs.mkdirSync(TEAM_OUT, { recursive: true });
   await page.goto(BASE + "/pages/team.html", { waitUntil: "networkidle" });
   await settlePage(page);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(350);
+
   const teamHeroCheck = await page.evaluate(() => {
     const hasReplay = Boolean(document.getElementById("tm-orch-replay") || document.body.innerText.includes("重播"));
     const hasAppSection = document.body.innerText.includes("在 Sage App 中使用团队");
     const hasFakeDelivery = document.body.innerText.includes("交付归档");
     const hasOldGate = document.body.innerText.includes("开工确认卡");
-    const hasNewGate = document.body.innerText.includes("执行授权确认卡");
+    const hasNewGate = document.body.innerText.includes("文件修改稿审查卡");
     const hasNewTitle = document.body.innerText.includes("每一次组队与调用，都有明确依据");
     const hasContracts = document.body.innerText.includes("三大协作与控场契约");
     const gateText = document.getElementById("tm-gate-approve")?.textContent?.trim();
-    return { hasReplay, hasAppSection, hasFakeDelivery, hasOldGate, hasNewGate, hasNewTitle, hasContracts, gateText };
+    const graphCount = document.querySelectorAll("#tm-graphs .tm-fg-card").length;
+    const navRect = document.querySelector(".tm-wb-nav")?.getBoundingClientRect();
+    const cvRect = document.getElementById("tm-canvas")?.getBoundingClientRect();
+    const repRect = document.getElementById("tm-report")?.getBoundingClientRect();
+    const threePaneHorizontal = Boolean(navRect && cvRect && repRect && navRect.right <= cvRect.left + 2 && cvRect.right <= repRect.left + 2);
+    const cols = [...document.querySelectorAll("#tm-canvas .tm-col")].map((c) => c.getBoundingClientRect());
+    const fourColHorizontal = cols.length === 4 && cols.every((r, i) => i === 0 || cols[i - 1].right <= r.left + 2);
+    const mainTxt = document.querySelector("main")?.innerText || "";
+    const jargonRe = /DutySlot|AccessPlan|Preconditions|Post-conditions|safeStorage|\$SAGE_ROOT|0600|MGT-\d+|AGT-\d+|I\/O/;
+    const jargonMatch = mainTxt.match(jargonRe);
+    // Check wire endpoint clearance on Hero wires
+    const cv = document.getElementById("tm-canvas").getBoundingClientRect();
+    const heroNodeRects = [...document.querySelectorAll("#tm-canvas [data-nid]")].map((el) => ({
+      id: el.dataset.nid,
+      r: el.getBoundingClientRect(),
+    }));
+    let minClearance = 999;
+    document.querySelectorAll("#tm-wires .tm-wire-dot").forEach((dot) => {
+      const cx = cv.left + Number(dot.getAttribute("cx"));
+      const cy = cv.top + Number(dot.getAttribute("cy"));
+      heroNodeRects.forEach(({ r }) => {
+        const dx = Math.max(r.left - cx, 0, cx - r.right);
+        const dy = Math.max(r.top - cy, 0, cy - r.bottom);
+        const dist = Math.hypot(dx, dy);
+        if (dist < minClearance) minClearance = dist;
+      });
+    });
+    return {
+      hasReplay, hasAppSection, hasFakeDelivery, hasOldGate, hasNewGate,
+      hasNewTitle, hasContracts, gateText, graphCount,
+      threePaneHorizontal, fourColHorizontal,
+      jargonHit: jargonMatch ? jargonMatch[0] : null,
+      heroWireMinClearance: Number(minClearance.toFixed(1)),
+    };
   });
+
+  await page.screenshot({ path: path.join(TEAM_OUT, "01-team-hero-initial-1440.png") });
+  await page.screenshot({ path: path.join(OUT, "03-team-hero-stage-1440.png") });
+
+  // Test Diff approval toggle & status pill reset
+  await page.locator("#tm-gate-approve").click();
+  await page.waitForTimeout(200);
+  const gateAfter = await page.locator("#tm-gate-state").innerText();
+  const statusAfter = await page.locator("#tm-status-txt").innerText();
+  await page.screenshot({ path: path.join(TEAM_OUT, "02-team-hero-approved-1440.png") });
+  await page.locator("#tm-status-pill").click();
+  await page.waitForTimeout(160);
+  const statusReset = await page.locator("#tm-status-txt").innerText();
+
+  // Check all 3 full-width graphs and take closeups
+  await page.locator("#tm-graphs").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(350);
+  await page.locator("#tm-fg-expert").screenshot({ path: path.join(TEAM_OUT, "03a-graph-expert-1440.png") });
+  await page.locator("#tm-fg-skill").screenshot({ path: path.join(TEAM_OUT, "03b-graph-skill-1440.png") });
+  await page.locator("#tm-fg-knowledge").screenshot({ path: path.join(TEAM_OUT, "03c-graph-knowledge-1440.png") });
+  await page.locator("#tm-graphs").screenshot({ path: path.join(TEAM_OUT, "03-team-graphs-full-1440.png") });
+
   // Iterate all 9 roster tabs: verify 53 total cards, 53 unique HD portraits loaded, and ZERO nicknames
   let totalRoles = 0;
   let brokenAvatars = [];
@@ -178,7 +238,14 @@ async function settlePage(page) {
   for (const n of BANNED_NICKNAMES) {
     // Allow ordinary Chinese noun "契约" in contract/schema descriptions (never used as a person/role nickname)
     const stripped = n === "契约"
-      ? fullStaticText.replaceAll("三大协作与控场契约", "").replaceAll("控制契约", "").replaceAll("主数据契约", "").replaceAll("对象关系契约", "")
+      ? fullStaticText
+          .replaceAll("三大协作与控场契约", "")
+          .replaceAll("控制契约", "")
+          .replaceAll("主数据契约", "")
+          .replaceAll("对象关系契约", "")
+          .replaceAll("结构化输入输出契约", "")
+          .replaceAll("同契约替代路径", "")
+          .replaceAll("技能契约", "")
       : fullStaticText;
     if (stripped.includes(n)) nicknameHits.push(`main:${n}`);
   }
@@ -200,16 +267,8 @@ async function settlePage(page) {
     brokenAvatars.push(...res.badImgs);
     nicknameHits.push(...res.hits.map((h) => `tab${i}:${h}`));
   }
-  // Test switching back to Tab 0 and gate + playbook interactive
-  await page.locator("#tm-roster-tabs .tm-rtab").nth(4).click();
-  await page.waitForTimeout(180);
-  await page.locator("#tm-gate-approve").click();
-  await page.waitForTimeout(120);
-  const gateAfter = await page.locator("#tm-gate-state").innerText();
-  await page.locator("#tm-save-playbook").click();
-  const pbAfter = await page.locator("#tm-save-playbook").innerText();
 
-  report.team = { ...teamHeroCheck, tabCount, totalRoles, brokenAvatars, nicknameHits, gateAfter, pbAfter };
+  report.team = { ...teamHeroCheck, tabCount, totalRoles, brokenAvatars, nicknameHits, gateAfter, statusAfter, statusReset };
   if (teamHeroCheck.hasReplay) failures.push("Team still has replay button");
   if (teamHeroCheck.hasAppSection) failures.push("Team still has '在 Sage App 中使用团队' section");
   if (teamHeroCheck.hasFakeDelivery) failures.push("Team still has fake '交付归档' node");
@@ -217,15 +276,22 @@ async function settlePage(page) {
   if (!teamHeroCheck.hasNewGate || !teamHeroCheck.hasNewTitle || !teamHeroCheck.hasContracts) {
     failures.push(`Team missing updated sections: ${JSON.stringify(teamHeroCheck)}`);
   }
+  if (teamHeroCheck.gateText !== "确认并原子回写源文件") failures.push(`Team gate button text mismatch: ${teamHeroCheck.gateText}`);
+  if (gateAfter !== "已确认回写" || statusReset !== "待确认文件修改稿") {
+    failures.push(`Team diff toggle defect: gateAfter=${gateAfter}, statusReset=${statusReset}`);
+  }
+  if (teamHeroCheck.graphCount !== 3) failures.push(`Team full-width graph count != 3: ${teamHeroCheck.graphCount}`);
+  if (!teamHeroCheck.threePaneHorizontal || !teamHeroCheck.fourColHorizontal) {
+    failures.push(`Team 1440 hero layout collapsed: ${JSON.stringify(teamHeroCheck)}`);
+  }
+  if (teamHeroCheck.jargonHit) failures.push(`Team engineering jargon leaked: ${teamHeroCheck.jargonHit}`);
+  if (teamHeroCheck.heroWireMinClearance < 4) failures.push(`Team hero wire too close to border: ${teamHeroCheck.heroWireMinClearance}px`);
   if (totalRoles !== 53) failures.push(`Team roster count != 53: ${totalRoles}`);
   if (brokenAvatars.length) failures.push(`Team broken avatars: ${brokenAvatars.join(", ")}`);
   if (nicknameHits.length) failures.push(`Team nickname leaks: ${[...new Set(nicknameHits)].join(", ")}`);
 
   await page.goto(BASE + "/pages/team.html", { waitUntil: "networkidle" });
   await settlePage(page);
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await page.waitForTimeout(260);
-  await page.screenshot({ path: path.join(OUT, "03-team-hero-stage-1440.png") });
   await page.locator("#tm-roster-tabs .tm-rtab").nth(4).click();
   await page.locator("#tm-contracts-title").scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
@@ -341,6 +407,28 @@ async function settlePage(page) {
         report.overflows.push(`${name}@${w}:+${ov}px`);
         failures.push(`Overflow on ${name}@${w}: +${ov}px`);
       }
+      if (w === 1024 && name === "team") {
+        const horiz1024 = await vp.evaluate(() => {
+          const navRect = document.querySelector(".tm-wb-nav")?.getBoundingClientRect();
+          const cvRect = document.getElementById("tm-canvas")?.getBoundingClientRect();
+          const repRect = document.getElementById("tm-report")?.getBoundingClientRect();
+          const cols = [...document.querySelectorAll("#tm-canvas .tm-col")].map((c) => c.getBoundingClientRect());
+          return {
+            threePane: Boolean(navRect && cvRect && repRect && navRect.right <= cvRect.left + 2 && cvRect.right <= repRect.left + 2),
+            fourCol: cols.length === 4 && cols.every((r, i) => i === 0 || cols[i - 1].right <= r.left + 2),
+          };
+        });
+        report.team.horiz1024 = horiz1024;
+        if (!horiz1024.threePane || !horiz1024.fourCol) {
+          failures.push(`Team 1024px split layout collapsed: ${JSON.stringify(horiz1024)}`);
+        }
+        await vp.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        await vp.waitForTimeout(300);
+        await vp.screenshot({ path: path.join(TEAM_OUT, "04-team-hero-1024.png") });
+        await vp.locator("#tm-graphs").scrollIntoViewIfNeeded();
+        await vp.waitForTimeout(300);
+        await vp.locator("#tm-graphs").screenshot({ path: path.join(TEAM_OUT, "05-team-graphs-1024.png") });
+      }
       if (w === 1024 && name === "enterprise") {
         await vp.screenshot({ path: path.join(OUT, "enterprise-1024-hero.png") });
         report.shots.push("enterprise-1024-hero.png");
@@ -348,6 +436,12 @@ async function settlePage(page) {
       if (w === 390) {
         await vp.screenshot({ path: path.join(OUT, `${name}-390-top.png`), clip: { x: 0, y: 0, width: 390, height: 844 } });
         report.shots.push(`${name}-390-top.png`);
+        if (name === "team") {
+          await vp.screenshot({ path: path.join(TEAM_OUT, "06-team-hero-390.png"), clip: { x: 0, y: 0, width: 390, height: 844 } });
+          await vp.locator("#tm-fg-expert").scrollIntoViewIfNeeded();
+          await vp.waitForTimeout(260);
+          await vp.locator("#tm-fg-expert").screenshot({ path: path.join(TEAM_OUT, "07-team-graphs-390.png") });
+        }
       }
     }
     await vCtx.close();

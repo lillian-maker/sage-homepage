@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>登录 | Sage - 出海品牌的 AI 原生团队</title>
-  <meta name="description" content="登录或注册 Sage 账户，进入出海品牌的 AI 原生团队工作台。" />
+  <meta name="description" content="使用邮箱或中国大陆手机号登录或注册 Sage 账户，进入出海品牌的 AI 原生团队工作台。" />
   <meta name="robots" content="noindex,nofollow" />
   <link rel="icon" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="sage-ds-v2.css" />
@@ -178,11 +178,107 @@
     }
     .au-name-row[hidden] { display: none; }
 
+    /* Compact channel switcher (邮箱 / 手机号) */
+    .au-chan-track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+      height: 36px;
+      padding: 3px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+    .au-chan-btn {
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .au-chan-btn:hover {
+      color: var(--ink-primary);
+    }
+    .au-chan-btn[aria-selected="true"] {
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .au-chan-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(57, 99, 151, 0.25);
+    }
+
+    /* Unified +86 phone input */
+    .au-phone-wrap {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #f8fafc;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .au-phone-wrap:hover {
+      border-color: rgba(15, 23, 42, 0.24);
+    }
+    .au-phone-wrap:focus-within {
+      background: #ffffff;
+      border-color: var(--sage-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.16);
+    }
+    .au-phone-wrap[data-invalid="true"] {
+      border-color: #dc2626;
+      background: #fffafa;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+    .au-dial-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 11px 0 12px;
+      height: 20px;
+      border-right: 1px solid rgba(15, 23, 42, 0.1);
+      font-size: 14px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .au-phone-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0 12px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+    .au-phone-input::placeholder {
+      color: #94a3b8;
+    }
+    .au-phone-input:focus {
+      outline: none;
+    }
+
     .au-field {
       display: flex;
       flex-direction: column;
       margin-bottom: 16px;
     }
+    .au-field[hidden] { display: none; }
     .au-field-compact {
       margin-bottom: 14px;
     }
@@ -569,6 +665,7 @@
       }
       .au-oauth-btn,
       .au-input,
+      .au-phone-wrap,
       .au-primary-btn,
       .au-resend-btn {
         height: 42px;
@@ -626,6 +723,11 @@
     <form id="au-form" class="au-form" novalidate>
       <!-- Step 1 -->
       <div id="au-step-1" class="au-panel">
+        <div class="au-chan-track" role="tablist" aria-label="选择登录或注册方式">
+          <button type="button" id="au-tab-email" class="au-chan-btn" role="tab" data-channel="email" aria-selected="true" aria-controls="au-email-field">邮箱</button>
+          <button type="button" id="au-tab-phone" class="au-chan-btn" role="tab" data-channel="phone" aria-selected="false" aria-controls="au-phone-field">手机号</button>
+        </div>
+
         <div id="au-name-row" class="au-name-row" hidden>
           <div>
             <label class="au-label" for="au-first-name">名字</label>
@@ -637,10 +739,19 @@
           </div>
         </div>
 
-        <div class="au-field">
+        <div id="au-email-field" class="au-field">
           <label class="au-label" for="au-email"><span class="au-req" aria-hidden="true">*</span>邮箱</label>
           <input class="au-input" id="au-email" type="email" autocomplete="email" inputmode="email" placeholder="请输入个人或企业邮箱" />
           <p class="au-err" id="au-email-err" hidden></p>
+        </div>
+
+        <div id="au-phone-field" class="au-field" hidden>
+          <label class="au-label" for="au-phone"><span class="au-req" aria-hidden="true">*</span>手机号</label>
+          <div id="au-phone-wrap" class="au-phone-wrap">
+            <span class="au-dial-code" aria-label="中国大陆区号 +86">+86</span>
+            <input class="au-phone-input" id="au-phone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="11" placeholder="请输入 11 位中国大陆手机号" />
+          </div>
+          <p class="au-err" id="au-phone-err" hidden></p>
         </div>
 
         <div id="au-agree-row" class="au-agree-wrap" hidden>
@@ -664,7 +775,7 @@
         <!-- OTP sub-panel -->
         <div id="au-otp-panel" class="au-field au-field-compact">
           <p id="au-otp-hint" class="au-otp-hint"></p>
-          <label class="au-label" for="au-code">邮箱验证码</label>
+          <label class="au-label" id="au-code-label" for="au-code">邮箱验证码</label>
           <div class="au-otp-row">
             <input class="au-input tabular-nums" id="au-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="请输入 6 位验证码" />
             <button type="button" id="au-resend-btn" class="au-resend-btn">重新发送</button>
@@ -741,6 +852,7 @@
       "use strict";
 
       const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const PHONE_RE = /^1[3-9]\d{9}$/;
       const RETURN_LABELS = {
         "/": "Sage 首页",
         "/index.html": "Sage 首页",
@@ -788,9 +900,10 @@
 
       const state = {
         mode: (params.get("mode") === "signup" || params.get("mode") === "register") ? "signup" : "signin",
+        channel: params.get("channel") === "phone" ? "phone" : "email",
         step: 1,
         loginMethod: "otp",
-        email: "",
+        account: "",
         countdown: 0,
         timerId: null
       };
@@ -807,9 +920,16 @@
       const elForm = document.getElementById("au-form");
       const elStep1 = document.getElementById("au-step-1");
       const elStep2 = document.getElementById("au-step-2");
+      const elTabEmail = document.getElementById("au-tab-email");
+      const elTabPhone = document.getElementById("au-tab-phone");
       const elNameRow = document.getElementById("au-name-row");
+      const elEmailField = document.getElementById("au-email-field");
       const elEmail = document.getElementById("au-email");
       const elEmailErr = document.getElementById("au-email-err");
+      const elPhoneField = document.getElementById("au-phone-field");
+      const elPhoneWrap = document.getElementById("au-phone-wrap");
+      const elPhone = document.getElementById("au-phone");
+      const elPhoneErr = document.getElementById("au-phone-err");
       const elAgreeRow = document.getElementById("au-agree-row");
       const elAgree = document.getElementById("au-agree");
       const elAgreeErr = document.getElementById("au-agree-err");
@@ -817,6 +937,7 @@
       const elEditEmail = document.getElementById("au-edit-email");
       const elOtpPanel = document.getElementById("au-otp-panel");
       const elOtpHint = document.getElementById("au-otp-hint");
+      const elCodeLabel = document.getElementById("au-code-label");
       const elCode = document.getElementById("au-code");
       const elCodeErr = document.getElementById("au-code-err");
       const elResend = document.getElementById("au-resend-btn");
@@ -865,8 +986,18 @@
         if (input) input.setAttribute("aria-invalid", "true");
       }
 
+      function formatPhoneDisplay(p) {
+        return "+86 " + p.slice(0, 3) + " " + p.slice(3, 7) + " " + p.slice(7);
+      }
+
+      function maskPhone(p) {
+        return "+86 " + p.slice(0, 3) + "****" + p.slice(7);
+      }
+
       function clearAllErrors() {
         setError(elEmail, elEmailErr, "");
+        setError(elPhone, elPhoneErr, "");
+        elPhoneWrap.removeAttribute("data-invalid");
         setError(null, elAgreeErr, "");
         setError(elCode, elCodeErr, "");
         setError(elPwd, elPwdErr, "");
@@ -904,6 +1035,12 @@
         return "";
       }
 
+      function validatePhone(val) {
+        if (!val) return "请输入手机号";
+        if (!PHONE_RE.test(val)) return "请输入有效的 11 位中国大陆手机号";
+        return "";
+      }
+
       function syncUrlMode() {
         try {
           const u = new URL(location.href);
@@ -912,12 +1049,18 @@
           } else {
             u.searchParams.delete("mode");
           }
+          if (state.channel === "phone") {
+            u.searchParams.set("channel", "phone");
+          } else {
+            u.searchParams.delete("channel");
+          }
           history.replaceState(null, "", u.pathname + u.search + u.hash);
         } catch (_) {}
       }
 
       function render() {
         const isSignup = state.mode === "signup";
+        const isPhone = state.channel === "phone";
         const isStep2 = state.step === 2;
         const isSuccess = state.step === 3;
 
@@ -938,6 +1081,11 @@
         elStep1.hidden = isStep2 || isSuccess;
         elStep2.hidden = !isStep2 || isSuccess;
 
+        elTabEmail.setAttribute("aria-selected", String(!isPhone));
+        elTabPhone.setAttribute("aria-selected", String(isPhone));
+        elEmailField.hidden = isPhone;
+        elPhoneField.hidden = !isPhone;
+
         elNameRow.hidden = !isSignup;
         elAgreeRow.hidden = !isSignup;
 
@@ -945,13 +1093,17 @@
         elSwitchBtn.textContent = isSignup ? "立即登录" : "立即注册";
 
         if (isStep2) {
-          elEchoEmail.textContent = state.email;
+          elEchoEmail.textContent = isPhone ? formatPhoneDisplay(state.account) : state.account;
+          elCodeLabel.textContent = isPhone ? "短信验证码" : "邮箱验证码";
+          elOtpHint.textContent = isPhone
+            ? "已向 " + maskPhone(state.account) + " 发送 6 位短信验证码（演示环境输入任意 6 位数字即可体验）"
+            : "已向 " + state.account + " 发送 6 位验证码（演示环境输入任意 6 位数字即可体验）";
+
           if (isSignup) {
             elOtpPanel.hidden = false;
             elPwdPanel.hidden = true;
             elSignupPwdPanel.hidden = false;
             elMethodRow.hidden = true;
-            elOtpHint.textContent = "已向 " + state.email + " 发送 6 位验证码（演示环境输入任意 6 位数字即可体验）";
             elSubmitBtn.textContent = "完成注册";
             elSubmitBtn.classList.add("is-normal-track");
           } else {
@@ -960,15 +1112,28 @@
             elPwdPanel.hidden = useOtp;
             elSignupPwdPanel.hidden = true;
             elMethodRow.hidden = false;
-            elOtpHint.textContent = "已向 " + state.email + " 发送 6 位验证码（演示环境输入任意 6 位数字即可体验）";
-            elMethodToggle.textContent = useOtp ? "使用密码登录" : "使用邮箱验证码登录";
+            elMethodToggle.textContent = useOtp ? "使用密码登录" : (isPhone ? "使用短信验证码登录" : "使用邮箱验证码登录");
             elSubmitBtn.textContent = "登 录";
             elSubmitBtn.classList.remove("is-normal-track");
           }
         }
       }
 
-      // Live email validation
+      // Channel tabs (邮箱 / 手机号)
+      [elTabEmail, elTabPhone].forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const next = tab.getAttribute("data-channel");
+          if (next === state.channel) return;
+          clearAllErrors();
+          hideNotice();
+          state.channel = next;
+          syncUrlMode();
+          render();
+          (state.channel === "phone" ? elPhone : elEmail).focus();
+        });
+      });
+
+      // Live email & phone validation
       elEmail.addEventListener("blur", function () {
         const val = elEmail.value.trim();
         if (val) setError(elEmail, elEmailErr, validateEmail(val));
@@ -977,6 +1142,23 @@
         const val = elEmail.value.trim();
         if (!elEmailErr.hidden && !validateEmail(val)) {
           setError(elEmail, elEmailErr, "");
+        }
+      });
+      elPhone.addEventListener("input", function () {
+        const digits = elPhone.value.replace(/\D/g, "").slice(0, 11);
+        if (digits !== elPhone.value) elPhone.value = digits;
+        if (!elPhoneErr.hidden && !validatePhone(digits)) {
+          setError(elPhone, elPhoneErr, "");
+          elPhoneWrap.removeAttribute("data-invalid");
+        }
+      });
+      elPhone.addEventListener("blur", function () {
+        const val = elPhone.value.trim();
+        if (val) {
+          const err = validatePhone(val);
+          setError(elPhone, elPhoneErr, err);
+          if (err) elPhoneWrap.setAttribute("data-invalid", "true");
+          else elPhoneWrap.removeAttribute("data-invalid");
         }
       });
       elAgree.addEventListener("change", function () {
@@ -1035,7 +1217,7 @@
         state.loginMethod = "otp";
         syncUrlMode();
         render();
-        elEmail.focus();
+        (state.channel === "phone" ? elPhone : elEmail).focus();
       });
 
       // Return to Step 1
@@ -1044,15 +1226,19 @@
         hideNotice();
         state.step = 1;
         render();
-        elEmail.focus();
-        elEmail.select();
+        const target = state.channel === "phone" ? elPhone : elEmail;
+        target.focus();
+        target.select();
       });
 
       // Resend OTP
       elResend.addEventListener("click", function () {
         if (elResend.disabled) return;
         startCountdown();
-        showNotice("验证码已重新发送至 " + state.email + "（演示环境未实际发出邮件）。");
+        const msg = state.channel === "phone"
+          ? "短信验证码已重新发送至 " + formatPhoneDisplay(state.account) + "（演示环境未实际发出短信）。"
+          : "验证码已重新发送至 " + state.account + "（演示环境未实际发出邮件）。";
+        showNotice(msg);
         elCode.focus();
       });
 
@@ -1072,7 +1258,10 @@
       // Forgot password
       elForgot.addEventListener("click", function () {
         clearAllErrors();
-        showNotice("重置密码邮件已发送至 " + state.email + "（演示环境未实际发出邮件）。");
+        const msg = state.channel === "phone"
+          ? "短信重置验证码已发送至 " + formatPhoneDisplay(state.account) + "（演示环境未实际发出短信）。"
+          : "重置密码邮件已发送至 " + state.account + "（演示环境未实际发出邮件）。";
+        showNotice(msg);
       });
 
       // Form submit (handles Step 1 -> Step 2, and Step 2 -> Success)
@@ -1082,19 +1271,36 @@
         hideNotice();
 
         if (state.step === 1) {
-          const emailVal = elEmail.value.trim();
-          const emailErr = validateEmail(emailVal);
-          if (emailErr) {
-            setError(elEmail, elEmailErr, emailErr);
-            elEmail.focus();
-            return;
+          if (state.channel === "phone") {
+            const phoneVal = elPhone.value.trim();
+            const phoneErr = validatePhone(phoneVal);
+            if (phoneErr) {
+              setError(elPhone, elPhoneErr, phoneErr);
+              elPhoneWrap.setAttribute("data-invalid", "true");
+              elPhone.focus();
+              return;
+            }
+            if (state.mode === "signup" && !elAgree.checked) {
+              setError(null, elAgreeErr, "请先勾选同意服务条款和隐私政策");
+              elAgree.focus();
+              return;
+            }
+            state.account = phoneVal;
+          } else {
+            const emailVal = elEmail.value.trim();
+            const emailErr = validateEmail(emailVal);
+            if (emailErr) {
+              setError(elEmail, elEmailErr, emailErr);
+              elEmail.focus();
+              return;
+            }
+            if (state.mode === "signup" && !elAgree.checked) {
+              setError(null, elAgreeErr, "请先勾选同意服务条款和隐私政策");
+              elAgree.focus();
+              return;
+            }
+            state.account = emailVal;
           }
-          if (state.mode === "signup" && !elAgree.checked) {
-            setError(null, elAgreeErr, "请先勾选同意服务条款和隐私政策");
-            elAgree.focus();
-            return;
-          }
-          state.email = emailVal;
           state.step = 2;
           if (state.mode === "signin") {
             state.loginMethod = "otp";
@@ -1104,6 +1310,8 @@
           elCode.focus();
           return;
         }
+
+        const displayTarget = state.channel === "phone" ? maskPhone(state.account) : state.account;
 
         if (state.step === 2) {
           if (state.mode === "signup") {
@@ -1122,7 +1330,7 @@
             stopCountdown();
             state.step = 3;
             elSuccessTitle.textContent = "注册成功";
-            elSuccessDesc.textContent = "已为 " + state.email + " 完成演示验证（静态预览未创建线上账户），可点击下方返回 Sage。";
+            elSuccessDesc.textContent = "已为 " + displayTarget + " 完成演示验证（静态预览未创建线上账户），可点击下方返回 Sage。";
             elSuccessCta.setAttribute("href", computeSafeReturnUrl());
             render();
             return;
@@ -1151,7 +1359,7 @@
           stopCountdown();
           state.step = 3;
           elSuccessTitle.textContent = "登录成功";
-          elSuccessDesc.textContent = state.email + " 已通过演示验证（静态预览未连接线上会话），可点击下方进入 Sage。";
+          elSuccessDesc.textContent = displayTarget + " 已通过演示验证（静态预览未连接线上会话），可点击下方进入 Sage。";
           elSuccessCta.setAttribute("href", computeSafeReturnUrl());
           render();
         }
