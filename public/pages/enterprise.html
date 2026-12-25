@@ -26,7 +26,6 @@
       --en-steel-soft: rgba(57, 99, 151, 0.09);
       --en-hair: rgba(15, 23, 42, 0.075);
       --en-hair-soft: rgba(15, 23, 42, 0.055);
-      --en-green: #2c7a5f;
       --en-ease: cubic-bezier(0.22, 1, 0.36, 1);
       --en-shadow-soft: 0 2px 6px rgba(15, 23, 42, 0.03), 0 18px 42px -18px rgba(57, 99, 151, 0.14);
       --en-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 14px 36px -14px rgba(15, 23, 42, 0.09);
@@ -247,7 +246,6 @@
       background: var(--en-steel);
       flex-shrink: 0;
     }
-    .en-hc-dot.is-green { background: var(--en-green); }
     .en-ro-pill {
       padding: 1.5px 7px;
       border-radius: 9999px;
@@ -401,6 +399,7 @@
       }
     }
     .en-con-nav {
+      position: relative;
       padding: 14px;
       display: flex;
       flex-direction: row;
@@ -419,7 +418,28 @@
         border-right: 1px solid rgba(255, 255, 255, 0.08);
       }
     }
+    .en-con-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      width: 0;
+      height: 0;
+      border-radius: 8px;
+      background: rgba(57, 99, 151, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(159, 194, 235, 0.26);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      transition: transform 280ms var(--en-ease), width 280ms var(--en-ease), height 280ms var(--en-ease), opacity 180ms ease;
+      will-change: transform, width, height;
+    }
+    .en-con-nav.has-indicator .en-con-indicator {
+      opacity: 1;
+    }
     .en-con-btn {
+      position: relative;
+      z-index: 1;
       height: 38px;
       padding: 0 14px;
       border-radius: 8px;
@@ -431,13 +451,23 @@
       text-align: left;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background-color 180ms ease, color 180ms ease;
+    }
+    .en-con-btn:focus-visible {
+      outline: 2px solid #9fc2eb;
+      outline-offset: -2px;
     }
     .en-con-btn:hover { color: #f8fafc; background: rgba(255, 255, 255, 0.05); }
     .en-con-btn.is-active {
       background: rgba(57, 99, 151, 0.28);
       color: #ffffff;
       box-shadow: inset 0 0 0 1px rgba(159, 194, 235, 0.26);
+    }
+    .en-con-nav.has-indicator .en-con-btn.is-active,
+    .en-con-nav.has-indicator .en-con-btn.is-active:hover {
+      background: transparent;
+      box-shadow: none;
     }
     .en-con-main {
       position: relative;
@@ -471,6 +501,20 @@
       white-space: nowrap;
     }
     .en-con-tbl-wrap { overflow-x: auto; }
+    @keyframes enConFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .en-con-swap {
+      animation: enConFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #en-con-tbody.sm-panel-swap { animation: none; }
     .en-con-tbl {
       width: 100%;
       min-width: 460px;
@@ -505,8 +549,10 @@
       width: 6px;
       height: 6px;
       border-radius: 9999px;
-      background: #6cc5a3;
+      background: #9fc2eb;
+      box-shadow: 0 0 0 2px rgba(159, 194, 235, 0.22);
       display: inline-block;
+      flex-shrink: 0;
     }
     #en-con-toast {
       position: absolute;
@@ -529,8 +575,10 @@
       width: 6px;
       height: 6px;
       border-radius: 9999px;
-      background: #6cc5a3;
+      background: #9fc2eb;
+      box-shadow: 0 0 0 2px rgba(159, 194, 235, 0.22);
       display: inline-block;
+      flex-shrink: 0;
     }
 
     /* =================================================================
@@ -1002,6 +1050,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .en-wire-pulse { animation: none !important; }
+      .en-con-indicator { transition: none !important; }
+      .en-con-swap { animation: none !important; }
       * { transition-duration: 0.01ms !important; }
     }
   </style>
@@ -1095,7 +1145,7 @@
             </div>
             <div class="en-hub-card" data-node="r3">
               <div class="en-hc-top">
-                <span class="en-hc-title"><span class="en-hc-dot is-green"></span>开放 API / MCP 接入自有工具链</span>
+                <span class="en-hc-title"><span class="en-hc-dot"></span>开放 API / MCP 接入自有工具链</span>
               </div>
               <div class="en-hc-desc">安全对接内部 BI、自动化脚本与业务系统</div>
             </div>
@@ -1122,13 +1172,14 @@
               <span>默认只读同步</span>
             </div>
             <div class="en-con-body">
-              <nav class="en-con-nav" aria-label="企业空间视图">
-                <button type="button" class="en-con-btn is-active" data-view="conn">数据连接</button>
-                <button type="button" class="en-con-btn" data-view="rules">口径规则</button>
-                <button type="button" class="en-con-btn" data-view="perm">权限空间</button>
-                <button type="button" class="en-con-btn" data-view="flow">审批流</button>
-              </nav>
-              <div class="en-con-main">
+              <div class="en-con-nav" role="tablist" aria-label="企业空间视图" data-sm-glide="custom">
+                <span class="en-con-indicator" aria-hidden="true"></span>
+                <button type="button" class="en-con-btn is-active" id="en-con-tab-conn" role="tab" aria-selected="true" aria-controls="en-con-panel" tabindex="0" data-view="conn">数据连接</button>
+                <button type="button" class="en-con-btn" id="en-con-tab-rules" role="tab" aria-selected="false" aria-controls="en-con-panel" tabindex="-1" data-view="rules">口径规则</button>
+                <button type="button" class="en-con-btn" id="en-con-tab-perm" role="tab" aria-selected="false" aria-controls="en-con-panel" tabindex="-1" data-view="perm">权限空间</button>
+                <button type="button" class="en-con-btn" id="en-con-tab-flow" role="tab" aria-selected="false" aria-controls="en-con-panel" tabindex="-1" data-view="flow">审批流</button>
+              </div>
+              <div class="en-con-main" id="en-con-panel" role="tabpanel" aria-labelledby="en-con-tab-conn">
                 <div class="en-con-head">
                   <div class="en-con-title" id="en-con-title">数据连接</div>
                   <span class="en-con-tag" id="en-con-tag">只读接口</span>
@@ -1498,20 +1549,64 @@
           toast: "关键动作已接入飞书 / 企微审批链路"
         }
       ];
+      var conNav = document.querySelector(".en-con-nav");
+      var conIndicator = conNav ? conNav.querySelector(".en-con-indicator") : null;
       var conBtns = document.querySelectorAll(".en-con-btn[data-view]");
+      var conPanel = document.getElementById("en-con-panel");
       var conTitle = document.getElementById("en-con-title");
       var conTag = document.getElementById("en-con-tag");
+      var conTblWrap = document.querySelector(".en-con-tbl-wrap");
       var conThead = document.getElementById("en-con-thead");
       var conTbody = document.getElementById("en-con-tbody");
       var conToast = document.getElementById("en-con-toast");
       var conToastTxt = document.getElementById("en-con-toast-txt");
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var conIdx = 0;
       var conTimer = null;
 
-      function renderConsole(idx) {
+      function moveConIndicator(instant) {
+        if (!conNav || !conIndicator) return;
+        var activeBtn = conBtns[conIdx];
+        if (!activeBtn) return;
+        var x = activeBtn.offsetLeft;
+        var y = activeBtn.offsetTop;
+        var w = activeBtn.offsetWidth;
+        var h = activeBtn.offsetHeight;
+        if (!w || !h) return;
+        if (instant || reduceMotion) {
+          conIndicator.style.transition = "none";
+        } else {
+          conIndicator.style.transition = "";
+        }
+        conIndicator.style.width = w + "px";
+        conIndicator.style.height = h + "px";
+        conIndicator.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
+        if (instant || reduceMotion) {
+          void conIndicator.offsetHeight;
+          conIndicator.style.transition = "";
+        }
+        conNav.classList.add("has-indicator");
+      }
+
+      function replayConSwap(el) {
+        if (!el || reduceMotion) return;
+        el.classList.remove("en-con-swap");
+        void el.offsetWidth;
+        el.classList.add("en-con-swap");
+      }
+
+      function renderConsole(idx, animate) {
         conIdx = idx;
         var v = CON_VIEWS[idx];
-        conBtns.forEach(function (b, i) { b.classList.toggle("is-active", i === idx); });
+        conBtns.forEach(function (b, i) {
+          var active = i === idx;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+          b.setAttribute("tabindex", active ? "0" : "-1");
+        });
+        if (conPanel && conBtns[idx] && conBtns[idx].id) {
+          conPanel.setAttribute("aria-labelledby", conBtns[idx].id);
+        }
         conTitle.textContent = v.title;
         conTag.textContent = v.tag;
         conThead.innerHTML = "<tr>" + v.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>";
@@ -1522,24 +1617,59 @@
               : "<td>" + esc(cell) + "</td>";
           }).join("") + "</tr>";
         }).join("");
-        conToast.classList.add("is-pulse");
-        conToastTxt.textContent = v.toast;
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { conToast.classList.remove("is-pulse"); });
-        });
+        moveConIndicator(!animate);
+        if (animate && !reduceMotion) {
+          replayConSwap(conTitle);
+          replayConSwap(conTblWrap);
+        }
+        if (animate && !reduceMotion) {
+          conToast.classList.add("is-pulse");
+          conToastTxt.textContent = v.toast;
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { conToast.classList.remove("is-pulse"); });
+          });
+        } else {
+          conToastTxt.textContent = v.toast;
+          conToast.classList.remove("is-pulse");
+        }
       }
       conBtns.forEach(function (btn, idx) {
         btn.addEventListener("click", function () {
           if (conTimer) { clearInterval(conTimer); conTimer = null; }
-          renderConsole(idx);
+          renderConsole(idx, true);
+        });
+        btn.addEventListener("keydown", function (e) {
+          var nextIdx = -1;
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+            nextIdx = (idx + 1) % conBtns.length;
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            nextIdx = (idx - 1 + conBtns.length) % conBtns.length;
+          } else if (e.key === "Home") {
+            nextIdx = 0;
+          } else if (e.key === "End") {
+            nextIdx = conBtns.length - 1;
+          }
+          if (nextIdx === -1) return;
+          e.preventDefault();
+          if (conTimer) { clearInterval(conTimer); conTimer = null; }
+          renderConsole(nextIdx, true);
+          conBtns[nextIdx].focus();
         });
       });
-      renderConsole(0);
-      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      renderConsole(0, false);
+      requestAnimationFrame(function () { moveConIndicator(true); });
+      setTimeout(function () { moveConIndicator(true); }, 180);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { moveConIndicator(true); });
+      }
+      window.addEventListener("resize", function () { moveConIndicator(true); });
+      if ("ResizeObserver" in window && conNav) {
+        new ResizeObserver(function () { moveConIndicator(true); }).observe(conNav);
+      }
       if (!reduceMotion) {
         conTimer = setInterval(function () {
           if (window.__SAGE_MOTION_VIS__ && window.__SAGE_MOTION_VIS__["en-console"] === false) return;
-          renderConsole((conIdx + 1) % CON_VIEWS.length);
+          renderConsole((conIdx + 1) % CON_VIEWS.length, true);
         }, 4500);
       }
 

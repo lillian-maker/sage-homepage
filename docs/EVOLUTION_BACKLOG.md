@@ -2,7 +2,7 @@
 
 > 配套宪法：[EVOLUTION_PROTOCOL.md](./EVOLUTION_PROTOCOL.md)  
 > 线上预览根地址：https://lillian-maker.github.io/sage-homepage/  
-> 最近巡检基线：`2026-12-25`（Round 01 六维实机审计，覆盖 `1440×900` / `1024×800` / `390×844`）
+> 最近巡检基线：`2026-12-25`（Round 02 已闭环，覆盖 `1440×900` / `1024×800` / `390×844`）
 
 ---
 
@@ -25,6 +25,7 @@
 | 轮次 | 级别 | 单点切口名称 | 涉及文件 | Commit SHA | 线上直达预览 | 核心收益 |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Round 01** | `L0` | 建立持续进化协议 + `download.html` 双卡多视口基线对齐、子路径 DMG 链接修复与校验命令一键复制 | `docs/EVOLUTION_PROTOCOL.md`, `docs/EVOLUTION_BACKLOG.md`, `AGENTS.md`, `public/pages/download.html` | `feat(evolve-r01)` · 2026-12-25 | https://lillian-maker.github.io/sage-homepage/pages/download.html#main | 消除 `1024×800` 左卡徽章折行、元数据折行与右卡按钮换行造成的基线错位（卡片高差 `0px`、按钮顶边差 `0px`、卡高 `404.3px → 310.5px`）；修复全站最后 1 处根相对路径 `/downloads/...` 兼容 `/sage-homepage/` 子路径；`390×844` 移动端按钮等宽铺满（`300px`）；校验命令补齐一键复制反馈（`已复制 ✓`） |
+| **Round 02** | `L0+L1` | `A+B+C` 并行闭环：`docs.html` 移动端表格自适应与宽表柔光滚动提示 + `enterprise.html` 视觉去杂色与控制台四维滑移指示/ARIA + `pricing.html → checkout.html` 保焦点局部更新与返回参数无损回带 | `public/pages/docs.html`, `public/pages/enterprise.html`, `public/pages/pricing.html`, `public/pages/checkout.html`, `docs/EVOLUTION_BACKLOG.md` | `feat(evolve-r02)` · 2026-12-25 | [docs](https://lillian-maker.github.io/sage-homepage/pages/docs.html) · [enterprise](https://lillian-maker.github.io/sage-homepage/pages/enterprise.html) · [pricing](https://lillian-maker.github.io/sage-homepage/pages/pricing.html) · [checkout](https://lillian-maker.github.io/sage-homepage/pages/checkout.html?plan=enterprise&cycle=annual&seats=15) | **A**：`390×844` 下 `what-is-sage` 2 列表格 `0px` 溢出/0 裁切（`scrollW=348, clientW=348`），`plans`/`credits` 宽表初态右侧柔光渐隐+滑动提示可见、滑到底自动消失，TOC 平滑锚点滚动；**B**：移除全部绿色杂点（`#2c7a5f` / `#6cc5a3` / `is-green` 归零），8 张节点统一灰钢蓝，深色控制台状态点统一银蓝 `#9fc2eb`，新增 280ms 滑移指示条 `.en-con-indicator`（`1440`/`1024` 纵向、`390` 横向）+ 220ms 内容淡入 + `role="tab"`/方向键导航，`#en-security` `bottomDiffPx=0`；**C**：`pricing.html` 改为一次构建+局部更新，点击/Enter 增减席位与切换周期保焦点不丢（`activeElement` 精确留存）+ 220ms 数值微过渡，`checkout.html` 最小席位禁用 `−` 按钮并修复 `#ck-back` 回带 `entSeats`，实测 `Enterprise 12 → 15` 返回后 `cycle=annual, entSeats=15, teamsSeats=3` 不被覆盖 |
 
 ---
 
@@ -32,24 +33,23 @@
 
 按 `ROI = (用户感知度 × 商业信任/转化增益) ÷ 回归风险` 排序：
 
-### 推荐队列（Round 02 候选）
+### 推荐队列（Round 03 候选）
 
-- **`A`（总监首选推荐 · `[L0]`）`docs.html` 移动端表格裁切修复与宽表滚动柔光提示**
-  - **巡检证据**：`390×844` 下 `docs-articles` 表格容器因 `min-width: 480px` 造成 2 列表格实际溢出 `132px`（`wrapW: 350`, `tblW: 480`），右侧文字在无滚动提示下直接被裁断。
-  - **预期收益 & 涉及页面**：2 列表格在移动端改为自适应折行无裁切，3+ 列宽表附右侧柔光渐隐滚动提示与阅读锚点微打磨，不改动桌面端版式与文案。涉及：`public/pages/docs.html`。
+- **`A`（总监首选推荐 · `[L0]`）首页首屏以下 10 张人像图加载优化**
+  - **巡检证据**：Round 01 实测首页 `y > 1200px` 处有 10 张图片未设 `loading="lazy"` 与 `decoding="async"`，首屏带宽与解码存在不必要竞争。
+  - **预期收益 & 涉及页面**：为首屏以下 10 张图片补齐 `loading="lazy"` 与 `decoding="async"`，不改动首屏与排版，降低首屏资源竞争、提升加载体验。涉及：`src/components/sections/`。
 
-- **`B`（`[L0]`）`enterprise.html` 视觉去杂色精修与控制台四维切换阻尼打磨**
-  - **巡检证据**：首屏右侧第 4 张卡 `开放 API / MCP` 存在孤立绿点（`.en-hc-dot.is-green`），深色控制台状态点亦使用绿色 `#6cc5a3`，与灰钢蓝白名单存在轻微视觉噪点；控制台切换尚缺交叉淡入与指示滑移。
-  - **预期收益 & 涉及页面**：收敛孤立绿点至原厂灰钢蓝 / 银白光学色阶，提升企业架构图的Apple/Linear级克制统一感；补齐控制台四维切换丝滑过渡。涉及：`public/pages/enterprise.html`。
+- **`B`（`[L0]`）对齐 `scripts/verify-team-upgrade.mjs` 至三栏桌面工作台 `team.html`**
+  - **巡检证据**：历史校验脚本 `scripts/verify-team-upgrade.mjs` 仍断言三栏桌面工作台重构前的旧版 `team.html` 选择器，尚未重新纳入自动门禁。
+  - **预期收益 & 涉及页面**：同步更新脚本选择器与断言以匹配现行三栏桌面工作台 + 3 张全宽瓷白矢量图谱，恢复全量自动回归覆盖。涉及：`scripts/verify-team-upgrade.mjs`。
 
-- **`C`（`[L1]`）`pricing.html → checkout.html` 计费切换与席位增减保焦点无缝升级**
-  - **巡检证据**：当前点击席位 `+/-` 或切换 `按月计费 / 按年计费` 时整块执行 `grid.innerHTML = ...`，导致键盘焦点丢失且价格数字生硬跳变；从 `checkout.html` 返回修改时参数回带体验待打磨。
-  - **预期收益 & 涉及页面**：升级为保焦点局部 DOM 更新 + 轻量数值平滑过渡 + 结账页返回参数无损回填，显著提升付费决策路径质感与无障碍体验。涉及：`public/pages/pricing.html`、`public/pages/checkout.html`。
+- **`C`（`[L1]`）`trial.html` 交互诊断体验与结果承接打磨**
+  - **巡检证据**：诊断试用页作为冷启动转化的重要触点，交互步骤反馈与诊断结果向 `download.html` / `pricing.html` / `auth.html` 的承接路径仍有体验打磨空间。
+  - **预期收益 & 涉及页面**：优化分步诊断微反馈、结果摘要清晰度与后续行动承接，提升新访客从体验到转化的顺滑度（需确认 L1 范围后启动）。涉及：`public/pages/trial.html`。
 
 ### 储备队列（Backlog）
 
-- **`D`（`[L0]`）首页首屏以下 10 张人像图加载优化**：Round 01 实测首页 `y > 1200px` 处有 10 张图片未设 `loading="lazy"` 与 `decoding="async"`，优化后可进一步降低首屏带宽竞争。涉及：`src/components/sections/`。
-- **`E`（`[L0]`）历史校验脚本对齐**：`scripts/verify-team-upgrade.mjs` 仍断言三栏桌面工作台重构前的旧版 `team.html` 选择器，待更新以重新纳入全自动门禁。涉及：`scripts/verify-team-upgrade.mjs`。
+- 暂无额外排队项；Round 03 完成后结合新一轮 6 维巡检补充。
 
 ---
 

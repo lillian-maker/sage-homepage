@@ -61,6 +61,12 @@
     .pr-seg-btn:hover {
       color: var(--ink-primary);
     }
+    .pr-seg-btn:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 1px;
+      position: relative;
+      z-index: 1;
+    }
     .pr-seg-btn[aria-pressed="true"] {
       background: #ffffff;
       color: var(--ink-primary);
@@ -245,12 +251,37 @@
       cursor: pointer;
       transition: background-color 140ms ease;
     }
-    .pr-step-btn:hover {
+    .pr-step-btn:hover:not(:disabled) {
       background: #f1f5f9;
+    }
+    .pr-step-btn:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 1px;
+      position: relative;
+      z-index: 1;
     }
     .pr-step-btn:disabled {
       color: var(--ink-subtle);
       cursor: not-allowed;
+      opacity: 0.55;
+    }
+    @keyframes prValSwap {
+      from {
+        opacity: 0.45;
+        transform: translateY(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .pr-val-swap {
+      animation: prValSwap 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pr-val-swap {
+        animation: none;
+      }
     }
     .pr-step-val {
       min-width: 34px;
@@ -874,16 +905,57 @@
       var CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
       var params = new URLSearchParams(location.search);
       var cycle = params.get("cycle") === "annual" ? "annual" : "monthly";
-      var teamsSeats = Math.max(3, Math.min(1000, parseInt(params.get("seats") || "3", 10) || 3));
-      var entSeats = Math.max(10, Math.min(1000, parseInt(params.get("entSeats") || "10", 10) || 10));
+      var planParam = params.get("plan");
+      var rawSeats = params.get("seats");
+      var rawEntSeats = params.get("entSeats");
+      var hasEntSeats = rawEntSeats !== null && rawEntSeats.trim() !== "";
+      var hasSeats = rawSeats !== null && rawSeats.trim() !== "";
+      var seedEntFromSeats = planParam === "enterprise" && !hasEntSeats && hasSeats;
+      var teamsSeats = Math.max(3, Math.min(1000, parseInt(seedEntFromSeats ? "3" : (rawSeats || "3"), 10) || 3));
+      var entSeats = Math.max(10, Math.min(1000, parseInt(hasEntSeats ? rawEntSeats : (seedEntFromSeats ? rawSeats : "10"), 10) || 10));
 
       var grid = document.getElementById("plans-grid");
+      var mainEl = document.getElementById("main");
+      var reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      var refs = null;
 
       function yuan(n) {
         return "¥" + n.toLocaleString("zh-CN");
       }
       function num(n) {
         return n.toLocaleString("zh-CN");
+      }
+
+      function swapAnim(el, animate) {
+        if (!el || !animate || (reducedMotionQuery && reducedMotionQuery.matches)) return;
+        el.classList.remove("pr-val-swap");
+        void el.offsetWidth;
+        el.classList.add("pr-val-swap");
+      }
+      function setText(el, nextText, animate) {
+        if (!el || el.textContent === nextText) return;
+        el.textContent = nextText;
+        swapAnim(el, animate);
+      }
+      function setHtml(el, nextHtml, animate) {
+        if (!el || el.innerHTML === nextHtml) return;
+        el.innerHTML = nextHtml;
+        swapAnim(el, animate);
+      }
+      function setDisabled(btn, nextDisabled, fallbackBtn) {
+        if (!btn || btn.disabled === nextDisabled) return;
+        if (nextDisabled && document.activeElement === btn && fallbackBtn) {
+          fallbackBtn.focus();
+        }
+        btn.disabled = nextDisabled;
+      }
+
+      if (mainEl) {
+        mainEl.addEventListener("animationend", function (e) {
+          if (e.animationName === "prValSwap" && e.target && e.target.classList) {
+            e.target.classList.remove("pr-val-swap");
+          }
+        });
       }
 
       function syncURL() {
@@ -895,51 +967,15 @@
         history.replaceState(null, "", location.pathname + (str ? "?" + str : "") + location.hash);
       }
 
-      function renderCards() {
-        document.querySelectorAll("[data-cycle]").forEach(function (btn) {
-          btn.setAttribute("aria-pressed", String(btn.dataset.cycle === cycle));
-        });
-
-        // Update supplementary Pro+ / Ultra links and prices
-        var extraMeta = {
-          pro_plus: {
-            price: cycle === "annual" ? "¥449 / 月" : "¥499 / 月",
-            desc: cycle === "annual"
-              ? "年付 9 折 ¥5,388 / 年 · 月含 320 Credits · 3 个店铺。"
-              : "月含 320 Credits · 3 个店铺与 3 款监测商品。"
-          },
-          ultra: {
-            price: cycle === "annual" ? "¥1,790 / 月" : "¥1,990 / 月",
-            desc: cycle === "annual"
-              ? "年付 9 折 ¥21,480 / 年 · 月含 1,300 Credits · 自有模型密钥。"
-              : "月含 1,300 Credits · 10 个店铺、15 款商品与自有模型密钥。"
-          }
-        };
-        ["pro_plus", "ultra"].forEach(function (code) {
-          var link = document.querySelector('[data-extra-plan="' + code + '"]');
-          var pEl = document.querySelector('[data-extra-price="' + code + '"]');
-          var dEl = document.querySelector('[data-extra-desc="' + code + '"]');
-          if (link) link.href = "checkout.html?plan=" + code + "&cycle=" + cycle;
-          if (pEl) pEl.textContent = extraMeta[code].price;
-          if (dEl) dEl.textContent = extraMeta[code].desc;
-        });
-
-        var teamsUnit = cycle === "annual" ? 499 : 599;
-        var teamsTotal = cycle === "annual" ? 5988 * teamsSeats : 599 * teamsSeats;
-        var entUnit = cycle === "annual" ? 990 : 1190;
-        var entTotal = cycle === "annual" ? 11880 * entSeats : 1190 * entSeats;
-
-        var cards = [
+      function initCards() {
+        var defs = [
           {
+            key: "pro",
             name: "Pro",
             desc: "单人全量版",
-            priceHtml: '<span class="pr-price-val">' + (cycle === "annual" ? "¥179" : "¥199") + '</span><span class="pr-price-unit">/ 月</span>',
-            note: cycle === "annual"
-              ? '¥2,148 / 年<span class="pr-discount-tag">年付享 9 折</span>'
-              : '按月购买 · 年付享 9 折',
+            priceHtml: '<span class="pr-price-val"></span><span class="pr-price-unit">/ 月</span>',
             metaHtml: '<span>1 席 · 每月含</span><strong>120 Credits</strong>',
             cta: "订阅 Pro",
-            href: "checkout.html?plan=pro&cycle=" + cycle,
             features: [
               "包含 Sage Store 全部官方能力",
               "53 位 AI 专家在本机协同",
@@ -948,21 +984,18 @@
             ]
           },
           {
+            key: "teams",
             name: "Teams",
             desc: "成长型团队 · 3 席起",
-            priceHtml: '<span class="pr-price-val">' + yuan(teamsUnit) + '</span><span class="pr-price-unit">/ 席 / 月</span>',
-            note: cycle === "annual"
-              ? teamsSeats + ' 席 ' + yuan(teamsTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
-              : teamsSeats + " 席合计 " + yuan(teamsTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）",
+            priceHtml: '<span class="pr-price-val"></span><span class="pr-price-unit">/ 席 / 月</span>',
             metaHtml:
               '<span class="pr-stepper" role="group" aria-label="Teams 席位">' +
-                '<button type="button" class="pr-step-btn" id="pr-seat-dec" aria-label="减少席位"' + (teamsSeats <= 3 ? " disabled" : "") + '>−</button>' +
-                '<span class="pr-step-val">' + teamsSeats + ' 席</span>' +
+                '<button type="button" class="pr-step-btn" id="pr-seat-dec" aria-label="减少席位">−</button>' +
+                '<span class="pr-step-val"></span>' +
                 '<button type="button" class="pr-step-btn" id="pr-seat-inc" aria-label="增加席位">+</button>' +
               '</span>' +
-              '<strong>' + num(teamsSeats * 200) + ' Credits / 月</strong>',
+              '<strong></strong>',
             cta: "订阅 Teams",
-            href: "checkout.html?plan=teams&cycle=" + cycle + "&seats=" + teamsSeats,
             features: [
               "含 Pro 全部权益与 Store 能力",
               "多人接力协作，共享工作区规则",
@@ -971,21 +1004,18 @@
             ]
           },
           {
+            key: "enterprise",
             name: "Enterprise",
             desc: "多品牌企业 · 10 席起",
-            priceHtml: '<span class="pr-price-val">' + yuan(entUnit) + '</span><span class="pr-price-unit">/ 席 / 月</span>',
-            note: cycle === "annual"
-              ? entSeats + ' 席 ' + yuan(entTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
-              : entSeats + " 席合计 " + yuan(entTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）",
+            priceHtml: '<span class="pr-price-val"></span><span class="pr-price-unit">/ 席 / 月</span>',
             metaHtml:
               '<span class="pr-stepper" role="group" aria-label="Enterprise 席位">' +
-                '<button type="button" class="pr-step-btn" id="pr-ent-seat-dec" aria-label="减少 Enterprise 席位"' + (entSeats <= 10 ? " disabled" : "") + '>−</button>' +
-                '<span class="pr-step-val">' + entSeats + ' 席</span>' +
+                '<button type="button" class="pr-step-btn" id="pr-ent-seat-dec" aria-label="减少 Enterprise 席位">−</button>' +
+                '<span class="pr-step-val"></span>' +
                 '<button type="button" class="pr-step-btn" id="pr-ent-seat-inc" aria-label="增加 Enterprise 席位">+</button>' +
               '</span>' +
-              '<strong>' + num(entSeats * 400) + ' Credits / 月</strong>',
+              '<strong></strong>',
             cta: "订阅 Enterprise",
-            href: "checkout.html?plan=enterprise&cycle=" + cycle + "&seats=" + entSeats,
             features: [
               "多品牌、多部门空间与权限隔离",
               "含 30 个店铺与 50 款监测商品",
@@ -994,6 +1024,7 @@
             ]
           },
           {
+            key: "custom",
             name: "私有化部署",
             desc: "大型企业与自有服务器",
             priceHtml: '<span class="pr-price-val is-custom">按需定制</span>',
@@ -1010,42 +1041,180 @@
           }
         ];
 
-        grid.innerHTML = cards.map(function (c) {
+        grid.innerHTML = defs.map(function (c) {
           return '<article class="pr-card" data-plan-card="' + c.name + '">' +
             '<h3 class="pr-card-name">' + c.name + '</h3>' +
             '<p class="pr-card-desc">' + c.desc + '</p>' +
             '<div class="pr-price-block">' +
               '<div class="pr-price-row">' + c.priceHtml + '</div>' +
-              '<p class="pr-price-note">' + c.note + '</p>' +
+              '<p class="pr-price-note">' + (c.note || "") + '</p>' +
             '</div>' +
             '<div class="pr-meta-slot">' + c.metaHtml + '</div>' +
             '<div class="pr-actions">' +
-              '<a class="pr-btn-equal" href="' + c.href + '">' + c.cta + '</a>' +
+              '<a class="pr-btn-equal" href="' + (c.href || "#") + '">' + c.cta + '</a>' +
             '</div>' +
             '<ul class="pr-list">' + c.features.map(function (f) { return '<li>' + CHECK + '<span>' + f + '</span></li>'; }).join("") + '</ul>' +
           '</article>';
         }).join("");
 
-        var dec = document.getElementById("pr-seat-dec");
-        var inc = document.getElementById("pr-seat-inc");
-        if (dec) dec.addEventListener("click", function () { teamsSeats = Math.max(3, teamsSeats - 1); renderCards(); });
-        if (inc) inc.addEventListener("click", function () { teamsSeats = Math.min(1000, teamsSeats + 1); renderCards(); });
-        var entDec = document.getElementById("pr-ent-seat-dec");
-        var entInc = document.getElementById("pr-ent-seat-inc");
-        if (entDec) entDec.addEventListener("click", function () { entSeats = Math.max(10, entSeats - 1); renderCards(); });
-        if (entInc) entInc.addEventListener("click", function () { entSeats = Math.min(1000, entSeats + 1); renderCards(); });
+        var proCard = grid.querySelector('[data-plan-card="Pro"]');
+        var teamsCard = grid.querySelector('[data-plan-card="Teams"]');
+        var entCard = grid.querySelector('[data-plan-card="Enterprise"]');
+
+        refs = {
+          cycleBtns: Array.prototype.slice.call(document.querySelectorAll("[data-cycle]")),
+          extras: ["pro_plus", "ultra"].map(function (code) {
+            return {
+              code: code,
+              link: document.querySelector('[data-extra-plan="' + code + '"]'),
+              price: document.querySelector('[data-extra-price="' + code + '"]'),
+              desc: document.querySelector('[data-extra-desc="' + code + '"]')
+            };
+          }),
+          pro: {
+            priceVal: proCard.querySelector(".pr-price-val"),
+            note: proCard.querySelector(".pr-price-note"),
+            cta: proCard.querySelector(".pr-btn-equal")
+          },
+          teams: {
+            priceVal: teamsCard.querySelector(".pr-price-val"),
+            note: teamsCard.querySelector(".pr-price-note"),
+            stepVal: teamsCard.querySelector(".pr-step-val"),
+            dec: document.getElementById("pr-seat-dec"),
+            inc: document.getElementById("pr-seat-inc"),
+            credits: teamsCard.querySelector(".pr-meta-slot strong"),
+            cta: teamsCard.querySelector(".pr-btn-equal")
+          },
+          enterprise: {
+            priceVal: entCard.querySelector(".pr-price-val"),
+            note: entCard.querySelector(".pr-price-note"),
+            stepVal: entCard.querySelector(".pr-step-val"),
+            dec: document.getElementById("pr-ent-seat-dec"),
+            inc: document.getElementById("pr-ent-seat-inc"),
+            credits: entCard.querySelector(".pr-meta-slot strong"),
+            cta: entCard.querySelector(".pr-btn-equal")
+          }
+        };
+
+        refs.teams.dec.addEventListener("click", function () {
+          var next = Math.max(3, teamsSeats - 1);
+          if (next === teamsSeats) return;
+          teamsSeats = next;
+          updateCards(true);
+        });
+        refs.teams.inc.addEventListener("click", function () {
+          var next = Math.min(1000, teamsSeats + 1);
+          if (next === teamsSeats) return;
+          teamsSeats = next;
+          updateCards(true);
+        });
+        refs.enterprise.dec.addEventListener("click", function () {
+          var next = Math.max(10, entSeats - 1);
+          if (next === entSeats) return;
+          entSeats = next;
+          updateCards(true);
+        });
+        refs.enterprise.inc.addEventListener("click", function () {
+          var next = Math.min(1000, entSeats + 1);
+          if (next === entSeats) return;
+          entSeats = next;
+          updateCards(true);
+        });
+        refs.cycleBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var next = btn.dataset.cycle === "annual" ? "annual" : "monthly";
+            if (next === cycle) return;
+            cycle = next;
+            updateCards(true);
+          });
+        });
+      }
+
+      function updateCards(animate) {
+        if (!refs) return;
+        refs.cycleBtns.forEach(function (btn) {
+          var pressed = String(btn.dataset.cycle === cycle);
+          if (btn.getAttribute("aria-pressed") !== pressed) {
+            btn.setAttribute("aria-pressed", pressed);
+          }
+        });
+
+        var extraMeta = {
+          pro_plus: {
+            price: cycle === "annual" ? "¥449 / 月" : "¥499 / 月",
+            desc: cycle === "annual"
+              ? "年付 9 折 ¥5,388 / 年 · 月含 320 Credits · 3 个店铺。"
+              : "月含 320 Credits · 3 个店铺与 3 款监测商品。"
+          },
+          ultra: {
+            price: cycle === "annual" ? "¥1,790 / 月" : "¥1,990 / 月",
+            desc: cycle === "annual"
+              ? "年付 9 折 ¥21,480 / 年 · 月含 1,300 Credits · 自有模型密钥。"
+              : "月含 1,300 Credits · 10 个店铺、15 款商品与自有模型密钥。"
+          }
+        };
+        refs.extras.forEach(function (item) {
+          var nextHref = "checkout.html?plan=" + item.code + "&cycle=" + cycle;
+          if (item.link && item.link.getAttribute("href") !== nextHref) item.link.setAttribute("href", nextHref);
+          setText(item.price, extraMeta[item.code].price, animate);
+          if (item.desc && item.desc.textContent !== extraMeta[item.code].desc) {
+            item.desc.textContent = extraMeta[item.code].desc;
+          }
+        });
+
+        var teamsUnit = cycle === "annual" ? 499 : 599;
+        var teamsTotal = cycle === "annual" ? 5988 * teamsSeats : 599 * teamsSeats;
+        var entUnit = cycle === "annual" ? 990 : 1190;
+        var entTotal = cycle === "annual" ? 11880 * entSeats : 1190 * entSeats;
+
+        setText(refs.pro.priceVal, cycle === "annual" ? "¥179" : "¥199", animate);
+        setHtml(
+          refs.pro.note,
+          cycle === "annual"
+            ? '¥2,148 / 年<span class="pr-discount-tag">年付享 9 折</span>'
+            : "按月购买 · 年付享 9 折",
+          animate
+        );
+        var proHref = "checkout.html?plan=pro&cycle=" + cycle;
+        if (refs.pro.cta.getAttribute("href") !== proHref) refs.pro.cta.setAttribute("href", proHref);
+
+        setText(refs.teams.priceVal, yuan(teamsUnit), animate);
+        setHtml(
+          refs.teams.note,
+          cycle === "annual"
+            ? teamsSeats + ' 席 ' + yuan(teamsTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
+            : teamsSeats + " 席合计 " + yuan(teamsTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）",
+          animate
+        );
+        var teamsStepText = teamsSeats + " 席";
+        if (refs.teams.stepVal.textContent !== teamsStepText) refs.teams.stepVal.textContent = teamsStepText;
+        setDisabled(refs.teams.dec, teamsSeats <= 3, refs.teams.inc);
+        setDisabled(refs.teams.inc, teamsSeats >= 1000, refs.teams.dec);
+        setText(refs.teams.credits, num(teamsSeats * 200) + " Credits / 月", animate);
+        var teamsHref = "checkout.html?plan=teams&cycle=" + cycle + "&seats=" + teamsSeats;
+        if (refs.teams.cta.getAttribute("href") !== teamsHref) refs.teams.cta.setAttribute("href", teamsHref);
+
+        setText(refs.enterprise.priceVal, yuan(entUnit), animate);
+        setHtml(
+          refs.enterprise.note,
+          cycle === "annual"
+            ? entSeats + ' 席 ' + yuan(entTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
+            : entSeats + " 席合计 " + yuan(entTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）",
+          animate
+        );
+        var entStepText = entSeats + " 席";
+        if (refs.enterprise.stepVal.textContent !== entStepText) refs.enterprise.stepVal.textContent = entStepText;
+        setDisabled(refs.enterprise.dec, entSeats <= 10, refs.enterprise.inc);
+        setDisabled(refs.enterprise.inc, entSeats >= 1000, refs.enterprise.dec);
+        setText(refs.enterprise.credits, num(entSeats * 400) + " Credits / 月", animate);
+        var entHref = "checkout.html?plan=enterprise&cycle=" + cycle + "&seats=" + entSeats;
+        if (refs.enterprise.cta.getAttribute("href") !== entHref) refs.enterprise.cta.setAttribute("href", entHref);
 
         syncURL();
       }
 
-      document.querySelectorAll("[data-cycle]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          cycle = btn.dataset.cycle;
-          renderCards();
-        });
-      });
-
-      renderCards();
+      initCards();
+      updateCards(false);
     })();
   </script>
 </body>

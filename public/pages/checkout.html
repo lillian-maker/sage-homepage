@@ -128,6 +128,12 @@
       white-space: nowrap;
       transition: background-color 140ms ease, color 140ms ease;
     }
+    .ck-cycle-btn:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 1px;
+      position: relative;
+      z-index: 1;
+    }
     .ck-cycle-btn[aria-pressed="true"] {
       background: #ffffff;
       color: var(--ink-primary);
@@ -148,8 +154,38 @@
       font-size: 15px;
       line-height: 1;
       cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease, opacity 140ms ease;
     }
-    .ck-step-btn:hover { border-color: var(--sage-steel-rim); color: var(--sage-steel-deep); }
+    .ck-step-btn:hover:not(:disabled) { border-color: var(--sage-steel-rim); color: var(--sage-steel-deep); }
+    .ck-step-btn:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 2px;
+    }
+    .ck-step-btn:disabled {
+      color: var(--ink-subtle);
+      border-color: var(--border-hairline);
+      background: var(--bg-mist);
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+    @keyframes ckValSwap {
+      from {
+        opacity: 0.45;
+        transform: translateY(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .ck-val-swap {
+      animation: ckValSwap 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ck-val-swap {
+        animation: none;
+      }
+    }
     .ck-seats-input {
       width: 68px;
       padding: 4px 8px;
@@ -369,14 +405,41 @@
       const $ = (id) => document.getElementById(id);
       const yuan = (n) => "¥" + n.toLocaleString("zh-CN");
       const NOTIFY_KEY = "sage_ck_notify_v2";
+      const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      const mainEl = document.getElementById("main");
+
+      function swapAnim(el, animate) {
+        if (!el || !animate || (reducedMotionQuery && reducedMotionQuery.matches)) return;
+        el.classList.remove("ck-val-swap");
+        void el.offsetWidth;
+        el.classList.add("ck-val-swap");
+      }
+      function setText(el, nextText, animate) {
+        if (!el || el.textContent === nextText) return;
+        el.textContent = nextText;
+        swapAnim(el, animate);
+      }
+      if (mainEl) {
+        mainEl.addEventListener("animationend", (e) => {
+          if (e.animationName === "ckValSwap" && e.target && e.target.classList) {
+            e.target.classList.remove("ck-val-swap");
+          }
+        });
+      }
 
       function syncLinks() {
         const q = plan.perSeat
           ? { plan: plan.code, cycle, seats: String(seats) }
           : { plan: plan.code, cycle };
-        $("ck-back").href = "pricing.html?" + new URLSearchParams(
-          plan.perSeat ? { audience: plan.audience, cycle, seats: String(seats) } : { audience: plan.audience, cycle }
-        ).toString();
+        let backParams;
+        if (plan.code === "enterprise") {
+          backParams = { plan: "enterprise", cycle, entSeats: String(seats) };
+        } else if (plan.code === "teams") {
+          backParams = { plan: "teams", cycle, seats: String(seats) };
+        } else {
+          backParams = { plan: plan.code, cycle };
+        }
+        $("ck-back").href = "pricing.html?" + new URLSearchParams(backParams).toString();
         try {
           history.replaceState(null, "", location.pathname + "?" + new URLSearchParams(q).toString());
         } catch (_) {}
@@ -385,17 +448,34 @@
       $("ck-audience-tag").textContent = plan.audience === "business" ? "企业版" : "个人版";
       $("ck-plan-name").textContent = "Sage " + plan.name;
 
-      function updateAmount() {
+      function updateAmount(animate) {
         const unit = cycle === "annual" ? plan.annual : plan.monthly;
-        $("ck-amount").textContent = yuan(unit * seats);
+        setText($("ck-amount"), yuan(unit * seats), animate);
         $("ck-period-unit").textContent = cycle === "annual" ? "/ 年" : "/ 月";
         $("ck-amount-note").textContent = plan.perSeat
           ? yuan(unit) + " × " + seats + " 席" + (cycle === "annual" ? "（免 2 个月，付 10 享 12）" : "")
           : cycle === "annual" ? (plan.annualLabel || "年付享 9 折") : "买一个月，用一个月";
         const totalCredits = plan.credits * seats;
-        $("ck-credits").textContent = plan.perSeat
+        const nextCredits = plan.perSeat
           ? totalCredits.toLocaleString("zh-CN") + " Credits / 月" + (plan.code === "enterprise" ? "（企业共享池）" : "（" + plan.credits.toLocaleString("zh-CN") + " / 席 × " + seats + " 席）")
           : totalCredits.toLocaleString("zh-CN") + " Credits / 月";
+        setText($("ck-credits"), nextCredits, animate);
+        const decBtn = $("ck-seats-dec");
+        const incBtn = $("ck-seats-inc");
+        if (decBtn) {
+          const disableDec = seats <= plan.minSeats;
+          if (decBtn.disabled !== disableDec) {
+            if (disableDec && document.activeElement === decBtn && incBtn) incBtn.focus();
+            decBtn.disabled = disableDec;
+          }
+        }
+        if (incBtn) {
+          const disableInc = seats >= 10000;
+          if (incBtn.disabled !== disableInc) {
+            if (disableInc && document.activeElement === incBtn && decBtn) decBtn.focus();
+            incBtn.disabled = disableInc;
+          }
+        }
         document.querySelectorAll("#ck-cycle-seg [data-cycle]").forEach((btn) => {
           btn.setAttribute("aria-pressed", String(btn.dataset.cycle === cycle));
         });
@@ -404,8 +484,10 @@
 
       document.querySelectorAll("#ck-cycle-seg [data-cycle]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          cycle = btn.dataset.cycle === "annual" ? "annual" : "monthly";
-          updateAmount();
+          const next = btn.dataset.cycle === "annual" ? "annual" : "monthly";
+          if (next === cycle) return;
+          cycle = next;
+          updateAmount(true);
         });
       });
 
@@ -424,7 +506,7 @@
         seats = clamped;
         const input = $("ck-seats-input");
         if (input && writeBack) input.value = String(clamped);
-        updateAmount();
+        updateAmount(true);
       }
 
       if (plan.perSeat) {
@@ -436,7 +518,7 @@
         $("ck-seats-dec").addEventListener("click", () => normalizeSeats(seats - 1, true, false));
         $("ck-seats-inc").addEventListener("click", () => normalizeSeats(seats + 1, true, false));
       }
-      updateAmount();
+      updateAmount(false);
 
       if (commerce.paymentOpen) {
         $("ck-open").hidden = false;
