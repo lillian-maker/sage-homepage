@@ -42,6 +42,8 @@ function CaseContextBar({
               alt={`${expert.role || expert.name}`}
               width={24}
               height={24}
+              loading="lazy"
+              decoding="async"
               className="h-6 w-6 shrink-0 rounded-full object-cover"
             />
           ))}
@@ -63,6 +65,8 @@ function CaseContextBar({
               alt={`${expert.role || expert.name}`}
               width={22}
               height={22}
+              loading="lazy"
+              decoding="async"
               className="h-5 w-5 shrink-0 rounded-full object-cover"
             />
             <span className="text-micro font-medium text-foreground whitespace-nowrap">

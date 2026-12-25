@@ -33,6 +33,17 @@ const BANNED_NICKNAMES = [
   "同尺", "清源", "接桥", "积知", "稳行", "门卫",
 ];
 
+const BANNED_JARGON = [
+  "DutySlot",
+  "AccessPlan",
+  "safeStorage",
+  "$SAGE_ROOT",
+  "Preconditions",
+  "0600",
+  "MGT-001",
+  "AGT-001",
+];
+
 function scanMotionWhitelist() {
   const files = [
     path.join(ROOT, "public/assets/css/motion.css"),
@@ -60,6 +71,52 @@ function scanMotionWhitelist() {
   return violations;
 }
 
+async function measureWorkbench(page) {
+  return page.evaluate(() => {
+    const shell = document.querySelector("#tm-orch .tm-orch-shell");
+    const body = document.querySelector("#tm-orch .tm-wb-body");
+    const nav = document.querySelector("#tm-orch .tm-wb-nav");
+    const canvas = document.querySelector("#tm-canvas");
+    const report = document.querySelector("#tm-report");
+    const wires = document.querySelectorAll("#tm-wires path");
+    const nodeOverflows = [];
+    document.querySelectorAll("#tm-canvas .tm-node").forEach((n) => {
+      if (n.scrollWidth > n.clientWidth + 2) {
+        nodeOverflows.push(n.dataset.nid || n.id || "unknown");
+      }
+    });
+    const shellRect = shell.getBoundingClientRect();
+    const bodyRect = body.getBoundingClientRect();
+    const navRect = nav.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    const reportRect = report.getBoundingClientRect();
+    return {
+      shellWidth: Math.round(shellRect.width),
+      bodyWidth: Math.round(bodyRect.width),
+      navWidth: Math.round(navRect.width),
+      canvasWidth: Math.round(canvasRect.width),
+      canvasHeight: Math.round(canvasRect.height),
+      reportWidth: Math.round(reportRect.width),
+      reportHeight: Math.round(reportRect.height),
+      navLeftOfCanvas: navRect.right <= canvasRect.left + 2,
+      reportRightOfCanvas: reportRect.left >= canvasRect.right - 2,
+      wireCount: wires.length,
+      nodeOverflows,
+      hasOverflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+    };
+  });
+}
+
+async function readGateState(page) {
+  return page.evaluate(() => ({
+    statusTxt: document.getElementById("tm-status-txt")?.textContent?.trim() ?? "",
+    gateState: document.getElementById("tm-gate-state")?.textContent?.trim() ?? "",
+    gateBtnTxt: document.getElementById("tm-gate-approve")?.textContent?.trim() ?? "",
+    doneReportItems: document.querySelectorAll("#tm-report .tm-rep-item.is-done").length,
+    activePulses: document.querySelectorAll("#tm-wires .tm-wire-pulse.is-on").length,
+  }));
+}
+
 const executablePath = findChrome();
 const browser = await chromium.launch({ headless: true, executablePath });
 const errors = [];
@@ -77,87 +134,131 @@ try {
   });
 
   await page.goto(`${BASE}/pages/team.html`, { waitUntil: "networkidle" });
-  await page.evaluate(() => new Promise((r) => setTimeout(r, 400)));
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 450)));
 
-  // 1. Hero orchestration stage measurements & screenshot
-  const heroMetrics = await page.evaluate(() => {
-    const shell = document.querySelector(".tm-orch-shell");
-    const canvas = document.querySelector("#tm-canvas");
-    const report = document.querySelector("#tm-report");
-    const wires = document.querySelectorAll("#tm-wires path");
-    const nodeOverflows = [];
-    document.querySelectorAll("#tm-canvas .tm-node").forEach((n) => {
-      if (n.scrollWidth > n.clientWidth + 2) nodeOverflows.push(n.dataset.nid || n.id);
-    });
-    const shellRect = shell.getBoundingClientRect();
-    const canvasRect = canvas.getBoundingClientRect();
-    const reportRect = report.getBoundingClientRect();
-    return {
-      shellWidth: Math.round(shellRect.width),
-      canvasWidth: Math.round(canvasRect.width),
-      canvasHeight: Math.round(canvasRect.height),
-      reportBelowCanvas: reportRect.top >= canvasRect.bottom - 2,
-      reportHeight: Math.round(reportRect.height),
-      reportWidth: Math.round(reportRect.width),
-      wireCount: wires.length,
-      nodeOverflows,
-      hasOverflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
-    };
-  });
-  results.heroMetrics = heroMetrics;
+  // 1. S1 3-Pane Desktop Workbench (1440x900)
+  results.heroMetrics = await measureWorkbench(page);
   await page.screenshot({ path: path.join(OUT, "01-hero-stage-1440.png") });
-
-  // Shoot close-up of .tm-bezel
   await page.locator("#tm-orch").screenshot({ path: path.join(OUT, "01b-hero-bezel-1440.png") });
 
-  // 2. Test clicking #tm-gate-approve
+  // 2. S1 Interactive Diff Gate
+  const gateBefore = await readGateState(page);
   await page.click("#tm-gate-approve");
   await page.waitForTimeout(300);
-  results.gateAfterApprove = await page.evaluate(() => {
-    const doneItems = document.querySelectorAll("#tm-report .tm-rep-item.is-done").length;
-    return {
-      statusTxt: document.getElementById("tm-status-txt")?.textContent?.trim(),
-      gateState: document.getElementById("tm-gate-state")?.textContent?.trim(),
-      doneReportItems: doneItems,
-      activePulses: document.querySelectorAll("#tm-wires .tm-wire-pulse.is-on").length,
-    };
-  });
+  const gateAfter = await readGateState(page);
+  results.gateBeforeApprove = gateBefore;
+  results.gateAfterApprove = {
+    ...gateAfter,
+    statusChanged: gateAfter.statusTxt !== gateBefore.statusTxt && gateAfter.statusTxt.length > 0,
+    gateStateChanged: gateAfter.gateState !== gateBefore.gateState && gateAfter.gateState.length > 0,
+    doneCountIncreased: gateAfter.doneReportItems > gateBefore.doneReportItems,
+  };
   await page.locator("#tm-orch").screenshot({ path: path.join(OUT, "01c-hero-approved-1440.png") });
 
-  // 3. S3 Dynamic Interactive SVG Graphs
+  // 3. S3 Three Full-Width Vector Graphs
   const graphsSection = page.locator('section[aria-labelledby="tm-graphs-title"]');
   await graphsSection.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(550);
+  await page.waitForTimeout(650);
   await graphsSection.screenshot({ path: path.join(OUT, "02-three-graphs-default-1440.png") });
 
-  // Toggle modes on all 3 graphs and screenshot alternate states
-  const graphChecks = {};
-  graphChecks.svgCount = await page.locator("#tm-graphs svg.tm-gs-svg").count();
-  await page.click('.tm-gs-btn[data-gbtn="expert"][data-gmode="simple"]');
-  await page.click('.tm-gs-btn[data-gbtn="skill"][data-gmode="direct"]');
-  await page.click('.tm-gs-btn[data-gbtn="knowledge"][data-gmode="conflict"]');
-  await page.waitForTimeout(450);
-  graphChecks.expertMode = await page.getAttribute('.tm-graph-stage[data-graph="expert"]', "data-mode");
-  graphChecks.expertFoot = await page.textContent('[data-gfoot="expert"]');
-  graphChecks.skillMode = await page.getAttribute('.tm-graph-stage[data-graph="skill"]', "data-mode");
-  graphChecks.skillFoot = await page.textContent('[data-gfoot="skill"]');
-  graphChecks.knowledgeMode = await page.getAttribute('.tm-graph-stage[data-graph="knowledge"]', "data-mode");
-  graphChecks.knowledgeFoot = await page.textContent('[data-gfoot="knowledge"]');
-  results.graphChecks = graphChecks;
-  await graphsSection.screenshot({ path: path.join(OUT, "02b-three-graphs-alt-1440.png") });
+  const graphBaseChecks = await page.evaluate((jargonList) => {
+    const container = document.getElementById("tm-graphs");
+    const expectedIds = ["tm-fg-expert", "tm-fg-skill", "tm-fg-knowledge"];
+    const cards = expectedIds.map((id) => {
+      const card = document.getElementById(id);
+      if (!card) return { id, exists: false, svgCount: 0, pathCount: 0 };
+      const svgs = card.querySelectorAll("svg.tm-fg-svg");
+      const pathCount = Array.from(svgs).reduce(
+        (sum, svg) => sum + svg.querySelectorAll("path").length,
+        0
+      );
+      return { id, exists: true, svgCount: svgs.length, pathCount };
+    });
+    const totalCards = container ? container.querySelectorAll("article.tm-fg-card").length : 0;
+    const svgCount = container ? container.querySelectorAll("svg.tm-fg-svg").length : 0;
+    const text = container ? container.innerText : "";
+    const jargonHits = jargonList.filter((term) => text.includes(term));
+    return {
+      totalCards,
+      svgCount,
+      cards,
+      allCardsHaveSvgPaths: cards.every((c) => c.exists && c.svgCount === 1 && c.pathCount > 0),
+      jargonHits,
+    };
+  }, BANNED_JARGON);
+
+  // Verify interactive hover lineage highlight on all 3 S3 graphs
+  const hoverTargets = [
+    { cardId: "tm-fg-expert", gnid: "e_lead" },
+    { cardId: "tm-fg-skill", gnid: "s_io" },
+    { cardId: "tm-fg-knowledge", gnid: "k_idx" },
+  ];
+  const lineageHover = [];
+  for (const target of hoverTargets) {
+    const cardLocator = page.locator(`#${target.cardId}`);
+    await cardLocator.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+    const nodeLocator = page.locator(`#${target.cardId} [data-gnid="${target.gnid}"]`);
+    await nodeLocator.hover();
+    await page.waitForTimeout(200);
+    const activeState = await page.evaluate(({ cardId, gnid }) => {
+      const card = document.getElementById(cardId);
+      const node = card.querySelector(`[data-gnid="${gnid}"]`);
+      const hiNodes = card.querySelectorAll("[data-gnid].is-hi").length;
+      const dimNodes = card.querySelectorAll("[data-gnid].is-dim").length;
+      const hiWires = card.querySelectorAll("svg.tm-fg-svg [data-from].is-hi").length;
+      const dimWires = card.querySelectorAll("svg.tm-fg-svg [data-from].is-dim").length;
+      return {
+        nodeHasHi: Boolean(node?.classList.contains("is-hi")),
+        hiNodes,
+        dimNodes,
+        hiWires,
+        dimWires,
+      };
+    }, target);
+
+    if (target.cardId === "tm-fg-expert") {
+      await cardLocator.screenshot({ path: path.join(OUT, "02b-graph-expert-hover-1440.png") });
+    }
+
+    await page.mouse.move(10, 10);
+    await page.waitForTimeout(150);
+    const cleared = await page.evaluate((cardId) => {
+      const card = document.getElementById(cardId);
+      return card.querySelectorAll(".is-hi, .is-dim").length === 0;
+    }, target.cardId);
+
+    lineageHover.push({
+      ...target,
+      ...activeState,
+      cleared,
+      ok:
+        activeState.nodeHasHi &&
+        activeState.dimNodes > 0 &&
+        activeState.hiWires > 0 &&
+        activeState.dimWires > 0 &&
+        cleared,
+    });
+  }
+
+  results.graphChecks = {
+    ...graphBaseChecks,
+    lineageHover,
+    lineageHoverOk: lineageHover.every((h) => h.ok),
+  };
 
   // 4. S4 Roster 9-Tab Auto-Carousel
   const rosterSection = page.locator("#roster");
   await rosterSection.scrollIntoViewIfNeeded();
   await page.waitForTimeout(450);
-  await page.mouse.move(10, 10); // Ensure mouse is NOT hovering over #roster
+  await page.mouse.move(10, 10);
 
   const initialTab = await page.evaluate(() => {
     const active = document.querySelector("#tm-roster-tabs .tm-rtab[aria-selected='true']");
     return {
       idx: Number(active?.dataset?.didx ?? -1),
       panelHeight: Math.round(document.getElementById("tm-roster-panel").getBoundingClientRect().height),
-      toggleTxt: document.getElementById("tm-roster-toggle-txt")?.textContent?.trim(),
+      toggleTxt: document.getElementById("tm-roster-toggle-txt")?.textContent?.trim() ?? null,
       offscreenClass: document.getElementById("roster").classList.contains("sm-offscreen"),
       visFlag: window.__SAGE_MOTION_VIS__?.roster,
     };
@@ -237,19 +338,23 @@ try {
     heightJumpPx: maxH - minH,
   };
 
-  // Also check full page screenshot
+  // Full page screenshot
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(OUT, "00-team-full-1440.png"), fullPage: true });
   await ctx.close();
 
-  // 1024x800 check
+  // 1024x800 check (3-pane workbench + horizontal overflow)
   const ctx1024 = await browser.newContext({ viewport: { width: 1024, height: 800 } });
   const p1024 = await ctx1024.newPage();
   p1024.on("pageerror", (e) => errors.push(`1024 pageerror: ${e.message}`));
+  p1024.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(`1024 console.error: ${msg.text()}`);
+  });
   await p1024.goto(`${BASE}/pages/team.html`, { waitUntil: "networkidle" });
-  await p1024.waitForTimeout(350);
-  results.overflow1024 = await p1024.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  await p1024.waitForTimeout(450);
+  results.workbench1024 = await measureWorkbench(p1024);
+  results.overflow1024 = results.workbench1024.hasOverflowX;
   await p1024.screenshot({ path: path.join(OUT, "04-team-hero-1024.png") });
   await ctx1024.close();
 
@@ -257,6 +362,9 @@ try {
   const ctx390 = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const p390 = await ctx390.newPage();
   p390.on("pageerror", (e) => errors.push(`390 pageerror: ${e.message}`));
+  p390.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(`390 console.error: ${msg.text()}`);
+  });
   await p390.goto(`${BASE}/pages/team.html`, { waitUntil: "networkidle" });
   await p390.waitForTimeout(350);
   results.overflow390 = await p390.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
@@ -302,21 +410,36 @@ try {
 
   const failed =
     results.motionWhitelistViolations.length > 0 ||
-    !results.heroMetrics.reportBelowCanvas ||
+    !results.heroMetrics.navLeftOfCanvas ||
+    !results.heroMetrics.reportRightOfCanvas ||
+    results.heroMetrics.wireCount <= 0 ||
     results.heroMetrics.hasOverflowX ||
     results.heroMetrics.nodeOverflows.length > 0 ||
+    !results.workbench1024.navLeftOfCanvas ||
+    !results.workbench1024.reportRightOfCanvas ||
+    results.workbench1024.wireCount <= 0 ||
+    results.workbench1024.nodeOverflows.length > 0 ||
+    results.workbench1024.hasOverflowX ||
+    !results.gateAfterApprove.statusChanged ||
+    !results.gateAfterApprove.gateStateChanged ||
+    !results.gateAfterApprove.doneCountIncreased ||
+    results.gateAfterApprove.activePulses <= 0 ||
+    results.graphChecks.totalCards !== 3 ||
     results.graphChecks.svgCount !== 3 ||
+    !results.graphChecks.allCardsHaveSvgPaths ||
+    results.graphChecks.jargonHits.length > 0 ||
+    !results.graphChecks.lineageHoverOk ||
     !results.roster.autoAdvanced ||
     !results.roster.pausedOnHover ||
     !results.roster.removedPills.rosterToggleRemoved ||
     !results.roster.removedPills.taskAnchorRemoved ||
-    results.enterpriseSecurity.bottomDiffPx > 2 ||
     results.roster.totalRoles !== 53 ||
     results.roster.brokenImgs.length > 0 ||
     results.roster.nicknameHits.length > 0 ||
     results.roster.heightJumpPx > 4 ||
     results.overflow1024 ||
     results.overflow390 ||
+    results.enterpriseSecurity.bottomDiffPx > 2 ||
     errors.length > 0;
 
   if (failed) {

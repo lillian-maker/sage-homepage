@@ -35,17 +35,29 @@
       box-shadow: var(--shadow-card);
       transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
     }
-    .tr-track-card:hover { border-color: var(--border-strong); }
+    .tr-track-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), var(--shadow-card);
+    }
     .tr-track-card[aria-selected="true"] {
-      border: 1px solid var(--sage-steel);
+      border-color: var(--sage-steel);
       background: #ffffff;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 0 0 1px rgba(57, 99, 151, 0.14), var(--shadow-card);
+    }
+    .tr-track-card:focus-visible {
+      outline: none;
+      border-color: var(--sage-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.18), var(--shadow-card);
     }
     .tr-track-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       width: 100%;
+    }
+    .tr-track-top .ds-tag {
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
     }
     .tr-track-hint {
       font-size: 12px;
@@ -100,6 +112,19 @@
       flex-direction: column;
       gap: 10px;
     }
+    .tr-evidence-list.is-switching {
+      animation: trPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes trPanelIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 4px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
     .tr-evidence-item {
       flex: 1;
       display: flex;
@@ -148,6 +173,62 @@
       color: var(--ink-muted);
       line-height: 1.55;
     }
+    .tr-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      min-width: 0;
+    }
+    .tr-quick-label {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-subtle);
+      flex-shrink: 0;
+    }
+    .tr-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .tr-quick-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .tr-quick-chip:hover {
+      border-color: var(--sage-steel-rim);
+      background: var(--sage-steel-soft);
+      color: var(--sage-steel-deep);
+    }
+    .tr-quick-chip:focus-visible {
+      outline: none;
+      border-color: var(--sage-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.16);
+    }
+    .tr-quick-chip[aria-pressed="true"] {
+      border-color: var(--sage-steel-rim);
+      background: var(--sage-steel-soft);
+      color: var(--sage-steel-deep);
+    }
     .tr-form-actions {
       margin-top: 14px;
       display: flex;
@@ -155,7 +236,101 @@
       gap: 8px;
     }
     .tr-ready-msg {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--sage-steel-rim);
+      background: linear-gradient(180deg, var(--sage-steel-soft) 0%, #ffffff 100%);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 16px -10px rgba(57, 99, 151, 0.18);
+      min-width: 0;
+    }
+    .tr-ready-msg.is-entering {
+      animation: trPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tr-ready-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+    .tr-ready-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--sage-steel-rim);
+      color: var(--sage-steel);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tr-ready-copy {
+      min-width: 0;
+      flex: 1;
+    }
+    .tr-ready-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--sage-steel-deep);
+    }
+    .tr-ready-summary {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .tr-ready-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+      gap: 8px;
       margin-top: 12px;
+    }
+    .tr-ready-btn {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 8px;
+    }
+    .tr-ready-hint {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .tr-ready-dl-link {
+      color: var(--ink-muted);
+      transition: color 140ms ease;
+    }
+    .tr-ready-dl-link:hover {
+      color: var(--sage-steel-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 479px) {
+      .tr-ready-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tr-evidence-list.is-switching,
+      .tr-ready-msg.is-entering {
+        animation: none !important;
+      }
+      .tr-track-card,
+      .tr-track-top .ds-tag,
+      .tr-quick-chip,
+      .tr-ready-dl-link {
+        transition: none !important;
+      }
     }
     .tr-form-note {
       margin: 12px 0 0;
@@ -218,7 +393,7 @@
     <section class="ds-band">
       <div class="sage-ruler">
         <div class="tr-track-grid" role="tablist" aria-label="体验场景选择">
-          <button type="button" class="tr-track-card" data-track="voc" aria-selected="true">
+          <button type="button" class="tr-track-card" id="tr-tab-voc" role="tab" data-track="voc" aria-selected="true" aria-controls="tr-sample-sheet" tabindex="0">
             <div class="tr-track-top">
               <span class="ds-tag ds-tag-steel">体验通道 01</span>
               <span class="tr-track-hint">输入品牌 / 品类</span>
@@ -227,7 +402,7 @@
             <p class="tr-track-desc">从公开用户评论与退货反馈中梳理高频痛点、使用情境、相反证据与待验证的改款建议。</p>
           </button>
 
-          <button type="button" class="tr-track-card" data-track="shopify" aria-selected="false">
+          <button type="button" class="tr-track-card" id="tr-tab-shopify" role="tab" data-track="shopify" aria-selected="false" aria-controls="tr-sample-sheet" tabindex="-1">
             <div class="tr-track-top">
               <span class="ds-tag">体验通道 02</span>
               <span class="tr-track-hint">输入公开店铺链接</span>
@@ -237,7 +412,7 @@
           </button>
         </div>
 
-        <div class="ds-sheet">
+        <div class="ds-sheet" id="tr-sample-sheet" role="tabpanel" aria-labelledby="tr-tab-voc">
           <div class="tr-sample-grid" aria-live="polite">
             <div class="tr-sample-left">
               <div class="tr-sample-head">
@@ -255,15 +430,33 @@
               <form id="tr-form" novalidate>
                 <label class="ds-label" id="tr-input-label" for="tr-target">目标品牌或品类名称</label>
                 <input class="ds-input" id="tr-target" maxlength="160" placeholder="如：某户外保温杯品牌" />
+                <div class="tr-quick-row" id="tr-quick-row" aria-label="快速试填示例">
+                  <span class="tr-quick-label">快速试填：</span>
+                  <div class="tr-quick-chips" id="tr-quick-chips"></div>
+                </div>
                 <p class="ds-error" id="tr-error" hidden></p>
                 <div class="tr-form-actions">
                   <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-block">校验对象并前往登录领取</button>
                   <a href="pricing.html" class="ds-btn ds-btn-secondary ds-btn-block">对比完整订阅方案</a>
                 </div>
               </form>
-              <div id="tr-ready-msg" hidden class="ds-notice tr-ready-msg" role="status">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span id="tr-ready-text"></span>
+              <div id="tr-ready-msg" hidden class="tr-ready-msg" role="status" aria-live="polite">
+                <div class="tr-ready-head">
+                  <span class="tr-ready-icon" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <div class="tr-ready-copy">
+                    <p class="tr-ready-title">对象已校验通过</p>
+                    <span class="tr-ready-summary" id="tr-ready-text"></span>
+                  </div>
+                </div>
+                <div class="tr-ready-actions">
+                  <a id="tr-login-link" href="auth.html" class="ds-btn ds-btn-primary tr-ready-btn">前往登录领取 →</a>
+                  <a id="tr-signup-link" href="auth.html?mode=signup" class="ds-btn ds-btn-secondary tr-ready-btn">免费注册 →</a>
+                </div>
+                <p class="tr-ready-hint">
+                  <a href="download.html" class="tr-ready-dl-link">或先下载 Sage 桌面客户端</a>
+                </p>
               </div>
               <p class="tr-form-note">
                 说明：公开页面观察不包含后台订单量、转化率、广告成本或实时库存。
@@ -302,6 +495,7 @@
           formDesc: "输入品牌或品类名称。真实任务在验证身份后启动，不会自动转为付费。",
           label: "目标品牌或品类名称",
           placeholder: "如：某户外保温杯品牌",
+          examples: ["便携咖啡机", "智能宠物饮水机"],
           items: [
             { tag: "高频痛点", meta: "样本占比 31%", title: "单手卡扣松动与渗漏反馈集中", body: "多条低星评论指出包内倾斜后渗水，主因集中在二段卡扣回弹公差；相反证据显示家庭桌面使用人群对该结构无明显抱怨。" },
             { tag: "预期偏差", meta: "样本占比 18%", title: "电量显示在强光与低温下不易辨认", body: "户外通勤人群希望增大屏幕对比度并补充实体状态提示，而非仅靠顶部隐藏灯环。" },
@@ -314,6 +508,7 @@
           formDesc: "仅审查可公开访问的首页、商品页与导航信息，不读取后台订单或广告成本。",
           label: "Shopify 店铺公开 URL",
           placeholder: "https://example-store.myshopify.com",
+          examples: ["https://www.allbirds.com", "https://www.gymshark.com"],
           items: [
             { tag: "导航与转化", meta: "首页 / 集合页", title: "首屏价值主张清晰但缺乏场景筛选", body: "主视觉突出材质卖点，但新访客需 3 次点击才可按使用容量或配送区域筛选；建议增加 2 组轻筛选入口。" },
             { tag: "信任信息", meta: "商品详情页", title: "退换与质保说明折叠过深", body: "欧洲站点访客在结账前高度关注 30 天退换与免税条款，当前仅存于页脚 FAQ，建议在加购按钮下方补充一行摘要。" },
@@ -323,6 +518,8 @@
       };
 
       const DRAFT_KEY = "sage_trial_draft_v2";
+      const TRACK_ORDER = ["voc", "shopify"];
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const params = new URLSearchParams(location.search);
       const urlTrack = params.get("track");
       let savedDraft = null;
@@ -330,11 +527,16 @@
       let track = (urlTrack === "shopify" || urlTrack === "voc")
         ? urlTrack
         : (savedDraft && (savedDraft.track === "shopify" || savedDraft.track === "voc") ? savedDraft.track : "voc");
+      const tabButtons = Array.from(document.querySelectorAll("[data-track]"));
+      const sheetEl = document.getElementById("tr-sample-sheet");
       const listEl = document.getElementById("tr-evidence-list");
+      const chipsEl = document.getElementById("tr-quick-chips");
       const inputEl = document.getElementById("tr-target");
       const errEl = document.getElementById("tr-error");
       const readyEl = document.getElementById("tr-ready-msg");
       const readyTextEl = document.getElementById("tr-ready-text");
+      const loginLinkEl = document.getElementById("tr-login-link");
+      const signupLinkEl = document.getElementById("tr-signup-link");
 
       function saveDraft(val) {
         try {
@@ -354,34 +556,69 @@
         return str.length > max ? str.slice(0, max) + "…" : str;
       }
 
-      function showReady(cleanVal) {
-        const ret = encodeURIComponent("/pages/trial.html?track=" + track);
-        readyTextEl.textContent = "";
-        readyTextEl.appendChild(document.createTextNode("对象「" + truncateDisplay(cleanVal, 48) + "」已校验通过。正式任务需先登录验证身份："));
-        const link = document.createElement("a");
-        link.href = "auth.html?return=" + ret;
-        link.className = "ds-link";
-        link.textContent = "前往登录 →";
-        readyTextEl.appendChild(link);
-        readyTextEl.appendChild(document.createTextNode("　"));
-        const regLink = document.createElement("a");
-        regLink.href = "auth.html?mode=signup&return=" + ret;
-        regLink.className = "ds-link";
-        regLink.textContent = "免费注册 →";
-        readyTextEl.appendChild(regLink);
-        readyEl.hidden = false;
+      function replayAnim(el, cls) {
+        if (!el || reducedMotion) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
       }
 
-      function render(preserveInput) {
-        const s = SAMPLES[track];
-        document.querySelectorAll("[data-track]").forEach((b) => {
-          b.setAttribute("aria-selected", String(b.dataset.track === track));
+      function syncChipState() {
+        if (!chipsEl) return;
+        const current = inputEl.value.trim();
+        chipsEl.querySelectorAll(".tr-quick-chip").forEach((chip) => {
+          chip.setAttribute("aria-pressed", String(current === chip.dataset.example));
         });
+      }
+
+      function renderChips(examples) {
+        if (!chipsEl) return;
+        chipsEl.textContent = "";
+        examples.forEach((example) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "tr-quick-chip";
+          chip.dataset.example = example;
+          chip.textContent = example;
+          chip.setAttribute("aria-pressed", String(inputEl.value.trim() === example));
+          chip.addEventListener("click", () => {
+            inputEl.value = example;
+            errEl.hidden = true;
+            inputEl.removeAttribute("aria-invalid");
+            readyEl.hidden = true;
+            saveDraft(example);
+            syncChipState();
+            inputEl.focus();
+          });
+          chipsEl.appendChild(chip);
+        });
+      }
+
+      function showReady(cleanVal) {
+        const ret = encodeURIComponent("/pages/trial.html?track=" + track);
+        readyTextEl.textContent = "「" + truncateDisplay(cleanVal, 48) + "」已就绪。登录后锁定并启动本次体验，不自动转付费。";
+        loginLinkEl.href = "auth.html?return=" + ret;
+        signupLinkEl.href = "auth.html?mode=signup&return=" + ret;
+        readyEl.hidden = false;
+        replayAnim(readyEl, "is-entering");
+      }
+
+      function render(preserveInput, animateList) {
+        const s = SAMPLES[track];
+        tabButtons.forEach((b) => {
+          const isSelected = b.dataset.track === track;
+          b.setAttribute("aria-selected", String(isSelected));
+          b.setAttribute("tabindex", isSelected ? "0" : "-1");
+          const tag = b.querySelector(".ds-tag");
+          if (tag) tag.classList.toggle("ds-tag-steel", isSelected);
+        });
+        if (sheetEl) sheetEl.setAttribute("aria-labelledby", "tr-tab-" + track);
         document.getElementById("tr-sample-title").textContent = s.title;
         document.getElementById("tr-form-title").textContent = s.formTitle;
         document.getElementById("tr-form-desc").textContent = s.formDesc;
         document.getElementById("tr-input-label").textContent = s.label;
         inputEl.placeholder = s.placeholder;
+        renderChips(s.examples);
         if (!preserveInput) {
           inputEl.removeAttribute("aria-invalid");
           errEl.hidden = true;
@@ -396,19 +633,46 @@
             <p class="tr-evidence-body">${item.body}</p>
           </div>
         `).join("");
+        if (animateList) {
+          replayAnim(listEl, "is-switching");
+        }
       }
 
-      document.querySelectorAll("[data-track]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          track = btn.dataset.track;
+      function selectTrack(nextTrack, focusTab) {
+        if (nextTrack !== "voc" && nextTrack !== "shopify") return;
+        const changed = nextTrack !== track;
+        track = nextTrack;
+        if (changed) {
           syncUrl();
           saveDraft(inputEl.value.trim());
-          render(false);
+          render(false, true);
+        }
+        if (focusTab) {
+          const targetBtn = tabButtons.find((b) => b.dataset.track === nextTrack);
+          if (targetBtn) targetBtn.focus();
+        }
+      }
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          selectTrack(btn.dataset.track, false);
+        });
+        btn.addEventListener("keydown", (e) => {
+          let nextIdx = -1;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % TRACK_ORDER.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + TRACK_ORDER.length) % TRACK_ORDER.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = TRACK_ORDER.length - 1;
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            selectTrack(TRACK_ORDER[nextIdx], true);
+          }
         });
       });
 
       inputEl.addEventListener("input", () => {
         saveDraft(inputEl.value.trim());
+        syncChipState();
         if (!errEl.hidden) {
           errEl.hidden = true;
           inputEl.removeAttribute("aria-invalid");

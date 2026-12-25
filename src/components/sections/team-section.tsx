@@ -418,6 +418,8 @@ export function TeamSection() {
                             alt={`${expert.role} ${expert.name}`}
                             width={40}
                             height={40}
+                            loading="lazy"
+                            decoding="async"
                             className={cn(
                               "h-10 w-10 shrink-0 rounded-full object-cover",
                               isLead

@@ -113,10 +113,51 @@ async function main() {
     await page.goto(BASE + route, { waitUntil: "networkidle" });
     await page.waitForTimeout(250);
 
+    // Scroll through pages with lazy images so below-the-fold images trigger and finish loading
+    const hasLazyImgs = await page.evaluate(
+      () => document.querySelectorAll('img[loading="lazy"]').length > 0
+    );
+    if (hasLazyImgs) {
+      await page.evaluate(async () => {
+        const step = Math.max(400, window.innerHeight - 100);
+        for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+          window.scrollTo({ top: y, behavior: "instant" });
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+        await new Promise((r) => setTimeout(r, 150));
+        const pending = [...document.querySelectorAll("img")].filter(
+          (img) => img.getClientRects().length > 0 && !img.complete
+        );
+        if (pending.length) {
+          await Promise.race([
+            Promise.all(
+              pending.map(
+                (img) =>
+                  new Promise((resolve) => {
+                    img.addEventListener("load", resolve, { once: true });
+                    img.addEventListener("error", resolve, { once: true });
+                  })
+              )
+            ),
+            new Promise((r) => setTimeout(r, 5000)),
+          ]);
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+      await page.waitForLoadState("networkidle");
+    }
+
     const imgCheck = await page.evaluate(() => {
       const imgs = [...document.querySelectorAll("img")];
       return imgs
-        .filter((img) => !img.complete || img.naturalWidth === 0)
+        .filter((img) => {
+          // Display-none responsive duplicates (e.g. .sm:hidden on desktop) are intentionally deferred by loading="lazy"
+          if (img.getAttribute("loading") === "lazy" && img.getClientRects().length === 0) {
+            return false;
+          }
+          return !img.complete || img.naturalWidth === 0;
+        })
         .map((img) => img.getAttribute("src"));
     });
 

@@ -58,7 +58,7 @@ $$\text{ROI} = \frac{\text{用户感知度} \times \text{商业信任 / 转化�
    - `npx tsc --noEmit`（0 errors）
    - `npm run lint`（0 errors / 0 warnings）
    - 双路径构建：`PAGES_BASE_PATH=/sage-homepage npm run build` 与根路径 `npm run build`
-   - 活跃校验脚本套件：`scripts/verify-refinement-5.mjs`、`scripts/verify-7points.mjs`、`scripts/verify-auth-qoder.mjs`、`scripts/verify-full-audit-upgrade.mjs` 及当轮专项校验脚本（注：旧版 `scripts/verify-team-upgrade.mjs` 为三栏工作台重构前的历史脚本，已列入待对齐 backlog）。
+   - 活跃校验脚本套件：`scripts/verify-refinement-5.mjs`、`scripts/verify-7points.mjs`、`scripts/verify-auth-qoder.mjs`、`scripts/verify-full-audit-upgrade.mjs`、`scripts/verify-team-upgrade.mjs` 及当轮专项校验脚本。
 2. **Playwright 三视口目视自审**：在 `1440×900`、`1024×800`、`390×844` 下截取改动前后对比图，**必须亲自调用图像读取工具逐张检视**，确认零压线、零裁切、零错位、零改色。
 3. **Git 提交与 `gh-pages` 部署**：使用清晰语义提交（如 `feat(evolve-r01): ...`），推送 `origin main` 触发 `.github/workflows/deploy-pages.yml` 自动发布至 GitHub Pages。
 4. **线上实链核验**：使用 Playwright 对 `https://lillian-maker.github.io/sage-homepage/...` 实链验证最新改动已生效、资源 `0 404`、控制台 `0 error`、`pageerror` 为 `0`。

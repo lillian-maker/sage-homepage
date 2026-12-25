@@ -374,6 +374,8 @@ export function ClosingContactSection() {
                   alt="Sage"
                   width={96}
                   height={42}
+                  loading="lazy"
+                  decoding="async"
                   className="block h-7 w-auto object-contain"
                 />
               </a>

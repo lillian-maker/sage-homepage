@@ -2,7 +2,7 @@
 
 > 配套宪法：[EVOLUTION_PROTOCOL.md](./EVOLUTION_PROTOCOL.md)  
 > 线上预览根地址：https://lillian-maker.github.io/sage-homepage/  
-> 最近巡检基线：`2026-12-25`（Round 02 已闭环，覆盖 `1440×900` / `1024×800` / `390×844`）
+> 最近巡检基线：`2026-12-25`（Round 03 已闭环，覆盖 `1440×900` / `1024×800` / `390×844`）
 
 ---
 
@@ -26,6 +26,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | **Round 01** | `L0` | 建立持续进化协议 + `download.html` 双卡多视口基线对齐、子路径 DMG 链接修复与校验命令一键复制 | `docs/EVOLUTION_PROTOCOL.md`, `docs/EVOLUTION_BACKLOG.md`, `AGENTS.md`, `public/pages/download.html` | `feat(evolve-r01)` · 2026-12-25 | https://lillian-maker.github.io/sage-homepage/pages/download.html#main | 消除 `1024×800` 左卡徽章折行、元数据折行与右卡按钮换行造成的基线错位（卡片高差 `0px`、按钮顶边差 `0px`、卡高 `404.3px → 310.5px`）；修复全站最后 1 处根相对路径 `/downloads/...` 兼容 `/sage-homepage/` 子路径；`390×844` 移动端按钮等宽铺满（`300px`）；校验命令补齐一键复制反馈（`已复制 ✓`） |
 | **Round 02** | `L0+L1` | `A+B+C` 并行闭环：`docs.html` 移动端表格自适应与宽表柔光滚动提示 + `enterprise.html` 视觉去杂色与控制台四维滑移指示/ARIA + `pricing.html → checkout.html` 保焦点局部更新与返回参数无损回带 | `public/pages/docs.html`, `public/pages/enterprise.html`, `public/pages/pricing.html`, `public/pages/checkout.html`, `docs/EVOLUTION_BACKLOG.md` | `feat(evolve-r02)` · 2026-12-25 | [docs](https://lillian-maker.github.io/sage-homepage/pages/docs.html) · [enterprise](https://lillian-maker.github.io/sage-homepage/pages/enterprise.html) · [pricing](https://lillian-maker.github.io/sage-homepage/pages/pricing.html) · [checkout](https://lillian-maker.github.io/sage-homepage/pages/checkout.html?plan=enterprise&cycle=annual&seats=15) | **A**：`390×844` 下 `what-is-sage` 2 列表格 `0px` 溢出/0 裁切（`scrollW=348, clientW=348`），`plans`/`credits` 宽表初态右侧柔光渐隐+滑动提示可见、滑到底自动消失，TOC 平滑锚点滚动；**B**：移除全部绿色杂点（`#2c7a5f` / `#6cc5a3` / `is-green` 归零），8 张节点统一灰钢蓝，深色控制台状态点统一银蓝 `#9fc2eb`，新增 280ms 滑移指示条 `.en-con-indicator`（`1440`/`1024` 纵向、`390` 横向）+ 220ms 内容淡入 + `role="tab"`/方向键导航，`#en-security` `bottomDiffPx=0`；**C**：`pricing.html` 改为一次构建+局部更新，点击/Enter 增减席位与切换周期保焦点不丢（`activeElement` 精确留存）+ 220ms 数值微过渡，`checkout.html` 最小席位禁用 `−` 按钮并修复 `#ck-back` 回带 `entSeats`，实测 `Enterprise 12 → 15` 返回后 `cycle=annual, entSeats=15, teamsSeats=3` 不被覆盖 |
+| **Round 03** | `L0+L1` | `A+B+C` 并行闭环：首页首屏以下图片懒加载 + 对齐 `verify-team-upgrade.mjs` 恢复 5 脚本全绿门禁（同步修复 `verify-full-audit-upgrade.mjs` 懒加载滚动校验） + `trial.html` 交互切换/快速试填/结果承接升级 | `src/components/sections/team-section.tsx`, `src/components/sections/live-experience-section.tsx`, `src/components/sections/closing-contact-section.tsx`, `scripts/verify-team-upgrade.mjs`, `scripts/verify-full-audit-upgrade.mjs`, `docs/EVOLUTION_PROTOCOL.md`, `public/pages/trial.html`, `docs/EVOLUTION_BACKLOG.md` | `feat(evolve-r03)` · 2026-12-25 | [home](https://lillian-maker.github.io/sage-homepage/) · [team](https://lillian-maker.github.io/sage-homepage/pages/team.html) · [trial](https://lillian-maker.github.io/sage-homepage/pages/trial.html) | **A**：首页首屏 5 张图保持 eager（`aboveFoldLazyCount=0`），首屏以下 15 个图片节点全部补齐 `loading="lazy" decoding="async"`（`imgsBelowFoldWithoutLazy=0`、`imgsBelowFoldWithoutAsync=0`），滚动后 `0` 破图；**B**：`scripts/verify-team-upgrade.mjs` 对齐三栏工作台、3 张全宽矢量图谱、9-tab 53 专家头像轮播与 `#en-security`（`bottomDiffPx=0`），`verify-full-audit-upgrade.mjs` 补齐懒加载瞬时滚动与隐藏响应式副本跳过，5 项脚本全绿（`verify-full-audit-upgrade` 57/57）；**C**：`trial.html` 三视口 `ov=0`、`role="tab"`+`ArrowLeft/ArrowRight` 键盘切换与 `.ds-tag-steel` 动态联动、新增 `快速试填` 示例芯片与 `#tr-ready-msg` 双按钮承接卡（含 `download.html` 次级入口），保留全站 `siteBase` 约定 `return=/pages/trial.html?track=...`，实测 `auth.html` 正确展示 `验证完成后将返回：免费体验` 且 `0` 错误 |
 
 ---
 
@@ -33,23 +34,23 @@
 
 按 `ROI = (用户感知度 × 商业信任/转化增益) ÷ 回归风险` 排序：
 
-### 推荐队列（Round 03 候选）
+### 推荐队列（Round 04 候选）
 
-- **`A`（总监首选推荐 · `[L0]`）首页首屏以下 10 张人像图加载优化**
-  - **巡检证据**：Round 01 实测首页 `y > 1200px` 处有 10 张图片未设 `loading="lazy"` 与 `decoding="async"`，首屏带宽与解码存在不必要竞争。
-  - **预期收益 & 涉及页面**：为首屏以下 10 张图片补齐 `loading="lazy"` 与 `decoding="async"`，不改动首屏与排版，降低首屏资源竞争、提升加载体验。涉及：`src/components/sections/`。
+- **`A`（总监首选推荐 · `[L0]`）`billing.html` 与 `profile.html` 子视图微过渡、横向 Tab 边缘提示与键盘 ARIA 对齐**
+  - **巡检证据**：`billing.html` 顶部 8 项 `.ac-tab-row` 采用 `overflow-x: auto; scrollbar-width: none`，窄屏下缺少可滑动渐隐提示且缺少 `role="tablist"`/`role="tab"` 与方向键切换；`billing.html` 与 `profile.html` 切换视图直接重写 `innerHTML`，无轻柔淡入微过渡。
+  - **预期收益 & 涉及页面**：补齐横向 Tab 边缘渐隐提示、`role="tab"`/方向键切换以及 `220ms` 轻柔内容过渡（遵循 `prefers-reduced-motion`），提升账户中心在分屏与移动端的精致感与可访问性。涉及：`public/pages/billing.html`, `public/pages/profile.html`。
 
-- **`B`（`[L0]`）对齐 `scripts/verify-team-upgrade.mjs` 至三栏桌面工作台 `team.html`**
-  - **巡检证据**：历史校验脚本 `scripts/verify-team-upgrade.mjs` 仍断言三栏桌面工作台重构前的旧版 `team.html` 选择器，尚未重新纳入自动门禁。
-  - **预期收益 & 涉及页面**：同步更新脚本选择器与断言以匹配现行三栏桌面工作台 + 3 张全宽瓷白矢量图谱，恢复全量自动回归覆盖。涉及：`scripts/verify-team-upgrade.mjs`。
+- **`B`（`[L0]`）`sage-shell-v2.js` 页脚 Logo 懒加载 + `privacy.html` / `terms.html` 宽表滚动提示与 TOC 联动**
+  - **巡检证据**：实测 `privacy.html` 与 `terms.html` 均检出 `imgsNoLazyBelow: 1`（源于 `sage-shell-v2.js:211` 页脚 Logo 未设 `loading="lazy" decoding="async"`）；且 `privacy.html` 含 2 张 `778px` 宽表（3 列 / 2 列），缺少移动端右侧渐隐与滑动提示，长文 TOC 缺少平滑滚动与当前章节高亮。
+  - **预期收益 & 涉及页面**：消除全站静态页最后 1 处首屏以下未懒加载图片，并复用 `docs.html` 已验证的宽表滚动提示与 TOC 联动工艺。涉及：`public/pages/sage-shell-v2.js`, `public/pages/privacy.html`, `public/pages/terms.html`。
 
-- **`C`（`[L1]`）`trial.html` 交互诊断体验与结果承接打磨**
-  - **巡检证据**：诊断试用页作为冷启动转化的重要触点，交互步骤反馈与诊断结果向 `download.html` / `pricing.html` / `auth.html` 的承接路径仍有体验打磨空间。
-  - **预期收益 & 涉及页面**：优化分步诊断微反馈、结果摘要清晰度与后续行动承接，提升新访客从体验到转化的顺滑度（需确认 L1 范围后启动）。涉及：`public/pages/trial.html`。
+- **`C`（`[L1]`）清理 `public/pages/` 下零引用的重构前遗留 JS 脚本**
+  - **巡检证据**：`public/pages/` 仍保留 12 月 19 日重构前的 `billing.js`（254KB）、`profile.js`（133KB）、`docs-page.js`（57KB）、`docs-articles-en.js`（56KB）、`auth.js`（47KB），经 `grep` 核验 `src/` 与 `public/pages/*.html` 均为 **0 引用**（仅此 5 个文件即占 ~547KB）。
+  - **预期收益 & 涉及页面**：经用户确认后安全移除未引用遗留文件，瘦身 GitHub Pages 导出体积并消除误改风险。涉及：`public/pages/`。
 
 ### 储备队列（Backlog）
 
-- 暂无额外排队项；Round 03 完成后结合新一轮 6 维巡检补充。
+- 暂无额外排队项；Round 04 完成后结合新一轮 6 维巡检补充。
 
 ---
 
