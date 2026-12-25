@@ -1423,9 +1423,67 @@
     /* =================================================================
        S4 ROSTER — 3 + 50 HD Portrait Role Cards (ZERO NICKNAMES)
        ================================================================= */
+    .tm-problem-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto 22px;
+      max-width: 1080px;
+    }
+    .tm-prob-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    @media (max-width: 639px) {
+      .tm-prob-label {
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+        margin-bottom: 2px;
+      }
+    }
+    .tm-prob-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 9999px;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+      transition: border-color 160ms var(--tm-ease), background-color 160ms var(--tm-ease), color 160ms var(--tm-ease), box-shadow 160ms var(--tm-ease);
+    }
+    .tm-prob-chip:hover {
+      border-color: rgba(57, 99, 151, 0.32);
+      color: var(--ink-primary);
+    }
+    .tm-prob-chip[aria-pressed="true"] {
+      border-color: rgba(57, 99, 151, 0.38);
+      background: var(--tm-steel-soft);
+      color: var(--tm-steel-deep);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(57, 99, 151, 0.14);
+    }
+    .tm-prob-chip:focus-visible {
+      outline: none;
+      border-color: var(--tm-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.18);
+    }
+
     .tm-roster-bar-wrap {
       border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -1436,9 +1494,6 @@
       min-width: 100%;
       justify-content: center;
       gap: 4px;
-    }
-    @media (max-width: 980px) {
-      #tm-roster-tabs { justify-content: flex-start; }
     }
     .tm-rtab {
       position: relative;
@@ -1453,7 +1508,19 @@
       white-space: nowrap;
       transition: color 180ms ease;
     }
+    @media (max-width: 1120px) {
+      #tm-roster-tabs { gap: 2px; }
+      .tm-rtab { padding: 0 9px; font-size: 12.5px; }
+    }
+    @media (max-width: 920px) {
+      #tm-roster-tabs { justify-content: flex-start; }
+    }
     .tm-rtab:hover { color: var(--ink-primary); }
+    .tm-rtab:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px rgba(57, 99, 151, 0.25);
+      border-radius: 6px;
+    }
     .tm-rtab[aria-selected="true"] {
       color: var(--tm-steel-deep);
       font-weight: 600;
@@ -1491,10 +1558,10 @@
       min-height: 0;
     }
     @media (min-width: 640px) {
-      #tm-roster-panel { min-height: 368px; }
+      #tm-roster-panel { min-height: 492px; }
     }
     @media (min-width: 1024px) {
-      #tm-roster-panel { min-height: 292px; }
+      #tm-roster-panel { min-height: 368px; }
     }
     #roster.sm-offscreen .tm-rline-fill {
       animation-play-state: paused !important;
@@ -1504,6 +1571,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 12px;
+      align-items: stretch;
     }
     @media (min-width: 640px) {
       .tm-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1512,21 +1580,48 @@
       .tm-role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     }
     .tm-role-card {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
       display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 18px;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 10px;
+      padding: 15px 16px 13px;
       border-radius: 14px;
       background: #ffffff;
       border: 1px solid var(--tm-hair);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      font-family: inherit;
+      color: inherit;
       text-align: left;
-      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+      cursor: pointer;
+      transition: border-color 180ms var(--tm-ease), box-shadow 180ms var(--tm-ease), transform 180ms var(--tm-ease), background-color 180ms var(--tm-ease);
+    }
+    @media (min-width: 1024px) {
+      .tm-role-card { min-height: 113px; }
     }
     .tm-role-card:hover {
       border-color: rgba(57, 99, 151, 0.28);
       box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.14);
       transform: translateY(-1px);
+    }
+    .tm-role-card[aria-pressed="true"] {
+      border-color: rgba(57, 99, 151, 0.34);
+      box-shadow: 0 0 0 1px rgba(57, 99, 151, 0.14), 0 10px 24px -14px rgba(57, 99, 151, 0.28);
+    }
+    .tm-role-card:focus-visible {
+      outline: none;
+      border-color: var(--tm-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.18);
+    }
+    .tm-role-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      width: 100%;
     }
     .tm-role-meta {
       min-width: 0;
@@ -1535,14 +1630,19 @@
     .tm-role-top {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 21px;
+      min-width: 0;
     }
     .tm-role-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       line-height: 1.3;
       color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
     .tm-rev-pill {
       display: inline-flex;
@@ -1552,61 +1652,380 @@
       background: var(--tm-steel-soft);
       border: 1px solid rgba(57, 99, 151, 0.22);
       color: var(--tm-steel-deep);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
+      line-height: 1.25;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .tm-role-desc {
-      margin-top: 4px;
+      margin-top: 3px;
       font-size: 12.5px;
       line-height: 1.45;
       color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tm-role-deliv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--tm-hair-soft);
+      width: 100%;
+      min-width: 0;
+    }
+    .tm-role-deliv span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tm-role-deliv strong {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--tm-steel-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+      min-width: 0;
     }
 
-    /* S5 Closing */
-    .tm-closing {
+    /* Zero-Jump Role Spotlight Brief Card (lives OUTSIDE #tm-roster-panel) */
+    .tm-spotlight {
+      margin-top: 18px;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(57, 99, 151, 0.16);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025), 0 14px 32px -18px rgba(57, 99, 151, 0.16);
+    }
+    .tm-spotlight-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .tm-spotlight-inner {
+        grid-template-columns: minmax(228px, 0.88fr) minmax(0, 1.85fr) auto;
+        gap: 28px;
+      }
+    }
+    .tm-spotlight-inner.is-anim {
+      animation: tmSpotIn 220ms var(--tm-ease) both;
+    }
+    @keyframes tmSpotIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tm-spot-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .tm-av.is-lg {
+      width: 52px;
+      height: 52px;
+    }
+    .tm-spot-id-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .tm-spot-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-primary);
+    }
+    .tm-spot-badges {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .tm-spot-dom {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #f6f8fb;
+      border: 1px solid var(--tm-hair);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tm-spot-seat {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #f6f8fb;
+      border: 1px solid var(--tm-hair);
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tm-spot-seat.is-rev {
+      background: var(--tm-steel-soft);
+      border-color: rgba(57, 99, 151, 0.24);
+      color: var(--tm-steel-deep);
+      font-weight: 600;
+    }
+    .tm-spot-body {
+      display: grid;
+      gap: 8px;
+      padding: 14px 0;
+      border-top: 1px solid var(--tm-hair-soft);
+      border-bottom: 1px solid var(--tm-hair-soft);
+      min-width: 0;
+    }
+    @media (min-width: 1024px) {
+      .tm-spot-body {
+        padding: 0 24px;
+        border-top: 0;
+        border-bottom: 0;
+        border-left: 1px solid var(--tm-hair-soft);
+        border-right: 1px solid var(--tm-hair-soft);
+      }
+    }
+    .tm-spot-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    @media (max-width: 479px) {
+      .tm-spot-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+    }
+    .tm-spot-k {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+    }
+    .tm-spot-v {
+      color: var(--ink-secondary);
+      min-width: 0;
+    }
+    .tm-spot-v strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .tm-spot-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .tm-spot-actions {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+    .tm-spot-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--tm-steel);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px -12px rgba(57, 99, 151, 0.65);
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    .tm-spot-cta:hover {
+      background: var(--tm-steel-deep);
+      transform: translateY(-1px);
+    }
+    .tm-spot-cta:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.28);
+    }
+    .tm-spot-sublink {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--tm-steel-deep);
       text-align: center;
-      max-width: 640px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .tm-spot-sublink:hover { text-decoration: underline; }
+    .tm-spot-sublink:focus-visible {
+      outline: 2px solid rgba(57, 99, 151, 0.35);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* S5 Closing — Dark Cosmic Commercial Conversion Chamber */
+    .tm-close-chamber {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(46px, 5.2vw, 72px) clamp(22px, 4vw, 56px);
+      border-radius: 24px;
+      background-color: #0b1220;
+      background-image: radial-gradient(60% 240px at 50% 0%, rgba(57, 99, 151, 0.28) 0%, transparent 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 28px 68px -28px rgba(11, 18, 32, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+    @media (max-width: 639px) {
+      .tm-close-chamber { border-radius: 20px; }
+    }
+    .tm-close-chamber-in {
+      position: relative;
+      max-width: 680px;
       margin: 0 auto;
     }
-    .tm-close-actions {
-      margin-top: 26px;
+    .tm-close-chamber .tm-h2 {
+      color: #ffffff;
+    }
+    .tm-close-chamber .tm-sub {
+      color: rgba(226, 232, 240, 0.78);
+      text-wrap: balance;
+    }
+    .tm-close-chips {
+      margin: 22px auto 0;
       display: inline-flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 14px 24px;
+      gap: 8px 10px;
+    }
+    .tm-close-chips span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(241, 245, 249, 0.88);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .tm-close-chips i {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--tm-steel);
+      box-shadow: 0 0 0 2px rgba(57, 99, 151, 0.35);
+      display: inline-block;
+    }
+    .tm-close-actions {
+      margin-top: 28px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px 16px;
+    }
+    @media (max-width: 639px) {
+      .tm-close-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 300px;
+        margin: 26px auto 0;
+        gap: 10px;
+      }
+      .tm-close-actions .tm-link-dark {
+        text-align: center;
+        margin-top: 2px;
+      }
     }
     .tm-btn-steel {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       height: 44px;
-      padding: 0 28px;
+      padding: 0 26px;
       border-radius: 10px;
       background: var(--tm-steel);
       color: #ffffff;
       font-size: 14.5px;
       font-weight: 500;
       text-decoration: none;
-      box-shadow: 0 10px 26px -14px rgba(57, 99, 151, 0.7);
+      box-shadow: 0 10px 26px -14px rgba(57, 99, 151, 0.78);
       transition: background-color 150ms ease, transform 150ms ease;
     }
     .tm-btn-steel:hover { background: var(--tm-steel-deep); transform: translateY(-1px); }
-    .tm-link-plain {
+    .tm-btn-steel:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.42);
+    }
+    .tm-btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f4f7fb;
       font-size: 14.5px;
       font-weight: 500;
-      color: var(--tm-steel-deep);
       text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
     }
-    .tm-link-plain:hover { text-decoration: underline; }
+    .tm-btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    .tm-btn-ghost-dark:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.24);
+    }
+    .tm-link-dark {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.86);
+      text-decoration: none;
+      padding: 6px 4px;
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+    .tm-link-dark:hover { color: #ffffff; text-decoration: underline; }
+    .tm-link-dark:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.35);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .tm-wire-pulse,
       .tm-svg-pulse,
       .tm-svg-ring,
       .tm-gs-live i,
-      .tm-rline-fill { animation: none !important; }
+      .tm-rline-fill,
+      .tm-spotlight-inner.is-anim { animation: none !important; }
       .tm-rline-fill { transform: scaleX(1) !important; }
       * { transition-duration: 0.01ms !important; }
     }
@@ -2069,6 +2488,15 @@
           <p class="tm-sub">切换专业域，查看岗位职责、主要交付与独立复核安排。</p>
         </div>
 
+        <div class="tm-problem-bar" role="group" aria-label="按常见经营难题点将">
+          <span class="tm-prob-label">按常见经营难题点将：</span>
+          <button type="button" class="tm-prob-chip" data-didx="2" data-ridx="0" aria-pressed="false">新品选品与 VOC 痛点</button>
+          <button type="button" class="tm-prob-chip" data-didx="3" data-ridx="2" aria-pressed="false">首批补货与断货预警</button>
+          <button type="button" class="tm-prob-chip" data-didx="4" data-ridx="5" aria-pressed="false">定价促销与 Listing 增长</button>
+          <button type="button" class="tm-prob-chip" data-didx="5" data-ridx="3" aria-pressed="false">广告投放与达人扩量</button>
+          <button type="button" class="tm-prob-chip" data-didx="7" data-ridx="0" aria-pressed="false">毛利对账与站点合规</button>
+        </div>
+
         <div class="tm-roster-bar-wrap" id="tm-roster-bar-wrap">
           <div id="tm-roster-tabs" role="tablist" aria-label="专业域岗位目录">
             <span class="tm-rline" id="tm-rline" aria-hidden="true"><span class="tm-rline-fill" id="tm-rline-fill"></span></span>
@@ -2076,18 +2504,28 @@
         </div>
 
         <div id="tm-roster-panel" role="tabpanel" aria-live="off"></div>
+
+        <aside class="tm-spotlight" id="tm-spotlight" aria-label="当前专岗点将任务简报" aria-live="off"></aside>
       </div>
     </section>
 
-    <!-- S5 Closing -->
+    <!-- S5 Closing: Dark Cosmic Commercial Conversion Chamber -->
     <section class="tm-band-white" aria-labelledby="tm-close-title">
       <div class="sage-ruler">
-        <div class="tm-closing">
-          <h2 class="tm-h2" id="tm-close-title">从一个经营问题开始</h2>
-          <p class="tm-sub">无需重组团队，先从一件正在发生的事试起。</p>
-          <div class="tm-close-actions">
-            <a href="enterprise.html#contact" class="tm-btn-steel">咨询和演示 →</a>
-            <a href="enterprise.html" class="tm-link-plain">了解企业服务 →</a>
+        <div class="tm-close-chamber">
+          <div class="tm-close-chamber-in">
+            <h2 class="tm-h2" id="tm-close-title">把 53 位跨境专家接入你的日常经营</h2>
+            <p class="tm-sub">无需重组团队，先从一次免费专家诊断或本机桌面客户端开始。</p>
+            <div class="tm-close-chips" aria-label="核心保障">
+              <span><i aria-hidden="true"></i>53 位专岗开箱即用</span>
+              <span><i aria-hidden="true"></i>本地核算器 0 Credit</span>
+              <span><i aria-hidden="true"></i>关键修改确认后再写回</span>
+            </div>
+            <div class="tm-close-actions">
+              <a href="trial.html" class="tm-btn-steel">免费体验一次专家诊断 →</a>
+              <a href="download.html" class="tm-btn-ghost-dark">下载 Sage 桌面客户端</a>
+              <a href="enterprise.html#contact" class="tm-link-dark">预约企业定制演示 →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -2425,7 +2863,7 @@
         {
           id: "prod", name: "产品与创新",
           rows: [
-            ["消费者需求与 VOC 研究", "识别高价值未满足需求与痛点", "需求证据与问题地图", false, "AGT-006.webp"],
+            ["消费者需求与 VOC 研究", "识别高价值未满足需求与痛点", "VOC 痛点依据与问题地图", false, "AGT-006.webp"],
             ["市场竞争与机会研究", "监测竞品变化并给出机会与反证", "机会证据与反证", false, "AGT-007.webp"],
             ["产品组合与新品孵化", "评估新品组合与继续停止条件", "新品组合及继续停止建议", false, "AGT-008.webp"],
             ["产品定义与商业立项", "将需求转化为可检验的产品定义", "产品定义与立项包", false, "AGT-009.webp"],
@@ -2504,15 +2942,31 @@
         }
       ];
 
+      var DOMAIN_PROMPTS = {
+        mgmt: "结合本季 Amazon 与独立站目标，梳理各业务线的资源优先级与关键阶段里程碑。",
+        org: "复盘上周经营偏差，拆分需要协同跟进的事项并列出核查依据与先后顺序。",
+        prod: "汇总近期欧美站点高赞与差评 VOC，提炼最值得优先改进的 3 个产品痛点与证据。",
+        sup: "基于当前库存周转与头程在途数据，测算未来 60 天安全补货区间与断货风险 SKU。",
+        chn: "对照竞品售价与历史转化，测算主推 SKU 的券后毛利底线并生成 Listing 优化稿。",
+        brd: "筛查近 30 天高耗低转广告词包，给出预算调优方案与可复用的达人筛选标准。",
+        svc: "分类近期高频售后工单，区分物流与产品体验问题并给出有依据的回复与补救建议。",
+        fin: "核对本周期平台结算、退货及仓储扣费差异，输出带原始凭据定位的对账清单。",
+        data: "统一核心经营指标统计口径，核查同步链路状态并记录本次能力变更与验收结果。"
+      };
+
       var rosterSec = document.getElementById("roster");
+      var probChips = document.querySelectorAll(".tm-prob-chip");
       var rBarWrap = document.getElementById("tm-roster-bar-wrap");
       var rTabs = document.getElementById("tm-roster-tabs");
       var rLine = document.getElementById("tm-rline");
       var rLineFill = document.getElementById("tm-rline-fill");
       var rPanel = document.getElementById("tm-roster-panel");
+      var rSpotlight = document.getElementById("tm-spotlight");
       var rToggleBtn = document.getElementById("tm-roster-toggle");
       var rToggleTxt = document.getElementById("tm-roster-toggle-txt");
       var activeDom = 0;
+      var activeRoleIdx = 0;
+      var hasMountedSpotlight = false;
       var ROSTER_INTERVAL = 2100;
       var userPaused = REDUCED_MOTION;
       var isHoveringRoster = false;
@@ -2568,7 +3022,7 @@
             if (rLineFill) rLineFill.classList.add("is-paused");
             return;
           }
-          selectDomain((activeDom + 1) % ROSTER.length, false);
+          selectDomain((activeDom + 1) % ROSTER.length, false, 0);
         }, ROSTER_INTERVAL);
       }
 
@@ -2588,14 +3042,82 @@
         rBarWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
       }
 
-      function selectDomain(idx, isManual) {
+      function syncProblemChips() {
+        probChips.forEach(function (chip) {
+          var cd = Number(chip.getAttribute("data-didx"));
+          chip.setAttribute("aria-pressed", String(cd === activeDom));
+        });
+      }
+
+      function syncRoleCardPressed() {
+        rPanel.querySelectorAll(".tm-role-card").forEach(function (card) {
+          var cr = Number(card.getAttribute("data-ridx"));
+          card.setAttribute("aria-pressed", String(cr === activeRoleIdx));
+        });
+      }
+
+      function renderSpotlight(animate) {
+        if (!rSpotlight) return;
+        var d = ROSTER[activeDom];
+        var row = d.rows[activeRoleIdx] || d.rows[0];
+        var isRev = Boolean(row[3]);
+        var promptTxt = DOMAIN_PROMPTS[d.id] || DOMAIN_PROMPTS.org;
+        var reviewTxt = isRev
+          ? "本岗承担独立复核把关，不自审自批"
+          : "关键财务测算与对外修改自动挂载独立复核席";
+        var trialHref = (d.id === "chn" || d.id === "brd")
+          ? "trial.html?track=shopify"
+          : "trial.html?track=voc";
+        var shouldAnim = Boolean(animate && hasMountedSpotlight && !REDUCED_MOTION);
+
+        rSpotlight.innerHTML =
+          '<div class="tm-spotlight-inner' + (shouldAnim ? " is-anim" : "") + '">' +
+            '<div class="tm-spot-id">' +
+              '<img class="tm-av is-lg' + (isRev ? " is-rev" : "") + '" src="../assets/people/' + esc(row[4]) + '" alt="' + esc(row[0]) + '" width="52" height="52" loading="lazy" decoding="async" />' +
+              '<div class="tm-spot-id-meta">' +
+                '<h3 class="tm-spot-title">' + esc(row[0]) + '</h3>' +
+                '<div class="tm-spot-badges">' +
+                  '<span class="tm-spot-dom">' + esc(d.name) + '</span>' +
+                  '<span class="tm-spot-seat' + (isRev ? " is-rev" : "") + '">' + (isRev ? "独立复核席" : "业务协作席") + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="tm-spot-body">' +
+              '<div class="tm-spot-row"><span class="tm-spot-k">典型一句派活</span><span class="tm-spot-v">' + esc(promptTxt) + '</span></div>' +
+              '<div class="tm-spot-row"><span class="tm-spot-k">标准交付成品</span><span class="tm-spot-v"><strong>' + esc(row[2]) + '</strong>（带出处与可追溯依据）</span></div>' +
+              '<div class="tm-spot-row"><span class="tm-spot-k">复核把关</span><span class="tm-spot-v">' + esc(reviewTxt) + '</span></div>' +
+            '</div>' +
+            '<div class="tm-spot-actions">' +
+              '<a class="tm-spot-cta" href="' + trialHref + '">免费试派一次诊断 →</a>' +
+              '<a class="tm-spot-sublink" href="download.html">下载 Sage 启用</a>' +
+            '</div>' +
+          '</div>';
+        hasMountedSpotlight = true;
+      }
+
+      function selectRole(ridx) {
+        var d = ROSTER[activeDom];
+        if (!d || ridx < 0 || ridx >= d.rows.length) return;
+        activeRoleIdx = ridx;
+        syncRoleCardPressed();
+        renderSpotlight(true);
+        startRosterTimer();
+        restartProgressBar();
+      }
+
+      function selectDomain(idx, isManual, ridx) {
         activeDom = idx;
+        var d = ROSTER[activeDom];
+        var nextRole = typeof ridx === "number" && ridx >= 0 && ridx < d.rows.length ? ridx : 0;
+        activeRoleIdx = nextRole;
         rTabs.querySelectorAll(".tm-rtab").forEach(function (el, i) {
           el.setAttribute("aria-selected", String(i === idx));
         });
+        syncProblemChips();
         moveRLine();
         centerActiveTabInWrap();
         renderRosterPanel();
+        renderSpotlight(true);
         if (isManual) {
           startRosterTimer();
         }
@@ -2613,7 +3135,7 @@
           b.textContent = d.name + " (" + d.rows.length + ")";
           b.dataset.didx = String(idx);
           b.addEventListener("click", function () {
-            selectDomain(idx, true);
+            selectDomain(idx, true, 0);
           });
           rTabs.appendChild(b);
         });
@@ -2623,19 +3145,42 @@
         var d = ROSTER[activeDom];
         rPanel.innerHTML =
           '<div class="tm-role-grid">' +
-          d.rows.map(function (row) {
-            return '<article class="tm-role-card">' +
-              '<img class="tm-av is-md' + (row[3] ? " is-rev" : "") + '" src="../assets/people/' + esc(row[4]) + '" alt="' + esc(row[0]) + '" width="42" height="42" />' +
-              '<div class="tm-role-meta">' +
-                '<div class="tm-role-top">' +
-                  '<span class="tm-role-title">' + esc(row[0]) + '</span>' +
-                  (row[3] ? '<span class="tm-rev-pill">独立复核</span>' : '') +
+          d.rows.map(function (row, idx) {
+            return '<button type="button" class="tm-role-card" data-ridx="' + idx + '" aria-pressed="' + String(idx === activeRoleIdx) + '">' +
+              '<div class="tm-role-main">' +
+                '<img class="tm-av is-md' + (row[3] ? " is-rev" : "") + '" src="../assets/people/' + esc(row[4]) + '" alt="' + esc(row[0]) + '" width="42" height="42" loading="lazy" decoding="async" />' +
+                '<div class="tm-role-meta">' +
+                  '<div class="tm-role-top">' +
+                    '<span class="tm-role-title">' + esc(row[0]) + '</span>' +
+                    (row[3] ? '<span class="tm-rev-pill">独立复核</span>' : '') +
+                  '</div>' +
+                  '<div class="tm-role-desc">' + esc(row[1]) + '</div>' +
                 '</div>' +
-                '<div class="tm-role-desc">' + esc(row[1]) + '</div>' +
               '</div>' +
-            '</article>';
+              '<div class="tm-role-deliv">' +
+                '<span>标准交付</span>' +
+                '<strong>' + esc(row[2]) + '</strong>' +
+              '</div>' +
+            '</button>';
           }).join("") +
           '</div>';
+      }
+
+      probChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var didx = Number(chip.getAttribute("data-didx"));
+          var ridx = Number(chip.getAttribute("data-ridx"));
+          selectDomain(didx, true, ridx);
+        });
+      });
+
+      if (rPanel) {
+        rPanel.addEventListener("click", function (ev) {
+          var card = ev.target && ev.target.closest ? ev.target.closest(".tm-role-card") : null;
+          if (!card || !rPanel.contains(card)) return;
+          var ridx = Number(card.getAttribute("data-ridx"));
+          if (!Number.isNaN(ridx)) selectRole(ridx);
+        });
       }
 
       if (rToggleBtn) {
@@ -2694,7 +3239,9 @@
       });
 
       renderRosterTabs();
+      syncProblemChips();
       renderRosterPanel();
+      renderSpotlight(false);
       requestAnimationFrame(moveRLine);
       syncToggleUI();
       restartProgressBar();
