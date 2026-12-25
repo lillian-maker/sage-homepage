@@ -215,25 +215,27 @@ async function main() {
   assert("checkout:cycle-toggle-url", annualUrl.includes("cycle=annual"), annualUrl);
   assert("checkout:notify-persisted", notifyPersisted, String(notifyPersisted));
 
-  // 3c. auth.html
+  // 3c. auth.html (Qoder-aligned progressive auth flow)
   await page.goto(BASE + "/pages/auth.html?return=%2Fpages%2Fbilling.html", { waitUntil: "networkidle" });
   const retBanner = await page.textContent("#au-return-note");
-  await page.fill("#au-id", "not-an-email");
-  await page.click("#au-send-code");
-  const badEmailErr = await page.isVisible("#au-id-err");
-  const fbHiddenOnBadEmail = !(await page.isVisible("#au-feedback"));
-  await page.click('[data-mode="password"]');
-  await page.fill("#au-id", "ops@company.com");
-  await page.click('#au-form button[type="submit"]');
-  const emptyPwdErr = await page.isVisible("#au-pwd-err");
-  await page.click('[data-mode="email"]');
-  await page.fill("#au-id", "ops@company.com");
+  await page.fill("#au-email", "not-an-email");
+  await page.click("#au-continue-btn");
+  const badEmailErr = await page.isVisible("#au-email-err");
+  const step2HiddenOnBad = await page.evaluate(() => document.getElementById("au-step-2").hidden);
+  await page.fill("#au-email", "ops@company.com");
+  await page.click("#au-continue-btn");
+  await page.waitForTimeout(150);
+  const step2Visible = await page.isVisible("#au-step-2");
   await page.fill("#au-code", "12");
-  await page.click('#au-form button[type="submit"]');
+  await page.click("#au-submit-btn");
   const badOtpErr = await page.isVisible("#au-code-err");
-  report.interactions.auth = { retBanner, badEmailErr, fbHiddenOnBadEmail, emptyPwdErr, badOtpErr };
+  await page.click("#au-method-toggle");
+  await page.click("#au-submit-btn");
+  const emptyPwdErr = await page.isVisible("#au-pwd-err");
+  report.interactions.auth = { retBanner, badEmailErr, step2HiddenOnBad, step2Visible, badOtpErr, emptyPwdErr };
   assert("auth:friendly-return", retBanner.includes("订阅与账单"), retBanner);
-  assert("auth:reject-bad-email-send", badEmailErr && fbHiddenOnBadEmail, `${badEmailErr}/${fbHiddenOnBadEmail}`);
+  assert("auth:reject-bad-email-send", badEmailErr && step2HiddenOnBad, `${badEmailErr}/${step2HiddenOnBad}`);
+  assert("auth:step2-visible", step2Visible, String(step2Visible));
   assert("auth:reject-empty-pwd", emptyPwdErr, String(emptyPwdErr));
   assert("auth:reject-bad-otp", badOtpErr, String(badOtpErr));
 

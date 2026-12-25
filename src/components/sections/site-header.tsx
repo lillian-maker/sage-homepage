@@ -428,7 +428,7 @@ export function SiteHeader() {
 
         <div className="flex items-center justify-self-end gap-2">
           <a
-            href="pages/auth.html?return=%2Findex.html"
+            href="pages/auth.html?return=%2F"
             className={cn(
               "hidden min-h-10 items-center rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 sm:inline-flex",
               isLightNav
@@ -549,7 +549,7 @@ export function SiteHeader() {
               文档
             </a>
             <a
-              href="pages/auth.html?return=%2Findex.html"
+              href="pages/auth.html?return=%2F"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-11 items-center rounded-md px-3 text-base font-medium"
             >

@@ -65,7 +65,7 @@
     header.innerHTML = `
       <div class="sage-topbar-bg" aria-hidden="true"></div>
       <div class="sage-ruler sage-topbar-inner">
-        <a href="../index.html#top" aria-label="Sage 首页" class="sage-brand-link">
+        <a href="../#top" aria-label="Sage 首页" class="sage-brand-link">
           <img id="sage-shell-logo" src="../assets/brand/sage-logo-product.svg" alt="Sage" width="102" height="44" />
         </a>
 
@@ -207,7 +207,7 @@
       <div class="sage-ruler">
         <div class="sage-footer-grid">
           <div>
-            <a href="../index.html#top" aria-label="Sage 首页" class="sage-footer-logo">
+            <a href="../#top" aria-label="Sage 首页" class="sage-footer-logo">
               <img src="../assets/brand/sage-logo-website.svg" alt="Sage" width="96" height="42" />
             </a>
             <p class="sage-footer-slogan">AI 专家协同，立足真实经营。</p>
@@ -226,7 +226,7 @@
             <div class="sage-footer-heading">了解 Sage</div>
             <ul class="sage-footer-links">
               <li><a href="team.html">AI 团队</a></li>
-              <li><a href="../index.html#team">经营场景</a></li>
+              <li><a href="../#team">经营场景</a></li>
               <li><a href="enterprise.html">企业服务</a></li>
               <li><a href="pricing.html">价格</a></li>
             </ul>
@@ -238,7 +238,7 @@
               <li><a href="docs.html">文档</a></li>
               <li><a href="docs.html?article=sage-store-api">API 与 MCP 接入</a></li>
               <li><a href="download.html">下载 Sage</a></li>
-              <li><a href="../index.html#contact">预约演示</a></li>
+              <li><a href="../#contact">预约演示</a></li>
             </ul>
           </div>
 

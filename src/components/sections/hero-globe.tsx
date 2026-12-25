@@ -100,6 +100,7 @@ export function HeroGlobe() {
     const stage = stageRef.current;
     const orbitContainer = orbitRef.current;
     if (!stage || !orbitContainer) return;
+    const stageEl = stage;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let globeTime = 3;
@@ -568,6 +569,63 @@ export function HeroGlobe() {
     let renderFrame: (t: number) => void = () => {};
     let activeCanvas = mountCanvas();
 
+    function draw(now: number) {
+      rafId = 0;
+      if (disposed || document.hidden || !globeInView) {
+        lastNow = 0;
+        return;
+      }
+
+      const moving = !reducedMotion.matches;
+      const delta = lastNow ? Math.min((now - lastNow) / 1000, 0.08) : 0;
+      lastNow = now;
+      if (moving) globeTime += delta;
+
+      if (moving && now - lastDraw < 48) {
+        rafId = window.requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = now;
+
+      const w = stageEl.clientWidth;
+      const h = stageEl.clientHeight;
+      if (!w || !h) {
+        rafId = window.requestAnimationFrame(draw);
+        return;
+      }
+
+      if (ready && (globeTime !== lastTextureTime || w !== lastWidth)) {
+        renderFrame(globeTime);
+        lastTextureTime = globeTime;
+        lastWidth = w;
+      }
+
+      const nowMs = performance.now();
+      for (const pill of pillStates) {
+        if (!pill.initialized) continue;
+        applyInnerDrift(pill, nowMs);
+      }
+
+      if (moving) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    }
+
+    function wake() {
+      if (!disposed && !document.hidden && globeInView && !rafId) {
+        lastNow = 0;
+        rafId = window.requestAnimationFrame(draw);
+      }
+    }
+
+    function suspend() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastNow = 0;
+    }
+
     const startCpuRenderer = () => {
       if (disposed) return;
       ready = false;
@@ -799,63 +857,6 @@ void main(){
     if (useCpuFallback) {
       startCpuRenderer();
     }
-
-    const draw = (now: number) => {
-      rafId = 0;
-      if (disposed || document.hidden || !globeInView) {
-        lastNow = 0;
-        return;
-      }
-
-      const moving = !reducedMotion.matches;
-      const delta = lastNow ? Math.min((now - lastNow) / 1000, 0.08) : 0;
-      lastNow = now;
-      if (moving) globeTime += delta;
-
-      if (moving && now - lastDraw < 48) {
-        rafId = window.requestAnimationFrame(draw);
-        return;
-      }
-      lastDraw = now;
-
-      const w = stage.clientWidth;
-      const h = stage.clientHeight;
-      if (!w || !h) {
-        rafId = window.requestAnimationFrame(draw);
-        return;
-      }
-
-      if (ready && (globeTime !== lastTextureTime || w !== lastWidth)) {
-        renderFrame(globeTime);
-        lastTextureTime = globeTime;
-        lastWidth = w;
-      }
-
-      const nowMs = performance.now();
-      for (const pill of pillStates) {
-        if (!pill.initialized) continue;
-        applyInnerDrift(pill, nowMs);
-      }
-
-      if (moving) {
-        rafId = window.requestAnimationFrame(draw);
-      }
-    };
-
-    function wake() {
-      if (!disposed && !document.hidden && globeInView && !rafId) {
-        lastNow = 0;
-        rafId = window.requestAnimationFrame(draw);
-      }
-    }
-
-    const suspend = () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      lastNow = 0;
-    };
 
     const observer = new IntersectionObserver(
       (entries) => {

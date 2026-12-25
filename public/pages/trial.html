@@ -363,6 +363,12 @@
         link.className = "ds-link";
         link.textContent = "前往登录 →";
         readyTextEl.appendChild(link);
+        readyTextEl.appendChild(document.createTextNode("　"));
+        const regLink = document.createElement("a");
+        regLink.href = "auth.html?mode=signup&return=" + ret;
+        regLink.className = "ds-link";
+        regLink.textContent = "免费注册 →";
+        readyTextEl.appendChild(regLink);
         readyEl.hidden = false;
       }
 

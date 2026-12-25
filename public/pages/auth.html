@@ -3,185 +3,746 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>登录 · Sage</title>
-  <meta name="description" content="使用邮箱或手机号验证码登录或注册 Sage 账户。" />
+  <title>登录 | Sage - 出海品牌的 AI 原生团队</title>
+  <meta name="description" content="登录或注册 Sage 账户，进入出海品牌的 AI 原生团队工作台。" />
   <meta name="robots" content="noindex,nofollow" />
   <link rel="icon" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="sage-ds-v2.css" />
-  <link rel="stylesheet" href="../assets/css/motion.css" />
-  <script src="sage-shell-v2.js" defer></script>
-  <script src="../assets/js/motion.js" defer></script>
   <style>
-    .au-wrap {
+    html, body {
+      height: 100%;
+    }
+    body.au-body {
+      margin: 0;
+      min-height: 100svh;
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 48px 0 72px;
-      min-height: calc(100svh - var(--topbar-h) - 220px);
+      padding: 40px 20px 32px;
+      -webkit-font-smoothing: antialiased;
     }
-    .au-card {
+
+    .au-shell {
       width: 100%;
-      max-width: 440px;
-      padding: 32px 28px;
+      max-width: 368px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
     }
-    .au-head {
-      margin-bottom: 20px;
+
+    /* 1. Brand logo (centered) */
+    .au-brand {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      padding: 4px;
+      transition: opacity 0.16s ease;
     }
-    .au-logo {
-      height: 28px;
+    .au-brand:hover { opacity: 0.82; }
+    .au-brand:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.22);
+    }
+    .au-brand img {
+      display: block;
+      height: 32px;
       width: auto;
-      margin-bottom: 14px;
     }
+
+    /* 2. Main title (centered) */
     .au-title {
+      margin: 0 0 24px;
       font-size: 24px;
-    }
-    .au-lead {
-      font-size: 14px;
-      margin-top: 6px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      text-align: center;
     }
     .au-return-note {
-      margin: 10px 0 18px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: var(--sage-steel-soft);
-      border: 1px solid var(--sage-steel-rim);
+      margin: -14px 0 20px;
       font-size: 12px;
-      color: var(--sage-steel-deep);
+      line-height: 1.5;
+      color: var(--ink-muted);
+      text-align: center;
     }
     .au-return-note[hidden] { display: none; }
-    .au-mode-track {
-      width: 100%;
-      margin-bottom: 18px;
-    }
-    .au-mode-track .ds-seg-btn {
-      flex: 1;
-    }
-    @media (max-width: 1023px) {
-      .au-mode-track .ds-seg-btn {
-        height: 40px;
-      }
-    }
-    .au-field {
-      margin-bottom: 14px;
-    }
-    .au-field-last {
-      margin-bottom: 16px;
-    }
-    .au-code-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8px;
-    }
-    .au-agree {
+
+    /* 3. OAuth button stack */
+    .au-oauth-stack {
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      line-height: 1.5;
-      margin-bottom: 16px;
+      flex-direction: column;
+      gap: 12px;
     }
-    .au-agree input {
-      margin-top: 2px;
-      accent-color: var(--sage-steel);
+    .au-oauth-stack[hidden] { display: none; }
+    .au-oauth-btn {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .au-oauth-btn:hover {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+    .au-oauth-btn:active {
+      background: #f1f5f9;
+    }
+    .au-oauth-btn:focus-visible {
+      outline: none;
+      border-color: var(--sage-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.18);
+    }
+    .au-oauth-btn[disabled] {
+      opacity: 0.72;
+      cursor: wait;
+    }
+    .au-oauth-btn svg {
       flex-shrink: 0;
     }
-    .au-feedback {
-      margin-top: 12px;
+
+    .au-spin {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 2px solid rgba(57, 99, 151, 0.22);
+      border-top-color: var(--sage-steel);
+      animation: au-rotate 0.7s linear infinite;
+      flex-shrink: 0;
     }
+    @keyframes au-rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 4. Divider */
     .au-divider {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 18px 0;
-      font-size: 12px;
+      gap: 12px;
+      margin: 20px 0;
+      font-size: 13px;
       color: var(--ink-subtle);
+      line-height: 1;
     }
+    .au-divider[hidden] { display: none; }
     .au-divider::before,
     .au-divider::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--border-hairline);
+      background: rgba(15, 23, 42, 0.08);
     }
-    .au-foot-note {
-      margin: 12px 0 0;
-      font-size: 12px;
+
+    /* 5. Progressive email form */
+    .au-form {
+      display: flex;
+      flex-direction: column;
+    }
+    .au-panel {
+      display: flex;
+      flex-direction: column;
+      animation: au-fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .au-panel[hidden] { display: none; }
+    @keyframes au-fade-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .au-name-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .au-name-row[hidden] { display: none; }
+
+    .au-field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 16px;
+    }
+    .au-field-compact {
+      margin-bottom: 14px;
+    }
+    .au-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .au-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-primary);
+    }
+    .au-label-row .au-label {
+      margin-bottom: 0;
+    }
+    .au-req {
+      color: #c2410c;
+      font-weight: 500;
+    }
+
+    .au-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .au-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #f8fafc;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .au-input::placeholder {
+      color: #94a3b8;
+    }
+    .au-input:hover {
+      border-color: rgba(15, 23, 42, 0.24);
+    }
+    .au-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--sage-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.16);
+    }
+    .au-input[aria-invalid="true"] {
+      border-color: #dc2626;
+      background: #fffafa;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+    .au-input.has-suffix {
+      padding-right: 40px;
+    }
+    .au-eye-btn {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
       color: var(--ink-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .au-eye-btn:hover {
+      color: var(--ink-primary);
+      background: rgba(15, 23, 42, 0.05);
+    }
+
+    .au-err {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #dc2626;
+    }
+    .au-err[hidden] { display: none; }
+
+    /* Agreement row (signup only) */
+    .au-agree-wrap {
+      margin: 0 0 16px;
+    }
+    .au-agree-wrap[hidden] { display: none; }
+    .au-agree {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
       line-height: 1.5;
-      text-align: left;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .au-agree input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--sage-steel);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .au-agree a {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-decoration-color: rgba(15, 23, 42, 0.3);
+      text-underline-offset: 2px;
+    }
+    .au-agree a:hover {
+      color: var(--sage-steel);
+      text-decoration-color: var(--sage-steel);
+    }
+
+    /* Primary submit button */
+    .au-primary-btn {
+      width: 100%;
+      height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--sage-steel);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .au-primary-btn:hover {
+      background: var(--sage-steel-hover);
+    }
+    .au-primary-btn:active {
+      transform: scale(0.992);
+    }
+    .au-primary-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.28);
+    }
+    .au-primary-btn[disabled] {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .au-primary-btn.is-normal-track {
+      letter-spacing: 0.02em;
+    }
+
+    /* Step 2 email echo bar */
+    .au-echo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 40px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: var(--bg-mist);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .au-echo-email {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .au-inline-link {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--sage-steel);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s ease;
+    }
+    .au-inline-link:hover {
+      color: var(--sage-steel-deep);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .au-inline-link:focus-visible {
+      outline: none;
+      text-decoration: underline;
+    }
+    .au-inline-link[disabled] {
+      color: var(--ink-subtle);
+      cursor: default;
+      text-decoration: none;
+    }
+
+    .au-otp-hint {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .au-otp-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .au-resend-btn {
+      height: 40px;
+      min-width: 96px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+    .au-resend-btn:hover:not([disabled]) {
+      border-color: var(--sage-steel-rim);
+      color: var(--sage-steel-deep);
+      background: var(--sage-steel-soft);
+    }
+    .au-resend-btn[disabled] {
+      color: var(--ink-subtle);
+      background: var(--bg-mist);
+      border-color: rgba(15, 23, 42, 0.08);
+      cursor: default;
+    }
+
+    .au-method-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+    .au-method-row[hidden] { display: none; }
+
+    /* Feedback banner */
+    .au-notice {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--sage-steel-soft);
+      border: 1px solid rgba(57, 99, 151, 0.18);
+      color: var(--sage-steel-deep);
+      font-size: 12.5px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .au-notice[hidden] { display: none; }
+    .au-notice svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Success state */
+    .au-success {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 0 4px;
+      animation: au-fade-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .au-success[hidden] { display: none; }
+    .au-success-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--sage-steel-soft);
+      border: 1px solid rgba(57, 99, 151, 0.2);
+      color: var(--sage-steel);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .au-success-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .au-success-desc {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* 6. Account switch row */
+    .au-switch {
+      margin: 22px 0 0;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .au-switch[hidden] { display: none; }
+    .au-switch-btn {
+      padding: 0;
+      margin-left: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .au-switch-btn:hover {
+      color: var(--sage-steel);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .au-switch-btn:focus-visible {
+      outline: none;
+      color: var(--sage-steel);
+      text-decoration: underline;
+    }
+
+    /* 7. Bottom legal row */
+    .au-legal {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .au-legal a {
+      color: var(--ink-subtle);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .au-legal a:hover {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 639px) {
+      body.au-body {
+        padding: 32px 20px 28px;
+        justify-content: flex-start;
+      }
+      .au-shell {
+        margin: 24px 0 auto;
+      }
+      .au-oauth-btn,
+      .au-input,
+      .au-primary-btn,
+      .au-resend-btn {
+        height: 42px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .au-panel,
+      .au-success,
+      .au-spin {
+        animation: none !important;
+      }
     }
   </style>
 </head>
-<body class="canvas-mist">
-  <header id="sage-shell-header"></header>
+<body class="au-body">
+  <main id="main" class="au-shell">
+    <!-- 1. Brand Logo -->
+    <a id="au-home-link" class="au-brand" href="../#top" aria-label="返回 Sage 首页">
+      <img src="../assets/brand/sage-logo-product.svg" alt="Sage" width="98" height="42" />
+    </a>
 
-  <main id="main" class="ds-main">
-    <div class="sage-ruler au-wrap">
-      <div class="ds-sheet au-card">
-        <div class="au-head">
-          <img class="au-logo" src="../assets/brand/sage-logo-product.svg" alt="Sage" width="90" height="39" />
-          <h1 class="ds-h1 au-title">登录或注册 Sage</h1>
-          <p class="ds-lead au-lead">验证身份后进入个人或企业计费账户。</p>
+    <!-- 2. Main Title -->
+    <h1 id="au-title" class="au-title">登录</h1>
+    <p id="au-return-note" class="au-return-note" hidden></p>
+
+    <!-- 3. OAuth Buttons -->
+    <div id="au-oauth-stack" class="au-oauth-stack">
+      <button type="button" id="au-google" class="au-oauth-btn">
+        <span id="au-google-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"/>
+          </svg>
+        </span>
+        <span id="au-google-label">使用 Google 登录</span>
+      </button>
+
+      <button type="button" id="au-github" class="au-oauth-btn">
+        <span id="au-github-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </span>
+        <span id="au-github-label">使用 GitHub 登录</span>
+      </button>
+    </div>
+
+    <!-- 4. Divider -->
+    <div id="au-divider" class="au-divider"><span>或</span></div>
+
+    <!-- 5. Progressive Email Form -->
+    <form id="au-form" class="au-form" novalidate>
+      <!-- Step 1 -->
+      <div id="au-step-1" class="au-panel">
+        <div id="au-name-row" class="au-name-row" hidden>
+          <div>
+            <label class="au-label" for="au-first-name">名字</label>
+            <input class="au-input" id="au-first-name" type="text" autocomplete="given-name" placeholder="请输入名字" />
+          </div>
+          <div>
+            <label class="au-label" for="au-last-name">姓</label>
+            <input class="au-input" id="au-last-name" type="text" autocomplete="family-name" placeholder="请输入姓氏" />
+          </div>
         </div>
 
-        <div class="au-return-note" id="au-return-note" hidden></div>
-
-        <div class="ds-seg-track au-mode-track" role="tablist" aria-label="登录方式">
-          <button type="button" class="ds-seg-btn" data-mode="email" aria-selected="true">邮箱验证码</button>
-          <button type="button" class="ds-seg-btn" data-mode="phone" aria-selected="false">手机验证码</button>
-          <button type="button" class="ds-seg-btn" data-mode="password" aria-selected="false">密码登录</button>
+        <div class="au-field">
+          <label class="au-label" for="au-email"><span class="au-req" aria-hidden="true">*</span>邮箱</label>
+          <input class="au-input" id="au-email" type="email" autocomplete="email" inputmode="email" placeholder="请输入个人或企业邮箱" />
+          <p class="au-err" id="au-email-err" hidden></p>
         </div>
 
-        <form id="au-form" novalidate>
-          <div class="au-field">
-            <label class="ds-label" id="au-id-label" for="au-id">工作邮箱</label>
-            <input class="ds-input" id="au-id" type="email" autocomplete="email" placeholder="name@company.com" />
-            <p class="ds-error" id="au-id-err" hidden></p>
-          </div>
-
-          <div id="au-otp-group" class="au-field-last">
-            <label class="ds-label" for="au-code">6 位验证码</label>
-            <div class="au-code-row">
-              <input class="ds-input tabular-nums" id="au-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="输入验证码" />
-              <button type="button" id="au-send-code" class="ds-btn ds-btn-secondary">发送验证码</button>
-            </div>
-            <p class="ds-error" id="au-code-err" hidden></p>
-          </div>
-
-          <div id="au-pwd-group" hidden class="au-field-last">
-            <label class="ds-label" for="au-pwd">账户密码</label>
-            <input class="ds-input" id="au-pwd" type="password" autocomplete="current-password" placeholder="输入至少 8 位密码" />
-            <p class="ds-error" id="au-pwd-err" hidden></p>
-          </div>
-
-          <label class="au-agree">
+        <div id="au-agree-row" class="au-agree-wrap" hidden>
+          <label class="au-agree" for="au-agree">
             <input type="checkbox" id="au-agree" />
-            <span>我已阅读并同意 <a href="terms.html" class="ds-link">《服务条款》</a> 与 <a href="privacy.html" class="ds-link">《隐私政策》</a>。</span>
+            <span>同意 <a href="terms.html">服务条款</a> 和 <a href="privacy.html">隐私政策</a></span>
           </label>
+          <p class="au-err" id="au-agree-err" hidden></p>
+        </div>
 
-          <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-block">登录 / 注册</button>
-          <div id="au-feedback" hidden class="ds-notice au-feedback" role="status" aria-live="polite">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <span id="au-feedback-text"></span>
-          </div>
-        </form>
-
-        <div class="au-divider"><span>其他登录方式</span></div>
-        <button type="button" id="au-google" class="ds-btn ds-btn-secondary ds-btn-block">使用 Google 账号继续</button>
-        <p class="au-foot-note">
-          使用 Google 登录仅验证账号身份，不共享你的 Sage 任务资料。
-        </p>
+        <button type="submit" id="au-continue-btn" class="au-primary-btn">继 续</button>
       </div>
+
+      <!-- Step 2 -->
+      <div id="au-step-2" class="au-panel" hidden>
+        <div class="au-echo-bar">
+          <span id="au-echo-email" class="au-echo-email"></span>
+          <button type="button" id="au-edit-email" class="au-inline-link">修改</button>
+        </div>
+
+        <!-- OTP sub-panel -->
+        <div id="au-otp-panel" class="au-field au-field-compact">
+          <p id="au-otp-hint" class="au-otp-hint"></p>
+          <label class="au-label" for="au-code">邮箱验证码</label>
+          <div class="au-otp-row">
+            <input class="au-input tabular-nums" id="au-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="请输入 6 位验证码" />
+            <button type="button" id="au-resend-btn" class="au-resend-btn">重新发送</button>
+          </div>
+          <p class="au-err" id="au-code-err" hidden></p>
+        </div>
+
+        <!-- Password login sub-panel -->
+        <div id="au-pwd-panel" class="au-field au-field-compact" hidden>
+          <div class="au-label-row">
+            <label class="au-label" for="au-pwd">密码</label>
+            <button type="button" id="au-forgot-btn" class="au-inline-link">忘记密码？</button>
+          </div>
+          <div class="au-input-wrap">
+            <input class="au-input has-suffix" id="au-pwd" type="password" autocomplete="current-password" placeholder="请输入登录密码" />
+            <button type="button" class="au-eye-btn" data-toggle-pwd="au-pwd" aria-label="显示或隐藏密码">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="au-err" id="au-pwd-err" hidden></p>
+        </div>
+
+        <!-- Sign-up password sub-panel -->
+        <div id="au-signup-pwd-panel" class="au-field au-field-compact" hidden>
+          <label class="au-label" for="au-signup-pwd">设置密码</label>
+          <div class="au-input-wrap">
+            <input class="au-input has-suffix" id="au-signup-pwd" type="password" autocomplete="new-password" placeholder="至少 8 位字符" />
+            <button type="button" class="au-eye-btn" data-toggle-pwd="au-signup-pwd" aria-label="显示或隐藏密码">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="au-err" id="au-signup-pwd-err" hidden></p>
+        </div>
+
+        <button type="submit" id="au-submit-btn" class="au-primary-btn">登 录</button>
+
+        <div id="au-method-row" class="au-method-row">
+          <button type="button" id="au-method-toggle" class="au-inline-link">使用密码登录</button>
+        </div>
+      </div>
+
+      <!-- Feedback notice -->
+      <div id="au-feedback" class="au-notice" role="status" aria-live="polite" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span id="au-feedback-text"></span>
+      </div>
+    </form>
+
+    <!-- Success State -->
+    <div id="au-success" class="au-success" hidden>
+      <span class="au-success-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <h2 id="au-success-title" class="au-success-title">登录成功</h2>
+      <p id="au-success-desc" class="au-success-desc"></p>
+      <a id="au-success-cta" href="../#top" class="au-primary-btn is-normal-track">进入 Sage</a>
+    </div>
+
+    <!-- 6. Account Switch Row -->
+    <p id="au-switch-row" class="au-switch">
+      <span id="au-switch-prefix">没有账号？</span><button type="button" id="au-switch-mode" class="au-switch-btn">立即注册</button>
+    </p>
+
+    <!-- 7. Bottom Legal Links -->
+    <div class="au-legal" aria-label="法律条款">
+      <a href="terms.html">服务条款</a>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">隐私政策</a>
     </div>
   </main>
-
-  <footer id="sage-shell-footer"></footer>
 
   <script>
     (function () {
       "use strict";
+
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       const RETURN_LABELS = {
+        "/": "Sage 首页",
         "/index.html": "Sage 首页",
         "/pages/team.html": "AI 团队",
         "/pages/enterprise.html": "企业服务",
@@ -192,153 +753,411 @@
         "/pages/billing.html": "订阅与账单",
         "/pages/profile.html": "个人设置",
         "/pages/notifications.html": "通知中心",
-        "/pages/checkout.html": "确认订阅",
+        "/pages/checkout.html": "确认订阅"
       };
+
+      const siteBase = location.pathname.replace(/\/pages\/[^/]*$/, "/");
       const params = new URLSearchParams(location.search);
-      const ret = params.get("return");
-      if (ret && ret.startsWith("/") && !ret.startsWith("//")) {
-        const cleanPath = ret.split("?")[0].split("#")[0];
-        const note = document.getElementById("au-return-note");
-        note.hidden = false;
-        note.textContent = "登录验证完成后将返回：" + (RETURN_LABELS[cleanPath] || "上一页面");
+      const rawReturn = params.get("return") || "";
+
+      function computeSafeReturnUrl() {
+        if (!rawReturn || !rawReturn.startsWith("/") || rawReturn.startsWith("//")) {
+          return siteBase + "#top";
+        }
+        const stripped = rawReturn.split("?")[0].split("#")[0];
+        if (stripped === "/" || stripped === "/index.html") {
+          return siteBase + "#top";
+        }
+        if (rawReturn.startsWith("/pages/")) {
+          return siteBase + rawReturn.slice(1);
+        }
+        return siteBase + "#top";
       }
 
-      let mode = "email";
-      const idLabel = document.getElementById("au-id-label");
-      const idInput = document.getElementById("au-id");
-      const idErr = document.getElementById("au-id-err");
-      const codeInput = document.getElementById("au-code");
-      const codeErr = document.getElementById("au-code-err");
-      const pwdInput = document.getElementById("au-pwd");
-      const pwdErr = document.getElementById("au-pwd-err");
-      const otpGroup = document.getElementById("au-otp-group");
-      const pwdGroup = document.getElementById("au-pwd-group");
-      const fb = document.getElementById("au-feedback");
-      const fbText = document.getElementById("au-feedback-text");
+      const homeLink = document.getElementById("au-home-link");
+      homeLink.setAttribute("href", "../#top");
 
-      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      const PHONE_RE = /^1[3-9]\d{9}$/;
+      const returnNote = document.getElementById("au-return-note");
+      if (rawReturn && rawReturn.startsWith("/") && !rawReturn.startsWith("//")) {
+        const cleanPath = rawReturn.split("?")[0].split("#")[0];
+        if (RETURN_LABELS[cleanPath] && cleanPath !== "/" && cleanPath !== "/index.html") {
+          returnNote.hidden = false;
+          returnNote.textContent = "验证完成后将返回：" + RETURN_LABELS[cleanPath];
+        }
+      }
+
+      const state = {
+        mode: (params.get("mode") === "signup" || params.get("mode") === "register") ? "signup" : "signin",
+        step: 1,
+        loginMethod: "otp",
+        email: "",
+        countdown: 0,
+        timerId: null
+      };
+
+      const elTitle = document.getElementById("au-title");
+      const elOAuth = document.getElementById("au-oauth-stack");
+      const elGoogle = document.getElementById("au-google");
+      const elGoogleIcon = document.getElementById("au-google-icon");
+      const elGoogleLabel = document.getElementById("au-google-label");
+      const elGithub = document.getElementById("au-github");
+      const elGithubIcon = document.getElementById("au-github-icon");
+      const elGithubLabel = document.getElementById("au-github-label");
+      const elDivider = document.getElementById("au-divider");
+      const elForm = document.getElementById("au-form");
+      const elStep1 = document.getElementById("au-step-1");
+      const elStep2 = document.getElementById("au-step-2");
+      const elNameRow = document.getElementById("au-name-row");
+      const elEmail = document.getElementById("au-email");
+      const elEmailErr = document.getElementById("au-email-err");
+      const elAgreeRow = document.getElementById("au-agree-row");
+      const elAgree = document.getElementById("au-agree");
+      const elAgreeErr = document.getElementById("au-agree-err");
+      const elEchoEmail = document.getElementById("au-echo-email");
+      const elEditEmail = document.getElementById("au-edit-email");
+      const elOtpPanel = document.getElementById("au-otp-panel");
+      const elOtpHint = document.getElementById("au-otp-hint");
+      const elCode = document.getElementById("au-code");
+      const elCodeErr = document.getElementById("au-code-err");
+      const elResend = document.getElementById("au-resend-btn");
+      const elPwdPanel = document.getElementById("au-pwd-panel");
+      const elPwd = document.getElementById("au-pwd");
+      const elPwdErr = document.getElementById("au-pwd-err");
+      const elForgot = document.getElementById("au-forgot-btn");
+      const elSignupPwdPanel = document.getElementById("au-signup-pwd-panel");
+      const elSignupPwd = document.getElementById("au-signup-pwd");
+      const elSignupPwdErr = document.getElementById("au-signup-pwd-err");
+      const elSubmitBtn = document.getElementById("au-submit-btn");
+      const elMethodRow = document.getElementById("au-method-row");
+      const elMethodToggle = document.getElementById("au-method-toggle");
+      const elFeedback = document.getElementById("au-feedback");
+      const elFeedbackText = document.getElementById("au-feedback-text");
+      const elSuccess = document.getElementById("au-success");
+      const elSuccessTitle = document.getElementById("au-success-title");
+      const elSuccessDesc = document.getElementById("au-success-desc");
+      const elSuccessCta = document.getElementById("au-success-cta");
+      const elSwitchRow = document.getElementById("au-switch-row");
+      const elSwitchPrefix = document.getElementById("au-switch-prefix");
+      const elSwitchBtn = document.getElementById("au-switch-mode");
+
+      const GOOGLE_SVG = elGoogleIcon.innerHTML;
+      const GITHUB_SVG = elGithubIcon.innerHTML;
+
+      function hideNotice() {
+        elFeedback.hidden = true;
+        elFeedbackText.textContent = "";
+      }
 
       function showNotice(msg) {
-        fb.hidden = false;
-        fbText.textContent = msg;
+        elFeedbackText.textContent = msg;
+        elFeedback.hidden = false;
       }
 
-      function clearErrs() {
-        [idErr, codeErr, pwdErr].forEach((el) => { el.hidden = true; el.textContent = ""; });
-        [idInput, codeInput, pwdInput].forEach((el) => el.removeAttribute("aria-invalid"));
+      function setError(input, errEl, msg) {
+        if (!msg) {
+          errEl.hidden = true;
+          errEl.textContent = "";
+          if (input) input.removeAttribute("aria-invalid");
+          return;
+        }
+        errEl.textContent = msg;
+        errEl.hidden = false;
+        if (input) input.setAttribute("aria-invalid", "true");
       }
 
-      function validateId(val) {
-        if (!val) return mode === "phone" ? "请先填写手机号" : mode === "email" ? "请先填写邮箱地址" : "请填写邮箱或手机号";
-        if (mode === "email" && !EMAIL_RE.test(val)) return "请输入有效的邮箱地址（如 name@company.com）";
-        if (mode === "phone" && !PHONE_RE.test(val)) return "请输入有效的 11 位中国大陆手机号";
-        if (mode === "password" && !EMAIL_RE.test(val) && !PHONE_RE.test(val)) return "请输入有效的邮箱或 11 位手机号";
+      function clearAllErrors() {
+        setError(elEmail, elEmailErr, "");
+        setError(null, elAgreeErr, "");
+        setError(elCode, elCodeErr, "");
+        setError(elPwd, elPwdErr, "");
+        setError(elSignupPwd, elSignupPwdErr, "");
+      }
+
+      function stopCountdown() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+        state.countdown = 0;
+        elResend.disabled = false;
+        elResend.textContent = "重新发送";
+      }
+
+      function startCountdown() {
+        stopCountdown();
+        state.countdown = 60;
+        elResend.disabled = true;
+        elResend.textContent = state.countdown + "s 后重发";
+        state.timerId = setInterval(function () {
+          state.countdown -= 1;
+          if (state.countdown <= 0) {
+            stopCountdown();
+          } else {
+            elResend.textContent = state.countdown + "s 后重发";
+          }
+        }, 1000);
+      }
+
+      function validateEmail(val) {
+        if (!val) return "请输入邮箱地址";
+        if (!EMAIL_RE.test(val)) return "请输入有效的邮箱地址（如 name@company.com）";
         return "";
       }
 
-      document.querySelectorAll("[data-mode]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          mode = btn.dataset.mode;
-          document.querySelectorAll("[data-mode]").forEach((b) => {
-            b.setAttribute("aria-selected", String(b === btn));
-          });
-          clearErrs();
-          fb.hidden = true;
-          if (mode === "phone") {
-            idLabel.textContent = "手机号";
-            idInput.type = "tel";
-            idInput.setAttribute("autocomplete", "tel");
-            idInput.setAttribute("inputmode", "tel");
-            idInput.placeholder = "输入 11 位手机号";
-            otpGroup.hidden = false;
-            pwdGroup.hidden = true;
-          } else if (mode === "password") {
-            idLabel.textContent = "邮箱或手机号";
-            idInput.type = "text";
-            idInput.setAttribute("autocomplete", "username");
-            idInput.setAttribute("inputmode", "text");
-            idInput.placeholder = "name@company.com 或手机号";
-            otpGroup.hidden = true;
-            pwdGroup.hidden = false;
+      function syncUrlMode() {
+        try {
+          const u = new URL(location.href);
+          if (state.mode === "signup") {
+            u.searchParams.set("mode", "signup");
           } else {
-            idLabel.textContent = "工作邮箱";
-            idInput.type = "email";
-            idInput.setAttribute("autocomplete", "email");
-            idInput.setAttribute("inputmode", "email");
-            idInput.placeholder = "name@company.com";
-            otpGroup.hidden = false;
-            pwdGroup.hidden = true;
+            u.searchParams.delete("mode");
           }
+          history.replaceState(null, "", u.pathname + u.search + u.hash);
+        } catch (_) {}
+      }
+
+      function render() {
+        const isSignup = state.mode === "signup";
+        const isStep2 = state.step === 2;
+        const isSuccess = state.step === 3;
+
+        document.title = (isSignup ? "注册" : "登录") + " | Sage - 出海品牌的 AI 原生团队";
+        elTitle.textContent = isSignup ? "注册" : "登录";
+        elTitle.hidden = isSuccess;
+        if (isSuccess) returnNote.hidden = true;
+
+        elGoogleLabel.textContent = isSignup ? "使用 Google 注册" : "使用 Google 登录";
+        elGithubLabel.textContent = isSignup ? "使用 GitHub 注册" : "使用 GitHub 登录";
+
+        elOAuth.hidden = isStep2 || isSuccess;
+        elDivider.hidden = isStep2 || isSuccess;
+        elForm.hidden = isSuccess;
+        elSuccess.hidden = !isSuccess;
+        elSwitchRow.hidden = isSuccess;
+
+        elStep1.hidden = isStep2 || isSuccess;
+        elStep2.hidden = !isStep2 || isSuccess;
+
+        elNameRow.hidden = !isSignup;
+        elAgreeRow.hidden = !isSignup;
+
+        elSwitchPrefix.textContent = isSignup ? "已有账号？" : "没有账号？";
+        elSwitchBtn.textContent = isSignup ? "立即登录" : "立即注册";
+
+        if (isStep2) {
+          elEchoEmail.textContent = state.email;
+          if (isSignup) {
+            elOtpPanel.hidden = false;
+            elPwdPanel.hidden = true;
+            elSignupPwdPanel.hidden = false;
+            elMethodRow.hidden = true;
+            elOtpHint.textContent = "已向 " + state.email + " 发送 6 位验证码（演示环境输入任意 6 位数字即可体验）";
+            elSubmitBtn.textContent = "完成注册";
+            elSubmitBtn.classList.add("is-normal-track");
+          } else {
+            const useOtp = state.loginMethod === "otp";
+            elOtpPanel.hidden = !useOtp;
+            elPwdPanel.hidden = useOtp;
+            elSignupPwdPanel.hidden = true;
+            elMethodRow.hidden = false;
+            elOtpHint.textContent = "已向 " + state.email + " 发送 6 位验证码（演示环境输入任意 6 位数字即可体验）";
+            elMethodToggle.textContent = useOtp ? "使用密码登录" : "使用邮箱验证码登录";
+            elSubmitBtn.textContent = "登 录";
+            elSubmitBtn.classList.remove("is-normal-track");
+          }
+        }
+      }
+
+      // Live email validation
+      elEmail.addEventListener("blur", function () {
+        const val = elEmail.value.trim();
+        if (val) setError(elEmail, elEmailErr, validateEmail(val));
+      });
+      elEmail.addEventListener("input", function () {
+        const val = elEmail.value.trim();
+        if (!elEmailErr.hidden && !validateEmail(val)) {
+          setError(elEmail, elEmailErr, "");
+        }
+      });
+      elAgree.addEventListener("change", function () {
+        if (elAgree.checked) setError(null, elAgreeErr, "");
+      });
+      elCode.addEventListener("input", function () {
+        const digits = elCode.value.replace(/\D/g, "").slice(0, 6);
+        if (digits !== elCode.value) elCode.value = digits;
+        if (digits.length === 6) setError(elCode, elCodeErr, "");
+      });
+      elPwd.addEventListener("input", function () {
+        if (elPwd.value.length > 0) setError(elPwd, elPwdErr, "");
+      });
+      elSignupPwd.addEventListener("input", function () {
+        if (elSignupPwd.value.length >= 8) setError(elSignupPwd, elSignupPwdErr, "");
+      });
+
+      // Password eye toggles
+      document.querySelectorAll("[data-toggle-pwd]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = document.getElementById(btn.getAttribute("data-toggle-pwd"));
+          if (!target) return;
+          target.type = target.type === "password" ? "text" : "password";
+          target.focus();
         });
       });
 
-      document.getElementById("au-send-code").addEventListener("click", () => {
-        clearErrs();
-        const err = validateId(idInput.value.trim());
-        if (err) {
-          idErr.textContent = err;
-          idErr.hidden = false;
-          idInput.setAttribute("aria-invalid", "true");
-          fb.hidden = true;
-          idInput.focus();
-          return;
-        }
-        showNotice("当前演示环境尚未连接线上验证码通道，请待正式账户服务开放后登录。");
+      // OAuth buttons feedback
+      function bindOAuth(btn, iconEl, originalSvg, labelEl, providerName) {
+        btn.addEventListener("click", function () {
+          if (btn.disabled) return;
+          hideNotice();
+          clearAllErrors();
+          const prevText = labelEl.textContent;
+          btn.disabled = true;
+          iconEl.innerHTML = '<span class="au-spin" aria-hidden="true"></span>';
+          labelEl.textContent = "正在连接 " + providerName + " 授权…";
+          setTimeout(function () {
+            btn.disabled = false;
+            iconEl.innerHTML = originalSvg;
+            labelEl.textContent = prevText;
+            showNotice(providerName + " 快捷" + (state.mode === "signup" ? "注册" : "登录") + "已就绪；当前为静态预览环境，未发起外部 OAuth 跳转。");
+          }, 700);
+        });
+      }
+      bindOAuth(elGoogle, elGoogleIcon, GOOGLE_SVG, elGoogleLabel, "Google");
+      bindOAuth(elGithub, elGithubIcon, GITHUB_SVG, elGithubLabel, "GitHub");
+
+      // Switch between Login and Sign-Up
+      elSwitchBtn.addEventListener("click", function () {
+        stopCountdown();
+        clearAllErrors();
+        hideNotice();
+        state.mode = state.mode === "signin" ? "signup" : "signin";
+        state.step = 1;
+        state.loginMethod = "otp";
+        syncUrlMode();
+        render();
+        elEmail.focus();
       });
 
-      document.getElementById("au-google").addEventListener("click", () => {
-        showNotice("Google 登录通道随正式账户服务开放，当前未发起第三方授权跳转。");
+      // Return to Step 1
+      elEditEmail.addEventListener("click", function () {
+        clearAllErrors();
+        hideNotice();
+        state.step = 1;
+        render();
+        elEmail.focus();
+        elEmail.select();
       });
 
-      document.getElementById("au-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        clearErrs();
-        const idProblem = validateId(idInput.value.trim());
-        if (idProblem) {
-          idErr.textContent = idProblem;
-          idErr.hidden = false;
-          idInput.setAttribute("aria-invalid", "true");
-          fb.hidden = true;
-          idInput.focus();
-          return;
-        }
-        if (mode === "password") {
-          const pwd = pwdInput.value;
-          if (!pwd) {
-            pwdErr.textContent = "请输入账户密码";
-            pwdErr.hidden = false;
-            pwdInput.setAttribute("aria-invalid", "true");
-            fb.hidden = true;
-            pwdInput.focus();
-            return;
-          }
-          if (pwd.length < 8) {
-            pwdErr.textContent = "密码长度至少 8 位";
-            pwdErr.hidden = false;
-            pwdInput.setAttribute("aria-invalid", "true");
-            fb.hidden = true;
-            pwdInput.focus();
-            return;
-          }
+      // Resend OTP
+      elResend.addEventListener("click", function () {
+        if (elResend.disabled) return;
+        startCountdown();
+        showNotice("验证码已重新发送至 " + state.email + "（演示环境未实际发出邮件）。");
+        elCode.focus();
+      });
+
+      // Toggle OTP / password in Login Step 2
+      elMethodToggle.addEventListener("click", function () {
+        clearAllErrors();
+        hideNotice();
+        state.loginMethod = state.loginMethod === "otp" ? "password" : "otp";
+        render();
+        if (state.loginMethod === "otp") {
+          elCode.focus();
         } else {
-          const code = codeInput.value.trim();
-          if (!/^\d{6}$/.test(code)) {
-            codeErr.textContent = "请输入 6 位数字验证码";
-            codeErr.hidden = false;
-            codeInput.setAttribute("aria-invalid", "true");
-            fb.hidden = true;
-            codeInput.focus();
+          elPwd.focus();
+        }
+      });
+
+      // Forgot password
+      elForgot.addEventListener("click", function () {
+        clearAllErrors();
+        showNotice("重置密码邮件已发送至 " + state.email + "（演示环境未实际发出邮件）。");
+      });
+
+      // Form submit (handles Step 1 -> Step 2, and Step 2 -> Success)
+      elForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearAllErrors();
+        hideNotice();
+
+        if (state.step === 1) {
+          const emailVal = elEmail.value.trim();
+          const emailErr = validateEmail(emailVal);
+          if (emailErr) {
+            setError(elEmail, elEmailErr, emailErr);
+            elEmail.focus();
             return;
           }
-        }
-        if (!document.getElementById("au-agree").checked) {
-          showNotice("请先勾选同意《服务条款》与《隐私政策》。");
-          document.getElementById("au-agree").focus();
+          if (state.mode === "signup" && !elAgree.checked) {
+            setError(null, elAgreeErr, "请先勾选同意服务条款和隐私政策");
+            elAgree.focus();
+            return;
+          }
+          state.email = emailVal;
+          state.step = 2;
+          if (state.mode === "signin") {
+            state.loginMethod = "otp";
+          }
+          render();
+          startCountdown();
+          elCode.focus();
           return;
         }
-        showNotice("当前为静态展示环境，未连接线上认证服务端，未创建或修改任何账户会话。");
+
+        if (state.step === 2) {
+          if (state.mode === "signup") {
+            const codeVal = elCode.value.trim();
+            if (!/^\d{6}$/.test(codeVal)) {
+              setError(elCode, elCodeErr, "请输入 6 位数字验证码");
+              elCode.focus();
+              return;
+            }
+            const pwdVal = elSignupPwd.value;
+            if (pwdVal.length < 8) {
+              setError(elSignupPwd, elSignupPwdErr, "请设置至少 8 位字符的密码");
+              elSignupPwd.focus();
+              return;
+            }
+            stopCountdown();
+            state.step = 3;
+            elSuccessTitle.textContent = "注册成功";
+            elSuccessDesc.textContent = "已为 " + state.email + " 完成演示验证（静态预览未创建线上账户），可点击下方返回 Sage。";
+            elSuccessCta.setAttribute("href", computeSafeReturnUrl());
+            render();
+            return;
+          }
+
+          if (state.loginMethod === "otp") {
+            const codeVal = elCode.value.trim();
+            if (!/^\d{6}$/.test(codeVal)) {
+              setError(elCode, elCodeErr, "请输入 6 位数字验证码");
+              elCode.focus();
+              return;
+            }
+          } else {
+            const pwdVal = elPwd.value;
+            if (!pwdVal) {
+              setError(elPwd, elPwdErr, "请输入登录密码");
+              elPwd.focus();
+              return;
+            }
+            if (pwdVal.length < 8) {
+              setError(elPwd, elPwdErr, "密码长度至少 8 位");
+              elPwd.focus();
+              return;
+            }
+          }
+          stopCountdown();
+          state.step = 3;
+          elSuccessTitle.textContent = "登录成功";
+          elSuccessDesc.textContent = state.email + " 已通过演示验证（静态预览未连接线上会话），可点击下方进入 Sage。";
+          elSuccessCta.setAttribute("href", computeSafeReturnUrl());
+          render();
+        }
       });
+
+      render();
     })();
   </script>
 </body>

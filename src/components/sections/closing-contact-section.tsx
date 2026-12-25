@@ -414,7 +414,7 @@ export function ClosingContactSection() {
             <div>
               <div className="footer-col-heading">账户</div>
               <ul className="footer-col-list">
-                <li><a href="pages/auth.html?return=%2Findex.html">登录</a></li>
+                <li><a href="pages/auth.html?return=%2F">登录</a></li>
                 <li><a href="pages/billing.html">订阅与账单</a></li>
                 <li><a href="pages/trial.html">免费体验</a></li>
                 <li><a href="pages/notifications.html">通知</a></li>
