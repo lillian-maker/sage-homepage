@@ -11,6 +11,80 @@
   <link rel="stylesheet" href="../assets/css/motion.css" />
   <script src="sage-shell-v2.js" defer></script>
   <script src="../assets/js/motion.js" defer></script>
+  <style>
+    .bl-tabs-shell {
+      position: relative;
+      margin: 18px 0 24px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .bl-tabs-shell .ac-tab-row {
+      margin: 0;
+      padding: 2px 2px 0;
+      scroll-behavior: smooth;
+      scroll-padding-inline: 36px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .bl-tabs-shell .ac-tab-link {
+      padding: 10px 4px;
+      margin-inline: -4px;
+      border-radius: 6px 6px 0 0;
+    }
+    .bl-tabs-shell .ac-tab-link:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
+    .bl-tabs-fade-l,
+    .bl-tabs-fade-r {
+      position: absolute;
+      top: 0;
+      bottom: 1px;
+      width: 40px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 180ms ease;
+      z-index: 2;
+    }
+    .bl-tabs-fade-l {
+      left: 0;
+      background: linear-gradient(90deg, #ffffff 18%, rgba(255, 255, 255, 0));
+    }
+    .bl-tabs-fade-r {
+      right: 0;
+      background: linear-gradient(270deg, #ffffff 18%, rgba(255, 255, 255, 0));
+    }
+    .bl-tabs-shell.has-fade-left .bl-tabs-fade-l,
+    .bl-tabs-shell.has-fade-right .bl-tabs-fade-r {
+      opacity: 1;
+    }
+    @keyframes bl-panel-in {
+      from {
+        opacity: 0.45;
+        transform: translate3d(0, 4px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    #bl-content.is-switching {
+      animation: bl-panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bl-tabs-shell .ac-tab-row {
+        scroll-behavior: auto;
+      }
+      .bl-tabs-fade-l,
+      .bl-tabs-fade-r {
+        transition: none;
+      }
+      #bl-content.is-switching {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <header id="sage-shell-header"></header>
@@ -42,18 +116,22 @@
             <a href="pricing.html" class="ds-btn ds-btn-secondary">查看价格方案</a>
           </div>
 
-          <nav class="ac-tab-row" aria-label="账单视图切换" id="bl-tabs">
-            <a class="ac-tab-link" href="#overview" data-hash="overview">总览</a>
-            <a class="ac-tab-link" href="#subscription" data-hash="subscription">订阅管理</a>
-            <a class="ac-tab-link" href="#credits" data-hash="credits">Sage Credits</a>
-            <a class="ac-tab-link" href="#ledger" data-hash="ledger">Credits 流水</a>
-            <a class="ac-tab-link" href="#orders" data-hash="orders">订单记录</a>
-            <a class="ac-tab-link" href="#invoices" data-hash="invoices">发票管理</a>
-            <a class="ac-tab-link" href="#payment-methods" data-hash="payment-methods">支付方式</a>
-            <a class="ac-tab-link" href="#procurement" data-hash="procurement">企业采购</a>
-          </nav>
+          <div class="bl-tabs-shell" id="bl-tabs-shell">
+            <span class="bl-tabs-fade-l" aria-hidden="true"></span>
+            <nav class="ac-tab-row" role="tablist" aria-label="账单视图切换" id="bl-tabs">
+              <a class="ac-tab-link" role="tab" id="bl-tab-overview" aria-selected="false" aria-controls="bl-content" tabindex="-1" href="#overview" data-hash="overview">总览</a>
+              <a class="ac-tab-link" role="tab" id="bl-tab-subscription" aria-selected="false" aria-controls="bl-content" tabindex="-1" href="#subscription" data-hash="subscription">订阅管理</a>
+              <a class="ac-tab-link" role="tab" id="bl-tab-credits" aria-selected="false" aria-controls="bl-content" tabindex="-1" href="#credits" data-hash="credits">Sage Credits</a>
+              <a class="ac-tab-link" role="tab" id="bl-tab-ledger" aria-selected="false" aria-controls="bl-content" tabindex="-1" href="#ledger" data-hash="ledger">Credits 流水</a>
+              <a class="ac-tab-link" role="tab" id="bl-tab-orders" aria-selected="false" aria-controls="bl-content" tabindex="-1" href="#orders" data-hash="orders">订单记录</a>
+              <a class="ac-tab-link" role="tab" id="bl-tab-invoices" aria-selected="false" aria-controls="bl-content" tabindex="-1" href="#invoices" data-hash="invoices">发票管理</a>
+              <a class="ac-tab-link" role="tab" id="bl-tab-payment-methods" aria-selected="false" aria-controls="bl-content" tabindex="-1" href="#payment-methods" data-hash="payment-methods">支付方式</a>
+              <a class="ac-tab-link" role="tab" id="bl-tab-procurement" aria-selected="false" aria-controls="bl-content" tabindex="-1" href="#procurement" data-hash="procurement">企业采购</a>
+            </nav>
+            <span class="bl-tabs-fade-r" aria-hidden="true"></span>
+          </div>
 
-          <div id="bl-content" aria-live="polite"></div>
+          <div id="bl-content" role="tabpanel" aria-labelledby="bl-tab-overview" aria-live="polite"></div>
         </section>
       </div>
     </div>
@@ -132,17 +210,54 @@
         }
       };
 
-      function render() {
+      const tabsShell = document.getElementById("bl-tabs-shell");
+      const tabsNav = document.getElementById("bl-tabs");
+      const tabLinks = Array.from(tabsNav.querySelectorAll("[data-hash]"));
+      const panel = document.getElementById("bl-content");
+      const reducedMotionQuery = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+      let hasRendered = false;
+      let currentId = null;
+
+      function updateTabFades() {
+        if (!tabsShell || !tabsNav) return;
+        const maxScroll = Math.max(0, tabsNav.scrollWidth - tabsNav.clientWidth);
+        const scrollLeft = tabsNav.scrollLeft;
+        tabsShell.classList.toggle("has-fade-left", scrollLeft > 4);
+        tabsShell.classList.toggle("has-fade-right", maxScroll - scrollLeft > 4);
+      }
+
+      function setActiveView(hashId, options) {
+        const opts = options || {};
+        const h = "#" + hashId;
+        if (location.hash !== h) history.pushState(null, "", h);
+        render({ focusTab: Boolean(opts.focusTab), scrollTab: opts.scrollTab !== false });
+      }
+
+      function render(options) {
+        const opts = options || {};
         const key = (location.hash || "#overview").slice(1);
         const id = VIEWS[key] ? key : "overview";
         const v = VIEWS[id];
-        document.querySelectorAll("#bl-tabs [data-hash]").forEach((a) => {
+        const isSwitch = hasRendered && currentId !== id;
+        let activeTab = null;
+
+        tabLinks.forEach((a) => {
           const active = a.dataset.hash === id;
           a.classList.toggle("is-active", active);
-          if (active) a.setAttribute("aria-current", "page");
-          else a.removeAttribute("aria-current");
+          a.setAttribute("aria-selected", active ? "true" : "false");
+          a.setAttribute("tabindex", active ? "0" : "-1");
+          if (active) {
+            a.setAttribute("aria-current", "page");
+            activeTab = a;
+          } else {
+            a.removeAttribute("aria-current");
+          }
         });
-        document.getElementById("bl-content").innerHTML = `
+
+        panel.setAttribute("aria-labelledby", "bl-tab-" + id);
+        panel.innerHTML = `
           <h2 class="ac-view-title">${v.title}</h2>
           <p class="ac-lead">${v.lead}</p>
           <div class="ac-info-grid">
@@ -153,18 +268,61 @@
             <a href="docs.html?article=credits" class="ds-btn ds-btn-secondary">阅读完整计费文档</a>
           </div>
         `;
+
+        if (isSwitch && !(reducedMotionQuery && reducedMotionQuery.matches)) {
+          panel.classList.remove("is-switching");
+          void panel.offsetWidth;
+          panel.classList.add("is-switching");
+        } else if (!hasRendered) {
+          panel.classList.remove("is-switching");
+        }
+
+        if (activeTab) {
+          if (opts.focusTab) activeTab.focus({ preventScroll: true });
+          if (opts.scrollTab || (!hasRendered && id !== "overview")) {
+            activeTab.scrollIntoView({ inline: "nearest", block: "nearest" });
+          }
+        }
+
+        hasRendered = true;
+        currentId = id;
+        requestAnimationFrame(updateTabFades);
       }
-      document.querySelectorAll("#bl-tabs [data-hash]").forEach((a) => {
+
+      panel.addEventListener("animationend", () => {
+        panel.classList.remove("is-switching");
+      });
+
+      tabLinks.forEach((a, idx) => {
         a.addEventListener("click", (e) => {
           e.preventDefault();
-          const h = "#" + a.dataset.hash;
-          if (location.hash !== h) history.pushState(null, "", h);
-          render();
+          setActiveView(a.dataset.hash, { scrollTab: true });
+        });
+        a.addEventListener("keydown", (e) => {
+          let nextIdx = -1;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabLinks.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabLinks.length) % tabLinks.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = tabLinks.length - 1;
+          else return;
+          e.preventDefault();
+          setActiveView(tabLinks[nextIdx].dataset.hash, { focusTab: true, scrollTab: true });
         });
       });
-      window.addEventListener("hashchange", render);
-      window.addEventListener("popstate", render);
-      render();
+
+      tabsNav.addEventListener("scroll", updateTabFades, { passive: true });
+      window.addEventListener("resize", updateTabFades, { passive: true });
+      window.addEventListener("load", updateTabFades);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateTabFades);
+      }
+      if (window.ResizeObserver) {
+        new ResizeObserver(updateTabFades).observe(tabsNav);
+      }
+      window.addEventListener("hashchange", () => render({ scrollTab: true }));
+      window.addEventListener("popstate", () => render({ scrollTab: true }));
+      render({ scrollTab: false });
+      updateTabFades();
     })();
   </script>
 </body>

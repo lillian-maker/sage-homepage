@@ -208,7 +208,7 @@
         <div class="sage-footer-grid">
           <div>
             <a href="../#top" aria-label="Sage 首页" class="sage-footer-logo">
-              <img src="../assets/brand/sage-logo-website.svg" alt="Sage" width="96" height="42" />
+              <img src="../assets/brand/sage-logo-website.svg" alt="Sage" width="96" height="42" loading="lazy" decoding="async" />
             </a>
             <p class="sage-footer-slogan">AI 专家协同，立足真实经营。</p>
           </div>

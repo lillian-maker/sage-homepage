@@ -28,6 +28,33 @@
     .ac-row:last-child { border-bottom: 0; }
     .ac-row strong { color: var(--ink-primary); font-weight: 600; flex-shrink: 0; }
     .ac-row span { color: var(--ink-muted); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+    .ac-side .ac-nav-link:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: -2px;
+      border-radius: 8px;
+    }
+    @keyframes pf-view-in {
+      from {
+        opacity: 0.45;
+        transform: translate3d(0, 4px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    #pf-title.is-switching,
+    #pf-lead.is-switching,
+    #pf-body.is-switching {
+      animation: pf-view-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #pf-title.is-switching,
+      #pf-lead.is-switching,
+      #pf-body.is-switching {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -78,33 +105,92 @@
         runs: { title: "运行记录", lead: "查看历史任务执行状态、版本产物与外部回执。", rows: [["状态说明", "排队 / 进行中 / 待你处理 / 已暂停 / 已完成"], ["断点恢复", "网络中断后可从最近确认节点恢复"], ["结果核验", "外部动作以真实平台回执为准"]] },
         review: { title: "待验收与申诉", lead: "集中处理待确认验收的成果与异常复核申诉。", rows: [["验收机制", "按清单逐条附依据，全部满足后验收"], ["返工保留", "退回仅返工对应部分并保留历史版本"], ["人工复核", "涉及毛利底线与违规申诉强制人工签收"]] }
       };
-      function render() {
+      const navLinks = Array.from(document.querySelectorAll(".ac-side .ac-nav-link[data-view]"));
+      const titleEl = document.getElementById("pf-title");
+      const leadEl = document.getElementById("pf-lead");
+      const bodyEl = document.getElementById("pf-body");
+      const loginBtn = document.getElementById("pf-login-btn");
+      const animatedEls = [titleEl, leadEl, bodyEl];
+      const reducedMotionQuery = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+      let hasRendered = false;
+      let currentId = null;
+
+      function setActiveView(viewId, options) {
+        const opts = options || {};
+        const h = "#" + viewId;
+        if (location.hash !== h) history.pushState(null, "", h);
+        render({ focusLink: Boolean(opts.focusLink), scrollLink: opts.scrollLink !== false });
+      }
+
+      function render(options) {
+        const opts = options || {};
         const key = (location.hash || "#information").slice(1);
         const id = VIEWS[key] ? key : "information";
         const v = VIEWS[id];
-        document.querySelectorAll(".ac-nav-link[data-view]").forEach((a) => {
-          if (a.dataset.view === id) a.setAttribute("aria-current", "page");
-          else a.removeAttribute("aria-current");
+        const isSwitch = hasRendered && currentId !== id;
+        let activeLink = null;
+
+        navLinks.forEach((a) => {
+          if (a.dataset.view === id) {
+            a.setAttribute("aria-current", "page");
+            activeLink = a;
+          } else {
+            a.removeAttribute("aria-current");
+          }
         });
-        document.getElementById("pf-title").textContent = v.title;
-        document.getElementById("pf-lead").textContent = v.lead;
-        document.getElementById("pf-body").innerHTML = v.rows.map(([k, val]) => `<div class="ac-row"><strong>${k}</strong><span>${val}</span></div>`).join("");
-        const loginBtn = document.getElementById("pf-login-btn");
+
+        titleEl.textContent = v.title;
+        leadEl.textContent = v.lead;
+        bodyEl.innerHTML = v.rows.map(([k, val]) => `<div class="ac-row"><strong>${k}</strong><span>${val}</span></div>`).join("");
         if (loginBtn) {
           loginBtn.href = "auth.html?return=" + encodeURIComponent("/pages/profile.html#" + id);
         }
+
+        if (isSwitch && !(reducedMotionQuery && reducedMotionQuery.matches)) {
+          animatedEls.forEach((el) => el.classList.remove("is-switching"));
+          void titleEl.offsetWidth;
+          animatedEls.forEach((el) => el.classList.add("is-switching"));
+        } else if (!hasRendered) {
+          animatedEls.forEach((el) => el.classList.remove("is-switching"));
+        }
+
+        if (activeLink) {
+          if (opts.focusLink) activeLink.focus({ preventScroll: true });
+          if (opts.scrollLink) activeLink.scrollIntoView({ inline: "nearest", block: "nearest" });
+        }
+
+        hasRendered = true;
+        currentId = id;
       }
-      document.querySelectorAll(".ac-nav-link[data-view]").forEach((a) => {
-        a.addEventListener("click", (e) => {
-          e.preventDefault();
-          const h = "#" + a.dataset.view;
-          if (location.hash !== h) history.pushState(null, "", h);
-          render();
+
+      animatedEls.forEach((el) => {
+        el.addEventListener("animationend", () => {
+          el.classList.remove("is-switching");
         });
       });
-      window.addEventListener("hashchange", render);
-      window.addEventListener("popstate", render);
-      render();
+
+      navLinks.forEach((a, idx) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          setActiveView(a.dataset.view, { scrollLink: true });
+        });
+        a.addEventListener("keydown", (e) => {
+          let nextIdx = -1;
+          if (e.key === "ArrowDown") nextIdx = (idx + 1) % navLinks.length;
+          else if (e.key === "ArrowUp") nextIdx = (idx - 1 + navLinks.length) % navLinks.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = navLinks.length - 1;
+          else return;
+          e.preventDefault();
+          setActiveView(navLinks[nextIdx].dataset.view, { focusLink: true, scrollLink: true });
+        });
+      });
+
+      window.addEventListener("hashchange", () => render({ scrollLink: true }));
+      window.addEventListener("popstate", () => render({ scrollLink: true }));
+      render({ scrollLink: false });
     })();
   </script>
 </body>

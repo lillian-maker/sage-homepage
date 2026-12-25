@@ -61,8 +61,18 @@
     font-size: 13px;
     color: var(--ink-muted);
     line-height: 1.5;
+    transition: color 160ms ease;
   }
   .lg-toc a:hover { color: var(--sage-steel); }
+  .lg-toc a.is-active {
+    color: var(--sage-steel-deep);
+    font-weight: 600;
+  }
+  .lg-toc a:focus-visible {
+    outline: 2px solid var(--sage-steel);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
   .lg-article { max-width: 780px; min-width: 0; }
   .lg-article h1 {
     margin: 0;
@@ -113,9 +123,37 @@
   }
   .lg-article ul { padding-left: 22px; }
   .lg-article a { color: var(--sage-steel); text-underline-offset: 4px; text-decoration: underline; }
-  .legal-table {
+  .lg-table-shell {
     margin: 14px 0;
+  }
+  .lg-table-stage {
+    position: relative;
+  }
+  .lg-table-fade {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: 32px;
+    pointer-events: none;
+    border-radius: 0 11px 11px 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.94));
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .lg-table-shell.has-scroll-right .lg-table-fade {
+    opacity: 1;
+  }
+  .lg-table-hint {
+    margin: 6px 2px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-subtle);
+  }
+  .legal-table {
+    margin: 0;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid var(--border-hairline);
     border-radius: 12px;
   }
@@ -123,6 +161,12 @@
   .legal-table th { text-align: left; padding: 10px 14px; background: var(--bg-mist); border-bottom: 1px solid var(--border-hairline); font-weight: 600; color: var(--ink-primary); }
   .legal-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-hairline); color: var(--ink-secondary); vertical-align: top; }
   .legal-table tr:last-child td { border-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .lg-toc a,
+    .lg-table-fade {
+      transition: none;
+    }
+  }
 </style>
 </head>
 <body>
@@ -192,20 +236,28 @@
 
 <section id="share"><h2>四、委托处理、共享与第三方</h2>
 <p><strong>我们不会出售你的个人信息。</strong>为提供 Sage 服务，我们会委托以下服务商处理必要的信息，并通过合同要求其按照我们的指示、本政策和法律规定处理，不得用于其他目的：</p>
-<div class="legal-table" tabindex="0"><table>
+<div class="lg-table-shell">
+  <div class="lg-table-stage">
+    <div class="legal-table" tabindex="0"><table>
 <thead><tr><th>接收方</th><th>用途</th><th>涉及的信息</th></tr></thead>
 <tbody>
 <tr><td>腾讯云计算（北京）有限责任公司</td><td>云服务器与数据库托管、邮件推送、短信、人机验证</td><td>存储于服务器的全部业务数据；收件邮箱或手机号及通知内容；验证码服务收集的设备与网络信息</td></tr>
 <tr><td>已完成生成式人工智能服务备案的境内大模型服务商</td><td>处理 AI 任务，生成分析结果</td><td>你提交的任务内容和资料</td></tr>
 <tr><td>Google LLC（仅在你选择 Google 登录时）</td><td>验证 Google 账号身份</td><td>见第六节</td></tr>
 </tbody></table></div>
+    <span class="lg-table-fade" aria-hidden="true"></span>
+  </div>
+  <p class="lg-table-hint" hidden>左右滑动查看完整表格 →</p>
+</div>
 <p><strong>我们要求大模型服务商不得将你提交的内容用于训练其模型，我们自己也不会将你的任务内容用于训练模型。</strong>确定具体的大模型服务商后，我们会更新本政策并列明其名称。</p>
 <p>除上述情形外，我们仅在以下情况下提供你的个人信息：取得你的单独同意；企业账户中按企业管理员设置的范围向同一企业的成员展示；依据法律法规、诉讼或行政机关的强制性要求；为保护你、其他用户或公众的生命财产安全所必需。如发生合并、分立、解散或被宣告破产，我们会告知接收方的名称和联系方式，并要求其继续履行本政策。</p>
 </section>
 
 <section id="retention"><h2>五、存储地点与保存期限</h2>
 <p>我们在中华人民共和国境内收集和产生的个人信息存储于境内（腾讯云上海地域）。除第六节所述情形外，不向境外提供。</p>
-<div class="legal-table" tabindex="0"><table>
+<div class="lg-table-shell">
+  <div class="lg-table-stage">
+    <div class="legal-table" tabindex="0"><table>
 <thead><tr><th>信息</th><th>保存期限</th></tr></thead>
 <tbody>
 <tr><td>咨询信息</td><td>咨询处理完成后 90 天删除</td></tr>
@@ -215,6 +267,10 @@
 <tr><td>服务器访问日志</td><td>依《网络安全法》规定保存不少于六个月，到期删除</td></tr>
 <tr><td>数据备份</td><td>滚动保存 30 天，到期自动覆盖</td></tr>
 </tbody></table></div>
+    <span class="lg-table-fade" aria-hidden="true"></span>
+  </div>
+  <p class="lg-table-hint" hidden>左右滑动查看完整表格 →</p>
+</div>
 <p>超出上述期限后，我们会删除或匿名化处理你的个人信息；法律法规另有规定的除外。</p>
 </section>
 
@@ -269,5 +325,129 @@
     </div>
   </main>
   <footer id="sage-shell-footer"></footer>
+  <script>
+  (function () {
+    "use strict";
+
+    var shells = Array.prototype.slice.call(document.querySelectorAll(".lg-table-shell"));
+    function syncTables() {
+      shells.forEach(function (shell) {
+        var scroller = shell.querySelector(".legal-table");
+        var hint = shell.querySelector(".lg-table-hint");
+        if (!scroller) return;
+        var canScroll = scroller.scrollWidth > scroller.clientWidth + 4;
+        var hasMoreRight = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 4;
+        shell.classList.toggle("has-scroll-right", hasMoreRight);
+        if (hint) hint.hidden = !canScroll;
+      });
+    }
+    shells.forEach(function (shell) {
+      var scroller = shell.querySelector(".legal-table");
+      if (scroller) scroller.addEventListener("scroll", syncTables, { passive: true });
+    });
+    window.addEventListener("resize", syncTables, { passive: true });
+    window.addEventListener("load", syncTables, { once: true });
+    syncTables();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncTables);
+    }
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.lg-toc a[href^="#"]'));
+    var sections = tocLinks.map(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      return id ? document.getElementById(id) : null;
+    }).filter(Boolean);
+    var activeId = "";
+    var clickLockUntil = 0;
+
+    function prefersReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function setActive(id) {
+      if (!id || id === activeId) return;
+      activeId = id;
+      tocLinks.forEach(function (link) {
+        var isMatch = link.getAttribute("href") === "#" + id;
+        link.classList.toggle("is-active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    tocLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        var href = link.getAttribute("href");
+        var id = href ? href.slice(1) : "";
+        var target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        var reduced = prefersReducedMotion();
+        setActive(id);
+        clickLockUntil = Date.now() + (reduced ? 80 : 650);
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        if (history && history.replaceState) {
+          history.replaceState(null, "", "#" + id);
+        } else {
+          location.hash = id;
+        }
+      });
+    });
+
+    if (sections.length) {
+      var initialId = location.hash ? location.hash.slice(1) : "";
+      var hasInitial = sections.some(function (sec) { return sec.id === initialId; });
+      setActive(hasInitial ? initialId : sections[0].id);
+
+      var visibleMap = {};
+      function pickFromPosition() {
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) return sections[sections.length - 1].id;
+        if (window.scrollY < 40) return sections[0].id;
+        for (var i = 0; i < sections.length; i++) {
+          if (visibleMap[sections[i].id]) return sections[i].id;
+        }
+        var current = sections[0].id;
+        for (var j = 0; j < sections.length; j++) {
+          if (sections[j].getBoundingClientRect().top <= 140) {
+            current = sections[j].id;
+          } else {
+            break;
+          }
+        }
+        return current;
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visibleMap[entry.target.id] = entry.isIntersecting;
+          });
+          if (Date.now() < clickLockUntil) return;
+          setActive(pickFromPosition());
+        }, {
+          rootMargin: "-100px 0px -60% 0px",
+          threshold: [0, 0.1]
+        });
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      window.addEventListener("scroll", function () {
+        if (Date.now() < clickLockUntil) return;
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          setActive(sections[sections.length - 1].id);
+        } else if (window.scrollY < 40) {
+          setActive(sections[0].id);
+        } else if (!("IntersectionObserver" in window)) {
+          setActive(pickFromPosition());
+        }
+      }, { passive: true });
+    }
+  })();
+  </script>
 </body>
 </html>

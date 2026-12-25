@@ -61,8 +61,18 @@
     font-size: 13px;
     color: var(--ink-muted);
     line-height: 1.5;
+    transition: color 160ms ease;
   }
   .lg-toc a:hover { color: var(--sage-steel); }
+  .lg-toc a.is-active {
+    color: var(--sage-steel-deep);
+    font-weight: 600;
+  }
+  .lg-toc a:focus-visible {
+    outline: 2px solid var(--sage-steel);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
   .lg-article { max-width: 780px; min-width: 0; }
   .lg-article h1 {
     margin: 0;
@@ -123,6 +133,11 @@
   .legal-table th { text-align: left; padding: 10px 14px; background: var(--bg-mist); border-bottom: 1px solid var(--border-hairline); font-weight: 600; color: var(--ink-primary); }
   .legal-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-hairline); color: var(--ink-secondary); vertical-align: top; }
   .legal-table tr:last-child td { border-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .lg-toc a {
+      transition: none;
+    }
+  }
 </style>
 </head>
 <body>
@@ -251,5 +266,106 @@
     </div>
   </main>
   <footer id="sage-shell-footer"></footer>
+  <script>
+  (function () {
+    "use strict";
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.lg-toc a[href^="#"]'));
+    var sections = tocLinks.map(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      return id ? document.getElementById(id) : null;
+    }).filter(Boolean);
+    var activeId = "";
+    var clickLockUntil = 0;
+
+    function prefersReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function setActive(id) {
+      if (!id || id === activeId) return;
+      activeId = id;
+      tocLinks.forEach(function (link) {
+        var isMatch = link.getAttribute("href") === "#" + id;
+        link.classList.toggle("is-active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    tocLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        var href = link.getAttribute("href");
+        var id = href ? href.slice(1) : "";
+        var target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        var reduced = prefersReducedMotion();
+        setActive(id);
+        clickLockUntil = Date.now() + (reduced ? 80 : 650);
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        if (history && history.replaceState) {
+          history.replaceState(null, "", "#" + id);
+        } else {
+          location.hash = id;
+        }
+      });
+    });
+
+    if (sections.length) {
+      var initialId = location.hash ? location.hash.slice(1) : "";
+      var hasInitial = sections.some(function (sec) { return sec.id === initialId; });
+      setActive(hasInitial ? initialId : sections[0].id);
+
+      var visibleMap = {};
+      function pickFromPosition() {
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) return sections[sections.length - 1].id;
+        if (window.scrollY < 40) return sections[0].id;
+        for (var i = 0; i < sections.length; i++) {
+          if (visibleMap[sections[i].id]) return sections[i].id;
+        }
+        var current = sections[0].id;
+        for (var j = 0; j < sections.length; j++) {
+          if (sections[j].getBoundingClientRect().top <= 140) {
+            current = sections[j].id;
+          } else {
+            break;
+          }
+        }
+        return current;
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visibleMap[entry.target.id] = entry.isIntersecting;
+          });
+          if (Date.now() < clickLockUntil) return;
+          setActive(pickFromPosition());
+        }, {
+          rootMargin: "-100px 0px -60% 0px",
+          threshold: [0, 0.1]
+        });
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      window.addEventListener("scroll", function () {
+        if (Date.now() < clickLockUntil) return;
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          setActive(sections[sections.length - 1].id);
+        } else if (window.scrollY < 40) {
+          setActive(sections[0].id);
+        } else if (!("IntersectionObserver" in window)) {
+          setActive(pickFromPosition());
+        }
+      }, { passive: true });
+    }
+  })();
+  </script>
 </body>
 </html>
