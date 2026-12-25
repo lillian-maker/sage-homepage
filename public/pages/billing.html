@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>订阅与账单 · Sage</title>
+  <meta name="description" content="管理 Sage 账户订阅、Sage Credits、订单、发票、支付方式与企业采购。" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+</head>
+<body>
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <div class="sage-ruler">
+      <div class="ac-shell">
+        <aside class="ac-side" aria-label="账户中心导航">
+          <div class="ac-group-title">账户</div>
+          <a class="ac-nav-link" href="profile.html">个人信息</a>
+          <a class="ac-nav-link" href="profile.html#security">安全设置</a>
+          <a class="ac-nav-link" href="profile.html#api-keys">API Key</a>
+          <a class="ac-nav-link" href="notifications.html">通知</a>
+          <div class="ac-group-title is-spaced">用量与账单</div>
+          <a class="ac-nav-link" href="profile.html#usage">用量明细</a>
+          <a class="ac-nav-link" href="billing.html" aria-current="page">订阅与账单</a>
+          <a class="ac-nav-link" href="profile.html#organization">企业管理</a>
+          <div class="ac-group-title is-spaced">任务</div>
+          <a class="ac-nav-link" href="profile.html#runs">运行记录</a>
+          <a class="ac-nav-link" href="profile.html#review">待验收与申诉</a>
+        </aside>
+
+        <section class="ac-pane" aria-labelledby="billing-title">
+          <div class="ac-head-row">
+            <div>
+              <h1 id="billing-title" class="ac-h1">订阅与账单</h1>
+              <p class="ac-lead">账单、Sage Credits 与开票记录归属当前验证的计费账户。</p>
+            </div>
+            <a href="pricing.html" class="ds-btn ds-btn-secondary">查看价格方案</a>
+          </div>
+
+          <nav class="ac-tab-row" aria-label="账单视图切换" id="bl-tabs">
+            <a class="ac-tab-link" href="#overview" data-hash="overview">总览</a>
+            <a class="ac-tab-link" href="#subscription" data-hash="subscription">订阅管理</a>
+            <a class="ac-tab-link" href="#credits" data-hash="credits">Sage Credits</a>
+            <a class="ac-tab-link" href="#ledger" data-hash="ledger">Credits 流水</a>
+            <a class="ac-tab-link" href="#orders" data-hash="orders">订单记录</a>
+            <a class="ac-tab-link" href="#invoices" data-hash="invoices">发票管理</a>
+            <a class="ac-tab-link" href="#payment-methods" data-hash="payment-methods">支付方式</a>
+            <a class="ac-tab-link" href="#procurement" data-hash="procurement">企业采购</a>
+          </nav>
+
+          <div id="bl-content" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const VIEWS = {
+        overview: {
+          title: "账单总览",
+          lead: "未登录时不展示账户余额与订单数据。请验证身份后查看个人或企业计费账户。",
+          cards: [
+            ["个人与企业独立核算", "同一用户可拥有个人账户并加入企业账户，订阅、订单与 Sage Credits 严格隔离。"],
+            ["不自动扣费", "Sage Credits 用完任务会暂停，你加购后手动继续。"]
+          ]
+        },
+        subscription: {
+          title: "订阅管理",
+          lead: "查看当前档位、按月或按年的购买周期与已付服务截止日期。",
+          cards: [
+            ["按月或按年", "买一期用一期，到期不自动续费，不自动扣款。"],
+            ["退款", "付款 24 小时内且没有使用可全额退；按年购买可退还未开始的整月。"]
+          ]
+        },
+        credits: {
+          title: "Sage Credits 加购与有效期",
+          lead: "1 Credit = ¥1.00。自充额度自付款起 1 个自然月有效，和套餐赠送额度分开计。",
+          cards: [
+            ["先扣最早到期的", "套餐赠送与自充额度按到期时间先后扣。Enterprise 与私有化部署采用全企共享池，不扣员工个人账户余额。"],
+            ["到期与退款", "套餐赠送额度按月发放、当月有效不结转，按年购买也是逐月发放。没用完的自充额度按比例退。"]
+          ]
+        },
+        ledger: {
+          title: "Credits 流水",
+          lead: "套餐发放、按需加购、任务结算与退款冻结来源独立记录，支持按批次核对。",
+          cards: [
+            ["零重复扣减", "按任务实际消耗结算，不因重复回调事件二次扣减。"],
+            ["查看明细", "请先登录后查看对应计费账户的完整流水。"]
+          ]
+        },
+        orders: {
+          title: "订单记录",
+          lead: "订单创建不等于支付成功；支付中或状态未知时请查询原订单，勿重复付款。",
+          cards: [
+            ["状态分离", "订单支付状态、权益开通状态与退款状态分别记录。"],
+            ["记录留存", "依《电子商务法》等相关规定，交易记录不少于三年。"]
+          ]
+        },
+        invoices: {
+          title: "发票管理",
+          lead: "支持从真实实付订单申请开票，填写抬头、税号与收票邮箱，审核开具后发送电子发票。",
+          cards: [
+            ["可开票范围", "不含已退款金额与已开票部分；企业对公合同开票由财务审核处理。"],
+            ["重发机制", "收票邮箱发送失败时支持重新发送，不会重复开具。"]
+          ]
+        },
+        "payment-methods": {
+          title: "支付方式",
+          lead: "在线支付正在开通，渠道为支付宝和微信支付。企业可以对公签约。",
+          cards: [
+            ["在线支付", "正在开通。开通前可在结账页留下联系方式，开通当天通知你。"],
+            ["对公付款", "企业合同客户走对公转账，按合同与实付开票。"]
+          ]
+        },
+        procurement: {
+          title: "企业采购与对公签约",
+          lead: "Enterprise 10 席起，支持官网直接订阅或企业对公合同签约；私有化部署按范围单独评估。",
+          cards: [
+            ["签约与开通主体", "深圳市众妙之门科技有限公司提供合同签约、对公核验与发票开具；不启用自动续费，按合同续购。"],
+            ["登记企业评估", "需要正式席位报价或专项实施方案，请到企业服务页留下系统与场景信息。"]
+          ],
+          cta: { label: "前往企业服务登记评估 →", href: "enterprise.html#contact" }
+        }
+      };
+
+      function render() {
+        const key = (location.hash || "#overview").slice(1);
+        const id = VIEWS[key] ? key : "overview";
+        const v = VIEWS[id];
+        document.querySelectorAll("#bl-tabs [data-hash]").forEach((a) => {
+          const active = a.dataset.hash === id;
+          a.classList.toggle("is-active", active);
+          if (active) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        document.getElementById("bl-content").innerHTML = `
+          <h2 class="ac-view-title">${v.title}</h2>
+          <p class="ac-lead">${v.lead}</p>
+          <div class="ac-info-grid">
+            ${v.cards.map(([t, d]) => `<div class="ac-info-card"><strong>${t}</strong><p>${d}</p></div>`).join("")}
+          </div>
+          <div class="ac-actions">
+            ${v.cta ? `<a href="${v.cta.href}" class="ds-btn ds-btn-primary">${v.cta.label}</a>` : `<a href="auth.html?return=${encodeURIComponent("/pages/billing.html#" + id)}" class="ds-btn ds-btn-primary">登录查看账户数据</a>`}
+            <a href="docs.html?article=credits" class="ds-btn ds-btn-secondary">阅读完整计费文档</a>
+          </div>
+        `;
+      }
+      document.querySelectorAll("#bl-tabs [data-hash]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const h = "#" + a.dataset.hash;
+          if (location.hash !== h) history.pushState(null, "", h);
+          render();
+        });
+      });
+      window.addEventListener("hashchange", render);
+      window.addEventListener("popstate", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

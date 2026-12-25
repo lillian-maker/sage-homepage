@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>确认订阅 · Sage</title>
+  <meta name="description" content="核对 Sage 订阅方案、席位和购买周期。到期不自动续费。" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-commerce-v2.js"></script>
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    .ck-back {
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .ck-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .ck-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 28px;
+        align-items: stretch;
+      }
+    }
+    .ck-summary,
+    .ck-pay-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .ck-sum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ck-currency {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+    .ck-plan-name {
+      margin: 12px 0 0;
+      font-size: clamp(22px, 2.1vw, 28px);
+      line-height: 1.28;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+    .ck-total {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+    .ck-total strong {
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+    .ck-period-unit {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .ck-amount-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+    .ck-lines {
+      margin: 18px 0 0;
+      border-top: 1px solid var(--border-hairline);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .ck-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 14px;
+      flex: 1;
+    }
+    .ck-line:last-child {
+      border-bottom: 0;
+    }
+    .ck-line span,
+    .ck-line label { color: var(--ink-muted); }
+    .ck-line strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+      text-align: right;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .ck-cycle-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--bg-mist);
+      border: 1px solid var(--border-hairline);
+      gap: 2px;
+      position: relative;
+    }
+    .ck-cycle-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .ck-cycle-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-control);
+    }
+    .ck-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ck-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .ck-step-btn:hover { border-color: var(--sage-steel-rim); color: var(--sage-steel-deep); }
+    .ck-seats-input {
+      width: 68px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .ck-seats-hint {
+      margin: -6px 0 8px;
+      font-size: 12px;
+      color: var(--sage-steel-deep);
+      text-align: right;
+    }
+    .ck-notify-reset {
+      margin-top: 10px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--sage-steel-deep);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .ck-pay-title {
+      font-size: 17px;
+    }
+    .ck-pay-well {
+      padding: 14px 16px;
+      margin: 14px 0 16px;
+    }
+    .ck-pay-well strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-primary);
+    }
+    .ck-pay-well span {
+      display: block;
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .ck-channel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    @media (min-width: 480px) {
+      .ck-channel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .ck-channel {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 14px;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .ck-channel:has(input:checked) {
+      border-color: var(--sage-steel);
+      background: var(--sage-steel-soft);
+    }
+    .ck-submit {
+      margin-top: 14px;
+    }
+    .ck-pay-card .ck-lines {
+      margin-top: 20px;
+    }
+    .ck-plan-name {
+      margin: 12px 0 0;
+    }
+    .ck-agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .ck-agree input {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <section class="ds-page-head">
+      <div class="sage-ruler">
+        <a id="ck-back" href="pricing.html" class="ds-link ck-back">← 返回价格</a>
+        <h1 class="ds-h1">确认订阅</h1>
+        <p class="ds-lead">核对方案、席位和购买周期。买一期用一期，到期不自动续费。</p>
+      </div>
+    </section>
+
+    <section class="ds-band">
+      <div class="sage-ruler">
+        <div class="ck-grid">
+          <div class="ds-sheet ck-summary">
+            <div class="ck-sum-top">
+              <span class="ds-tag ds-tag-steel" id="ck-audience-tag">个人版</span>
+              <span class="ck-currency">人民币，含税</span>
+            </div>
+            <h2 id="ck-plan-name" class="ck-plan-name">Sage Pro</h2>
+            <div class="ck-total">
+              <strong id="ck-amount">¥199</strong>
+              <span id="ck-period-unit" class="ck-period-unit">/ 月</span>
+            </div>
+            <p id="ck-amount-note" class="ck-amount-note"></p>
+
+            <div class="ck-lines">
+              <div class="ck-line">
+                <span>购买周期</span>
+                <div id="ck-cycle-seg" class="ck-cycle-seg" role="group" aria-label="切换购买周期">
+                  <button type="button" class="ck-cycle-btn" data-cycle="monthly" aria-pressed="true">按月</button>
+                  <button type="button" class="ck-cycle-btn" data-cycle="annual" aria-pressed="false">按年</button>
+                </div>
+              </div>
+              <div class="ck-line">
+                <label for="ck-seats-input">使用席位</label>
+                <strong id="ck-seats-wrap">1 席</strong>
+              </div>
+              <p id="ck-seats-hint" class="ck-seats-hint" hidden></p>
+              <div class="ck-line">
+                <span>每月 Sage Credits</span>
+                <strong id="ck-credits">120</strong>
+              </div>
+              <div class="ck-line">
+                <span>到期后</span>
+                <strong>不自动续费，不自动扣款</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-sheet ck-pay-card">
+            <h2 class="ds-h3 ck-pay-title">支付方式</h2>
+
+            <div id="ck-closed" hidden>
+              <div class="ds-well ck-pay-well">
+                <strong>在线支付正在开通</strong>
+                <span>现在留下联系方式，开通当天通知你。</span>
+              </div>
+              <form id="ck-notify-form" novalidate>
+                <label class="ds-label" for="ck-contact">手机号或邮箱</label>
+                <input id="ck-contact" class="ds-input" type="text" autocomplete="email" inputmode="email" />
+                <p id="ck-contact-error" class="ds-error" hidden>请填写手机号或邮箱。</p>
+                <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-block ck-submit">开通时通知我</button>
+              </form>
+              <div id="ck-notify-done" class="ds-well ck-pay-well" hidden>
+                <strong>已记下</strong>
+                <span id="ck-notify-summary">支付开通当天，我们按你留的联系方式通知你。</span>
+                <button type="button" id="ck-notify-reset" class="ck-notify-reset">更换联系方式</button>
+              </div>
+            </div>
+
+            <div id="ck-open" hidden>
+              <div class="ck-channel-grid" role="radiogroup" aria-label="支付方式">
+                <label class="ck-channel"><input type="radio" name="ck-channel" value="alipay" checked /><span>支付宝</span></label>
+                <label class="ck-channel"><input type="radio" name="ck-channel" value="wechat" /><span>微信支付</span></label>
+              </div>
+              <label class="ck-agree">
+                <input id="ck-agree" type="checkbox" />
+                <span>我已阅读并同意<a href="terms.html" class="ds-link">服务条款</a>和<a href="privacy.html" class="ds-link">隐私政策</a>。</span>
+              </label>
+              <button type="button" id="ck-pay" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-block" disabled>确认并支付</button>
+              <p id="ck-pay-error" class="ds-error" hidden>支付没有发起成功，请稍后再试或联系客服。</p>
+            </div>
+
+            <div class="ck-lines">
+              <div class="ck-line">
+                <span>收款方</span>
+                <strong>深圳市众妙之门科技有限公司</strong>
+              </div>
+              <div class="ck-line">
+                <span>退款</span>
+                <strong>付款 24 小时内未使用可全额退</strong>
+              </div>
+              <div class="ck-line">
+                <span>发票</span>
+                <strong>按实付金额开票</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="pp-note">企业对公签约不走在线支付。<a href="enterprise.html#contact" class="ds-link">预约企业评估 →</a>　加油包和扣减顺序见<a href="pricing.html#credits" class="ds-link">价格页 →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const commerce = window.SAGE_COMMERCE;
+      const PLANS = Object.fromEntries(commerce.plans.filter((p) => !p.custom && p.code !== "trial").map((p) => [p.code, p]));
+      const params = new URLSearchParams(location.search);
+      const plan = PLANS[params.get("plan")] || PLANS.pro;
+      let cycle = params.get("cycle") === "annual" ? "annual" : "monthly";
+      let seats = plan.perSeat
+        ? Math.max(plan.minSeats, Math.min(10000, parseInt(params.get("seats") || String(plan.minSeats), 10) || plan.minSeats))
+        : 1;
+
+      const $ = (id) => document.getElementById(id);
+      const yuan = (n) => "¥" + n.toLocaleString("zh-CN");
+      const NOTIFY_KEY = "sage_ck_notify_v2";
+
+      function syncLinks() {
+        const q = plan.perSeat
+          ? { plan: plan.code, cycle, seats: String(seats) }
+          : { plan: plan.code, cycle };
+        $("ck-back").href = "pricing.html?" + new URLSearchParams(
+          plan.perSeat ? { audience: plan.audience, cycle, seats: String(seats) } : { audience: plan.audience, cycle }
+        ).toString();
+        try {
+          history.replaceState(null, "", location.pathname + "?" + new URLSearchParams(q).toString());
+        } catch (_) {}
+      }
+
+      $("ck-audience-tag").textContent = plan.audience === "business" ? "企业版" : "个人版";
+      $("ck-plan-name").textContent = "Sage " + plan.name;
+
+      function updateAmount() {
+        const unit = cycle === "annual" ? plan.annual : plan.monthly;
+        $("ck-amount").textContent = yuan(unit * seats);
+        $("ck-period-unit").textContent = cycle === "annual" ? "/ 年" : "/ 月";
+        $("ck-amount-note").textContent = plan.perSeat
+          ? yuan(unit) + " × " + seats + " 席" + (cycle === "annual" ? "（免 2 个月，付 10 享 12）" : "")
+          : cycle === "annual" ? (plan.annualLabel || "年付享 9 折") : "买一个月，用一个月";
+        const totalCredits = plan.credits * seats;
+        $("ck-credits").textContent = plan.perSeat
+          ? totalCredits.toLocaleString("zh-CN") + " Credits / 月" + (plan.code === "enterprise" ? "（企业共享池）" : "（" + plan.credits.toLocaleString("zh-CN") + " / 席 × " + seats + " 席）")
+          : totalCredits.toLocaleString("zh-CN") + " Credits / 月";
+        document.querySelectorAll("#ck-cycle-seg [data-cycle]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.cycle === cycle));
+        });
+        syncLinks();
+      }
+
+      document.querySelectorAll("#ck-cycle-seg [data-cycle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cycle = btn.dataset.cycle === "annual" ? "annual" : "monthly";
+          updateAmount();
+        });
+      });
+
+      function normalizeSeats(rawVal, writeBack, keepHintIfUnchanged) {
+        const parsed = parseInt(String(rawVal), 10);
+        const clamped = Number.isFinite(parsed) ? Math.max(plan.minSeats, Math.min(10000, parsed)) : plan.minSeats;
+        const hint = $("ck-seats-hint");
+        if (Number.isFinite(parsed) && parsed !== clamped) {
+          hint.textContent = parsed < plan.minSeats
+            ? (plan.code === "enterprise" ? "企业版" : "团队版") + "至少 " + plan.minSeats + " 席起，已按 " + plan.minSeats + " 席计费"
+            : "单次线上最高支持 10,000 席，超出请预约企业评估";
+          hint.hidden = false;
+        } else if (!keepHintIfUnchanged) {
+          hint.hidden = true;
+        }
+        seats = clamped;
+        const input = $("ck-seats-input");
+        if (input && writeBack) input.value = String(clamped);
+        updateAmount();
+      }
+
+      if (plan.perSeat) {
+        $("ck-seats-wrap").innerHTML = `<span class="ck-stepper"><button type="button" class="ck-step-btn" id="ck-seats-dec" aria-label="减少席位">−</button><input id="ck-seats-input" class="ck-seats-input" type="number" min="${plan.minSeats}" max="10000" value="${seats}" /><button type="button" class="ck-step-btn" id="ck-seats-inc" aria-label="增加席位">+</button><span>席</span></span>`;
+        const seatInput = $("ck-seats-input");
+        seatInput.addEventListener("input", (e) => normalizeSeats(e.target.value, false, false));
+        seatInput.addEventListener("change", (e) => normalizeSeats(e.target.value, true, true));
+        seatInput.addEventListener("blur", (e) => normalizeSeats(e.target.value, true, true));
+        $("ck-seats-dec").addEventListener("click", () => normalizeSeats(seats - 1, true, false));
+        $("ck-seats-inc").addEventListener("click", () => normalizeSeats(seats + 1, true, false));
+      }
+      updateAmount();
+
+      if (commerce.paymentOpen) {
+        $("ck-open").hidden = false;
+        const pay = $("ck-pay");
+        $("ck-agree").addEventListener("change", (e) => { pay.disabled = !e.target.checked; });
+        pay.addEventListener("click", () => {
+          const channel = document.querySelector('input[name="ck-channel"]:checked').value;
+          if (typeof commerce.startCheckout === "function") {
+            commerce.startCheckout({ plan: plan.code, cycle, seats, channel });
+          } else {
+            $("ck-pay-error").hidden = false;
+          }
+        });
+      } else {
+        $("ck-closed").hidden = false;
+        const showNotifySaved = (contact) => {
+          $("ck-notify-form").hidden = true;
+          $("ck-closed").querySelector(".ck-pay-well").hidden = true;
+          $("ck-notify-summary").textContent = "已登记 " + contact + "，支付开通当天我们第一时间通知你。";
+          $("ck-notify-done").hidden = false;
+        };
+        try {
+          const saved = sessionStorage.getItem(NOTIFY_KEY);
+          if (saved) showNotifySaved(saved);
+        } catch (_) {}
+        $("ck-notify-reset").addEventListener("click", () => {
+          try { sessionStorage.removeItem(NOTIFY_KEY); } catch (_) {}
+          $("ck-notify-done").hidden = true;
+          $("ck-closed").querySelector(".ck-pay-well").hidden = false;
+          $("ck-notify-form").hidden = false;
+          $("ck-contact").focus();
+        });
+        $("ck-notify-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const value = $("ck-contact").value.trim();
+          const ok = /^1[3-9]\d{9}$/.test(value) || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+          $("ck-contact-error").hidden = ok;
+          $("ck-contact").toggleAttribute("aria-invalid", !ok);
+          if (!ok) {
+            $("ck-contact").focus();
+            return;
+          }
+          try { sessionStorage.setItem(NOTIFY_KEY, value); } catch (_) {}
+          showNotifySaved(value);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

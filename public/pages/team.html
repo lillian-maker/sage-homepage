@@ -1,0 +1,2322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI 团队 · Sage</title>
+  <meta name="description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    /* AI Team — Porcelain + --sage-steel Architecture
+       S1 Hero: Real cross-border orchestration stage (zero replay btn, zero nicknames)
+       S2 Contracts: 3 Collaboration & Control Contracts
+       S3 Anatomy: 3-Layer Task Basis Anatomy (Expert / Skill / Knowledge graphs)
+       S4 Roster: 3 Coordinators + 8 Domains (50 roles) HD Portrait Badges (zero nicknames)
+       S5 Closing: Clean CTA */
+
+    :root {
+      --tm-steel: #396397;
+      --tm-steel-mid: #476282;
+      --tm-steel-deep: #2b4c78;
+      --tm-steel-soft: rgba(57, 99, 151, 0.09);
+      --tm-hair: rgba(15, 23, 42, 0.075);
+      --tm-hair-soft: rgba(15, 23, 42, 0.055);
+      --tm-amber: #c88a2e;
+      --tm-green: #2c7a5f;
+      --tm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --tm-shadow-soft: 0 2px 6px rgba(15, 23, 42, 0.03), 0 18px 42px -18px rgba(57, 99, 151, 0.14);
+      --tm-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 12px 30px -14px rgba(15, 23, 42, 0.08);
+    }
+
+    .tm-band-white {
+      position: relative;
+      background-color: #ffffff;
+      padding: clamp(76px, 6.8vw, 104px) 0;
+    }
+    .tm-band-mist {
+      position: relative;
+      background-color: #f6f8fb;
+      border-top: 1px solid var(--tm-hair-soft);
+      border-bottom: 1px solid var(--tm-hair-soft);
+      padding: clamp(76px, 6.8vw, 104px) 0;
+    }
+    @media (max-width: 767px) {
+      .tm-band-white, .tm-band-mist { padding: 56px 0; }
+    }
+
+    .tm-bezel {
+      padding: 8px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.72));
+      border: 1px solid rgba(57, 99, 151, 0.14);
+      box-shadow:
+        0 26px 64px -22px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 #ffffff;
+    }
+    @media (max-width: 639px) {
+      .tm-bezel { padding: 6px; border-radius: 17px; }
+    }
+
+    .tm-h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.024em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+    .tm-sub {
+      margin: 12px auto 0;
+      max-width: 600px;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+    .tm-sec-head {
+      max-width: 700px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    /* HD Portrait Avatar */
+    .tm-av {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: center 22%;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #eef2f6;
+    }
+    .tm-av.is-sm { width: 24px; height: 24px; }
+    .tm-av.is-md { width: 42px; height: 42px; }
+    .tm-av.is-lead {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px rgba(57, 99, 151, 0.45);
+    }
+    .tm-av.is-rev {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(71, 85, 105, 0.32);
+    }
+
+    /* =================================================================
+       S1 HERO — Real Cross-Border Orchestration Stage
+       ================================================================= */
+    .tm-hero {
+      position: relative;
+      background-color: #ffffff;
+      background-image: radial-gradient(64% 380px at 50% 0%, rgba(57, 99, 151, 0.085) 0%, transparent 100%);
+      padding: 120px 0 80px;
+      text-align: center;
+      overflow-x: clip;
+    }
+    @media (max-width: 767px) {
+      .tm-hero { padding: 92px 0 52px; }
+    }
+    .tm-h1 {
+      margin: 0 auto;
+      max-width: 860px;
+      font-size: clamp(32px, 3.8vw, 48px);
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.028em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+    .tm-lead {
+      margin: 16px auto 0;
+      max-width: 620px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .tm-facts {
+      margin: 20px auto 38px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 22px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .tm-facts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .tm-facts i {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--tm-steel);
+      opacity: 0.55;
+      display: inline-block;
+    }
+
+    .tm-orch-shell {
+      background: #ffffff;
+      border-radius: 15px;
+      border: 1px solid var(--tm-hair);
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .tm-win-bar {
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f9fbfd;
+      border-bottom: 1px solid var(--tm-hair-soft);
+    }
+    .tm-win-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .tm-dots {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .tm-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #dde4ec;
+    }
+    .tm-win-path {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 519px) {
+      .tm-win-path { font-size: 11.5px; }
+    }
+    .tm-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tm-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--tm-steel);
+      transition: background-color 240ms ease;
+    }
+    .tm-status-pill.is-gate {
+      background: rgba(200, 138, 46, 0.1);
+      color: #8a6424;
+    }
+    .tm-status-pill.is-gate .tm-status-dot { background: var(--tm-amber); }
+    .tm-status-pill.is-done {
+      background: rgba(44, 122, 95, 0.1);
+      color: var(--tm-green);
+    }
+    .tm-status-pill.is-done .tm-status-dot { background: var(--tm-green); }
+
+    .tm-orch-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .tm-canvas {
+      position: relative;
+      width: 100%;
+      padding: 28px 24px 30px;
+      background: linear-gradient(180deg, #fcfdff 0%, #f7f9fc 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+    @media (min-width: 1200px) {
+      .tm-canvas {
+        padding: 32px 28px 34px;
+      }
+    }
+    #tm-wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      display: none;
+    }
+    @media (min-width: 960px) {
+      #tm-wires { display: block; }
+    }
+    .tm-wire-base {
+      fill: none;
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+      stroke-linejoin: round;
+    }
+    .tm-wire-pulse {
+      fill: none;
+      stroke: var(--tm-steel);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+      stroke-dasharray: 6 10;
+      opacity: 0;
+      transition: opacity 300ms var(--tm-ease);
+    }
+    .tm-wire-pulse.is-on {
+      opacity: 0.85;
+      animation: tmFlow 1.8s linear infinite;
+    }
+    @keyframes tmFlow {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .tm-cols {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .tm-cols {
+        grid-template-columns:
+          minmax(0, 1.06fr)
+          minmax(0, 1.08fr)
+          minmax(0, 1.08fr)
+          minmax(0, 1.32fr)
+          minmax(0, 1.06fr);
+        gap: 18px;
+      }
+    }
+    @media (min-width: 1200px) {
+      .tm-cols {
+        gap: 24px;
+      }
+    }
+    @media (min-width: 960px) and (max-width: 1120px) {
+      .tm-canvas { padding: 22px 14px 24px; }
+      .tm-cols {
+        grid-template-columns:
+          minmax(0, 1.12fr)
+          minmax(0, 1.06fr)
+          minmax(0, 1.06fr)
+          minmax(0, 1.28fr)
+          minmax(0, 1.12fr);
+        gap: 11px;
+      }
+      .tm-node { padding: 10px 10px; }
+      .tm-node-name { font-size: 11.5px; }
+    }
+    .tm-col {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+    .tm-col-head {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-subtle);
+      text-align: center;
+      margin-bottom: -1px;
+    }
+
+    .tm-node {
+      position: relative;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 8px 20px -12px rgba(15, 23, 42, 0.1);
+      transition: border-color 260ms var(--tm-ease), box-shadow 260ms var(--tm-ease), transform 260ms var(--tm-ease);
+    }
+    .tm-node.is-active {
+      border-color: rgba(57, 99, 151, 0.44);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.09), 0 12px 24px -14px rgba(57, 99, 151, 0.25);
+      transform: translateY(-1px);
+    }
+    .tm-node.is-done {
+      border-color: rgba(44, 122, 95, 0.28);
+    }
+    .tm-node-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .tm-node-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .tm-node-tag {
+      margin-left: auto;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .tm-node.is-active .tm-node-tag { background: var(--tm-steel); }
+    .tm-node.is-done .tm-node-tag { background: var(--tm-green); }
+    .tm-node-desc {
+      margin-top: 6px;
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+    .tm-node-role {
+      margin-top: 7px;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .tm-node-role.is-rev {
+      background: rgba(57, 99, 151, 0.09);
+      color: var(--tm-steel-deep);
+    }
+    .tm-pb-btn {
+      margin-top: 8px;
+      width: 100%;
+      height: 27px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(57, 99, 151, 0.24);
+      background: var(--tm-steel-soft);
+      color: var(--tm-steel-deep);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .tm-pb-btn:hover { background: rgba(57, 99, 151, 0.14); }
+    .tm-pb-btn.is-saved {
+      background: rgba(44, 122, 95, 0.1);
+      border-color: rgba(44, 122, 95, 0.3);
+      color: var(--tm-green);
+    }
+
+    /* Sculpted Execution Authorization Gate Card */
+    .tm-gate {
+      padding: 13px 12px 12px;
+      border-color: rgba(57, 99, 151, 0.28);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      box-shadow: 0 12px 28px -14px rgba(57, 99, 151, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .tm-gate.is-await {
+      border-color: rgba(200, 138, 46, 0.5);
+      box-shadow: 0 0 0 3px rgba(200, 138, 46, 0.1), 0 16px 34px -16px rgba(15, 23, 42, 0.18);
+      transform: translateY(-2px);
+    }
+    .tm-gate.is-approved {
+      border-color: rgba(44, 122, 95, 0.36);
+      background: #ffffff;
+    }
+    .tm-gate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 6px;
+      margin-bottom: 8px;
+    }
+    .tm-gate-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .tm-gate-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--tm-amber);
+      flex-shrink: 0;
+    }
+    .tm-gate.is-approved .tm-gate-dot { background: var(--tm-green); }
+    .tm-gate-state {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(200, 138, 46, 0.11);
+      color: #8a6424;
+      white-space: nowrap;
+    }
+    .tm-gate.is-approved .tm-gate-state {
+      background: rgba(44, 122, 95, 0.11);
+      color: var(--tm-green);
+    }
+    .tm-gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 0;
+      margin-bottom: 10px;
+      border-top: 1px solid var(--tm-hair-soft);
+      border-bottom: 1px solid var(--tm-hair-soft);
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+    .tm-gate-list div {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .tm-gate-list span:first-child {
+      font-size: 10.5px;
+      color: var(--ink-subtle);
+    }
+    .tm-gate-list span:last-child {
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .tm-gate-btn {
+      width: 100%;
+      height: 32px;
+      border-radius: 7px;
+      border: 0;
+      background: var(--tm-steel);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    .tm-gate-btn:hover:not(:disabled) { background: var(--tm-steel-deep); transform: translateY(-1px); }
+    .tm-gate-btn:disabled {
+      background: rgba(44, 122, 95, 0.12);
+      color: var(--tm-green);
+      cursor: default;
+    }
+
+    /* Horizontal bottom telemetry strip (eliminates cramped left / empty right) */
+    .tm-report {
+      padding: 13px 24px;
+      background: #ffffff;
+      border-top: 1px solid var(--tm-hair-soft);
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+    .tm-report-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tm-report-list {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .tm-rep-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+      transition: color 220ms ease;
+    }
+    .tm-rep-item:not(:last-child)::after {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 1px;
+      background: rgba(15, 23, 42, 0.12);
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+    .tm-rep-item i {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #dce3ec;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .tm-rep-item.is-on { color: var(--ink-primary); font-weight: 500; }
+    .tm-rep-item.is-on i { background: var(--tm-steel); }
+    .tm-rep-item.is-done { color: var(--tm-green); }
+    .tm-rep-item.is-done i { background: var(--tm-green); }
+    .tm-rep-item.is-done:not(:last-child)::after { background: rgba(44, 122, 95, 0.28); }
+    .tm-rep-item.is-wait { color: #8a6424; font-weight: 600; }
+    .tm-rep-item.is-wait i { background: var(--tm-amber); }
+    .tm-report-note {
+      margin-top: 0;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: #f6f8fb;
+      border: 1px solid var(--tm-hair-soft);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 1100px) {
+      .tm-report {
+        padding: 13px 18px;
+        gap: 10px 14px;
+      }
+      .tm-report-list {
+        justify-content: flex-start;
+      }
+    }
+    @media (max-width: 767px) {
+      .tm-report {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 16px;
+        gap: 10px;
+      }
+      .tm-report-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+      }
+      .tm-rep-item:not(:last-child)::after {
+        display: none;
+      }
+    }
+
+    /* =================================================================
+       S2 THREE COLLABORATION & CONTROL CONTRACTS
+       ================================================================= */
+    .tm-contracts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (min-width: 920px) {
+      .tm-contracts-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .tm-contract-card {
+      padding: 24px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--tm-hair);
+      box-shadow: var(--tm-shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tm-contract-ui {
+      padding: 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--tm-hair-soft);
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .tm-cu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--tm-hair-soft);
+      font-size: 12px;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+    .tm-cu-tag {
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: var(--tm-steel-soft);
+      color: var(--tm-steel-deep);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tm-cu-split {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .tm-cu-box {
+      padding: 10px 8px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--tm-hair-soft);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .tm-cu-box span {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .tm-cu-box.is-steel {
+      border-color: rgba(57, 99, 151, 0.28);
+      background: #f4f8fc;
+    }
+    .tm-cu-bar {
+      width: 2px;
+      height: 44px;
+      background: rgba(57, 99, 151, 0.28);
+      border-radius: 2px;
+    }
+    .tm-ckpt-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tm-ckpt-btn {
+      height: 32px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 1px solid var(--tm-hair);
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .tm-ckpt-btn[aria-pressed="true"] {
+      background: var(--tm-steel);
+      border-color: var(--tm-steel);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .tm-ckpt-note {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--tm-hair-soft);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+    .tm-contract-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .tm-contract-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+
+    /* =================================================================
+       S3 THREE-LAYER TASK BASIS ANATOMY
+       ================================================================= */
+    .tm-anatomy-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #tm-graphs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 920px) {
+      #tm-graphs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .tm-gcard {
+      padding: 24px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--tm-hair);
+      box-shadow: var(--tm-shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .tm-gcard.is-active {
+      border-color: rgba(57, 99, 151, 0.36);
+      box-shadow: var(--tm-shadow-soft);
+    }
+    .tm-gcard-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tm-gcard-layer {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-subtle);
+      margin-bottom: 4px;
+    }
+    .tm-gcard-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .tm-gcard-k {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--tm-steel-deep);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: var(--tm-steel-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tm-gcard-desc {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+    }
+    /* Interactive Architectural SVG Stage (Stripe / Linear / Vercel pattern) */
+    .tm-graph-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .tm-gs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tm-gs-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border: 1px solid var(--tm-hair-soft);
+      gap: 2px;
+    }
+    .tm-gs-btn {
+      height: 24px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--tm-ease), color 180ms var(--tm-ease), box-shadow 180ms var(--tm-ease);
+    }
+    .tm-gs-btn:hover { color: var(--ink-primary); }
+    .tm-gs-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--tm-steel-deep);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .tm-gs-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+    }
+    .tm-gs-live i {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--tm-steel);
+      display: inline-block;
+      animation: tmLiveBlink 2.2s ease-in-out infinite;
+    }
+    @keyframes tmLiveBlink {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 0.3; }
+    }
+    .tm-gs-canvas {
+      position: relative;
+      height: 156px;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: 1px solid var(--tm-hair-soft);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tm-gs-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tm-gs-svg text {
+      font-family: inherit;
+      user-select: none;
+    }
+    .tm-svg-rail {
+      fill: none;
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+      stroke-linecap: round;
+      transition: opacity 260ms var(--tm-ease), stroke 260ms var(--tm-ease);
+    }
+    .tm-svg-pulse {
+      fill: none;
+      stroke: var(--tm-steel);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-dasharray: 6 12;
+      opacity: 0;
+      transition: opacity 260ms var(--tm-ease);
+    }
+    .tm-svg-pulse.is-flow {
+      opacity: 0.92;
+      animation: tmSvgFlow 1.75s linear infinite;
+    }
+    .tm-svg-pulse.is-slow {
+      animation-duration: 2.3s;
+    }
+    .tm-svg-pulse.is-d1 { animation-delay: -0.45s; }
+    .tm-svg-pulse.is-d2 { animation-delay: -0.9s; }
+    @keyframes tmSvgFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    .tm-svg-ring {
+      fill: none;
+      stroke: var(--tm-steel);
+      stroke-width: 1.1;
+      opacity: 0.45;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tmSvgRing 2.6s ease-out infinite;
+    }
+    .tm-svg-ring.is-green { stroke: var(--tm-green); }
+    .tm-svg-ring.is-amber { stroke: var(--tm-amber); }
+    @keyframes tmSvgRing {
+      0% { transform: scale(0.96); opacity: 0.52; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+    .tm-svg-box {
+      fill: #ffffff;
+      stroke: rgba(15, 23, 42, 0.14);
+      stroke-width: 1;
+      transition: stroke 240ms var(--tm-ease), fill 240ms var(--tm-ease), opacity 240ms var(--tm-ease);
+    }
+    .tm-svg-box.is-steel {
+      fill: #f3f7fc;
+      stroke: rgba(57, 99, 151, 0.44);
+      stroke-width: 1.2;
+    }
+    .tm-svg-box.is-ok {
+      fill: #f4faf7;
+      stroke: rgba(44, 122, 95, 0.42);
+      stroke-width: 1.2;
+    }
+    .tm-svg-box.is-warn {
+      fill: #fdf9f2;
+      stroke: rgba(200, 138, 46, 0.55);
+      stroke-width: 1.2;
+      stroke-dasharray: 3 2;
+    }
+    .tm-svg-label {
+      font-size: 9.2px;
+      font-weight: 600;
+      fill: #0f172a;
+    }
+    .tm-svg-sub {
+      font-size: 7.4px;
+      font-weight: 500;
+      fill: #64748b;
+    }
+    .tm-svg-steel-txt {
+      font-size: 7.6px;
+      font-weight: 600;
+      fill: #2b4c78;
+    }
+    .tm-svg-ok-txt {
+      font-size: 7.5px;
+      font-weight: 600;
+      fill: #2c7a5f;
+    }
+    .tm-svg-warn-txt {
+      font-size: 7.4px;
+      font-weight: 600;
+      fill: #8a6424;
+    }
+    .tm-svg-group {
+      transition: opacity 280ms var(--tm-ease);
+    }
+
+    /* Graph 1: Expert topology states */
+    .tm-graph-stage[data-graph="expert"][data-mode="complex"] .g-exp-simple { opacity: 0.2; }
+    .tm-graph-stage[data-graph="expert"][data-mode="complex"] .g-exp-simple .tm-svg-pulse { opacity: 0; animation: none; }
+    .tm-graph-stage[data-graph="expert"][data-mode="simple"] .g-exp-complex { opacity: 0.2; }
+    .tm-graph-stage[data-graph="expert"][data-mode="simple"] .g-exp-complex .tm-svg-pulse { opacity: 0; animation: none; }
+    .tm-graph-stage[data-graph="expert"][data-mode="simple"] .g-exp-complex .tm-svg-ring { opacity: 0; animation: none; }
+
+    /* Graph 2: Skill failover states */
+    .tm-graph-stage[data-graph="skill"][data-mode="failover"] .g-sk-direct-pulse { opacity: 0; animation: none; }
+    .tm-graph-stage[data-graph="skill"][data-mode="failover"] .g-sk-direct-rail { opacity: 0.45; stroke-dasharray: 3 3; }
+    .tm-graph-stage[data-graph="skill"][data-mode="failover"] .g-sk-ok-badge { opacity: 0; }
+    .tm-graph-stage[data-graph="skill"][data-mode="failover"] .g-sk-timeout-badge { opacity: 1; }
+    .tm-graph-stage[data-graph="skill"][data-mode="failover"] .g-sk-api-box {
+      fill: #fdf9f2;
+      stroke: rgba(200, 138, 46, 0.55);
+      stroke-dasharray: 3 2;
+    }
+    .tm-graph-stage[data-graph="skill"][data-mode="failover"] .g-sk-fallback-box {
+      fill: #f3f7fc;
+      stroke: rgba(57, 99, 151, 0.48);
+      stroke-width: 1.25;
+    }
+    .tm-graph-stage[data-graph="skill"][data-mode="direct"] .g-sk-fallback-group { opacity: 0.28; }
+    .tm-graph-stage[data-graph="skill"][data-mode="direct"] .g-sk-fallback-pulse { opacity: 0; animation: none; }
+    .tm-graph-stage[data-graph="skill"][data-mode="direct"] .g-sk-timeout-badge { opacity: 0; }
+    .tm-graph-stage[data-graph="skill"][data-mode="direct"] .g-sk-ok-badge { opacity: 1; }
+    .tm-graph-stage[data-graph="skill"][data-mode="direct"] .g-sk-api-box {
+      fill: #f4faf7;
+      stroke: rgba(44, 122, 95, 0.45);
+      stroke-width: 1.2;
+    }
+
+    /* Graph 3: Knowledge provenance & conflict states */
+    .tm-graph-stage[data-graph="knowledge"][data-mode="trace"] .g-kn-conflict { opacity: 0; }
+    .tm-graph-stage[data-graph="knowledge"][data-mode="trace"] .g-kn-conflict .tm-svg-ring { animation: none; }
+    .tm-graph-stage[data-graph="knowledge"][data-mode="conflict"] .g-kn-conflict { opacity: 1; }
+    .tm-graph-stage[data-graph="knowledge"][data-mode="conflict"] .g-kn-lock-box {
+      fill: #eef4fb;
+      stroke: rgba(57, 99, 151, 0.62);
+      stroke-width: 1.35;
+    }
+
+    .tm-gs-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      padding: 0 2px;
+    }
+    .tm-gs-foot-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .tm-gs-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--tm-steel);
+      flex-shrink: 0;
+    }
+    .tm-gs-dot.is-warn { background: var(--tm-amber); }
+    .tm-gs-dot.is-ok { background: var(--tm-green); }
+
+    #tm-graphs.sm-offscreen *,
+    #tm-graphs.sm-offscreen .tm-svg-pulse,
+    #tm-graphs.sm-offscreen .tm-svg-ring,
+    #tm-graphs.sm-offscreen .tm-gs-live i {
+      animation-play-state: paused !important;
+    }
+    .tm-playbook-bar {
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--tm-hair);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .tm-playbook-bar strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .tm-pb-steps {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .tm-pb-steps span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tm-pb-idx {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--tm-steel-soft);
+      color: var(--tm-steel-deep);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =================================================================
+       S4 ROSTER — 3 + 50 HD Portrait Role Cards (ZERO NICKNAMES)
+       ================================================================= */
+    .tm-roster-bar-wrap {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+      margin-bottom: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tm-roster-bar-wrap::-webkit-scrollbar { display: none; }
+    #tm-roster-tabs {
+      position: relative;
+      display: inline-flex;
+      min-width: 100%;
+      justify-content: center;
+      gap: 4px;
+    }
+    @media (max-width: 980px) {
+      #tm-roster-tabs { justify-content: flex-start; }
+    }
+    .tm-rtab {
+      position: relative;
+      height: 44px;
+      padding: 0 13px;
+      border: 0;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+    .tm-rtab:hover { color: var(--ink-primary); }
+    .tm-rtab[aria-selected="true"] {
+      color: var(--tm-steel-deep);
+      font-weight: 600;
+    }
+    .tm-rline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: rgba(57, 99, 151, 0.18);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 260ms var(--tm-ease), width 260ms var(--tm-ease);
+    }
+    .tm-rline-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--tm-steel);
+      border-radius: 2px;
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+    .tm-rline-fill.is-running {
+      animation: tmTabProgress 2100ms linear forwards;
+    }
+    .tm-rline-fill.is-paused {
+      animation-play-state: paused !important;
+    }
+    @keyframes tmTabProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    #tm-roster-panel {
+      min-height: 0;
+    }
+    @media (min-width: 640px) {
+      #tm-roster-panel { min-height: 368px; }
+    }
+    @media (min-width: 1024px) {
+      #tm-roster-panel { min-height: 292px; }
+    }
+    #roster.sm-offscreen .tm-rline-fill {
+      animation-play-state: paused !important;
+    }
+
+    .tm-role-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .tm-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .tm-role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+    .tm-role-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--tm-hair);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      text-align: left;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+    .tm-role-card:hover {
+      border-color: rgba(57, 99, 151, 0.28);
+      box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.14);
+      transform: translateY(-1px);
+    }
+    .tm-role-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .tm-role-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tm-role-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-primary);
+    }
+    .tm-rev-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: var(--tm-steel-soft);
+      border: 1px solid rgba(57, 99, 151, 0.22);
+      color: var(--tm-steel-deep);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tm-role-desc {
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* S5 Closing */
+    .tm-closing {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .tm-close-actions {
+      margin-top: 26px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 24px;
+    }
+    .tm-btn-steel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 28px;
+      border-radius: 10px;
+      background: var(--tm-steel);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 10px 26px -14px rgba(57, 99, 151, 0.7);
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    .tm-btn-steel:hover { background: var(--tm-steel-deep); transform: translateY(-1px); }
+    .tm-link-plain {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--tm-steel-deep);
+      text-decoration: none;
+    }
+    .tm-link-plain:hover { text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tm-wire-pulse,
+      .tm-svg-pulse,
+      .tm-svg-ring,
+      .tm-gs-live i,
+      .tm-rline-fill { animation: none !important; }
+      .tm-rline-fill { transform: scaleX(1) !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body data-nav-active="team">
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <!-- S1 Hero: Real Cross-Border Orchestration Stage (Zero replay button, zero nicknames) -->
+    <section class="tm-hero" aria-labelledby="tm-hero-title">
+      <div class="sage-ruler">
+        <h1 class="tm-h1" id="tm-hero-title">多位专家协作完成，关键处由你把关</h1>
+        <p class="tm-lead">每个任务由一位主责专家牵头，按需组织并行协作与独立复核。</p>
+        <div class="tm-facts" aria-label="团队编制与原则">
+          <span><i></i>3 位管理统筹</span>
+          <span><i></i>8 大专业域 50 个专岗</span>
+          <span><i></i>执行前须经单次授权</span>
+        </div>
+
+        <div class="tm-bezel" id="tm-orch">
+          <div class="tm-orch-shell">
+            <div class="tm-win-bar">
+              <div class="tm-win-left">
+                <span class="tm-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="tm-win-path">Sage App / 美站主力品大促扩量与补货方案</span>
+              </div>
+              <span class="tm-status-pill is-gate" id="tm-status-pill">
+                <span class="tm-status-dot" aria-hidden="true"></span>
+                <span id="tm-status-txt">等待执行确认</span>
+              </span>
+            </div>
+
+            <div class="tm-orch-body">
+              <div class="tm-canvas" id="tm-canvas">
+                <svg id="tm-wires" aria-hidden="true"></svg>
+                <div class="tm-cols">
+                  <!-- Col 1: Lead -->
+                  <div class="tm-col">
+                    <div class="tm-col-head">主责牵头</div>
+                    <div class="tm-node is-done" data-step="0" data-nid="lead">
+                      <div class="tm-node-top">
+                        <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" alt="Amazon 业务经营" />
+                        <span class="tm-node-name">Amazon 业务经营</span>
+                        <span class="tm-node-tag" aria-hidden="true"></span>
+                      </div>
+                      <div class="tm-node-desc">拆解扩量目标与 18% 净利底线，计划已确认</div>
+                      <span class="tm-node-role">主责牵头</span>
+                    </div>
+                  </div>
+
+                  <!-- Col 2: Parallel Collaboration -->
+                  <div class="tm-col">
+                    <div class="tm-col-head">并行协作</div>
+                    <div class="tm-node is-done" data-step="1" data-nid="c1">
+                      <div class="tm-node-top">
+                        <img class="tm-av is-sm" src="../assets/people/AGT-032.webp" alt="效果广告投放" />
+                        <span class="tm-node-name">效果广告投放</span>
+                        <span class="tm-node-tag" aria-hidden="true"></span>
+                      </div>
+                      <div class="tm-node-desc">词包提量与边际 ROAS 测算</div>
+                      <span class="tm-node-role">协作测算</span>
+                    </div>
+                    <div class="tm-node is-done" data-step="1" data-nid="c2">
+                      <div class="tm-node-top">
+                        <img class="tm-av is-sm" src="../assets/people/AGT-026.webp" alt="定价促销管理" />
+                        <span class="tm-node-name">定价促销管理</span>
+                        <span class="tm-node-tag" aria-hidden="true"></span>
+                      </div>
+                      <div class="tm-node-desc">券后价与阶梯促销测算</div>
+                      <span class="tm-node-role">协作测算</span>
+                    </div>
+                    <div class="tm-node is-done" data-step="1" data-nid="c3">
+                      <div class="tm-node-top">
+                        <img class="tm-av is-sm" src="../assets/people/AGT-016.webp" alt="需求预测与补货" />
+                        <span class="tm-node-name">需求预测与补货</span>
+                        <span class="tm-node-tag" aria-hidden="true"></span>
+                      </div>
+                      <div class="tm-node-desc">35 天安全库存与补货量</div>
+                      <span class="tm-node-role">协作测算</span>
+                    </div>
+                  </div>
+
+                  <!-- Col 3: Independent Review -->
+                  <div class="tm-col">
+                    <div class="tm-col-head">独立交叉复核</div>
+                    <div class="tm-node is-done" data-step="2" data-nid="r1">
+                      <div class="tm-node-top">
+                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-040.webp" alt="GMV 结算与对账" />
+                        <span class="tm-node-name">GMV 结算与对账</span>
+                        <span class="tm-node-tag" aria-hidden="true"></span>
+                      </div>
+                      <div class="tm-node-desc">扣退货与仓储实净利 19.4%</div>
+                      <span class="tm-node-role is-rev">独立复核</span>
+                    </div>
+                    <div class="tm-node is-done" data-step="2" data-nid="r2">
+                      <div class="tm-node-top">
+                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-044.webp" alt="产品合规与隐私" />
+                        <span class="tm-node-name">产品合规与隐私</span>
+                        <span class="tm-node-tag" aria-hidden="true"></span>
+                      </div>
+                      <div class="tm-node-desc">划线价与叠加穿底风险排除</div>
+                      <span class="tm-node-role is-rev">独立复核</span>
+                    </div>
+                  </div>
+
+                  <!-- Col 4: Execution Authorization Gate -->
+                  <div class="tm-col">
+                    <div class="tm-col-head">关键把关</div>
+                    <div class="tm-node tm-gate is-await" id="tm-gate" data-step="3" data-nid="gate">
+                      <div class="tm-gate-head">
+                        <span class="tm-gate-title"><span class="tm-gate-dot" aria-hidden="true"></span>执行授权确认卡</span>
+                        <span class="tm-gate-state" id="tm-gate-state">待你确认</span>
+                      </div>
+                      <div class="tm-gate-list">
+                        <div><span>待执行动作</span><span>词包 +15% · 阶梯券 · 补货单</span></div>
+                        <div><span>双岗复核依据</span><span>实净利 19.4% ≥ 18% · 穿底风险已排除</span></div>
+                        <div><span>授权范围</span><span>仅本任务单次生效</span></div>
+                      </div>
+                      <button type="button" class="tm-gate-btn" id="tm-gate-approve">确认并生成执行草稿</button>
+                    </div>
+                  </div>
+
+                  <!-- Col 5: Unified Delivery & Playbook (attributed to Lead role itself) -->
+                  <div class="tm-col">
+                    <div class="tm-col-head">统一交付与复用</div>
+                    <div class="tm-node" data-step="4" data-nid="done">
+                      <div class="tm-node-top">
+                        <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" alt="Amazon 业务经营" />
+                        <span class="tm-node-name">Amazon 业务经营</span>
+                        <span class="tm-node-tag" aria-hidden="true"></span>
+                      </div>
+                      <div class="tm-node-desc">主责统一汇总带出处回执与变更明细</div>
+                      <button type="button" class="tm-pb-btn" id="tm-save-playbook">存为 Playbook</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tm-report" id="tm-report" aria-label="主责统一汇报">
+                <div class="tm-report-head">
+                  <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" alt="Amazon 业务经营" />
+                  <span>主责统一汇报</span>
+                </div>
+                <div class="tm-report-list">
+                  <div class="tm-rep-item is-done" data-rstep="0"><i></i><span>目标拆解与计划确认</span></div>
+                  <div class="tm-rep-item is-done" data-rstep="1"><i></i><span>三岗并行测算</span></div>
+                  <div class="tm-rep-item is-done" data-rstep="2"><i></i><span>财务与合规独立复核</span></div>
+                  <div class="tm-rep-item is-wait" data-rstep="3"><i></i><span>等待执行授权</span></div>
+                  <div class="tm-rep-item" data-rstep="4"><i></i><span>生成草稿与沉淀复用</span></div>
+                </div>
+                <div class="tm-report-note">未获单次授权 · 零外部写入</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2 Three Collaboration & Control Contracts -->
+    <section class="tm-band-mist" aria-labelledby="tm-contracts-title">
+      <div class="sage-ruler">
+        <div class="tm-sec-head">
+          <h2 class="tm-h2" id="tm-contracts-title">三大协作与控场契约</h2>
+          <p class="tm-sub">把分工、复核与拍板写成硬边界，多专家协同才能稳妥落地。</p>
+        </div>
+
+        <div class="tm-contracts-grid">
+          <!-- Contract 1 -->
+          <div class="tm-contract-card">
+            <div class="tm-contract-ui" aria-hidden="true">
+              <div class="tm-cu-row"><span>效果广告 · 定价 · 补货</span><span class="tm-cu-tag">并行取证</span></div>
+              <div style="text-align:center;font-size:11px;color:var(--ink-subtle);">↓ 汇总至唯一主责 ↓</div>
+              <div class="tm-cu-row" style="border-color:rgba(57,99,151,0.28);background:#f4f8fc;">
+                <span><strong>Amazon 业务经营</strong></span>
+                <span class="tm-cu-tag">单一出口</span>
+              </div>
+            </div>
+            <div>
+              <h3>单一主责对口汇报</h3>
+              <p>每个任务仅一位主责牵头拆解与交付，多专岗在后台并行取证，绝不向你多头刷屏。</p>
+            </div>
+          </div>
+
+          <!-- Contract 2 -->
+          <div class="tm-contract-card">
+            <div class="tm-contract-ui" aria-hidden="true">
+              <div class="tm-cu-split">
+                <div class="tm-cu-box">执行岗<span>产出方案与测算</span></div>
+                <div class="tm-cu-bar"></div>
+                <div class="tm-cu-box is-steel">独立复核岗<span>财务 / 合规把关</span></div>
+              </div>
+              <div style="text-align:center;font-size:11.5px;color:var(--ink-muted);">执行与复核严格分权，禁止自我审校</div>
+            </div>
+            <div>
+              <h3>异岗独立交叉复核</h3>
+              <p>执行岗与复核岗严格分权——算账必过财务复核、上架必过合规复核，自己绝不审自己。</p>
+            </div>
+          </div>
+
+          <!-- Contract 3 -->
+          <div class="tm-contract-card">
+            <div class="tm-contract-ui">
+              <div class="tm-ckpt-tabs" role="group" aria-label="三次拍板节点">
+                <button type="button" class="tm-ckpt-btn" aria-pressed="true" data-ckpt="pre">事前</button>
+                <button type="button" class="tm-ckpt-btn" aria-pressed="false" data-ckpt="mid">事中</button>
+                <button type="button" class="tm-ckpt-btn" aria-pressed="false" data-ckpt="post">事后</button>
+              </div>
+              <div class="tm-ckpt-note" id="tm-ckpt-note">复杂任务开工前审阅并批准目标范围、参与专岗与验收标准。</div>
+            </div>
+            <div>
+              <h3>事前·事中·事后三次拍板</h3>
+              <p>复杂任务开工前批计划、执行遇阻异常时做决策、改动外部系统执行前授单次权限。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3 Three-Layer Task Basis Anatomy -->
+    <section class="tm-band-white" aria-labelledby="tm-graphs-title">
+      <div class="sage-ruler">
+        <div class="tm-sec-head" style="margin-bottom:36px;">
+          <h2 class="tm-h2" id="tm-graphs-title">每一次组队与调用，都有明确依据</h2>
+          <p class="tm-sub">以真实任务节点为切面，专家、技能与业务知识三层底座相互咬合。</p>
+        </div>
+
+        <div class="tm-anatomy-wrap">
+          <div id="tm-graphs">
+            <!-- Card 1: Expert Topology Routing SVG -->
+            <div class="tm-gcard is-active" data-layer="expert" tabindex="0">
+              <div>
+                <div class="tm-gcard-head">
+                  <div>
+                    <div class="tm-gcard-layer">第 1 层 · 组织编排</div>
+                    <div class="tm-gcard-title">专家图谱</div>
+                  </div>
+                  <span class="tm-gcard-k">谁上场 · 谁复核</span>
+                </div>
+                <p class="tm-gcard-desc">按上下游交接与强制复核关系组队，简单问题单岗直答，高风险任务自动挂载独立复核席。</p>
+              </div>
+              <div class="tm-graph-stage" data-graph="expert" data-mode="complex">
+                <div class="tm-gs-bar">
+                  <div class="tm-gs-toggle" role="group" aria-label="专家图谱演示模式">
+                    <button type="button" class="tm-gs-btn" data-gbtn="expert" data-gmode="complex" aria-pressed="true">大促扩量</button>
+                    <button type="button" class="tm-gs-btn" data-gbtn="expert" data-gmode="simple" aria-pressed="false">常规查询</button>
+                  </div>
+                  <span class="tm-gs-live"><i></i>动态调度</span>
+                </div>
+                <div class="tm-gs-canvas">
+                  <svg viewBox="0 0 320 144" class="tm-gs-svg" role="img" aria-label="专家图谱动态组队拓扑图">
+                    <!-- Simple single-hop path -->
+                    <g class="tm-svg-group g-exp-simple">
+                      <path class="tm-svg-rail" d="M 68 62 C 110 26, 152 28, 196 28" />
+                      <path class="tm-svg-pulse is-flow" d="M 68 62 C 110 26, 152 28, 196 28" />
+                      <rect class="tm-svg-box is-steel" x="196" y="14" width="102" height="28" rx="7" />
+                      <text class="tm-svg-label" x="247" y="31" text-anchor="middle">单岗直答 · 1 席</text>
+                    </g>
+
+                    <!-- Complex multi-agent fan-out & mandatory review -->
+                    <g class="tm-svg-group g-exp-complex">
+                      <!-- Entry -> Lead -->
+                      <path class="tm-svg-rail" d="M 68 78 C 82 78, 84 86, 96 86" />
+                      <path class="tm-svg-pulse is-flow" d="M 68 78 C 82 78, 84 86, 96 86" />
+                      <!-- Lead -> 3 parallel -->
+                      <path class="tm-svg-rail" d="M 142 86 C 154 86, 154 58, 166 58" />
+                      <path class="tm-svg-rail" d="M 142 86 L 166 86" />
+                      <path class="tm-svg-rail" d="M 142 86 C 154 86, 154 114, 166 114" />
+                      <path class="tm-svg-pulse is-flow" d="M 142 86 C 154 86, 154 58, 166 58" />
+                      <path class="tm-svg-pulse is-flow is-d1" d="M 142 86 L 166 86" />
+                      <path class="tm-svg-pulse is-flow is-d2" d="M 142 86 C 154 86, 154 114, 166 114" />
+                      <!-- Parallel -> 2 review -->
+                      <path class="tm-svg-rail" d="M 214 58 C 228 58, 228 70, 240 70" />
+                      <path class="tm-svg-rail" d="M 214 86 C 228 86, 228 70, 240 70" />
+                      <path class="tm-svg-rail" d="M 214 86 C 228 86, 228 106, 240 106" />
+                      <path class="tm-svg-rail" d="M 214 114 C 228 114, 228 106, 240 106" />
+                      <path class="tm-svg-pulse is-flow is-d1" d="M 214 58 C 228 58, 228 70, 240 70" />
+                      <path class="tm-svg-pulse is-flow is-d2" d="M 214 114 C 228 114, 228 106, 240 106" />
+                      <!-- Lead -->
+                      <rect class="tm-svg-box is-steel" x="96" y="72" width="46" height="28" rx="7" />
+                      <text class="tm-svg-label" x="119" y="89" text-anchor="middle">主责</text>
+                      <!-- Parallel 3 -->
+                      <rect class="tm-svg-box" x="166" y="47" width="48" height="22" rx="6" />
+                      <text class="tm-svg-label" x="190" y="61" text-anchor="middle">广告</text>
+                      <rect class="tm-svg-box" x="166" y="75" width="48" height="22" rx="6" />
+                      <text class="tm-svg-label" x="190" y="89" text-anchor="middle">定价</text>
+                      <rect class="tm-svg-box" x="166" y="103" width="48" height="22" rx="6" />
+                      <text class="tm-svg-label" x="190" y="117" text-anchor="middle">补货</text>
+                      <!-- Independent Review 2 -->
+                      <rect class="tm-svg-ring" x="239" y="57" width="66" height="26" rx="8" />
+                      <rect class="tm-svg-box is-steel" x="240" y="58" width="64" height="24" rx="6" />
+                      <text class="tm-svg-steel-txt" x="272" y="73" text-anchor="middle">财务复核</text>
+                      <rect class="tm-svg-ring" x="239" y="93" width="66" height="26" rx="8" />
+                      <rect class="tm-svg-box is-steel" x="240" y="94" width="64" height="24" rx="6" />
+                      <text class="tm-svg-steel-txt" x="272" y="109" text-anchor="middle">合规复核</text>
+                    </g>
+
+                    <!-- Origin Task Node -->
+                    <rect class="tm-svg-ring" x="13" y="55" width="56" height="34" rx="9" />
+                    <rect class="tm-svg-box is-steel" x="14" y="56" width="54" height="32" rx="8" />
+                    <text class="tm-svg-label" x="41" y="75" text-anchor="middle">任务入口</text>
+                  </svg>
+                </div>
+                <div class="tm-gs-foot">
+                  <span class="tm-gs-foot-left"><i class="tm-gs-dot"></i><span data-gfoot="expert">1 主责 + 3 并行 + 2 独立复核</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Skill Pipeline & Failover SVG -->
+            <div class="tm-gcard" data-layer="skill" tabindex="0">
+              <div>
+                <div class="tm-gcard-head">
+                  <div>
+                    <div class="tm-gcard-layer">第 2 层 · 能力调度</div>
+                    <div class="tm-gcard-title">技能图谱</div>
+                  </div>
+                  <span class="tm-gcard-k">调什么 · 怎么兜底</span>
+                </div>
+                <p class="tm-gcard-desc">执行前预检工具连接与权限，单点接口异常自动切换替代技能路径。</p>
+              </div>
+              <div class="tm-graph-stage" data-graph="skill" data-mode="failover">
+                <div class="tm-gs-bar">
+                  <div class="tm-gs-toggle" role="group" aria-label="技能图谱演示模式">
+                    <button type="button" class="tm-gs-btn" data-gbtn="skill" data-gmode="failover" aria-pressed="true">超时兜底</button>
+                    <button type="button" class="tm-gs-btn" data-gbtn="skill" data-gmode="direct" aria-pressed="false">正常直连</button>
+                  </div>
+                  <span class="tm-gs-live"><i></i>自动容灾</span>
+                </div>
+                <div class="tm-gs-canvas">
+                  <svg viewBox="0 0 320 144" class="tm-gs-svg" role="img" aria-label="技能图谱执行预检与自动兜底链路图">
+                    <!-- Direct upper rail -->
+                    <path class="tm-svg-rail g-sk-direct-rail" d="M 80 65 C 98 65, 100 37, 122 37" />
+                    <path class="tm-svg-rail g-sk-direct-rail" d="M 200 37 C 218 37, 220 65, 236 65" />
+                    <path class="tm-svg-pulse is-flow g-sk-direct-pulse" d="M 80 65 C 98 65, 100 37, 122 37" />
+                    <path class="tm-svg-pulse is-flow is-d1 g-sk-direct-pulse" d="M 200 37 C 218 37, 220 65, 236 65" />
+
+                    <!-- Failover lower rail -->
+                    <g class="tm-svg-group g-sk-fallback-group">
+                      <path class="tm-svg-rail" d="M 80 79 C 98 79, 98 109, 114 109" />
+                      <path class="tm-svg-rail" d="M 208 109 C 222 109, 222 79, 236 79" />
+                      <path class="tm-svg-pulse is-flow g-sk-fallback-pulse" d="M 80 79 C 98 79, 98 109, 114 109" />
+                      <path class="tm-svg-pulse is-flow is-d1 g-sk-fallback-pulse" d="M 208 109 C 222 109, 222 79, 236 79" />
+                      <rect class="tm-svg-box g-sk-fallback-box" x="114" y="92" width="94" height="34" rx="7" />
+                      <text class="tm-svg-label" x="161" y="107" text-anchor="middle">离线快照核算</text>
+                      <text class="tm-svg-steel-txt" x="161" y="119" text-anchor="middle">备用路径 ✓</text>
+                    </g>
+
+                    <!-- Primary API node -->
+                    <rect class="tm-svg-box g-sk-api-box" x="122" y="20" width="78" height="34" rx="7" />
+                    <text class="tm-svg-label" x="161" y="35" text-anchor="middle">实时 API</text>
+                    <text class="tm-svg-warn-txt g-sk-timeout-badge" x="161" y="47" text-anchor="middle">超时 · 已旁路</text>
+                    <text class="tm-svg-ok-txt g-sk-ok-badge" x="161" y="47" text-anchor="middle">直连正常 ✓</text>
+
+                    <!-- Left gate node -->
+                    <rect class="tm-svg-box is-ok" x="14" y="56" width="66" height="32" rx="8" />
+                    <text class="tm-svg-label" x="47" y="70" text-anchor="middle">权限预检</text>
+                    <text class="tm-svg-ok-txt" x="47" y="81" text-anchor="middle">只读就绪 ✓</text>
+
+                    <!-- Right output node -->
+                    <rect class="tm-svg-ring is-green" x="235" y="55" width="72" height="34" rx="9" />
+                    <rect class="tm-svg-box is-steel" x="236" y="56" width="70" height="32" rx="8" />
+                    <text class="tm-svg-label" x="271" y="70" text-anchor="middle">核算输出</text>
+                    <text class="tm-svg-steel-txt" x="271" y="81" text-anchor="middle">连续不中断</text>
+                  </svg>
+                </div>
+                <div class="tm-gs-foot">
+                  <span class="tm-gs-foot-left"><i class="tm-gs-dot is-warn" data-gdot="skill"></i><span data-gfoot="skill">主接口超时 · 自动切换离线快照兜底</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Knowledge Provenance & Conflict Resolution SVG -->
+            <div class="tm-gcard" data-layer="knowledge" tabindex="0">
+              <div>
+                <div class="tm-gcard-head">
+                  <div>
+                    <div class="tm-gcard-layer">第 3 层 · 事实依据</div>
+                    <div class="tm-gcard-title">知识图谱</div>
+                  </div>
+                  <span class="tm-gcard-k">凭什么业务事实</span>
+                </div>
+                <p class="tm-gcard-desc">调用带时间戳、出处与权限的企业毛利公式、站点禁词与经营实体，口径冲突主动提示。</p>
+              </div>
+              <div class="tm-graph-stage" data-graph="knowledge" data-mode="trace">
+                <div class="tm-gs-bar">
+                  <div class="tm-gs-toggle" role="group" aria-label="知识图谱演示模式">
+                    <button type="button" class="tm-gs-btn" data-gbtn="knowledge" data-gmode="trace" aria-pressed="true">溯源引用</button>
+                    <button type="button" class="tm-gs-btn" data-gbtn="knowledge" data-gmode="conflict" aria-pressed="false">口径冲突</button>
+                  </div>
+                  <span class="tm-gs-live"><i></i>事实核验</span>
+                </div>
+                <div class="tm-gs-canvas">
+                  <svg viewBox="0 0 320 144" class="tm-gs-svg" role="img" aria-label="知识图谱溯源引用与口径冲突裁决图">
+                    <!-- Converging provenance rails -->
+                    <path class="tm-svg-rail" d="M 124 30 C 162 30, 168 62, 204 62" />
+                    <path class="tm-svg-rail" d="M 124 72 L 204 72" />
+                    <path class="tm-svg-rail" d="M 124 114 C 162 114, 168 82, 204 82" />
+                    <path class="tm-svg-pulse is-flow" d="M 124 30 C 162 30, 168 62, 204 62" />
+                    <path class="tm-svg-pulse is-flow is-d1" d="M 124 72 L 204 72" />
+                    <path class="tm-svg-pulse is-flow is-d2" d="M 124 114 C 162 114, 168 82, 204 82" />
+
+                    <!-- 3 Business Truth Cards -->
+                    <rect class="tm-svg-box is-steel g-kn-lock-box" x="12" y="16" width="112" height="28" rx="7" />
+                    <text class="tm-svg-label" x="22" y="29">毛利公式 v1.4</text>
+                    <text class="tm-svg-steel-txt" x="22" y="39">财务口径 · 已锁定</text>
+
+                    <rect class="tm-svg-box" x="12" y="58" width="112" height="28" rx="7" />
+                    <text class="tm-svg-label" x="22" y="71">FBA 费率表</text>
+                    <text class="tm-svg-sub" x="22" y="81">美站官方 · 2026-Q4</text>
+
+                    <rect class="tm-svg-box" x="12" y="100" width="112" height="28" rx="7" />
+                    <text class="tm-svg-label" x="22" y="113">划线价禁词库</text>
+                    <text class="tm-svg-sub" x="22" y="123">合规部 · 带出处日期</text>
+
+                    <!-- Conflict resolution overlay -->
+                    <g class="tm-svg-group g-kn-conflict">
+                      <path class="tm-svg-rail" d="M 164 43 C 164 31, 148 28, 126 28" style="stroke:rgba(57,99,151,0.58);stroke-dasharray:2 2;" />
+                      <rect class="tm-svg-ring is-amber" x="131" y="42" width="66" height="20" rx="10" />
+                      <rect class="tm-svg-box is-warn" x="132" y="43" width="64" height="18" rx="9" />
+                      <text class="tm-svg-warn-txt" x="164" y="55" text-anchor="middle">! 口径 21.8%</text>
+                    </g>
+
+                    <!-- Right Decision Hub -->
+                    <rect class="tm-svg-ring" x="203" y="47" width="106" height="50" rx="10" />
+                    <rect class="tm-svg-box is-steel" x="204" y="48" width="104" height="48" rx="9" />
+                    <text class="tm-svg-label" x="256" y="68" text-anchor="middle">美站扩量方案</text>
+                    <text class="tm-svg-steel-txt" x="256" y="83" text-anchor="middle" data-glabel="knowledge">财务口径 19.4%</text>
+                  </svg>
+                </div>
+                <div class="tm-gs-foot">
+                  <span class="tm-gs-foot-left"><i class="tm-gs-dot is-ok" data-gdot="knowledge"></i><span data-gfoot="knowledge">3 项企业事实带时间戳与出处引用</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tm-playbook-bar">
+            <div><strong>Playbook 沉淀复用</strong> — 跑通一次的协作关系、技能校验与口径规则，下次同类任务直接调用。</div>
+            <div class="tm-pb-steps">
+              <span><i class="tm-pb-idx">1</i>任务跑通</span>
+              <span><i class="tm-pb-idx">2</i>固化三层依据</span>
+              <span><i class="tm-pb-idx">3</i>下次一键复用</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4 Roster: 3 Coordinators + 8 Domains (50 roles) with HD Portraits & ZERO Nicknames -->
+    <section class="tm-band-mist" id="roster" aria-labelledby="tm-roster-title">
+      <div class="sage-ruler">
+        <div class="tm-sec-head">
+          <h2 class="tm-h2" id="tm-roster-title">3 位管理统筹，8 大专业域 50 个专岗</h2>
+          <p class="tm-sub">切换专业域，查看岗位职责、主要交付与独立复核安排。</p>
+        </div>
+
+        <div class="tm-roster-bar-wrap" id="tm-roster-bar-wrap">
+          <div id="tm-roster-tabs" role="tablist" aria-label="专业域岗位目录">
+            <span class="tm-rline" id="tm-rline" aria-hidden="true"><span class="tm-rline-fill" id="tm-rline-fill"></span></span>
+          </div>
+        </div>
+
+        <div id="tm-roster-panel" role="tabpanel" aria-live="off"></div>
+      </div>
+    </section>
+
+    <!-- S5 Closing -->
+    <section class="tm-band-white" aria-labelledby="tm-close-title">
+      <div class="sage-ruler">
+        <div class="tm-closing">
+          <h2 class="tm-h2" id="tm-close-title">从一个经营问题开始</h2>
+          <p class="tm-sub">无需重组团队，先从一件正在发生的事试起。</p>
+          <div class="tm-close-actions">
+            <a href="enterprise.html#contact" class="tm-btn-steel">咨询和演示 →</a>
+            <a href="enterprise.html" class="tm-link-plain">了解企业服务 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      /* -------------------------------------------------------------
+         S1: Orchestration Canvas Wires & Authorization Gate
+         ------------------------------------------------------------- */
+      var canvas = document.getElementById("tm-canvas");
+      var wiresSvg = document.getElementById("tm-wires");
+      var statusPill = document.getElementById("tm-status-pill");
+      var statusTxt = document.getElementById("tm-status-txt");
+      var gateEl = document.getElementById("tm-gate");
+      var gateStateEl = document.getElementById("tm-gate-state");
+      var gateBtn = document.getElementById("tm-gate-approve");
+      var savePbBtn = document.getElementById("tm-save-playbook");
+      var wireEdges = [
+        ["lead", "c1", true], ["lead", "c2", true], ["lead", "c3", true],
+        ["c1", "r1", true], ["c2", "r1", true], ["c2", "r2", true], ["c3", "r1", true],
+        ["r1", "gate", true], ["r2", "gate", true],
+        ["gate", "done", false]
+      ];
+      var approved = false;
+
+      function drawWires() {
+        if (!canvas || !wiresSvg || window.innerWidth < 960) return;
+        var cb = canvas.getBoundingClientRect();
+        wiresSvg.setAttribute("viewBox", "0 0 " + cb.width + " " + cb.height);
+        var nodes = {};
+        canvas.querySelectorAll("[data-nid]").forEach(function (el) {
+          nodes[el.dataset.nid] = el.getBoundingClientRect();
+        });
+        var html = "";
+        wireEdges.forEach(function (edge, idx) {
+          var a = nodes[edge[0]], b = nodes[edge[1]];
+          if (!a || !b) return;
+          var x1 = a.right - cb.left;
+          var y1 = a.top + a.height / 2 - cb.top;
+          var x2 = b.left - cb.left;
+          var y2 = b.top + b.height / 2 - cb.top;
+          var mx = (x1 + x2) / 2;
+          var d = "M " + x1.toFixed(1) + " " + y1.toFixed(1) +
+            " C " + mx.toFixed(1) + " " + y1.toFixed(1) + ", " +
+            mx.toFixed(1) + " " + y2.toFixed(1) + ", " +
+            x2.toFixed(1) + " " + y2.toFixed(1);
+          var on = edge[2] || approved;
+          html += '<path class="tm-wire-base" d="' + d + '" />';
+          html += '<path class="tm-wire-pulse' + (on ? " is-on" : "") + '" data-wi="' + idx + '" data-edge="' + edge[0] + '-' + edge[1] + '" d="' + d + '" />';
+        });
+        wiresSvg.innerHTML = html;
+      }
+
+      if (gateBtn) {
+        gateBtn.addEventListener("click", function () {
+          if (approved) return;
+          approved = true;
+          gateEl.classList.remove("is-await");
+          gateEl.classList.add("is-approved");
+          gateStateEl.textContent = "已授权 · 单次生效";
+          gateBtn.textContent = "已生成执行草稿";
+          gateBtn.disabled = true;
+          var doneNode = canvas.querySelector('[data-nid="done"]');
+          if (doneNode) doneNode.classList.add("is-done");
+          statusPill.classList.remove("is-gate");
+          statusPill.classList.add("is-done");
+          statusTxt.textContent = "已授权 · 草稿已生成";
+          document.querySelectorAll("#tm-report .tm-rep-item").forEach(function (item) {
+            item.classList.remove("is-wait", "is-on");
+            item.classList.add("is-done");
+          });
+          drawWires();
+        });
+      }
+
+      if (savePbBtn) {
+        savePbBtn.addEventListener("click", function () {
+          var saved = savePbBtn.classList.toggle("is-saved");
+          savePbBtn.textContent = saved ? "已存为 Playbook" : "存为 Playbook";
+        });
+      }
+
+      window.addEventListener("resize", drawWires);
+      requestAnimationFrame(drawWires);
+      setTimeout(drawWires, 180);
+
+      /* -------------------------------------------------------------
+         S2: 3-Checkpoint Interactive Switcher
+         ------------------------------------------------------------- */
+      var CKPT_COPY = {
+        pre: "复杂任务开工前审阅并批准目标范围、参与专岗与验收标准。",
+        mid: "遇到数据缺口、库存冲突或指标异常时暂停推进，交由你做取舍。",
+        post: "涉及调价、改预算或上架等外部写入前，仅按本次任务授予单次执行权限。"
+      };
+      var ckptNote = document.getElementById("tm-ckpt-note");
+      document.querySelectorAll("[data-ckpt]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-ckpt");
+          document.querySelectorAll("[data-ckpt]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          if (ckptNote && CKPT_COPY[key]) ckptNote.textContent = CKPT_COPY[key];
+        });
+      });
+
+      /* -------------------------------------------------------------
+         S3: 3-Layer Anatomy Highlight + Interactive Dynamic SVG Modes
+         ------------------------------------------------------------- */
+      var REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var gCards = document.querySelectorAll("#tm-graphs .tm-gcard");
+      gCards.forEach(function (card) {
+        var activate = function () {
+          gCards.forEach(function (c) { c.classList.toggle("is-active", c === card); });
+        };
+        card.addEventListener("click", activate);
+        card.addEventListener("focus", activate);
+      });
+
+      var GRAPH_META = {
+        expert: {
+          modes: ["complex", "simple"],
+          foot: {
+            complex: "1 主责 + 3 并行 + 2 独立复核",
+            simple: "单岗直答 · 零冗余编排"
+          },
+          dot: { complex: "", simple: "is-ok" },
+          interval: 5400
+        },
+        skill: {
+          modes: ["failover", "direct"],
+          foot: {
+            failover: "主接口超时 · 自动切换离线快照兜底",
+            direct: "只读预检通过 · 实时接口直连"
+          },
+          dot: { failover: "is-warn", direct: "is-ok" },
+          interval: 6000
+        },
+        knowledge: {
+          modes: ["trace", "conflict"],
+          foot: {
+            trace: "3 项企业事实带时间戳与出处引用",
+            conflict: "检测口径差异 · 已锁定财务口径"
+          },
+          dot: { trace: "is-ok", conflict: "is-warn" },
+          label: {
+            trace: "财务口径 19.4%",
+            conflict: "已锁定 19.4%"
+          },
+          interval: 6600
+        }
+      };
+
+      var graphPausedUntil = { expert: 0, skill: 0, knowledge: 0 };
+      var graphHovered = { expert: false, skill: false, knowledge: false };
+
+      function setGraphMode(graphKey, mode) {
+        var stage = document.querySelector('.tm-graph-stage[data-graph="' + graphKey + '"]');
+        var meta = GRAPH_META[graphKey];
+        if (!stage || !meta) return;
+        stage.setAttribute("data-mode", mode);
+        stage.querySelectorAll('.tm-gs-btn[data-gbtn="' + graphKey + '"]').forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-gmode") === mode));
+        });
+        var foot = document.querySelector('[data-gfoot="' + graphKey + '"]');
+        if (foot && meta.foot[mode]) foot.textContent = meta.foot[mode];
+        var dot = document.querySelector('[data-gdot="' + graphKey + '"]');
+        if (dot) {
+          dot.className = "tm-gs-dot" + (meta.dot[mode] ? " " + meta.dot[mode] : "");
+        }
+        var label = document.querySelector('[data-glabel="' + graphKey + '"]');
+        if (label && meta.label && meta.label[mode]) label.textContent = meta.label[mode];
+      }
+
+      document.querySelectorAll(".tm-gs-btn[data-gbtn]").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var g = btn.getAttribute("data-gbtn");
+          var m = btn.getAttribute("data-gmode");
+          var card = btn.closest(".tm-gcard");
+          if (card) gCards.forEach(function (c) { c.classList.toggle("is-active", c === card); });
+          graphPausedUntil[g] = Date.now() + 9000;
+          setGraphMode(g, m);
+        });
+      });
+
+      ["expert", "skill", "knowledge"].forEach(function (gKey) {
+        var stage = document.querySelector('.tm-graph-stage[data-graph="' + gKey + '"]');
+        if (!stage) return;
+        stage.addEventListener("pointerenter", function () { graphHovered[gKey] = true; });
+        stage.addEventListener("pointerleave", function () { graphHovered[gKey] = false; });
+        if (!REDUCED_MOTION) {
+          setInterval(function () {
+            var vis = window.__SAGE_MOTION_VIS__ ? window.__SAGE_MOTION_VIS__["tm-graphs"] : true;
+            if (vis === false || document.hidden || graphHovered[gKey] || Date.now() < graphPausedUntil[gKey]) return;
+            var cur = stage.getAttribute("data-mode");
+            var modes = GRAPH_META[gKey].modes;
+            var next = modes[(modes.indexOf(cur) + 1) % modes.length];
+            setGraphMode(gKey, next);
+          }, GRAPH_META[gKey].interval);
+        }
+      });
+
+      /* -------------------------------------------------------------
+         S4: Official 3 Coordinators + 8 Domains (50 roles)
+         100% Real HD Portraits · ZERO Nicknames
+         ------------------------------------------------------------- */
+      var ROSTER = [
+        {
+          id: "mgmt", name: "管理统筹",
+          rows: [
+            ["首席执行官", "经营方向与全局资源统筹", "经营目标与资源决策", false, "MGMT-CEO.webp"],
+            ["首席增长官", "市场判断与增长策略制定", "市场机会与增长策略", false, "MGMT-CGO.webp"],
+            ["首席治理官", "组织协同与责任边界治理", "组织分工与治理边界", false, "MGMT-CGOV.webp"]
+          ]
+        },
+        {
+          id: "org", name: "经营与组织",
+          rows: [
+            ["经营目标与资源统筹", "把 GMV 目标拆解为可执行优先级", "目标与资源决策包", false, "AGT-001.webp"],
+            ["场景自主编排与异常协调", "管理场景装配、阶段门禁与异常协调", "装配依据与自治异常分析", false, "AGT-002.webp"],
+            ["经营分析与决策支持", "提供可追溯的经营解释与备选方案", "带来源的经营分析包", false, "AGT-003.webp"],
+            ["组织能力与人事行政", "支持人才盘点、培训与编制协同", "能力矩阵与组织调整建议", false, "AGT-004.webp"],
+            ["内控审计与独立复核", "独立检查经营动作与评估结论可信度", "复核与整改清单", true, "AGT-005.webp"]
+          ]
+        },
+        {
+          id: "prod", name: "产品与创新",
+          rows: [
+            ["消费者需求与 VOC 研究", "识别高价值未满足需求与痛点", "需求证据与问题地图", false, "AGT-006.webp"],
+            ["市场竞争与机会研究", "监测竞品变化并给出机会与反证", "机会证据与反证", false, "AGT-007.webp"],
+            ["产品组合与新品孵化", "评估新品组合与继续停止条件", "新品组合及继续停止建议", false, "AGT-008.webp"],
+            ["产品定义与商业立项", "将需求转化为可检验的产品定义", "产品定义与立项包", false, "AGT-009.webp"],
+            ["工业设计与用户体验", "输出使用旅程与体验验证方案", "设计与体验验证计划", false, "AGT-010.webp"],
+            ["硬件结构与材料工程", "审查 BOM、结构可行性与制造风险", "技术风险与工程验证清单", false, "AGT-011.webp"],
+            ["软件算法与应用生态", "规划软件需求、算法评估与生态", "软件方案与验证证据", false, "AGT-012.webp"],
+            ["产品验证与研发项目", "推进测试验证与阶段缺陷闭合", "验证报告与缺陷闭合记录", true, "AGT-013.webp"]
+          ]
+        },
+        {
+          id: "sup", name: "供应与履约",
+          rows: [
+            ["OEM 供应商开发与协同", "评估供应商能力、交期与产能风险", "供应商能力与风险档案", false, "AGT-014.webp"],
+            ["采购与合同履约", "跟进采购比价、订单与交期异常", "采购建议与交期异常", false, "AGT-015.webp"],
+            ["需求预测与补货计划", "平衡需求、库存与产能给出补货区间", "补货方案与预测区间", false, "AGT-016.webp"],
+            ["库存与商品生命周期", "管理 SKU 状态、库龄占用与处置", "库存风险与处置方案", false, "AGT-017.webp"],
+            ["生产协同与质量控制", "定位质量异常并推进纠正措施", "质量事件与纠正措施包", false, "AGT-018.webp"],
+            ["跨境物流与关务", "统筹头程运输方案、关务与到货追踪", "运输方案与异常处置", false, "AGT-019.webp"],
+            ["仓储履约与退货处置", "协调出库交付、退货分流与库存对齐", "履约与退货处置记录", false, "AGT-020.webp"]
+          ]
+        },
+        {
+          id: "chn", name: "渠道经营",
+          rows: [
+            ["Amazon 业务经营", "统筹站点增长、广告价格与库存协同", "Amazon 场景行动包", false, "AGT-021.webp"],
+            ["Amazon 商品与搜索运营", "提升 Listing 质量与搜索可发现性", "商品与搜索优化包", false, "AGT-022.webp"],
+            ["独立站经营与转化", "优化站点转化路径与经营实验", "独立站经营与实验包", false, "AGT-023.webp"],
+            ["其他平台与新市场经营", "评估新平台与新市场进入验证", "新渠道进入与验证方案", false, "AGT-024.webp"],
+            ["零售渠道与 B2B 拓展", "识别线下零售与 B2B 合作机会", "渠道机会与合作建议", false, "AGT-025.webp"],
+            ["定价促销与商品组合", "测算券后价、阶梯促销与毛利底线", "价格与促销决策包", false, "AGT-026.webp"],
+            ["店铺账号健康与规则", "监测账号健康指标与规则处置", "账号健康与处置建议", false, "AGT-027.webp"],
+            ["本地化与市场适配", "完成多语言本地化与市场差异核对", "本地化内容与差异清单", false, "AGT-028.webp"]
+          ]
+        },
+        {
+          id: "brd", name: "品牌与增长",
+          rows: [
+            ["品牌战略与传播", "定义品牌原则与统一对外传播方案", "品牌原则与传播方案", false, "AGT-029.webp"],
+            ["内容与创意策划", "策划带证据引用的内容与创意脚本", "内容方案与证据引用", false, "AGT-030.webp"],
+            ["视觉视频与素材生产", "生产多版本渠道视觉与视频素材", "带版本的渠道素材包", false, "AGT-031.webp"],
+            ["效果广告投放", "词包提量、预算调优与投放复盘", "广告行动与效果报告", false, "AGT-032.webp"],
+            ["达人与联盟合作", "筛选达人合作候选并做好归因追踪", "合作候选与归因包", false, "AGT-033.webp"],
+            ["CRM 留存与复购", "制定客户分层、触达与复购计划", "用户经营计划与实验结果", false, "AGT-034.webp"],
+            ["增长实验与增量评估", "设计对照实验评估真实增量效果", "实验协议及继续停止结论", false, "AGT-035.webp"]
+          ]
+        },
+        {
+          id: "svc", name: "服务与体验",
+          rows: [
+            ["售前服务与购买指导", "提供有依据的售前答复与线索跟进", "有依据的售前答复与线索", false, "AGT-036.webp"],
+            ["售后客诉与服务补救", "分类客诉工单并制定补救方案", "客诉工单与补救建议", false, "AGT-037.webp"],
+            ["体验洞察与质量反馈", "提炼体验问题与质量根因假设", "体验问题与根因假设", false, "AGT-038.webp"],
+            ["用户教育与会员社区", "运营使用教程与会员社区反馈", "教育内容与服务反馈", false, "AGT-039.webp"]
+          ]
+        },
+        {
+          id: "fin", name: "财务与合规",
+          rows: [
+            ["GMV 结算与会计对账", "核验结算、退货与仓储后的实净利", "对账表与差异处理", true, "AGT-040.webp"],
+            ["经营财务与资金", "把控现金流约束与资源投放边界", "现金与资源约束方案", false, "AGT-041.webp"],
+            ["税务与跨境实体协作", "核对多站点税务与跨境实体事项", "税务与实体事项清单", true, "AGT-042.webp"],
+            ["法务与知识产权", "识别专利商标与合同法律风险", "法律风险与处理建议", true, "AGT-043.webp"],
+            ["产品合规与隐私", "核查站点法规、划线价与隐私合规", "合规矩阵与证据缺口", true, "AGT-044.webp"]
+          ]
+        },
+        {
+          id: "data", name: "数据与 AI 运行",
+          rows: [
+            ["业务口径与主数据", "统一业务指标口径与主数据契约", "数据口径与对象关系契约", false, "AGT-045.webp"],
+            ["数据工程与质量", "保障同步链路与数据质量状态", "带质量状态的数据产物", false, "AGT-046.webp"],
+            ["系统集成与业务工具", "接入店铺、ERP 与外部业务工具", "工具能力与验收包", false, "AGT-047.webp"],
+            ["知识技能与 Playbook 治理", "管理企业知识、技能版本与评估", "能力版本与评估记录", false, "AGT-048.webp"],
+            ["Agent 平台与可靠运行", "监控运行状态与失败自动恢复", "运行状态与恢复证据", false, "AGT-049.webp"],
+            ["信息安全与权限", "执行最小权限矩阵与访问审计", "权限矩阵与访问证据", true, "AGT-050.webp"]
+          ]
+        }
+      ];
+
+      var rosterSec = document.getElementById("roster");
+      var rBarWrap = document.getElementById("tm-roster-bar-wrap");
+      var rTabs = document.getElementById("tm-roster-tabs");
+      var rLine = document.getElementById("tm-rline");
+      var rLineFill = document.getElementById("tm-rline-fill");
+      var rPanel = document.getElementById("tm-roster-panel");
+      var rToggleBtn = document.getElementById("tm-roster-toggle");
+      var rToggleTxt = document.getElementById("tm-roster-toggle-txt");
+      var activeDom = 0;
+      var ROSTER_INTERVAL = 2100;
+      var userPaused = REDUCED_MOTION;
+      var isHoveringRoster = false;
+      var isFocusInRoster = false;
+      var rosterTimer = null;
+
+      function isAutoActive() {
+        var vis = window.__SAGE_MOTION_VIS__ ? window.__SAGE_MOTION_VIS__["roster"] : true;
+        return !userPaused && !isHoveringRoster && !isFocusInRoster && !document.hidden && vis !== false;
+      }
+
+      function syncToggleUI() {
+        if (!rToggleBtn || !rToggleTxt) return;
+        var paused = userPaused;
+        rToggleBtn.setAttribute("aria-pressed", String(paused));
+        rToggleBtn.classList.toggle("is-paused", paused || isHoveringRoster || isFocusInRoster);
+        if (REDUCED_MOTION) {
+          rToggleTxt.textContent = "已关闭自动轮播";
+        } else if (paused) {
+          rToggleTxt.textContent = "已暂停轮播";
+        } else if (isHoveringRoster || isFocusInRoster) {
+          rToggleTxt.textContent = "悬停暂停";
+        } else {
+          rToggleTxt.textContent = "自动轮播中";
+        }
+      }
+
+      function restartProgressBar() {
+        if (!rLineFill) return;
+        rLineFill.classList.remove("is-running", "is-paused");
+        if (userPaused || REDUCED_MOTION) {
+          rLineFill.style.transform = "scaleX(1)";
+          return;
+        }
+        rLineFill.style.transform = "";
+        void rLineFill.offsetWidth;
+        rLineFill.classList.add("is-running");
+        if (!isAutoActive()) rLineFill.classList.add("is-paused");
+      }
+
+      function clearRosterTimer() {
+        if (rosterTimer) {
+          clearInterval(rosterTimer);
+          rosterTimer = null;
+        }
+      }
+
+      function startRosterTimer() {
+        clearRosterTimer();
+        if (REDUCED_MOTION) return;
+        rosterTimer = setInterval(function () {
+          if (!isAutoActive()) {
+            if (rLineFill) rLineFill.classList.add("is-paused");
+            return;
+          }
+          selectDomain((activeDom + 1) % ROSTER.length, false);
+        }, ROSTER_INTERVAL);
+      }
+
+      function moveRLine() {
+        var btn = rTabs.querySelector('[aria-selected="true"]');
+        if (!btn) return;
+        rLine.style.width = btn.offsetWidth + "px";
+        rLine.style.transform = "translateX(" + btn.offsetLeft + "px)";
+      }
+
+      function centerActiveTabInWrap() {
+        if (!rBarWrap) return;
+        var btn = rTabs.querySelector('[aria-selected="true"]');
+        if (!btn) return;
+        if (rBarWrap.scrollWidth <= rBarWrap.clientWidth + 2) return;
+        var targetLeft = btn.offsetLeft - (rBarWrap.clientWidth - btn.offsetWidth) / 2;
+        rBarWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      }
+
+      function selectDomain(idx, isManual) {
+        activeDom = idx;
+        rTabs.querySelectorAll(".tm-rtab").forEach(function (el, i) {
+          el.setAttribute("aria-selected", String(i === idx));
+        });
+        moveRLine();
+        centerActiveTabInWrap();
+        renderRosterPanel();
+        if (isManual) {
+          startRosterTimer();
+        }
+        restartProgressBar();
+        syncToggleUI();
+      }
+
+      function renderRosterTabs() {
+        ROSTER.forEach(function (d, idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "tm-rtab";
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-selected", String(idx === activeDom));
+          b.textContent = d.name + " (" + d.rows.length + ")";
+          b.dataset.didx = String(idx);
+          b.addEventListener("click", function () {
+            selectDomain(idx, true);
+          });
+          rTabs.appendChild(b);
+        });
+      }
+
+      function renderRosterPanel() {
+        var d = ROSTER[activeDom];
+        rPanel.innerHTML =
+          '<div class="tm-role-grid">' +
+          d.rows.map(function (row) {
+            return '<article class="tm-role-card">' +
+              '<img class="tm-av is-md' + (row[3] ? " is-rev" : "") + '" src="../assets/people/' + esc(row[4]) + '" alt="' + esc(row[0]) + '" width="42" height="42" />' +
+              '<div class="tm-role-meta">' +
+                '<div class="tm-role-top">' +
+                  '<span class="tm-role-title">' + esc(row[0]) + '</span>' +
+                  (row[3] ? '<span class="tm-rev-pill">独立复核</span>' : '') +
+                '</div>' +
+                '<div class="tm-role-desc">' + esc(row[1]) + '</div>' +
+              '</div>' +
+            '</article>';
+          }).join("") +
+          '</div>';
+      }
+
+      if (rToggleBtn) {
+        rToggleBtn.addEventListener("click", function () {
+          if (REDUCED_MOTION) return;
+          userPaused = !userPaused;
+          if (!userPaused) {
+            startRosterTimer();
+          } else {
+            clearRosterTimer();
+          }
+          restartProgressBar();
+          syncToggleUI();
+        });
+      }
+
+      if (rosterSec) {
+        rosterSec.addEventListener("pointerenter", function () {
+          isHoveringRoster = true;
+          if (rLineFill) rLineFill.classList.add("is-paused");
+          syncToggleUI();
+        });
+        rosterSec.addEventListener("pointerleave", function () {
+          isHoveringRoster = false;
+          if (rLineFill && isAutoActive()) {
+            rLineFill.classList.remove("is-paused");
+            restartProgressBar();
+            startRosterTimer();
+          }
+          syncToggleUI();
+        });
+        rosterSec.addEventListener("focusin", function () {
+          isFocusInRoster = true;
+          if (rLineFill) rLineFill.classList.add("is-paused");
+          syncToggleUI();
+        });
+        rosterSec.addEventListener("focusout", function () {
+          setTimeout(function () {
+            isFocusInRoster = rosterSec.contains(document.activeElement);
+            if (!isFocusInRoster && isAutoActive()) {
+              restartProgressBar();
+              startRosterTimer();
+            }
+            syncToggleUI();
+          }, 0);
+        });
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (rLineFill) rLineFill.classList.add("is-paused");
+        } else if (isAutoActive()) {
+          restartProgressBar();
+          startRosterTimer();
+        }
+      });
+
+      renderRosterTabs();
+      renderRosterPanel();
+      requestAnimationFrame(moveRLine);
+      syncToggleUI();
+      restartProgressBar();
+      startRosterTimer();
+      window.addEventListener("resize", moveRLine);
+    })();
+  </script>
+</body>
+</html>

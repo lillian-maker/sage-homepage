@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>个人设置 · Sage</title>
+  <meta name="description" content="管理 Sage 个人资料、安全设置、API Key、用量明细与运行记录。" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    .ac-rows {
+      margin-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .ac-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 14px;
+    }
+    .ac-row:last-child { border-bottom: 0; }
+    .ac-row strong { color: var(--ink-primary); font-weight: 600; flex-shrink: 0; }
+    .ac-row span { color: var(--ink-muted); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <div class="sage-ruler">
+      <div class="ac-shell">
+        <aside class="ac-side" aria-label="个人设置导航">
+          <div class="ac-group-title">账户</div>
+          <a class="ac-nav-link" href="#information" data-view="information">个人信息</a>
+          <a class="ac-nav-link" href="#security" data-view="security">安全设置</a>
+          <a class="ac-nav-link" href="#api-keys" data-view="api-keys">API Key</a>
+          <a class="ac-nav-link" href="notifications.html">通知</a>
+          <div class="ac-group-title is-spaced">用量与账单</div>
+          <a class="ac-nav-link" href="#usage" data-view="usage">用量明细</a>
+          <a class="ac-nav-link" href="billing.html">订阅与账单</a>
+          <a class="ac-nav-link" href="#organization" data-view="organization">企业管理</a>
+          <div class="ac-group-title is-spaced">任务</div>
+          <a class="ac-nav-link" href="#runs" data-view="runs">运行记录</a>
+          <a class="ac-nav-link" href="#review" data-view="review">待验收与申诉</a>
+        </aside>
+
+        <section class="ac-pane" aria-labelledby="pf-title">
+          <h1 id="pf-title" class="ac-h1">个人信息</h1>
+          <p id="pf-lead" class="ac-lead">账户资料仅在完成身份验证后展示。</p>
+          <div id="pf-body" class="ac-rows"></div>
+          <div class="ac-actions">
+            <a id="pf-login-btn" href="auth.html?return=%2Fpages%2Fprofile.html" class="ds-btn ds-btn-primary">登录验证身份</a>
+            <a href="billing.html" class="ds-btn ds-btn-secondary">前往订阅与账单</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const VIEWS = {
+        information: { title: "个人信息", lead: "管理昵称、头像、联系方式与服务协议同意记录。", rows: [["登录状态", "未登录（请先验证身份）"], ["账户绑定", "支持邮箱 / 手机号 / Google 身份验证"], ["数据存储", "腾讯云上海地域（企业支持私有化）"], ["协议版本", "2026-11-05"]] },
+        security: { title: "安全设置", lead: "管理登录设备、会话下线、连接器授权与随时撤权。", rows: [["活跃设备", "登录后可查看并手动踢出下线"], ["外部授权", "集中管理 SP-API / Shopify 只读连接范围"], ["密码与验证", "仅保存不可逆加密摘要"], ["异常提醒", "异地登录或权限变更即时记录通知"]] },
+        "api-keys": { title: "API Key", lead: "用于将 Sage Store 工作流接入其他 AI 工具或内部系统。", rows: [["密钥归属", "严格绑定所在计费账户与 Sage Credits 余额"], ["调用边界", "遵循只读优先与写前单次确认原则"], ["安全轮换", "登录后可创建、限制作用域与随时吊销"], ["接入文档", "支持 MCP 协议与标准 REST 调用"]] },
+        usage: { title: "用量明细", lead: "按任务与时间窗查看实际 Sage Credits 消耗。", rows: [["计量原则", "按实际执行结算，防重复回调扣减"], ["来源区分", "订阅月度额度与加购批次分开记录"], ["余额保护", "额度耗尽即暂停，不产生超额账单"]] },
+        organization: { title: "企业管理", lead: "管理企业成员席位、角色权限与工作区规则。", rows: [["成员权限", "编辑权与外部执行权分开，外部动作按确认卡单独授权"], ["空间隔离", "支持按品牌、站点与角色隔离可见范围"], ["席位区分", "53 位 AI 专家不占真人席位"]] },
+        runs: { title: "运行记录", lead: "查看历史任务执行状态、版本产物与外部回执。", rows: [["状态说明", "排队 / 进行中 / 待你处理 / 已暂停 / 已完成"], ["断点恢复", "网络中断后可从最近确认节点恢复"], ["结果核验", "外部动作以真实平台回执为准"]] },
+        review: { title: "待验收与申诉", lead: "集中处理待确认验收的成果与异常复核申诉。", rows: [["验收机制", "按清单逐条附依据，全部满足后验收"], ["返工保留", "退回仅返工对应部分并保留历史版本"], ["人工复核", "涉及毛利底线与违规申诉强制人工签收"]] }
+      };
+      function render() {
+        const key = (location.hash || "#information").slice(1);
+        const id = VIEWS[key] ? key : "information";
+        const v = VIEWS[id];
+        document.querySelectorAll(".ac-nav-link[data-view]").forEach((a) => {
+          if (a.dataset.view === id) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        document.getElementById("pf-title").textContent = v.title;
+        document.getElementById("pf-lead").textContent = v.lead;
+        document.getElementById("pf-body").innerHTML = v.rows.map(([k, val]) => `<div class="ac-row"><strong>${k}</strong><span>${val}</span></div>`).join("");
+        const loginBtn = document.getElementById("pf-login-btn");
+        if (loginBtn) {
+          loginBtn.href = "auth.html?return=" + encodeURIComponent("/pages/profile.html#" + id);
+        }
+      }
+      document.querySelectorAll(".ac-nav-link[data-view]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const h = "#" + a.dataset.view;
+          if (location.hash !== h) history.pushState(null, "", h);
+          render();
+        });
+      });
+      window.addEventListener("hashchange", render);
+      window.addEventListener("popstate", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

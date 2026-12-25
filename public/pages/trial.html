@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>免费体验 · VOC 机会洞察与 Shopify 店铺诊断 · Sage</title>
+  <meta name="description" content="免费体验 Sage：VOC 机会洞察与 Shopify 店铺诊断二选一，无需绑定银行卡，不自动转为付费订阅。" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    .tr-track-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+      align-items: stretch;
+    }
+    @media (min-width: 768px) {
+      .tr-track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .tr-track-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .tr-track-card:hover { border-color: var(--border-strong); }
+    .tr-track-card[aria-selected="true"] {
+      border: 1px solid var(--sage-steel);
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+    .tr-track-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .tr-track-hint {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+    .tr-track-title {
+      display: block;
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .tr-track-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .tr-sample-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 22px;
+    }
+    @media (min-width: 960px) {
+      .tr-sample-grid {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        gap: 28px;
+        padding: 26px;
+        align-items: stretch;
+      }
+    }
+    .tr-sample-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .tr-sample-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tr-sample-title {
+      font-size: 17px;
+    }
+    .tr-evidence-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tr-evidence-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--bg-mist);
+      border: 1px solid var(--border-hairline);
+      margin: 0;
+    }
+    .tr-evidence-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    @media (max-width: 639px) {
+      .tr-evidence-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+    .tr-evidence-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .tr-evidence-body {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .tr-form-well {
+      padding: 20px;
+      min-width: 0;
+    }
+    .tr-form-desc {
+      margin: 6px 0 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .tr-form-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tr-ready-msg {
+      margin-top: 12px;
+    }
+    .tr-form-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      line-height: 1.5;
+    }
+
+    .tr-rules-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--border-hairline);
+      margin-top: 24px;
+    }
+    @media (min-width: 768px) {
+      .tr-rules-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .tr-rule-cell {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    @media (min-width: 768px) {
+      .tr-rule-cell {
+        padding: 18px 20px;
+        border-bottom: 0;
+        border-right: 1px solid var(--border-hairline);
+      }
+      .tr-rule-cell:first-child { padding-left: 0; }
+      .tr-rule-cell:last-child { padding-right: 0; border-right: 0; }
+    }
+    .tr-rule-cell strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .tr-rule-cell span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <section class="ds-page-head">
+      <div class="sage-ruler">
+        <h1 class="ds-h1">免费体验一次诊断</h1>
+        <p class="ds-lead">每个账号一次，在「VOC 机会洞察」和「Shopify 店铺诊断」里选一个。不用绑卡，不会转成付费。</p>
+      </div>
+    </section>
+
+    <section class="ds-band">
+      <div class="sage-ruler">
+        <div class="tr-track-grid" role="tablist" aria-label="体验场景选择">
+          <button type="button" class="tr-track-card" data-track="voc" aria-selected="true">
+            <div class="tr-track-top">
+              <span class="ds-tag ds-tag-steel">体验通道 01</span>
+              <span class="tr-track-hint">输入品牌 / 品类</span>
+            </div>
+            <span class="tr-track-title">VOC 机会洞察</span>
+            <p class="tr-track-desc">从公开用户评论与退货反馈中梳理高频痛点、使用情境、相反证据与待验证的改款建议。</p>
+          </button>
+
+          <button type="button" class="tr-track-card" data-track="shopify" aria-selected="false">
+            <div class="tr-track-top">
+              <span class="ds-tag">体验通道 02</span>
+              <span class="tr-track-hint">输入公开店铺链接</span>
+            </div>
+            <span class="tr-track-title">Shopify 店铺诊断</span>
+            <p class="tr-track-desc">围绕公开首页、商品详情页、导航与结账前体验阻力，给出带出处的优先级改进清单。</p>
+          </button>
+        </div>
+
+        <div class="ds-sheet">
+          <div class="tr-sample-grid" aria-live="polite">
+            <div class="tr-sample-left">
+              <div class="tr-sample-head">
+                <h3 class="ds-h3 tr-sample-title" id="tr-sample-title">示例报告 · VOC 机会洞察（智能保温杯品类）</h3>
+                <span class="ds-tag">只读示例</span>
+              </div>
+              <div class="tr-evidence-list" id="tr-evidence-list"></div>
+            </div>
+
+            <div class="ds-well tr-form-well">
+              <h3 class="ds-h3" id="tr-form-title">验证你的体验对象</h3>
+              <p class="tr-form-desc" id="tr-form-desc">
+                先输入你想研究的品牌或品类。真实任务将在登录后锁定并启动，中途断开会恢复原任务。
+              </p>
+              <form id="tr-form" novalidate>
+                <label class="ds-label" id="tr-input-label" for="tr-target">目标品牌或品类名称</label>
+                <input class="ds-input" id="tr-target" maxlength="160" placeholder="如：某户外保温杯品牌" />
+                <p class="ds-error" id="tr-error" hidden></p>
+                <div class="tr-form-actions">
+                  <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-block">校验对象并前往登录领取</button>
+                  <a href="pricing.html" class="ds-btn ds-btn-secondary ds-btn-block">对比完整订阅方案</a>
+                </div>
+              </form>
+              <div id="tr-ready-msg" hidden class="ds-notice tr-ready-msg" role="status">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span id="tr-ready-text"></span>
+              </div>
+              <p class="tr-form-note">
+                说明：公开页面观察不包含后台订单量、转化率、广告成本或实时库存。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tr-rules-strip">
+          <div class="tr-rule-cell">
+            <strong>一次资格 · 二选一</strong>
+            <span>完整报告生成并能查看，才算用掉这一次。</span>
+          </div>
+          <div class="tr-rule-cell">
+            <strong>不用绑卡</strong>
+            <span>不需要银行卡，结束后自己决定是否订阅。</span>
+          </div>
+          <div class="tr-rule-cell">
+            <strong>正反依据并列</strong>
+            <span>每条结论附公开来源、观察时间和相反证据。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const SAMPLES = {
+        voc: {
+          title: "示例报告 · VOC 机会洞察（智能保温杯品类）",
+          formTitle: "准备 VOC 机会洞察对象",
+          formDesc: "输入品牌或品类名称。真实任务在验证身份后启动，不会自动转为付费。",
+          label: "目标品牌或品类名称",
+          placeholder: "如：某户外保温杯品牌",
+          items: [
+            { tag: "高频痛点", meta: "样本占比 31%", title: "单手卡扣松动与渗漏反馈集中", body: "多条低星评论指出包内倾斜后渗水，主因集中在二段卡扣回弹公差；相反证据显示家庭桌面使用人群对该结构无明显抱怨。" },
+            { tag: "预期偏差", meta: "样本占比 18%", title: "电量显示在强光与低温下不易辨认", body: "户外通勤人群希望增大屏幕对比度并补充实体状态提示，而非仅靠顶部隐藏灯环。" },
+            { tag: "待确认行动", meta: "经授权后再改", title: "优先改版卡扣公差与详情页使用指引", body: "输出结构复核清单与详情页说明草稿，涉及供应商模具变更或线上商品页更新均需人工确认放行。" }
+          ]
+        },
+        shopify: {
+          title: "示例报告 · Shopify 店铺诊断（公开页面）",
+          formTitle: "准备 Shopify 店铺公开链接",
+          formDesc: "仅审查可公开访问的首页、商品页与导航信息，不读取后台订单或广告成本。",
+          label: "Shopify 店铺公开 URL",
+          placeholder: "https://example-store.myshopify.com",
+          items: [
+            { tag: "导航与转化", meta: "首页 / 集合页", title: "首屏价值主张清晰但缺乏场景筛选", body: "主视觉突出材质卖点，但新访客需 3 次点击才可按使用容量或配送区域筛选；建议增加 2 组轻筛选入口。" },
+            { tag: "信任信息", meta: "商品详情页", title: "退换与质保说明折叠过深", body: "欧洲站点访客在结账前高度关注 30 天退换与免税条款，当前仅存于页脚 FAQ，建议在加购按钮下方补充一行摘要。" },
+            { tag: "证据边界", meta: "仅限公开面", title: "需授权只读连接器方可核对转化率", body: "公开诊断不推断真实订单量或 ROAS；如进一步分析弃单与广告毛利，需单独完成后台只读连接授权。" }
+          ]
+        }
+      };
+
+      const DRAFT_KEY = "sage_trial_draft_v2";
+      const params = new URLSearchParams(location.search);
+      const urlTrack = params.get("track");
+      let savedDraft = null;
+      try { savedDraft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (_) { savedDraft = null; }
+      let track = (urlTrack === "shopify" || urlTrack === "voc")
+        ? urlTrack
+        : (savedDraft && (savedDraft.track === "shopify" || savedDraft.track === "voc") ? savedDraft.track : "voc");
+      const listEl = document.getElementById("tr-evidence-list");
+      const inputEl = document.getElementById("tr-target");
+      const errEl = document.getElementById("tr-error");
+      const readyEl = document.getElementById("tr-ready-msg");
+      const readyTextEl = document.getElementById("tr-ready-text");
+
+      function saveDraft(val) {
+        try {
+          sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ track, target: val }));
+        } catch (_) {}
+      }
+
+      function syncUrl() {
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("track", track);
+          history.replaceState(null, "", u.pathname + u.search + u.hash);
+        } catch (_) {}
+      }
+
+      function truncateDisplay(str, max) {
+        return str.length > max ? str.slice(0, max) + "…" : str;
+      }
+
+      function showReady(cleanVal) {
+        const ret = encodeURIComponent("/pages/trial.html?track=" + track);
+        readyTextEl.textContent = "";
+        readyTextEl.appendChild(document.createTextNode("对象「" + truncateDisplay(cleanVal, 48) + "」已校验通过。正式任务需先登录验证身份："));
+        const link = document.createElement("a");
+        link.href = "auth.html?return=" + ret;
+        link.className = "ds-link";
+        link.textContent = "前往登录 →";
+        readyTextEl.appendChild(link);
+        readyEl.hidden = false;
+      }
+
+      function render(preserveInput) {
+        const s = SAMPLES[track];
+        document.querySelectorAll("[data-track]").forEach((b) => {
+          b.setAttribute("aria-selected", String(b.dataset.track === track));
+        });
+        document.getElementById("tr-sample-title").textContent = s.title;
+        document.getElementById("tr-form-title").textContent = s.formTitle;
+        document.getElementById("tr-form-desc").textContent = s.formDesc;
+        document.getElementById("tr-input-label").textContent = s.label;
+        inputEl.placeholder = s.placeholder;
+        if (!preserveInput) {
+          inputEl.removeAttribute("aria-invalid");
+          errEl.hidden = true;
+          readyEl.hidden = true;
+        }
+        listEl.innerHTML = s.items.map((item) => `
+          <div class="tr-evidence-item">
+            <div class="tr-evidence-head">
+              <span class="tr-evidence-title">${item.title}</span>
+              <span class="ds-tag tabular-nums">${item.tag} · ${item.meta}</span>
+            </div>
+            <p class="tr-evidence-body">${item.body}</p>
+          </div>
+        `).join("");
+      }
+
+      document.querySelectorAll("[data-track]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          track = btn.dataset.track;
+          syncUrl();
+          saveDraft(inputEl.value.trim());
+          render(false);
+        });
+      });
+
+      inputEl.addEventListener("input", () => {
+        saveDraft(inputEl.value.trim());
+        if (!errEl.hidden) {
+          errEl.hidden = true;
+          inputEl.removeAttribute("aria-invalid");
+        }
+      });
+
+      document.getElementById("tr-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        let val = inputEl.value.trim();
+        if (!val) {
+          errEl.textContent = track === "shopify" ? "请输入有效的 Shopify 店铺链接" : "请输入品牌或品类名称";
+          errEl.hidden = false;
+          readyEl.hidden = true;
+          inputEl.setAttribute("aria-invalid", "true");
+          inputEl.focus();
+          return;
+        }
+        if (track === "shopify") {
+          if (!/^https?:\/\//i.test(val)) val = "https://" + val;
+          let parsed = null;
+          try { parsed = new URL(val); } catch (_) { parsed = null; }
+          const hostOk = parsed && /^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(parsed.hostname);
+          if (!hostOk) {
+            errEl.textContent = "请输入合法的公开域名链接（如 https://store.myshopify.com）";
+            errEl.hidden = false;
+            readyEl.hidden = true;
+            inputEl.setAttribute("aria-invalid", "true");
+            inputEl.focus();
+            return;
+          }
+          val = parsed.origin + (parsed.pathname && parsed.pathname !== "/" ? parsed.pathname : "");
+          inputEl.value = val;
+        } else if (val.length < 2) {
+          errEl.textContent = "品牌或品类名称至少 2 个字符";
+          errEl.hidden = false;
+          readyEl.hidden = true;
+          inputEl.setAttribute("aria-invalid", "true");
+          inputEl.focus();
+          return;
+        }
+        inputEl.removeAttribute("aria-invalid");
+        errEl.hidden = true;
+        saveDraft(val);
+        showReady(val);
+      });
+
+      if (savedDraft && savedDraft.target) {
+        inputEl.value = savedDraft.target;
+      }
+      render(true);
+    })();
+  </script>
+</body>
+</html>

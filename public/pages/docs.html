@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>文档中心 · Sage</title>
+  <meta name="description" content="Sage 产品文档：产品一览、桌面客户端与只读连接器、53 位 AI 专家与制衡机制、关键行动写前确认、企业工作区治理与 Sage Credits 规则。" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="docs-articles-v2.js" defer></script>
+  <style>
+    /* Pure 3-column documentation reader directly beneath the 76px light topbar.
+       Zero hero banners, zero marketing titles, zero top CTA buttons. */
+    .docs-main {
+      padding-top: var(--topbar-h);
+      background: #ffffff;
+    }
+
+    .docs-mobile-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-mist);
+    }
+    @media (min-width: 960px) {
+      .docs-mobile-bar { display: none; }
+    }
+    .docs-mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .docs-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      width: 100%;
+      max-width: var(--ruler-max);
+      margin-inline: auto;
+      min-height: calc(100svh - var(--topbar-h));
+    }
+    @media (min-width: 960px) {
+      .docs-shell {
+        grid-template-columns: 260px minmax(0, 1fr);
+        padding-inline: var(--ruler-px);
+      }
+    }
+    @media (min-width: 1200px) {
+      .docs-shell {
+        grid-template-columns: 256px minmax(0, 1fr) 196px;
+      }
+    }
+
+    /* Left Sticky Directory */
+    .docs-dir {
+      display: none;
+      padding: 20px 20px 36px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #fbfcfd;
+    }
+    .docs-dir.is-open { display: block; }
+    @media (min-width: 960px) {
+      .docs-dir {
+        display: block;
+        position: sticky;
+        top: var(--topbar-h);
+        height: calc(100svh - var(--topbar-h));
+        overflow-y: auto;
+        padding: 24px 18px 40px 0;
+        border-right: 1px solid var(--border-hairline);
+        border-bottom: 0;
+        background: #ffffff;
+        scrollbar-width: thin;
+      }
+    }
+
+    .docs-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-subtle);
+      color: var(--ink-subtle);
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .docs-search-wrap:focus-within {
+      background: #ffffff;
+      border-color: var(--sage-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.14);
+    }
+    .docs-search-wrap input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+    .docs-search-wrap input::placeholder { color: #94a3b8; }
+    .docs-search-clear {
+      border: 0;
+      background: transparent;
+      color: var(--ink-subtle);
+      font-size: 16px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .docs-search-clear:hover { color: var(--ink-primary); }
+    .docs-search-kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-subtle);
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+    .docs-search-status {
+      margin: 8px 2px 6px;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      min-height: 16px;
+    }
+
+    .docs-chapters details {
+      margin: 12px 0;
+    }
+    .docs-chapters summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      list-style: none;
+      border-radius: 6px;
+    }
+    .docs-chapters summary::-webkit-details-marker { display: none; }
+    .docs-chapters summary:hover { background: var(--bg-mist); }
+    .docs-chapters summary::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-right: 1.5px solid var(--ink-subtle);
+      border-bottom: 1.5px solid var(--ink-subtle);
+      transform: rotate(45deg);
+      margin-top: -2px;
+      transition: transform 150ms ease;
+    }
+    .docs-chapters details:not([open]) summary::after {
+      transform: rotate(-45deg);
+      margin-top: 0;
+    }
+    .docs-chapters nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 4px;
+      padding-left: 4px;
+    }
+    .docs-dir-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .docs-dir-link:hover {
+      background: var(--bg-mist);
+      color: var(--ink-primary);
+    }
+    .docs-dir-link[aria-current="page"] {
+      background: var(--sage-steel-soft);
+      color: var(--sage-steel-deep);
+      font-weight: 600;
+    }
+
+    /* Center Article Reader */
+    .docs-article {
+      padding: 28px 20px 64px;
+      min-width: 0;
+      max-width: 820px;
+      outline: none;
+    }
+    @media (min-width: 960px) {
+      .docs-article {
+        padding: 32px 40px 80px;
+      }
+    }
+    @media (min-width: 1200px) {
+      .docs-article {
+        padding: 32px 44px 80px;
+      }
+    }
+
+    .docs-crumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .docs-crumb a:hover { color: var(--sage-steel); }
+
+    .docs-article h1 {
+      margin: 0;
+      font-size: clamp(26px, 2.6vw, 34px);
+      line-height: 1.28;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+    .docs-article-lead {
+      margin: 10px 0 28px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .docs-article section + section {
+      margin-top: 28px;
+    }
+    .docs-article h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.4;
+      font-weight: 600;
+      color: var(--ink-primary);
+      scroll-margin-top: calc(var(--topbar-h) + 24px);
+    }
+    .docs-article p {
+      margin: 10px 0;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+      overflow-wrap: anywhere;
+    }
+    .docs-article ul,
+    .docs-article ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+    .docs-article li {
+      margin: 6px 0;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+    }
+    .docs-article-table-wrap {
+      margin: 14px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+    }
+    .docs-article table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 480px;
+    }
+    .docs-article th {
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: var(--bg-mist);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .docs-article td {
+      padding: 10px 14px;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .docs-article tr:last-child td { border-bottom: 0; }
+    .docs-article td:first-child { white-space: nowrap; }
+
+    .docs-note {
+      margin-top: 28px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--sage-steel);
+      background: var(--bg-mist);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px !important;
+      line-height: 1.65 !important;
+      color: var(--ink-muted) !important;
+    }
+
+    .docs-pager {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .docs-pager { grid-template-columns: 1fr 1fr; }
+    }
+    .docs-pager-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .docs-pager-card:hover {
+      border-color: var(--sage-steel-rim);
+      background: var(--bg-mist);
+    }
+    .docs-pager-card.is-next { text-align: right; }
+    .docs-pager-dir { font-size: 12px; color: var(--ink-subtle); }
+    .docs-pager-title { font-size: 14px; font-weight: 600; color: var(--ink-primary); }
+
+    /* Right Sticky On-Page TOC */
+    .docs-toc {
+      display: none;
+    }
+    @media (min-width: 1200px) {
+      .docs-toc {
+        display: block;
+        position: sticky;
+        top: var(--topbar-h);
+        align-self: start;
+        max-height: calc(100svh - var(--topbar-h));
+        overflow-y: auto;
+        padding: 36px 0 32px 18px;
+      }
+    }
+    .docs-toc-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+    }
+    .docs-toc nav {
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 12px;
+      gap: 2px;
+    }
+    .docs-toc nav a {
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 4px 0;
+      color: var(--ink-subtle);
+      transition: color 140ms ease;
+    }
+    .docs-toc nav a:hover,
+    .docs-toc nav a.is-active {
+      color: var(--sage-steel-deep);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body data-nav-active="docs">
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="docs-main">
+    <!-- Mobile Compact Directory Trigger -->
+    <div class="docs-mobile-bar">
+      <button type="button" class="docs-mobile-toggle" id="sd-directory-toggle" aria-expanded="false" aria-controls="sd-directory">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h14"/></svg>
+        <span>文档目录</span>
+      </button>
+      <span id="sd-mobile-current" style="font-size:13px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">什么是 Sage</span>
+    </div>
+
+    <div class="docs-shell">
+      <!-- Left Sticky Directory -->
+      <aside id="sd-directory" class="docs-dir" aria-label="文档目录">
+        <form id="sd-search-form" role="search" onsubmit="return false;">
+          <label for="sd-search" class="sr-only">搜索文档</label>
+          <div class="docs-search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="sd-search" type="search" placeholder="搜索文档…" autocomplete="off" />
+            <button id="sd-search-clear" type="button" class="docs-search-clear" aria-label="清空搜索" hidden>×</button>
+            <kbd class="docs-search-kbd">⌘K</kbd>
+          </div>
+        </form>
+        <div id="sd-search-status" class="docs-search-status" role="status" aria-live="polite"></div>
+        <div id="sd-chapters" class="docs-chapters"></div>
+      </aside>
+
+      <!-- Center Reader -->
+      <article id="sd-article" class="docs-article" tabindex="-1"></article>
+
+      <!-- Right Sticky TOC -->
+      <aside class="docs-toc" aria-label="本页内容">
+        <div class="docs-toc-label">本页内容</div>
+        <nav id="sd-toc-links"></nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      function init() {
+        const articles = window.SAGE_DOCS_V2;
+        if (!Array.isArray(articles) || !articles.length) {
+          setTimeout(init, 30);
+          return;
+        }
+
+        const dirEl = document.getElementById("sd-directory");
+        const chaptersEl = document.getElementById("sd-chapters");
+        const articleEl = document.getElementById("sd-article");
+        const tocEl = document.getElementById("sd-toc-links");
+        const searchInput = document.getElementById("sd-search");
+        const statusEl = document.getElementById("sd-search-status");
+        const mobileBtn = document.getElementById("sd-directory-toggle");
+        const mobileCurrent = document.getElementById("sd-mobile-current");
+
+        let activeSlug = articles[0][0];
+        let query = "";
+        let tocObserver = null;
+
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        function renderBlock(item) {
+          if (typeof item === "string") return `<p>${esc(item)}</p>`;
+          if (item && item.list) {
+            const tag = item.ordered ? "ol" : "ul";
+            return `<${tag}>${item.list.map((t) => `<li>${esc(t)}</li>`).join("")}</${tag}>`;
+          }
+          if (item && item.table) {
+            return `<div class="docs-article-table-wrap"><table><thead><tr>${
+              item.table.headers.map((h) => `<th>${esc(h)}</th>`).join("")
+            }</tr></thead><tbody>${
+              item.table.rows.map((r) => `<tr>${r.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")
+            }</tbody></table></div>`;
+          }
+          return "";
+        }
+
+        function renderDirectory() {
+          const q = query.trim().toLocaleLowerCase();
+          const filtered = q
+            ? articles.filter((a) => JSON.stringify(a).toLocaleLowerCase().includes(q))
+            : articles;
+          const groups = [...new Set(articles.map((a) => a[1]))];
+
+          if (!filtered.length) {
+            chaptersEl.innerHTML = `<p style="font-size:13px;color:var(--ink-subtle);padding:12px 6px;">未找到匹配文档，试试“连接器”“授权”或“Credits”。</p>`;
+            statusEl.textContent = "0 篇匹配结果";
+            return;
+          }
+
+          statusEl.textContent = q ? `找到 ${filtered.length} 篇相关文档` : "";
+          chaptersEl.innerHTML = groups.map((group) => {
+            const items = filtered.filter((a) => a[1] === group);
+            if (!items.length) return "";
+            const hasActive = items.some((a) => a[0] === activeSlug);
+            const open = Boolean(q || hasActive || group === "快速开始" || group === "客户端与连接器" || group === "安全与授权");
+            return `<details${open ? " open" : ""}>
+              <summary>${esc(group)}</summary>
+              <nav aria-label="${esc(group)}">
+                ${items.map((a) => `<a class="docs-dir-link" href="?article=${encodeURIComponent(a[0])}"${a[0] === activeSlug ? ' aria-current="page"' : ""}>${esc(a[2])}</a>`).join("")}
+              </nav>
+            </details>`;
+          }).join("");
+        }
+
+        function closeMobileDir() {
+          dirEl.classList.remove("is-open");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        }
+
+        function renderArticle(scrollTop) {
+          const params = new URLSearchParams(location.search);
+          const req = params.get("article") || params.get("doc");
+          const idx = req ? articles.findIndex((a) => a[0] === req) : 0;
+          if (idx === -1) {
+            activeSlug = "";
+            document.title = "文档未找到 · Sage 文档";
+            articleEl.innerHTML = `<h1>文档未找到</h1><p class="docs-article-lead">未找到对应路径，请从左侧目录选择文档。</p><a class="ds-btn ds-btn-secondary" href="docs.html">返回文档首页</a>`;
+            tocEl.innerHTML = "";
+            renderDirectory();
+            return;
+          }
+
+          const article = articles[idx];
+          activeSlug = article[0];
+          document.title = `${article[2]} · Sage 文档`;
+          if (mobileCurrent) mobileCurrent.textContent = article[2];
+
+          const prev = idx > 0 ? articles[idx - 1] : null;
+          const next = idx < articles.length - 1 ? articles[idx + 1] : null;
+
+          articleEl.innerHTML = `
+            <div class="docs-crumb">
+              <a href="docs.html">文档</a>
+              <span>/</span>
+              <span>${esc(article[1])}</span>
+            </div>
+            <h1>${esc(article[2])}</h1>
+            <p class="docs-article-lead">${esc(article[3])}</p>
+            ${article[4].map((sec, i) => `
+              <section>
+                ${sec[0] ? `<h2 id="sec-${i}">${esc(sec[0])}</h2>` : ""}
+                ${sec.slice(1).map(renderBlock).join("")}
+              </section>
+            `).join("")}
+            <p class="docs-note">本文说明产品机制与已确认规则；实际开放范围、最终价格及正式权益以产品状态与生效协议为准。</p>
+            <div class="docs-pager" aria-label="上下篇导航">
+              ${prev ? `<a class="docs-pager-card" href="?article=${encodeURIComponent(prev[0])}"><span class="docs-pager-dir">← 上一篇</span><span class="docs-pager-title">${esc(prev[2])}</span></a>` : `<span></span>`}
+              ${next ? `<a class="docs-pager-card is-next" href="?article=${encodeURIComponent(next[0])}"><span class="docs-pager-dir">下一篇 →</span><span class="docs-pager-title">${esc(next[2])}</span></a>` : `<span></span>`}
+            </div>
+          `;
+
+          const headings = [...articleEl.querySelectorAll("h2[id]")];
+          tocEl.innerHTML = headings.length
+            ? headings.map((h, i) => `<a href="#${h.id}"${i === 0 ? ' class="is-active"' : ""}>${esc(h.textContent)}</a>`).join("")
+            : `<span style="font-size:12px;color:var(--ink-subtle);">本篇无二级小节</span>`;
+
+          if (tocObserver) tocObserver.disconnect();
+          if (headings.length && "IntersectionObserver" in window) {
+            tocObserver = new IntersectionObserver((entries) => {
+              const visible = entries.find((e) => e.isIntersecting);
+              if (visible) {
+                tocEl.querySelectorAll("a").forEach((a) => {
+                  a.classList.toggle("is-active", a.getAttribute("href") === "#" + visible.target.id);
+                });
+              }
+            }, { rootMargin: "-90px 0px -65% 0px", threshold: 0.1 });
+            headings.forEach((h) => tocObserver.observe(h));
+          }
+
+          renderDirectory();
+          closeMobileDir();
+          if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+          if (location.hash) {
+            const target = articleEl.querySelector('[id="' + CSS.escape(location.hash.slice(1)) + '"]');
+            if (target) target.scrollIntoView();
+          }
+        }
+
+        document.addEventListener("click", (e) => {
+          const link = e.target.closest("a");
+          if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const url = new URL(link.href, location.href);
+          if (url.pathname === location.pathname && (url.searchParams.has("article") || url.searchParams.has("doc"))) {
+            e.preventDefault();
+            history.pushState(null, "", url.pathname + url.search + url.hash);
+            renderArticle(true);
+          }
+        });
+
+        const searchClear = document.getElementById("sd-search-clear");
+        searchInput.addEventListener("input", () => {
+          query = searchInput.value;
+          if (searchClear) searchClear.hidden = !query.length;
+          renderDirectory();
+        });
+        if (searchClear) {
+          searchClear.addEventListener("click", () => {
+            searchInput.value = "";
+            query = "";
+            searchClear.hidden = true;
+            renderDirectory();
+            searchInput.focus();
+          });
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            if (getComputedStyle(dirEl).display === "none") {
+              dirEl.classList.add("is-open");
+              mobileBtn.setAttribute("aria-expanded", "true");
+            }
+            searchInput.focus();
+            searchInput.select();
+          } else if (e.key === "Escape" && dirEl.classList.contains("is-open")) {
+            closeMobileDir();
+            mobileBtn.focus();
+          }
+        });
+
+        mobileBtn.addEventListener("click", () => {
+          const open = !dirEl.classList.contains("is-open");
+          dirEl.classList.toggle("is-open", open);
+          mobileBtn.setAttribute("aria-expanded", String(open));
+        });
+
+        window.addEventListener("popstate", () => renderArticle(true));
+        renderArticle(false);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

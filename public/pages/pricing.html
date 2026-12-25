@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>价格 · Sage</title>
+  <meta name="description" content="查看 Sage 个人与企业订阅方案、Sage Credits 与计费规则。" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-commerce-v2.js" defer></script>
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    /* Centered Monumental Pricing — Equal-weight pure porcelain cards, zero background grids */
+    .pr-switch-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 34px 0 40px;
+    }
+    .pr-seg-outer {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .pr-seg-outer {
+        flex-direction: row;
+      }
+    }
+    .pr-seg {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      gap: 2px;
+    }
+    .pr-seg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 98px;
+      height: 36px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+    .pr-seg-btn:hover {
+      color: var(--ink-primary);
+    }
+    .pr-seg-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-control);
+    }
+    .pr-annual-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      background: var(--sage-steel-soft);
+      border: 1px solid rgba(57, 99, 151, 0.2);
+      color: var(--sage-steel-deep);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .pr-annual-badge {
+        position: absolute;
+        left: calc(100% + 12px);
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+    .pr-discount-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin-left: 4px;
+      border-radius: 5px;
+      background: var(--sage-steel-soft);
+      color: var(--sage-steel-deep);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pr-anchor-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 22px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pr-anchor-strip strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .pr-anchor-dot {
+      color: rgba(15, 23, 42, 0.2);
+    }
+
+    /* 4 Equal-Weight Flagship Cards — ZERO colored border, ZERO top beam, ZERO featured bias */
+    .pr-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (min-width: 720px) {
+      .pr-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1180px) {
+      .pr-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .pr-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 32px 26px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 40px -20px rgba(15, 23, 42, 0.1);
+      text-align: left;
+    }
+    .pr-card-name {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+    .pr-card-desc {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      min-height: 22px;
+    }
+    .pr-price-block {
+      margin: 24px 0 16px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .pr-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: nowrap;
+      min-height: 44px;
+    }
+    .pr-price-val {
+      font-size: clamp(32px, 2.7vw, 40px);
+      line-height: 1.08;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pr-price-val.is-custom {
+      font-size: clamp(28px, 2.35vw, 34px);
+    }
+    .pr-price-unit {
+      font-size: 13px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .pr-price-note {
+      margin: 9px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Uniform credits / seats row across all 4 cards */
+    .pr-meta-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      height: 46px;
+      padding: 0;
+      margin-bottom: 18px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pr-meta-slot strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Subtle inline seat stepper inside Teams meta row */
+    .pr-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px;
+      border-radius: 7px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+    }
+    .pr-step-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--ink-primary);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+    .pr-step-btn:hover {
+      background: #f1f5f9;
+    }
+    .pr-step-btn:disabled {
+      color: var(--ink-subtle);
+      cursor: not-allowed;
+    }
+    .pr-step-val {
+      min-width: 34px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Equal restrained CTA on every single card */
+    .pr-actions {
+      margin-bottom: 24px;
+    }
+    .pr-btn-equal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 9px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .pr-btn-equal:hover {
+      background: var(--sage-steel-soft);
+      border-color: rgba(57, 99, 151, 0.36);
+      color: var(--sage-steel-deep);
+    }
+
+    .pr-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .pr-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+    .pr-list svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--sage-steel);
+    }
+
+    /* Supplementary personal tiers strip — open frameless horizontal line */
+    .pr-extra-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 36px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      background: transparent;
+    }
+    @media (min-width: 900px) {
+      .pr-extra-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .pr-extra-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 20px 22px;
+      text-align: left;
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 140ms ease;
+    }
+    .pr-extra-item:hover {
+      background: #f8fafc;
+    }
+    @media (min-width: 900px) {
+      .pr-extra-item + .pr-extra-item {
+        border-left: 1px solid rgba(15, 23, 42, 0.08);
+      }
+    }
+    @media (max-width: 899px) {
+      .pr-extra-item + .pr-extra-item {
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+      }
+    }
+    .pr-extra-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pr-extra-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .pr-extra-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+    .pr-extra-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section 2: Open-canvas dual columns (zero box noise) */
+    .pr-dual {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .pr-dual {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 72px;
+      }
+    }
+    .pr-panel {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      text-align: left;
+    }
+    .pr-panel-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+    .pr-panel-sub {
+      margin: 0 0 24px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .pr-rule-list {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .pr-rule-row {
+      padding: 15px 0;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .pr-rule-row:last-child {
+      padding-bottom: 0;
+    }
+    .pr-rule-head {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+    .pr-rule-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .pr-rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pr-rate-table th {
+      text-align: left;
+      padding: 0 0 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    .pr-rate-table th:last-child,
+    .pr-rate-table td:last-child {
+      text-align: right;
+    }
+    .pr-rate-table td {
+      padding: 13px 12px 13px 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      color: var(--ink-primary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .pr-rate-table td:last-child {
+      padding-right: 0;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .pr-rate-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .pr-rate-table tr.is-wrap-right td:last-child {
+      white-space: normal;
+      max-width: 240px;
+    }
+    .pr-rate-foot {
+      margin: auto 0 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section 3: Borderless Horizontal-Line Comparison Matrix */
+    .pr-matrix-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pr-matrix {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+    .pr-matrix th {
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+      white-space: nowrap;
+    }
+    .pr-matrix th:first-child {
+      position: sticky;
+      left: 0;
+      background: #ffffff;
+      color: var(--ink-subtle);
+      width: 190px;
+      padding-left: 0;
+    }
+    .pr-matrix td {
+      padding: 15px 16px;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      line-height: 1.5;
+      vertical-align: top;
+    }
+    .pr-matrix td:first-child {
+      position: sticky;
+      left: 0;
+      background: #ffffff;
+      font-weight: 500;
+      color: var(--ink-primary);
+      padding-left: 0;
+      white-space: nowrap;
+    }
+    .pr-matrix tr:last-child td {
+      border-bottom: 0;
+    }
+    .pr-matrix strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Section 4: Narrow Centered FAQ Accordion */
+    .pr-faq-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(15, 23, 42, 0.09);
+      text-align: left;
+    }
+    .pr-faq-wrap .ds-faq-item {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+    }
+    .pr-faq-wrap .ds-faq-trigger {
+      padding: 20px 0;
+      font-size: 15.5px;
+      font-weight: 500;
+    }
+    .pr-faq-wrap .ds-faq-body {
+      padding: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .pr-faq-foot {
+      margin: 44px auto 0;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .pr-faq-foot a {
+      color: var(--sage-steel-deep);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .pr-faq-foot a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body data-nav-active="pricing">
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <!-- 1. Centered Monumental Hero + 4 Equal-Weight Flagship Plans -->
+    <section class="mv-hero" aria-labelledby="pricing-title">
+      <div class="sage-ruler">
+        <div class="mv-hero-head">
+          <h1 id="pricing-title" class="mv-h1"><span class="mv-nw">选择适合你的</span> <span class="mv-nw">Sage 计划</span></h1>
+          <p class="mv-lead">从个人到企业，选择适合你的方案。</p>
+        </div>
+
+        <div class="pr-switch-wrap">
+          <div class="pr-seg-outer">
+            <div class="pr-seg" role="group" aria-label="计费周期">
+              <button type="button" class="pr-seg-btn" data-cycle="monthly" aria-pressed="true">按月计费</button>
+              <button type="button" class="pr-seg-btn" data-cycle="annual" aria-pressed="false">按年计费</button>
+            </div>
+            <span class="pr-annual-badge">年付最高省 2 个月</span>
+          </div>
+          <div class="pr-anchor-strip">
+            <span><strong>1 Credit = ¥1.00</strong></span>
+            <span>人民币含税价</span>
+            <span>买一期用一期，不自动续费</span>
+            <a href="#credits" class="ds-link" style="font-size:13px;">本地核算器 0 Credit · 查看任务消耗参考 ↓</a>
+          </div>
+        </div>
+
+        <div class="pr-grid" id="plans-grid" aria-live="polite" style="margin-top:8px;"></div>
+
+        <div class="pr-extra-strip" id="extra-tiers" aria-label="免费体验与进阶个人版">
+          <a class="pr-extra-item" href="trial.html">
+            <div class="pr-extra-top">
+              <span class="pr-extra-name">免费体验</span>
+              <span class="pr-extra-price">¥0</span>
+            </div>
+            <p class="pr-extra-desc">含一次性 10 Credits，可承载已购 <span class="mv-nw">Store 能力。</span></p>
+          </a>
+          <a class="pr-extra-item" data-extra-plan="pro_plus" href="checkout.html?plan=pro_plus&cycle=monthly">
+            <div class="pr-extra-top">
+              <span class="pr-extra-name">Pro+ 个人进阶</span>
+              <span class="pr-extra-price" data-extra-price="pro_plus">¥499 / 月</span>
+            </div>
+            <p class="pr-extra-desc" data-extra-desc="pro_plus">月含 320 Credits · 3 个店铺与 3 款监测商品。</p>
+          </a>
+          <a class="pr-extra-item" data-extra-plan="ultra" href="checkout.html?plan=ultra&cycle=monthly">
+            <div class="pr-extra-top">
+              <span class="pr-extra-name">Ultra 个人旗舰</span>
+              <span class="pr-extra-price" data-extra-price="ultra">¥1,990 / 月</span>
+            </div>
+            <p class="pr-extra-desc" data-extra-desc="ultra">月含 1,300 Credits · 10 个店铺、15 款商品与自有模型密钥。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Unified Entitlement Ledger: Full App vs Store À La Carte -->
+    <section class="mv-band-alt" id="credits" aria-labelledby="credits-heading">
+      <div class="sage-ruler">
+        <div class="mv-sec-head">
+          <h2 id="credits-heading" class="mv-h2"><span class="mv-nw">一次订阅各端通用，</span><span class="mv-nw">也能按需单买</span></h2>
+          <p class="mv-sub">一次充值多端通用，升级全量版不重复收费。</p>
+        </div>
+
+        <div class="pr-dual">
+          <div class="pr-panel">
+              <h3 class="pr-panel-title">全量订阅与按需单买</h3>
+              <p class="pr-panel-sub">各端共用同一份账户权益与余额。</p>
+              <div class="pr-rule-list">
+                <div class="pr-rule-row">
+                  <div class="pr-rule-head">全量订阅 Sage App</div>
+                  <p class="pr-rule-desc">直接包含 Sage Store 全部官方能力。</p>
+                </div>
+                <div class="pr-rule-row">
+                  <div class="pr-rule-head">在 Sage Store 按需单买</div>
+                  <p class="pr-rule-desc">免费 App 即可使用，也能通过 API / MCP 调用。</p>
+                </div>
+                <div class="pr-rule-row">
+                  <div class="pr-rule-head">升级全量版不重复收费</div>
+                  <p class="pr-rule-desc">剩余自充额度保留，当月单品订阅费按天折抵。</p>
+                </div>
+                <div class="pr-rule-row">
+                  <div class="pr-rule-head">本地核算不扣额度</div>
+                  <p class="pr-rule-desc">本地利润、运费核算与样本不足任务均不扣费。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pr-panel">
+              <h3 class="pr-panel-title">常用能力参考价</h3>
+              <p class="pr-panel-sub">按实际任务报价执行（1 Credit = ¥1.00）。</p>
+              <table class="pr-rate-table">
+                <thead>
+                  <tr>
+                    <th scope="col">能力 / 产品</th>
+                    <th scope="col">参考价格</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>内容合规审图</td>
+                    <td>1 Credit / 图（首 5 张免费）</td>
+                  </tr>
+                  <tr>
+                    <td>外部数据采集</td>
+                    <td>0.1 Credit / 条</td>
+                  </tr>
+                  <tr>
+                    <td>Shopify 预检与草稿上架</td>
+                    <td>5 Credits / SKU</td>
+                  </tr>
+                  <tr>
+                    <td>VOC 满意度测算</td>
+                    <td>15 Credits / 份</td>
+                  </tr>
+                  <tr>
+                    <td>情绪分析 / 广告诊断</td>
+                    <td>20 Credits / 份</td>
+                  </tr>
+                  <tr>
+                    <td>VOC 机会点洞察</td>
+                    <td>25 Credits / 份</td>
+                  </tr>
+                  <tr>
+                    <td>多专家联合方案（如扩量与补货联算）</td>
+                    <td>12–25 Credits / 次（含独立复核）</td>
+                  </tr>
+                  <tr>
+                    <td>AIGC 视频分镜 / 15 秒成片</td>
+                    <td>15 / 45 Credits</td>
+                  </tr>
+                  <tr class="is-wrap-right">
+                    <td>工作台单订（年付 9 折）</td>
+                    <td>VOC洞察 ¥299/月起 · Shopify运营 ¥499/店/月 · 广告增长 ¥599/店/月</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="pr-rate-foot">套餐额度按月发放、当月有效；自充 ¥30 起，1 个自然月内有效。</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Borderless Horizontal-Line Comparison Matrix -->
+    <section class="mv-band" id="compare" aria-labelledby="compare-heading">
+      <div class="sage-ruler">
+        <div class="mv-sec-head">
+          <h2 id="compare-heading" class="mv-h2">各版本权益对照</h2>
+          <p class="mv-sub">均为人民币含税价，各档权益一目了然。</p>
+        </div>
+
+        <div class="pr-matrix-wrap">
+          <table class="pr-matrix">
+            <thead>
+              <tr>
+                <th scope="col">权益项</th>
+                <th scope="col">Pro</th>
+                <th scope="col">Teams</th>
+                <th scope="col">Enterprise</th>
+                <th scope="col">私有化部署</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>适用对象</td>
+                <td>个人卖家</td>
+                <td>成长型团队</td>
+                <td>多品牌企业</td>
+                <td>大型企业与集团</td>
+              </tr>
+              <tr>
+                <td>席位门槛</td>
+                <td>1 席</td>
+                <td><strong>3 席起</strong></td>
+                <td><strong>10 席起</strong></td>
+                <td>按企业规模配置</td>
+              </tr>
+              <tr>
+                <td>按月计费</td>
+                <td><strong>¥199 / 月</strong></td>
+                <td><strong>¥599 / 席 / 月</strong></td>
+                <td><strong>¥1,190 / 席 / 月</strong></td>
+                <td>按需定制</td>
+              </tr>
+              <tr>
+                <td>按年折算</td>
+                <td>¥179 / 月<span class="mv-nw">（¥2,148/年）</span></td>
+                <td>¥499 / 席 / 月<span class="mv-nw">（买 10 送 2）</span></td>
+                <td>¥990 / 席 / 月<span class="mv-nw">（买 10 送 2）</span></td>
+                <td>按需定制</td>
+              </tr>
+              <tr>
+                <td>每月包含 Credits</td>
+                <td>120 Credits</td>
+                <td>200 Credits / 席</td>
+                <td>400 Credits / 席（共享池）</td>
+                <td>专属共享额度池</td>
+              </tr>
+              <tr>
+                <td>Sage Store 官方能力</td>
+                <td>全部包含</td>
+                <td>全部包含</td>
+                <td>全部包含</td>
+                <td>全部包含</td>
+              </tr>
+              <tr>
+                <td>API / MCP 接入</td>
+                <td>支持（个人密钥）</td>
+                <td>支持（团队共享）</td>
+                <td>支持（企业管控）</td>
+                <td>支持（企业内部网关）</td>
+              </tr>
+              <tr>
+                <td>店铺与商品监测</td>
+                <td>1 店 / 按次监测</td>
+                <td>5 店起 / 每席 2 款</td>
+                <td>30 店起 / 50 款起</td>
+                <td>按业务规模配置</td>
+              </tr>
+              <tr>
+                <td>权限与审批</td>
+                <td>个人工作区确认</td>
+                <td>多人协作与共享规则</td>
+                <td>飞书 / 企微审批接入</td>
+                <td>多部门隔离与定制审批</td>
+              </tr>
+              <tr>
+                <td>操作记录</td>
+                <td>任务回执记录</td>
+                <td>工作区操作留痕</td>
+                <td>近 90 天可导出</td>
+                <td>全量留存与内部审计</td>
+              </tr>
+              <tr>
+                <td>部署方式</td>
+                <td>桌面客户端 + 云端</td>
+                <td>腾讯云上海托管空间</td>
+                <td>托管专享空间</td>
+                <td>企业自有服务器部署</td>
+              </tr>
+              <tr>
+                <td>实施与带教</td>
+                <td>自助上手</td>
+                <td>标准建区指导</td>
+                <td>可选专项实施</td>
+                <td>专属实施与分岗带教</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Centered 800px Narrow FAQ -->
+    <section class="mv-band-alt" id="faq" aria-labelledby="faq-heading">
+      <div class="sage-ruler">
+        <div class="mv-sec-head">
+          <h2 id="faq-heading" class="mv-h2">常见计费问题</h2>
+          <p class="mv-sub">关于额度、单买、续费与开票的说明。</p>
+        </div>
+
+        <div class="pr-faq-wrap">
+          <details class="ds-faq-item" open>
+            <summary class="ds-faq-trigger">1 Credit = ¥1.00 怎么扣减、有效期多久？</summary>
+            <div class="ds-faq-body">套餐额度按月发放、当月有效（年付也是按月发放）。自充额度 ¥30 起充，1 个自然月内有效，系统优先扣最早到期的额度。</div>
+          </details>
+          <details class="ds-faq-item">
+            <summary class="ds-faq-trigger">只在 Sage Store 买单条工作流，能用 Sage App 吗？</summary>
+            <div class="ds-faq-body">可以。免费下载 Sage App 就能使用已购能力，也能通过 API / MCP 接入其他工具。升级全量版时，剩余自充额度保留，当月单品费用按天折抵。</div>
+          </details>
+          <details class="ds-faq-item">
+            <summary class="ds-faq-trigger">到期会自动续费或扣款吗？</summary>
+            <div class="ds-faq-body">不会。所有版本均买一期用一期，到期不自动扣款；额度用完后任务暂停，充值后再继续。</div>
+          </details>
+          <details class="ds-faq-item">
+            <summary class="ds-faq-trigger">Teams 和 Enterprise 的额度池有什么区别？</summary>
+            <div class="ds-faq-body">Teams 按席位发放，支持加购团队共享额度。Enterprise 直接汇入企业共享池，由管理员统一分配，不扣员工个人账户。</div>
+          </details>
+          <details class="ds-faq-item">
+            <summary class="ds-faq-trigger">私有化部署怎么评估和开通？</summary>
+            <div class="ds-faq-body">我们根据你的服务器环境、对接系统与团队规模制定方案。点击上方「预约评估」留下信息，1 个工作日内与你沟通。</div>
+          </details>
+          <details class="ds-faq-item">
+            <summary class="ds-faq-trigger">支持对公转账、开票与退款吗？</summary>
+            <div class="ds-faq-body">支持。深圳市众妙之门科技有限公司收款并按实付金额开票；付款 24 小时内未使用可全额退，年付可退未开始的整月。</div>
+          </details>
+        </div>
+
+        <p class="pr-faq-foot">需要企业对公合同转账、对接现有系统或评估私有化部署？ <a href="enterprise.html#contact">预约企业评估 →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      var params = new URLSearchParams(location.search);
+      var cycle = params.get("cycle") === "annual" ? "annual" : "monthly";
+      var teamsSeats = Math.max(3, Math.min(1000, parseInt(params.get("seats") || "3", 10) || 3));
+      var entSeats = Math.max(10, Math.min(1000, parseInt(params.get("entSeats") || "10", 10) || 10));
+
+      var grid = document.getElementById("plans-grid");
+
+      function yuan(n) {
+        return "¥" + n.toLocaleString("zh-CN");
+      }
+      function num(n) {
+        return n.toLocaleString("zh-CN");
+      }
+
+      function syncURL() {
+        var q = new URLSearchParams();
+        if (cycle === "annual") q.set("cycle", "annual");
+        if (teamsSeats !== 3) q.set("seats", String(teamsSeats));
+        if (entSeats !== 10) q.set("entSeats", String(entSeats));
+        var str = q.toString();
+        history.replaceState(null, "", location.pathname + (str ? "?" + str : "") + location.hash);
+      }
+
+      function renderCards() {
+        document.querySelectorAll("[data-cycle]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.cycle === cycle));
+        });
+
+        // Update supplementary Pro+ / Ultra links and prices
+        var extraMeta = {
+          pro_plus: {
+            price: cycle === "annual" ? "¥449 / 月" : "¥499 / 月",
+            desc: cycle === "annual"
+              ? "年付 9 折 ¥5,388 / 年 · 月含 320 Credits · 3 个店铺。"
+              : "月含 320 Credits · 3 个店铺与 3 款监测商品。"
+          },
+          ultra: {
+            price: cycle === "annual" ? "¥1,790 / 月" : "¥1,990 / 月",
+            desc: cycle === "annual"
+              ? "年付 9 折 ¥21,480 / 年 · 月含 1,300 Credits · 自有模型密钥。"
+              : "月含 1,300 Credits · 10 个店铺、15 款商品与自有模型密钥。"
+          }
+        };
+        ["pro_plus", "ultra"].forEach(function (code) {
+          var link = document.querySelector('[data-extra-plan="' + code + '"]');
+          var pEl = document.querySelector('[data-extra-price="' + code + '"]');
+          var dEl = document.querySelector('[data-extra-desc="' + code + '"]');
+          if (link) link.href = "checkout.html?plan=" + code + "&cycle=" + cycle;
+          if (pEl) pEl.textContent = extraMeta[code].price;
+          if (dEl) dEl.textContent = extraMeta[code].desc;
+        });
+
+        var teamsUnit = cycle === "annual" ? 499 : 599;
+        var teamsTotal = cycle === "annual" ? 5988 * teamsSeats : 599 * teamsSeats;
+        var entUnit = cycle === "annual" ? 990 : 1190;
+        var entTotal = cycle === "annual" ? 11880 * entSeats : 1190 * entSeats;
+
+        var cards = [
+          {
+            name: "Pro",
+            desc: "单人全量版",
+            priceHtml: '<span class="pr-price-val">' + (cycle === "annual" ? "¥179" : "¥199") + '</span><span class="pr-price-unit">/ 月</span>',
+            note: cycle === "annual"
+              ? '¥2,148 / 年<span class="pr-discount-tag">年付享 9 折</span>'
+              : '按月购买 · 年付享 9 折',
+            metaHtml: '<span>1 席 · 每月含</span><strong>120 Credits</strong>',
+            cta: "订阅 Pro",
+            href: "checkout.html?plan=pro&cycle=" + cycle,
+            features: [
+              "包含 Sage Store 全部官方能力",
+              "53 位 AI 专家在本机协同",
+              "含 1 个店铺接入与本地核算工具",
+              "支持 API / MCP 调用与按需充值"
+            ]
+          },
+          {
+            name: "Teams",
+            desc: "成长型团队 · 3 席起",
+            priceHtml: '<span class="pr-price-val">' + yuan(teamsUnit) + '</span><span class="pr-price-unit">/ 席 / 月</span>',
+            note: cycle === "annual"
+              ? teamsSeats + ' 席 ' + yuan(teamsTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
+              : teamsSeats + " 席合计 " + yuan(teamsTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）",
+            metaHtml:
+              '<span class="pr-stepper" role="group" aria-label="Teams 席位">' +
+                '<button type="button" class="pr-step-btn" id="pr-seat-dec" aria-label="减少席位"' + (teamsSeats <= 3 ? " disabled" : "") + '>−</button>' +
+                '<span class="pr-step-val">' + teamsSeats + ' 席</span>' +
+                '<button type="button" class="pr-step-btn" id="pr-seat-inc" aria-label="增加席位">+</button>' +
+              '</span>' +
+              '<strong>' + num(teamsSeats * 200) + ' Credits / 月</strong>',
+            cta: "订阅 Teams",
+            href: "checkout.html?plan=teams&cycle=" + cycle + "&seats=" + teamsSeats,
+            features: [
+              "含 Pro 全部权益与 Store 能力",
+              "多人接力协作，共享工作区规则",
+              "含 5 个店铺与每席 2 款监测商品",
+              "对外执行先确认，支持共享充值"
+            ]
+          },
+          {
+            name: "Enterprise",
+            desc: "多品牌企业 · 10 席起",
+            priceHtml: '<span class="pr-price-val">' + yuan(entUnit) + '</span><span class="pr-price-unit">/ 席 / 月</span>',
+            note: cycle === "annual"
+              ? entSeats + ' 席 ' + yuan(entTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
+              : entSeats + " 席合计 " + yuan(entTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）",
+            metaHtml:
+              '<span class="pr-stepper" role="group" aria-label="Enterprise 席位">' +
+                '<button type="button" class="pr-step-btn" id="pr-ent-seat-dec" aria-label="减少 Enterprise 席位"' + (entSeats <= 10 ? " disabled" : "") + '>−</button>' +
+                '<span class="pr-step-val">' + entSeats + ' 席</span>' +
+                '<button type="button" class="pr-step-btn" id="pr-ent-seat-inc" aria-label="增加 Enterprise 席位">+</button>' +
+              '</span>' +
+              '<strong>' + num(entSeats * 400) + ' Credits / 月</strong>',
+            cta: "订阅 Enterprise",
+            href: "checkout.html?plan=enterprise&cycle=" + cycle + "&seats=" + entSeats,
+            features: [
+              "多品牌、多部门空间与权限隔离",
+              "含 30 个店铺与 50 款监测商品",
+              "接入飞书、企微审批与 90 天日志",
+              "企业共享额度池，支持对公专票"
+            ]
+          },
+          {
+            name: "私有化部署",
+            desc: "大型企业与自有服务器",
+            priceHtml: '<span class="pr-price-val is-custom">按需定制</span>',
+            note: "按服务器环境与对接系统范围评估",
+            metaHtml: '<span>企业专享环境</span><strong>专属额度方案</strong>',
+            cta: "预约评估",
+            href: "enterprise.html#contact",
+            features: [
+              "部署在企业自有服务器或专享云",
+              "业务数据与企业知识库留在内部",
+              "对接现有店铺、ERP 与仓储系统",
+              "包含团队带教与专属响应保障"
+            ]
+          }
+        ];
+
+        grid.innerHTML = cards.map(function (c) {
+          return '<article class="pr-card" data-plan-card="' + c.name + '">' +
+            '<h3 class="pr-card-name">' + c.name + '</h3>' +
+            '<p class="pr-card-desc">' + c.desc + '</p>' +
+            '<div class="pr-price-block">' +
+              '<div class="pr-price-row">' + c.priceHtml + '</div>' +
+              '<p class="pr-price-note">' + c.note + '</p>' +
+            '</div>' +
+            '<div class="pr-meta-slot">' + c.metaHtml + '</div>' +
+            '<div class="pr-actions">' +
+              '<a class="pr-btn-equal" href="' + c.href + '">' + c.cta + '</a>' +
+            '</div>' +
+            '<ul class="pr-list">' + c.features.map(function (f) { return '<li>' + CHECK + '<span>' + f + '</span></li>'; }).join("") + '</ul>' +
+          '</article>';
+        }).join("");
+
+        var dec = document.getElementById("pr-seat-dec");
+        var inc = document.getElementById("pr-seat-inc");
+        if (dec) dec.addEventListener("click", function () { teamsSeats = Math.max(3, teamsSeats - 1); renderCards(); });
+        if (inc) inc.addEventListener("click", function () { teamsSeats = Math.min(1000, teamsSeats + 1); renderCards(); });
+        var entDec = document.getElementById("pr-ent-seat-dec");
+        var entInc = document.getElementById("pr-ent-seat-inc");
+        if (entDec) entDec.addEventListener("click", function () { entSeats = Math.max(10, entSeats - 1); renderCards(); });
+        if (entInc) entInc.addEventListener("click", function () { entSeats = Math.min(1000, entSeats + 1); renderCards(); });
+
+        syncURL();
+      }
+
+      document.querySelectorAll("[data-cycle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          cycle = btn.dataset.cycle;
+          renderCards();
+        });
+      });
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>企业服务 · Sage</title>
+  <meta name="description" content="了解 Sage 标准产品与专项实施的合作方式、阶段成果及验收安排。" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    /* v12 Enterprise — Reference-fused architecture (Sage porcelain + --sage-steel):
+       S1 Hero: ref 644 NexaCore Control (3-col horizontal topology + center spirograph radial dial)
+       S2 Console: ref 661 Nimbus Demo (left H2 + right note, #0B1220 double-bezel console + toast)
+       S3 Phases: ref 643 NexaCore Process (4 tall phase cards lifting to reveal deliverable chip)
+       S4 Security: ref 662 Nimbus Security (3 white columns: policy snippet / check rows / deploy specs)
+       S5 Tracks: ref 648 NimBus Pricing (left H2 + borderless spec table + 3 equal CTA columns, zero prices)
+       S6 Contact: preserved #ent-form chamber + assurance list */
+
+    :root {
+      --en-steel: #396397;
+      --en-steel-mid: #476282;
+      --en-steel-deep: #2b4c78;
+      --en-steel-soft: rgba(57, 99, 151, 0.09);
+      --en-hair: rgba(15, 23, 42, 0.075);
+      --en-hair-soft: rgba(15, 23, 42, 0.055);
+      --en-green: #2c7a5f;
+      --en-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --en-shadow-soft: 0 2px 6px rgba(15, 23, 42, 0.03), 0 18px 42px -18px rgba(57, 99, 151, 0.14);
+      --en-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 14px 36px -14px rgba(15, 23, 42, 0.09);
+    }
+
+    .en-band-white {
+      position: relative;
+      background-color: #ffffff;
+      padding: clamp(92px, 8vw, 120px) 0;
+    }
+    .en-band-mist {
+      position: relative;
+      background-color: #f6f8fb;
+      border-top: 1px solid var(--en-hair-soft);
+      border-bottom: 1px solid var(--en-hair-soft);
+      padding: clamp(92px, 8vw, 120px) 0;
+    }
+    @media (max-width: 767px) {
+      .en-band-white, .en-band-mist { padding: 64px 0; }
+    }
+
+    .en-bezel {
+      padding: 8px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 249, 0.68));
+      border: 1px solid rgba(57, 99, 151, 0.14);
+      box-shadow:
+        0 26px 64px -22px rgba(15, 23, 42, 0.15),
+        inset 0 1px 0 #ffffff;
+    }
+    @media (max-width: 639px) {
+      .en-bezel { padding: 6px; border-radius: 17px; }
+    }
+
+    .en-h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+    .en-sub {
+      margin: 12px auto 0;
+      max-width: 560px;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .en-sec-head {
+      max-width: 680px;
+      margin: 0 auto 46px;
+      text-align: center;
+    }
+    .en-split-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 34px;
+      text-align: left;
+    }
+    @media (min-width: 920px) {
+      .en-split-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+      }
+      .en-split-head .en-sub {
+        margin: 0;
+        max-width: 390px;
+        text-align: right;
+      }
+    }
+
+    /* =================================================================
+       S1 HERO — Ref 644 NexaCore Control (3-col horizontal + spirograph dial)
+       ================================================================= */
+    .en-hero {
+      position: relative;
+      background-color: #ffffff;
+      background-image: radial-gradient(62% 380px at 50% 0%, rgba(57, 99, 151, 0.085) 0%, transparent 100%);
+      padding: 126px 0 88px;
+      text-align: center;
+      overflow-x: clip;
+    }
+    @media (max-width: 767px) {
+      .en-hero { padding: 94px 0 56px; }
+    }
+    .rf-h1 {
+      margin: 0 auto;
+      max-width: 880px;
+      font-size: clamp(32px, 3.8vw, 50px);
+      line-height: 1.14;
+      font-weight: 600;
+      letter-spacing: -0.028em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+    .rf-lead {
+      margin: 18px auto 0;
+      max-width: 620px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .en-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      margin: 26px 0 46px;
+      padding: 0 30px;
+      border-radius: 10px;
+      background: var(--en-steel);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 10px 26px -14px rgba(57, 99, 151, 0.72);
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    .en-hero-cta:hover { background: var(--en-steel-deep); transform: translateY(-1px); }
+
+    .en-hero-lead-gap {
+      margin-bottom: 42px;
+    }
+
+    /* 3-Column Topology Hub (4 Left Sources + Stratified Isolation Vault + 4 Right Touchpoints) */
+    #en-hub {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      text-align: left;
+    }
+    @media (min-width: 960px) {
+      #en-hub {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 344px) minmax(0, 1fr);
+        gap: 40px;
+        min-height: 360px;
+      }
+    }
+    #en-hub-wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      display: none;
+    }
+    @media (min-width: 960px) {
+      #en-hub-wires { display: block; }
+    }
+    .en-wire-base {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.55);
+      stroke-width: 1.2;
+      stroke-linecap: round;
+    }
+    .en-wire-pulse {
+      fill: none;
+      stroke: var(--en-steel);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-dasharray: 8 54;
+      opacity: 0.72;
+      animation: enFlow 3.4s linear infinite;
+    }
+    @keyframes enFlow {
+      from { stroke-dashoffset: 62; }
+      to { stroke-dashoffset: -62; }
+    }
+
+    .en-hub-col {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .en-hub-card {
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1px solid var(--en-hair);
+      box-shadow: var(--en-shadow-card);
+      transition: transform 220ms var(--en-ease), border-color 220ms var(--en-ease);
+    }
+    .en-hub-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(57, 99, 151, 0.28);
+    }
+    .en-hc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .en-hc-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .en-hc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--en-steel);
+      flex-shrink: 0;
+    }
+    .en-hc-dot.is-green { background: var(--en-green); }
+    .en-ro-pill {
+      padding: 1.5px 7px;
+      border-radius: 9999px;
+      background: var(--en-steel-soft);
+      color: var(--en-steel-deep);
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .en-hc-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+    }
+
+    /* Center Precision Stratified Isolation Vault (Replaced spirograph) */
+    #en-core {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 344px;
+      margin: 0 auto;
+    }
+    .en-vault-ring {
+      position: relative;
+      width: 100%;
+      padding: 18px;
+      border-radius: 28px;
+      border: 1px solid rgba(57, 99, 151, 0.2);
+      background: radial-gradient(75% 75% at 50% 0%, rgba(57, 99, 151, 0.08), rgba(248, 250, 252, 0.65) 70%);
+      box-shadow: 0 20px 48px -24px rgba(57, 99, 151, 0.22);
+    }
+    .en-vault-anchor {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px solid rgba(57, 99, 151, 0.45);
+      pointer-events: none;
+    }
+    .en-vault-anchor.is-t { top: -4px; left: 50%; transform: translateX(-50%); }
+    .en-vault-anchor.is-b { bottom: -4px; left: 50%; transform: translateX(-50%); }
+    .en-vault-anchor.is-l { left: -4px; top: 50%; transform: translateY(-50%); }
+    .en-vault-anchor.is-r { right: -4px; top: 50%; transform: translateY(-50%); }
+
+    .en-vault-card {
+      position: relative;
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(57, 99, 151, 0.24);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 10px 28px -14px rgba(15, 23, 42, 0.14);
+      text-align: left;
+    }
+    .en-vault-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .en-vault-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+    .en-vault-badge {
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--en-steel-soft);
+      border: 1px solid rgba(57, 99, 151, 0.2);
+      color: var(--en-steel-deep);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .en-vault-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .en-vault-layer {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f6f8fb;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .en-vault-layer i {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--en-steel);
+      flex-shrink: 0;
+    }
+    .en-vault-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--en-hair-soft);
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      text-align: center;
+    }
+
+    /* =================================================================
+       S2 CONSOLE — Ref 661 Nimbus Demo (single #0B1220 double-bezel window)
+       ================================================================= */
+    .en-console-shell {
+      background: #0b1220;
+      border-radius: 15px;
+      border: 1px solid rgba(148, 184, 232, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      overflow: hidden;
+    }
+    .en-con-bar {
+      height: 44px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: rgba(203, 213, 225, 0.8);
+    }
+    .en-con-dots { display: inline-flex; gap: 6px; margin-right: 10px; }
+    .en-con-dots span { width: 9px; height: 9px; border-radius: 9999px; background: rgba(255, 255, 255, 0.16); }
+    .en-con-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 332px;
+    }
+    @media (min-width: 780px) {
+      .en-con-body {
+        grid-template-columns: 196px minmax(0, 1fr);
+      }
+    }
+    .en-con-nav {
+      padding: 14px;
+      display: flex;
+      flex-direction: row;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      scrollbar-width: none;
+    }
+    .en-con-nav::-webkit-scrollbar { display: none; }
+    @media (min-width: 780px) {
+      .en-con-nav {
+        flex-direction: column;
+        padding: 18px 14px;
+        border-bottom: 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+    .en-con-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: rgba(203, 213, 225, 0.72);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .en-con-btn:hover { color: #f8fafc; background: rgba(255, 255, 255, 0.05); }
+    .en-con-btn.is-active {
+      background: rgba(57, 99, 151, 0.28);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(159, 194, 235, 0.26);
+    }
+    .en-con-main {
+      position: relative;
+      padding: 24px 26px 76px;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (max-width: 639px) {
+      .en-con-main { padding: 18px 16px 78px; }
+    }
+    .en-con-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .en-con-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: -0.015em;
+    }
+    .en-con-tag {
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(125, 180, 240, 0.14);
+      color: #b7d7f9;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .en-con-tbl-wrap { overflow-x: auto; }
+    .en-con-tbl {
+      width: 100%;
+      min-width: 460px;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    .en-con-tbl th {
+      padding: 10px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(148, 163, 184, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+    .en-con-tbl td {
+      padding: 13px 10px;
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      white-space: nowrap;
+    }
+    .en-con-tbl tbody tr:last-child td { border-bottom: 0; }
+    .en-con-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #b7d7f9;
+    }
+    .en-con-state i {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #6cc5a3;
+      display: inline-block;
+    }
+    #en-con-toast {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(20, 34, 56, 0.94);
+      border: 1px solid rgba(159, 194, 235, 0.28);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      color: #e2e8f0;
+      transition: opacity 260ms var(--en-ease), transform 260ms var(--en-ease);
+    }
+    #en-con-toast.is-pulse { opacity: 0.35; transform: translateY(4px); }
+    #en-con-toast i {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #6cc5a3;
+      display: inline-block;
+    }
+
+    /* =================================================================
+       S3 FOUR PHASES — Ref 643 NexaCore Process (4 tall lifting cards)
+       ================================================================= */
+    #en-phases {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      #en-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      #en-phases { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    }
+    .en-phase {
+      position: relative;
+      text-align: left;
+      min-height: 292px;
+      padding: 24px 22px;
+      border-radius: 18px;
+      background: #fafbfd;
+      border: 1px solid var(--en-hair);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      transition: transform 300ms var(--en-ease), background-color 260ms ease, border-color 260ms ease, box-shadow 300ms var(--en-ease);
+    }
+    .en-phase:hover {
+      border-color: rgba(57, 99, 151, 0.28);
+    }
+    .en-phase[aria-selected="true"] {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+      border-color: rgba(57, 99, 151, 0.36);
+      transform: translateY(-6px);
+      box-shadow: var(--en-shadow-soft);
+    }
+    .en-ph-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .en-ph-badge {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+    .en-phase[aria-selected="true"] .en-ph-badge {
+      background: var(--en-steel);
+      color: #ffffff;
+    }
+    .en-ph-week {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      font-weight: 500;
+    }
+    .en-ph-title {
+      margin: 18px 0 8px;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .en-ph-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .en-deliverable {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(57, 99, 151, 0.22);
+      font-size: 12px;
+      color: var(--en-steel-deep);
+      font-weight: 500;
+      opacity: 0.45;
+      transform: translateY(4px);
+      transition: opacity 260ms var(--en-ease), transform 260ms var(--en-ease), border-color 260ms ease;
+    }
+    .en-deliverable b {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      margin-bottom: 3px;
+    }
+    .en-phase[aria-selected="true"] .en-deliverable {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: rgba(57, 99, 151, 0.34);
+    }
+
+    /* =================================================================
+       S4 SECURITY — Ref 662 Nimbus Security (3 white columns w/ micro-UIs)
+       ================================================================= */
+    .en-sec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 920px) {
+      .en-sec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .en-scard {
+      padding: 26px 24px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--en-hair);
+      box-shadow: var(--en-shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 22px;
+    }
+    .en-scard > :last-child {
+      flex: 1;
+    }
+    .en-scard h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .en-scard p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    @media (min-width: 920px) {
+      .en-scard > :first-child {
+        min-height: 72px;
+      }
+    }
+    .en-code-box {
+      padding: 18px 18px;
+      border-radius: 12px;
+      background: #f6f8fb;
+      border: 1px solid var(--en-hair-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .en-code-line {
+      white-space: nowrap;
+    }
+    .en-code-box .k { color: var(--en-steel-deep); font-weight: 600; }
+    .en-check-list, .en-spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .en-check-list > *, .en-spec-list > * {
+      flex: 1;
+    }
+    .en-check-row {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid var(--en-hair-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .en-check-row svg { color: var(--en-steel); flex-shrink: 0; }
+    .en-spec-row {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid var(--en-hair-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .en-spec-row span:first-child { color: var(--ink-muted); }
+    .en-spec-row strong { color: var(--ink-primary); font-weight: 600; white-space: nowrap; }
+
+    /* =================================================================
+       S5 TRACKS — Ref 648 NimBus Pricing (left H2 + right borderless table, zero prices)
+       ================================================================= */
+    .en-tracks-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+    @media (min-width: 1024px) {
+      .en-tracks-top {
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr);
+        gap: 44px;
+      }
+    }
+    .en-tbl-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .en-matrix {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .en-matrix th {
+      padding: 12px 14px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+      white-space: nowrap;
+    }
+    .en-matrix th:first-child {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      padding-left: 0;
+    }
+    .en-matrix td {
+      padding: 14px 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--en-hair-soft);
+      white-space: nowrap;
+    }
+    .en-matrix td:first-child {
+      padding-left: 0;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .en-check-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 9999px;
+      background: rgba(57, 99, 151, 0.11);
+      color: var(--en-steel);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .en-tier-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      padding-top: 26px;
+      border-top: 1px solid var(--en-hair-soft);
+    }
+    @media (min-width: 780px) {
+      .en-tier-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    }
+    .en-tier-col {
+      padding: 24px 22px;
+      border-radius: 16px;
+      background: #fafbfd;
+      border: 1px solid var(--en-hair);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .en-tier-col h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .en-tier-col p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .en-track-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 9px;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .en-track-btn:hover {
+      background: var(--en-steel-soft);
+      border-color: rgba(57, 99, 151, 0.36);
+      color: var(--en-steel-deep);
+    }
+    .en-track-btn.is-steel {
+      background: var(--en-steel);
+      border-color: var(--en-steel);
+      color: #ffffff;
+    }
+    .en-track-btn.is-steel:hover { background: var(--en-steel-deep); border-color: var(--en-steel-deep); }
+
+    /* =================================================================
+       S6 CONTACT — Preserved Assurance + Sculpted Form Chamber
+       ================================================================= */
+    #contact, #cooperation, #standard, #pilot {
+      scroll-margin-top: calc(var(--topbar-h) + 28px);
+    }
+    .en-contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      text-align: left;
+    }
+    @media (min-width: 960px) {
+      .en-contact-grid {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 56px;
+      }
+    }
+    .en-assure-col h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 2.8vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+    .en-assure-col p {
+      margin: 0 0 28px;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .en-assure-cards { display: flex; flex-direction: column; gap: 10px; }
+    .en-assure-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--en-hair);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.08);
+    }
+    .en-assure-card svg { color: var(--en-steel); flex-shrink: 0; }
+
+    .en-form-chamber {
+      padding: 36px 34px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--en-hair);
+      box-shadow:
+        0 28px 64px -20px rgba(15, 23, 42, 0.14),
+        0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-width: 639px) { .en-form-chamber { padding: 24px 18px; } }
+    .ent-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 600px) {
+      .ent-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .ent-span-2 { grid-column: 1 / -1; }
+    .ent-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin-bottom: 7px;
+    }
+    .ent-req { color: var(--en-steel); margin-left: 3px; }
+    .ent-input, .ent-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #f8fafc;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .ent-select { padding-right: 28px; }
+    .ent-input:focus, .ent-select:focus {
+      border-color: var(--en-steel);
+      background: #ffffff;
+    }
+    .ent-mode-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      padding: 3px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      gap: 2px;
+    }
+    .ent-mode-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .ent-mode-label input { position: absolute; opacity: 0; pointer-events: none; }
+    .ent-mode-label:has(input:checked) {
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-control);
+    }
+    .ent-stack-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ent-stack-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .ent-stack-chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .ent-stack-chip:has(input:checked) {
+      background: var(--en-steel);
+      color: #ffffff;
+    }
+    .ent-error { margin-top: 6px; font-size: 12px; color: #8a6a2f; }
+    .ent-submit-row { margin-top: 22px; }
+    .ent-done { display: flex; flex-direction: column; gap: 12px; padding: 12px 0; }
+    .ent-done[hidden] { display: none; }
+    .ent-done h3 { margin: 0; font-size: 20px; color: var(--ink-primary); }
+    .ent-done p { margin: 0; font-size: 14px; color: var(--ink-secondary); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .en-wire-pulse { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body data-nav-active="enterprise">
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <!-- S1 Hero: Clean Header (No Hero CTA Button) + Precision Isolation Vault Hub -->
+    <section class="en-hero" aria-labelledby="en-hero-title">
+      <div class="sage-ruler">
+        <h1 class="rf-h1" id="en-hero-title">让 AI 读懂你的业务，而不只是一个工具</h1>
+        <p class="rf-lead en-hero-lead-gap">把企业的数据、隐性知识、业务规则与系统，<span class="mv-nw">变成可审计、可交付的能力。</span></p>
+
+        <div id="en-hub" aria-label="企业既有系统与业务连接拓扑">
+          <svg id="en-hub-wires" aria-hidden="true"></svg>
+
+          <!-- Left 4 Sources + Tacit Knowledge -->
+          <div class="en-hub-col" id="en-hub-left">
+            <div class="en-hub-card" data-node="l0">
+              <div class="en-hc-top">
+                <span class="en-hc-title"><span class="en-hc-dot"></span>店铺与广告平台</span>
+                <span class="en-ro-pill">只读同步</span>
+              </div>
+              <div class="en-hc-desc">Amazon · Shopify · TikTok Shop · Meta Ads</div>
+            </div>
+            <div class="en-hub-card" data-node="l1">
+              <div class="en-hc-top">
+                <span class="en-hc-title"><span class="en-hc-dot"></span>跨境 ERP 与财务账套</span>
+                <span class="en-ro-pill">只读同步</span>
+              </div>
+              <div class="en-hc-desc">领星 · 赛盒 · 易仓 · 金蝶 · 自研库</div>
+            </div>
+            <div class="en-hub-card" data-node="l2">
+              <div class="en-hc-top">
+                <span class="en-hc-title"><span class="en-hc-dot"></span>工单与日常核算表</span>
+                <span class="en-ro-pill">只读解析</span>
+              </div>
+              <div class="en-hc-desc">客服工单 · 买家评论 · 飞书多维表 · Excel</div>
+            </div>
+            <div class="en-hub-card" data-node="l3">
+              <div class="en-hc-top">
+                <span class="en-hc-title"><span class="en-hc-dot"></span>企业隐性知识与规则</span>
+                <span class="en-ro-pill">结构化沉淀</span>
+              </div>
+              <div class="en-hc-desc">头程分摊算法 · 合规禁词库 · 客诉手册 · 资深 SOP</div>
+            </div>
+          </div>
+
+          <!-- Center Precision Stratified Isolation Vault -->
+          <div id="en-core">
+            <div class="en-vault-ring" id="en-vault-ring">
+              <span class="en-vault-anchor is-t" aria-hidden="true"></span>
+              <span class="en-vault-anchor is-b" aria-hidden="true"></span>
+              <span class="en-vault-anchor is-l" aria-hidden="true"></span>
+              <span class="en-vault-anchor is-r" aria-hidden="true"></span>
+              <div class="en-vault-card">
+                <div class="en-vault-head">
+                  <strong class="en-vault-title">Sage 企业空间</strong>
+                  <span class="en-vault-badge">隔离内核</span>
+                </div>
+                <div class="en-vault-layers">
+                  <div class="en-vault-layer"><i aria-hidden="true"></i><span>最小权限只读网关</span></div>
+                  <div class="en-vault-layer"><i aria-hidden="true"></i><span>统一净毛利与业务规则库</span></div>
+                  <div class="en-vault-layer"><i aria-hidden="true"></i><span>多品牌 / 多店铺空间隔离</span></div>
+                </div>
+                <div class="en-vault-foot">数据绝不用于任何公共大模型训练</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4 Complete Output Touchpoints -->
+          <div class="en-hub-col" id="en-hub-right">
+            <div class="en-hub-card" data-node="r0">
+              <div class="en-hc-top">
+                <span class="en-hc-title"><span class="en-hc-dot"></span>Sage App 桌面协同中枢</span>
+              </div>
+              <div class="en-hc-desc">统一承载多专家编排、回执核验与写前确认</div>
+            </div>
+            <div class="en-hub-card" data-node="r1">
+              <div class="en-hc-top">
+                <span class="en-hc-title"><span class="en-hc-dot"></span>6 大专岗网页工作台</span>
+              </div>
+              <div class="en-hc-desc">VOC · 广告 · Shopify · 审图 · 达人 · AIGC 视频</div>
+            </div>
+            <div class="en-hub-card" data-node="r2">
+              <div class="en-hc-top">
+                <span class="en-hc-title"><span class="en-hc-dot"></span>飞书 / 企微 / 钉钉审批卡直推</span>
+              </div>
+              <div class="en-hc-desc">嵌入既有审批层级，超阈值动作直达责任人</div>
+            </div>
+            <div class="en-hub-card" data-node="r3">
+              <div class="en-hc-top">
+                <span class="en-hc-title"><span class="en-hc-dot is-green"></span>开放 API / MCP 接入自有工具链</span>
+              </div>
+              <div class="en-hc-desc">安全对接内部 BI、自动化脚本与业务系统</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2 Console: Ref 661 Nimbus Demo (single #0B1220 window) -->
+    <section class="en-band-mist" aria-labelledby="en-con-heading">
+      <div class="sage-ruler">
+        <div class="en-split-head">
+          <h2 class="en-h2" id="en-con-heading">一个空间管清数据、<span class="mv-nw">规则与审批</span></h2>
+          <p class="en-sub">不推翻现有系统，把只读连接、业务口径与审批边界放进同一张控制台。</p>
+        </div>
+
+        <div class="en-bezel">
+          <div class="en-console-shell" id="en-console">
+            <div class="en-con-bar">
+              <div style="display:inline-flex;align-items:center;">
+                <span class="en-con-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>Sage 企业空间 / 控制台</span>
+              </div>
+              <span>默认只读同步</span>
+            </div>
+            <div class="en-con-body">
+              <nav class="en-con-nav" aria-label="企业空间视图">
+                <button type="button" class="en-con-btn is-active" data-view="conn">数据连接</button>
+                <button type="button" class="en-con-btn" data-view="rules">口径规则</button>
+                <button type="button" class="en-con-btn" data-view="perm">权限空间</button>
+                <button type="button" class="en-con-btn" data-view="flow">审批流</button>
+              </nav>
+              <div class="en-con-main">
+                <div class="en-con-head">
+                  <div class="en-con-title" id="en-con-title">数据连接</div>
+                  <span class="en-con-tag" id="en-con-tag">只读接口</span>
+                </div>
+                <div class="en-con-tbl-wrap">
+                  <table class="en-con-tbl">
+                    <thead id="en-con-thead"></thead>
+                    <tbody id="en-con-tbody"></tbody>
+                  </table>
+                </div>
+                <div id="en-con-toast" role="status" aria-live="polite">
+                  <i aria-hidden="true"></i>
+                  <span id="en-con-toast-txt">Amazon 与领星 ERP 同步正常 · 零生产写入</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3 Four Phases: Ref 643 NexaCore Process -->
+    <section class="en-band-white" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="sage-ruler">
+        <div class="en-sec-head">
+          <h2 class="en-h2" id="roadmap-heading">从脱敏实测到团队上手</h2>
+          <p class="en-sub">四个阶段按周推进，每一阶段都有可验收交付物。</p>
+        </div>
+
+        <div id="en-phases" role="tablist" aria-label="四个实施阶段"></div>
+      </div>
+    </section>
+
+    <!-- S4 Security: Ref 662 Nimbus Security -->
+    <section class="en-band-mist" id="en-security" aria-labelledby="en-sec-heading">
+      <div class="sage-ruler">
+        <div class="en-split-head">
+          <h2 class="en-h2" id="en-sec-heading">安全与权限边界</h2>
+          <p class="en-sub">以只读方式连接既有系统，所有外部写入须经确认批准。</p>
+        </div>
+
+        <div class="en-sec-grid">
+          <!-- Column 1: Access Policy Snippet -->
+          <div class="en-scard">
+            <div>
+              <h3>权限控制</h3>
+              <p>按品牌、站点与角色隔离可见范围，建议与写入分离。</p>
+            </div>
+            <div class="en-code-box" aria-label="权限策略示例">
+              <div class="en-code-line"><span class="k">access:</span> read_only</div>
+              <div class="en-code-line"><span class="k">write_gate:</span> approval_required</div>
+              <div class="en-code-line"><span class="k">scope:</span> brand / site / role</div>
+              <div class="en-code-line"><span class="k">approval:</span> single_use_token</div>
+              <div class="en-code-line"><span class="k">ai_training:</span> disabled</div>
+              <div class="en-code-line"><span class="k">audit_log:</span> enabled</div>
+              <div class="en-code-line"><span class="k">retention:</span> 90d_auto_clean</div>
+            </div>
+          </div>
+
+          <!-- Column 2: Data Sovereignty & Compliance -->
+          <div class="en-scard">
+            <div>
+              <h3>数据主权与合规</h3>
+              <p>严守 CTO 级隔离承诺，企业私有数据绝不外流用于模型训练。</p>
+            </div>
+            <div class="en-check-list">
+              <div class="en-check-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>企业业务数据与私有知识 100% 隔离，绝不用于任何公共大模型训练</span>
+              </div>
+              <div class="en-check-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>全链路数据读取与确认卡审批日志留痕可审计</span>
+              </div>
+              <div class="en-check-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>先行签署双向保密协议（NDA），测试数据 90 天自动清除</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Deployment Options -->
+          <div class="en-scard">
+            <div>
+              <h3>部署方式</h3>
+              <p>支持云端专享隔离空间，或同构部署至企业自有 VPC 与本地服务器。</p>
+            </div>
+            <div class="en-spec-list">
+              <div class="en-spec-row"><span>企业专享云</span><strong>10 席起专享隔离空间</strong></div>
+              <div class="en-spec-row"><span>VPC 私有云</span><strong>企业专有云环境</strong></div>
+              <div class="en-spec-row"><span>本地同构部署</span><strong>企业自有服务器</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5 Cooperation Tracks: Ref 648 NimBus Pricing (ZERO prices) -->
+    <section class="en-band-white" id="tracks" aria-labelledby="tracks-heading">
+      <div class="sage-ruler">
+        <div class="en-tracks-top">
+          <div>
+            <h2 class="en-h2" id="tracks-heading">合作方式与服务保障</h2>
+            <p class="en-sub" style="margin:14px 0 0;text-align:left;">按团队体量、系统对接深度与部署环境选择合适的合作路径。</p>
+          </div>
+          <div class="en-tbl-wrap">
+            <table class="en-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">服务项</th>
+                  <th scope="col" id="standard">企业专享云空间启用</th>
+                  <th scope="col" id="pilot">私有化同构与定制交付</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>适用路径</td>
+                  <td>10 席起企业级权限治理</td>
+                  <td>自有云 VPC / 本地服务器</td>
+                </tr>
+                <tr>
+                  <td>平台与 ERP 只读连接</td>
+                  <td>标准接口与表格同步</td>
+                  <td>工程师定制联调与内网直连</td>
+                </tr>
+                <tr>
+                  <td>隐性知识与规则沉淀</td>
+                  <td>净毛利口径与合规禁词建档</td>
+                  <td>SOP / 客诉手册 / 分权规则库</td>
+                </tr>
+                <tr>
+                  <td>办公审批与 API / MCP</td>
+                  <td>飞书 / 企微 / 钉钉审批直推</td>
+                  <td>多级定制审批与内部网关</td>
+                </tr>
+                <tr>
+                  <td>数据主权与日志审计</td>
+                  <td>100% 隔离 · 绝不用于训练</td>
+                  <td>全量留存内部审计 · 驻场带教</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="en-tier-cols" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+          <div class="en-tier-col">
+            <div>
+              <h3>企业专享云空间启用</h3>
+              <p>10 席起企业级权限治理，快速接入主流店铺平台、ERP 与办公审批，将隐性规则沉淀为统一经营口径。</p>
+            </div>
+            <button type="button" class="en-track-btn" data-pick-track="直接使用 Sage">预约评估</button>
+          </div>
+          <div class="en-tier-col">
+            <div>
+              <h3>私有化同构部署及驻场定制交付</h3>
+              <p>部署于企业自有云 VPC 或本地服务器，包含工程师定制联调、多部门分权配置与分岗位实操带教。</p>
+            </div>
+            <button type="button" class="en-track-btn is-steel" data-pick-track="专项实施">预约评估</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6 Contact: Preserved Assurance + Sculpted Form Chamber -->
+    <section class="en-band-mist" id="contact" aria-labelledby="coop-heading">
+      <div id="cooperation" aria-hidden="true"></div>
+      <div class="sage-ruler">
+        <div class="en-contact-grid">
+          <div class="en-assure-col">
+            <h2 id="coop-heading">预约企业评估</h2>
+            <p>1 个工作日内与你沟通脱敏回测与评估安排。</p>
+            <div class="en-assure-cards">
+              <div class="en-assure-card">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>数据与知识 100% 隔离，绝不用于公共大模型训练</span>
+              </div>
+              <div class="en-assure-card">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>全链路读取与确认卡审批日志留痕可审计</span>
+              </div>
+              <div class="en-assure-card">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>先签双向保密协议（NDA），测试数据 90 天清除</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="en-form-chamber">
+            <form id="ent-form" novalidate>
+              <div class="ent-form-grid">
+                <div class="ent-span-2">
+                  <span class="ent-label">合作方式</span>
+                  <div class="ent-mode-group" role="radiogroup" aria-label="合作方式">
+                    <label class="ent-mode-label"><input type="radio" name="mode" value="直接使用 Sage" checked />标准开通</label>
+                    <label class="ent-mode-label"><input type="radio" name="mode" value="专项实施" />企业定制实施</label>
+                    <label class="ent-mode-label"><input type="radio" name="mode" value="私有化部署" />私有化部署</label>
+                  </div>
+                </div>
+
+                <div class="ent-span-2">
+                  <span class="ent-label">在用系统</span>
+                  <div class="ent-stack-grid">
+                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="Amazon" />Amazon</label>
+                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="Shopify" />Shopify</label>
+                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="领星 / 赛盒" />领星 / 赛盒</label>
+                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="金蝶 / 自研库" />金蝶 / 自研库</label>
+                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="飞书 / 企微 / 钉钉" />飞书 / 企微 / 钉钉</label>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="ent-label" for="ent-company">公司名称<span class="ent-req">*</span></label>
+                  <input class="ent-input" id="ent-company" name="company" type="text" required autocomplete="organization" />
+                  <div class="ent-error" id="err-company" hidden>请填写公司名称</div>
+                </div>
+
+                <div>
+                  <label class="ent-label" for="ent-phone">联系电话<span class="ent-req">*</span></label>
+                  <input class="ent-input" id="ent-phone" name="phone" type="tel" required autocomplete="tel" />
+                  <div class="ent-error" id="err-phone" hidden>请填写联系电话</div>
+                </div>
+
+                <div>
+                  <label class="ent-label" for="ent-email">工作邮箱</label>
+                  <input class="ent-input" id="ent-email" name="email" type="email" autocomplete="email" />
+                  <div class="ent-error" id="err-email" hidden>请填写有效的工作邮箱</div>
+                </div>
+
+                <div>
+                  <label class="ent-label" for="ent-scene">关注场景</label>
+                  <select class="ent-select" id="ent-scene" name="scene">
+                    <option value="">选择场景</option>
+                    <option value="多店净利对账">多店净利对账</option>
+                    <option value="广告与补货联合测算">广告与补货联合测算</option>
+                    <option value="ERP 只读对接">ERP 只读对接</option>
+                    <option value="欧美合规预检">欧美合规预检</option>
+                    <option value="GPSR 与 EPR 合规核查">GPSR 与 EPR 合规核查</option>
+                    <option value="私有化部署">私有化部署</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ent-submit-row">
+                <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg">提交预约</button>
+              </div>
+            </form>
+
+            <div class="ent-done" id="ent-done" hidden role="status" aria-live="polite">
+              <h3>已收到预约</h3>
+              <p id="ent-done-desc">1 个工作日内联系你。</p>
+              <div style="margin-top:8px;">
+                <button type="button" class="en-track-btn" id="ent-reset">重新填写</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      /* -------------------------------------------------------------
+         S1: Precision Hub Bezier Rails (8px clean gap from edges)
+         ------------------------------------------------------------- */
+      var hub = document.getElementById("en-hub");
+      var hubSvg = document.getElementById("en-hub-wires");
+      var coreRing = document.getElementById("en-vault-ring");
+
+      function drawHubWires() {
+        if (!hub || !hubSvg || !coreRing || window.innerWidth < 960) return;
+        var hb = hub.getBoundingClientRect();
+        var cr = coreRing.getBoundingClientRect();
+        hubSvg.setAttribute("viewBox", "0 0 " + hb.width + " " + hb.height);
+        var gap = 8;
+        var cy = cr.top + cr.height / 2 - hb.top;
+        var leftTargetX = cr.left - hb.left - gap;
+        var rightStartX = cr.right - hb.left + gap;
+        var html = "";
+
+        ["l0", "l1", "l2", "l3"].forEach(function (id, idx) {
+          var card = hub.querySelector('[data-node="' + id + '"]');
+          if (!card) return;
+          var r = card.getBoundingClientRect();
+          var x1 = r.right - hb.left + gap;
+          var y1 = r.top + r.height / 2 - hb.top;
+          var mx = (x1 + leftTargetX) / 2;
+          var d = "M " + x1.toFixed(1) + " " + y1.toFixed(1) +
+            " C " + mx.toFixed(1) + " " + y1.toFixed(1) + ", " +
+            mx.toFixed(1) + " " + cy.toFixed(1) + ", " +
+            leftTargetX.toFixed(1) + " " + cy.toFixed(1);
+          html += '<path class="en-wire-base" d="' + d + '" /><path class="en-wire-pulse" style="animation-delay:-' + (idx * 0.6).toFixed(1) + 's" d="' + d + '" />';
+        });
+        ["r0", "r1", "r2", "r3"].forEach(function (id, idx) {
+          var card = hub.querySelector('[data-node="' + id + '"]');
+          if (!card) return;
+          var r = card.getBoundingClientRect();
+          var y2 = r.top + r.height / 2 - hb.top;
+          var x2 = r.left - hb.left - gap;
+          var mx = (rightStartX + x2) / 2;
+          var d = "M " + rightStartX.toFixed(1) + " " + cy.toFixed(1) +
+            " C " + mx.toFixed(1) + " " + cy.toFixed(1) + ", " +
+            mx.toFixed(1) + " " + y2.toFixed(1) + ", " +
+            x2.toFixed(1) + " " + y2.toFixed(1);
+          html += '<path class="en-wire-base" d="' + d + '" /><path class="en-wire-pulse" style="animation-delay:-' + (idx * 0.7).toFixed(1) + 's" d="' + d + '" />';
+        });
+        hubSvg.innerHTML = html;
+      }
+      requestAnimationFrame(drawHubWires);
+      setTimeout(drawHubWires, 180);
+      window.addEventListener("resize", drawHubWires);
+
+      /* -------------------------------------------------------------
+         S2: Enterprise Console (Ref 661 Nimbus Demo)
+         ------------------------------------------------------------- */
+      var CON_VIEWS = [
+        {
+          id: "conn", title: "数据连接", tag: "只读接口",
+          cols: ["系统", "类别", "授权模式", "状态"],
+          rows: [
+            ["Amazon 店铺与广告", "电商平台", "官方 OAuth 只读（零密码/零买家 PII）", "已同步"],
+            ["Shopify / Plus", "独立站", "官方 OAuth 只读", "已同步"],
+            ["领星 / 赛盒 ERP", "供应链", "只读接口", "已同步"],
+            ["金蝶财务账套", "财务", "Settlement 结算只读", "已就绪"]
+          ],
+          toast: "Amazon 与领星 ERP 官方 OAuth 只读正常 · 零生产写入"
+        },
+        {
+          id: "rules", title: "口径规则", tag: "企业专属",
+          cols: ["规则名称", "适用范围", "版本", "状态"],
+          rows: [
+            ["Settlement 结算实收与头程材积重分摊", "全站点 SKU", "v1.4", "生效中"],
+            ["欧盟 GPSR 欧代标签与 EPR 环保合规规则", "欧盟站点", "v2.0", "生效中"],
+            ["资深运营 SOP 与退货折损", "全站点 SKU", "v1.2", "生效中"],
+            ["跨平台汇损折算基准", "财务对账", "v1.1", "生效中"]
+          ],
+          toast: "已加载企业专属净利与欧盟合规规则库"
+        },
+        {
+          id: "perm", title: "权限空间", tag: "分权隔离",
+          cols: ["空间 / 角色", "数据可见范围", "写入权限", "状态"],
+          rows: [
+            ["品牌一部空间", "仅本品牌店铺", "需审批放行", "隔离中"],
+            ["投放运营角色", "广告与商品读数", "需审批放行", "已限制"],
+            ["财务对账角色", "结算与成本明细", "仅只读导出", "已限制"],
+            ["管理统筹视图", "汇总经营快照", "审批决策权", "已就绪"]
+          ],
+          toast: "多品牌数据隔离策略已生效"
+        },
+        {
+          id: "flow", title: "审批流", tag: "写前确认",
+          cols: ["事项类型", "触发条件", "流转渠道", "状态"],
+          rows: [
+            ["商品调价申请", "低于设定底线", "飞书审批卡", "待批拦截"],
+            ["广告预算调整", "单次超设定阈值", "企业微信", "待批拦截"],
+            ["新品合规上架", "含未核验项", "钉钉审批", "强制阻断"],
+            ["历史对账归档", "月度结账确认", "Sage App", "双人确认"]
+          ],
+          toast: "关键动作已接入飞书 / 企微审批链路"
+        }
+      ];
+      var conBtns = document.querySelectorAll(".en-con-btn[data-view]");
+      var conTitle = document.getElementById("en-con-title");
+      var conTag = document.getElementById("en-con-tag");
+      var conThead = document.getElementById("en-con-thead");
+      var conTbody = document.getElementById("en-con-tbody");
+      var conToast = document.getElementById("en-con-toast");
+      var conToastTxt = document.getElementById("en-con-toast-txt");
+      var conIdx = 0;
+      var conTimer = null;
+
+      function renderConsole(idx) {
+        conIdx = idx;
+        var v = CON_VIEWS[idx];
+        conBtns.forEach(function (b, i) { b.classList.toggle("is-active", i === idx); });
+        conTitle.textContent = v.title;
+        conTag.textContent = v.tag;
+        conThead.innerHTML = "<tr>" + v.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>";
+        conTbody.innerHTML = v.rows.map(function (row) {
+          return "<tr>" + row.map(function (cell, ci) {
+            return ci === 3
+              ? '<td><span class="en-con-state"><i></i>' + esc(cell) + "</span></td>"
+              : "<td>" + esc(cell) + "</td>";
+          }).join("") + "</tr>";
+        }).join("");
+        conToast.classList.add("is-pulse");
+        conToastTxt.textContent = v.toast;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { conToast.classList.remove("is-pulse"); });
+        });
+      }
+      conBtns.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          if (conTimer) { clearInterval(conTimer); conTimer = null; }
+          renderConsole(idx);
+        });
+      });
+      renderConsole(0);
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion) {
+        conTimer = setInterval(function () {
+          if (window.__SAGE_MOTION_VIS__ && window.__SAGE_MOTION_VIS__["en-console"] === false) return;
+          renderConsole((conIdx + 1) % CON_VIEWS.length);
+        }, 4500);
+      }
+
+      /* -------------------------------------------------------------
+         S3: 4 Tall Lifting Phase Cards (Ref 643 NexaCore Process)
+         ------------------------------------------------------------- */
+      var PHASES = [
+        {
+          badge: "阶段 01", week: "第 1 周",
+          title: "历史脱敏数据实测",
+          desc: "取主力类目近 30 天脱敏账单，在隔离区跑通回测核验准确度。",
+          deliverable: "30 天历史数据回测与损益对比报告"
+        },
+        {
+          badge: "阶段 02", week: "第 2 周",
+          title: "系统打通与口径建档",
+          desc: "工程师协助接入在用 ERP 与店铺只读接口，固化利润与合规规则。",
+          deliverable: "企业统一经营数据字典与净利规则库"
+        },
+        {
+          badge: "阶段 03", week: "第 3 周",
+          title: "核心流程与审批接入",
+          desc: "围绕高频痛点配置协作流程，并将确认卡接入飞书或企微审批。",
+          deliverable: "定制业务流程包与审批联动链路"
+        },
+        {
+          badge: "阶段 04", week: "第 4 周",
+          title: "分岗带教与试运行验收",
+          desc: "面向运营、投放、供应链与财务分岗带教，14 天试运行对账移交。",
+          deliverable: "分岗位上手指南与试运行验收单"
+        }
+      ];
+      var phasesEl = document.getElementById("en-phases");
+      var phaseIdx = 0;
+      var phaseTimer = null;
+
+      function renderPhases() {
+        phasesEl.innerHTML = PHASES.map(function (p, i) {
+          var sel = i === phaseIdx;
+          return '<button type="button" class="en-phase" role="tab" aria-selected="' + sel + '" data-phase="' + i + '">' +
+            '<div>' +
+              '<div class="en-ph-top"><span class="en-ph-badge">' + esc(p.badge) + '</span><span class="en-ph-week">' + esc(p.week) + '</span></div>' +
+              '<h3 class="en-ph-title">' + esc(p.title) + '</h3>' +
+              '<p class="en-ph-desc">' + esc(p.desc) + '</p>' +
+            '</div>' +
+            '<div class="en-deliverable"><b>可验收交付物</b>' + esc(p.deliverable) + '</div>' +
+          '</button>';
+        }).join("");
+        phasesEl.querySelectorAll("[data-phase]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (phaseTimer) { clearInterval(phaseTimer); phaseTimer = null; }
+            phaseIdx = Number(btn.dataset.phase);
+            updatePhaseSelection();
+          });
+          btn.addEventListener("mouseenter", function () {
+            if (phaseTimer) { clearInterval(phaseTimer); phaseTimer = null; }
+            phaseIdx = Number(btn.dataset.phase);
+            updatePhaseSelection();
+          });
+        });
+      }
+      function updatePhaseSelection() {
+        phasesEl.querySelectorAll(".en-phase").forEach(function (btn, i) {
+          btn.setAttribute("aria-selected", String(i === phaseIdx));
+        });
+      }
+      renderPhases();
+      if (!reduceMotion) {
+        phaseTimer = setInterval(function () {
+          if (window.__SAGE_MOTION_VIS__ && window.__SAGE_MOTION_VIS__["roadmap"] === false) return;
+          phaseIdx = (phaseIdx + 1) % PHASES.length;
+          updatePhaseSelection();
+        }, 4000);
+      }
+
+      /* -------------------------------------------------------------
+         Form & Route Preset Logic
+         ------------------------------------------------------------- */
+      var form = document.getElementById("ent-form");
+      var done = document.getElementById("ent-done");
+      var ENT_KEY = "sage_ent_consult_v2";
+
+      function setMode(val) {
+        var r = form.querySelector('input[name="mode"][value="' + val + '"]');
+        if (r) r.checked = true;
+      }
+      function applyRoutePreset() {
+        var p = new URLSearchParams(location.search).get("path");
+        var h = location.hash;
+        if (p === "private" || h === "#private") setMode("私有化部署");
+        else if (p === "product" || h === "#standard") setMode("直接使用 Sage");
+        else if (p || h === "#pilot") setMode("专项实施");
+      }
+      applyRoutePreset();
+      window.addEventListener("hashchange", applyRoutePreset);
+
+      function showEntDone(company, mode) {
+        document.getElementById("ent-done-desc").textContent = "已登记「" + company + "」（" + mode + "），1 个工作日内联系你。";
+        form.hidden = true;
+        done.hidden = false;
+      }
+
+      try {
+        var savedEnt = JSON.parse(sessionStorage.getItem(ENT_KEY) || "null");
+        if (savedEnt && savedEnt.company && savedEnt.mode) {
+          showEntDone(savedEnt.company, savedEnt.mode);
+        }
+      } catch (_) {}
+
+      document.querySelectorAll("[data-pick-track]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setMode(btn.dataset.pickTrack);
+          var target = document.getElementById("contact");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(function () {
+            var input = document.getElementById("ent-company");
+            if (input) input.focus({ preventScroll: true });
+          }, 360);
+        });
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var compEl = document.getElementById("ent-company");
+        var phoneEl = document.getElementById("ent-phone");
+        var emailEl = document.getElementById("ent-email");
+        var company = compEl.value.trim();
+        var phone = phoneEl.value.trim();
+        var email = emailEl.value.trim();
+        var cleanPhone = phone.replace(/[\s-]/g, "");
+        var okCompany = company.length >= 2;
+        var okPhone = /^(\+?\d{7,15}|1[3-9]\d{9})$/.test(cleanPhone);
+        var okEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+        document.getElementById("err-company").hidden = okCompany;
+        document.getElementById("err-phone").hidden = okPhone;
+        document.getElementById("err-email").hidden = okEmail;
+        compEl.toggleAttribute("aria-invalid", !okCompany);
+        phoneEl.toggleAttribute("aria-invalid", !okPhone);
+        emailEl.toggleAttribute("aria-invalid", !okEmail);
+
+        if (!okCompany || !okPhone || !okEmail) {
+          if (!okCompany) compEl.focus();
+          else if (!okPhone) phoneEl.focus();
+          else emailEl.focus();
+          return;
+        }
+
+        var mode = form.querySelector('input[name="mode"]:checked').value;
+        try {
+          sessionStorage.setItem(ENT_KEY, JSON.stringify({ company: company, mode: mode }));
+        } catch (_) {}
+        showEntDone(company, mode);
+      });
+
+      document.getElementById("ent-reset").addEventListener("click", function () {
+        try { sessionStorage.removeItem(ENT_KEY); } catch (_) {}
+        form.reset();
+        document.getElementById("err-company").hidden = true;
+        document.getElementById("err-phone").hidden = true;
+        document.getElementById("err-email").hidden = true;
+        document.getElementById("ent-company").removeAttribute("aria-invalid");
+        document.getElementById("ent-phone").removeAttribute("aria-invalid");
+        document.getElementById("ent-email").removeAttribute("aria-invalid");
+        applyRoutePreset();
+        done.hidden = true;
+        form.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

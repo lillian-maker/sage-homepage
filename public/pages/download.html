@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>下载 Sage · 桌面客户端 · Sage</title>
+  <meta name="description" content="下载 Sage 桌面客户端（macOS 13 及以上，Apple Silicon arm64），版本 0.3.0，已通过 Apple 公证。" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    .dl-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .dl-grid > * {
+      min-width: 0;
+    }
+    @media (min-width: 960px) {
+      .dl-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        align-items: stretch;
+      }
+    }
+    .dl-pkg-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      min-width: 0;
+    }
+    @media (min-width: 640px) {
+      .dl-pkg-card { padding: 28px; }
+    }
+    .dl-pkg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dl-pkg-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+    .dl-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+    .dl-pkg-desc {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+    .dl-pkg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .dl-pkg-actions .ds-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dl-btn-disabled,
+    .dl-btn-disabled:hover,
+    .dl-btn-disabled:active {
+      opacity: 0.56;
+      cursor: not-allowed;
+      background: var(--bg-mist);
+      color: var(--ink-muted);
+      border-color: var(--border-hairline);
+      box-shadow: none;
+      transform: none !important;
+    }
+    .dl-soon-tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .dl-guide-row {
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .dl-hash-box {
+      margin-top: auto;
+      border-radius: 12px;
+      background: var(--bg-mist);
+      border: 1px solid var(--border-hairline);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .dl-win-note-bar {
+      margin-top: auto;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--bg-mist);
+      border: 1px solid var(--border-hairline);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .dl-hash-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .dl-hash-summary::-webkit-details-marker { display: none; }
+    .dl-hash-summary::after {
+      content: "+";
+      font-size: 15px;
+      color: var(--ink-subtle);
+    }
+    .dl-hash-box[open] .dl-hash-summary::after { content: "−"; }
+    .dl-hash-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .dl-hash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .dl-fallback-notice {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .dl-alt-strip {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-mist);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .dl-alt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .dl-hash-code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-primary);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+    .dl-cmd {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .dl-copy-btn {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .dl-copy-btn:hover { color: var(--sage-steel-deep); border-color: var(--sage-steel-rim); }
+
+    .dl-preview-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .dl-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+      padding: 0 14px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .dl-preview-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: left top;
+      background: #ffffff;
+    }
+    @media (min-width: 960px) {
+      .dl-preview-img {
+        flex: 1 1 0;
+        height: 0;
+        min-height: 0;
+        aspect-ratio: auto;
+      }
+    }
+
+    /* Full-width unboxed checklist strip */
+    .dl-check-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .dl-check-title {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .dl-checklist {
+      margin: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dl-check-row {
+      padding: 14px 0;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 14px;
+    }
+    .dl-check-row:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    @media (min-width: 768px) {
+      .dl-checklist {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .dl-check-row {
+        padding: 4px 24px;
+        border-top: 0;
+        border-right: 1px solid var(--border-hairline);
+      }
+      .dl-check-row:first-child { padding-left: 0; padding-top: 4px; }
+      .dl-check-row:last-child { padding-right: 0; border-right: 0; }
+    }
+    .dl-check-row dt {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .dl-check-row dd {
+      margin: 6px 0 0;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <section class="ds-page-head">
+      <div class="sage-ruler">
+        <h1 class="ds-h1">下载 Sage 桌面客户端</h1>
+        <p class="ds-lead">Sage 0.3.0 · macOS（Apple Silicon 已公证开放下载）与 Windows 桌面客户端。</p>
+      </div>
+    </section>
+
+    <section class="ds-band">
+      <div class="sage-ruler">
+        <div class="dl-grid">
+          <div class="ds-sheet dl-pkg-card">
+            <div class="dl-pkg-head">
+              <h3 class="dl-pkg-title">macOS 客户端（Apple Silicon）</h3>
+              <span class="ds-tag ds-tag-steel">0.3.0 · 已公证</span>
+            </div>
+
+            <div class="dl-meta-row">
+              <span class="ds-tag tabular-nums">Sage-0.3.0-arm64.dmg</span>
+              <span class="ds-tag tabular-nums">425 MB</span>
+              <span class="ds-tag">macOS 13+</span>
+              <span class="ds-tag">M1 / M2 / M3 / M4</span>
+            </div>
+
+            <p class="dl-pkg-desc">
+              装好就有 53 位专家、94 份跨境技能和四个核算器。支持 Apple Silicon 芯片机型（Intel 暂不支持）。
+            </p>
+
+            <div class="dl-pkg-actions">
+              <a id="dl-dmg-btn" class="ds-btn ds-btn-primary ds-btn-lg" href="/downloads/Sage-0.3.0-arm64.dmg" download>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.01 1.1.08 2.21-.56 2.89-1.36Z"/></svg>
+                <span>下载 Sage-0.3.0-arm64.dmg</span>
+              </a>
+              <a class="ds-btn ds-btn-secondary ds-btn-lg" href="docs.html?article=desktop-install">查看安装指南</a>
+            </div>
+
+            <div id="dl-fallback-notice" class="ds-notice dl-fallback-notice" role="status" aria-live="polite" hidden>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span>当前预览环境未挂载本地 DMG 安装包（<code>Sage-0.3.0-arm64.dmg</code>），正式发布时将通过分发节点提供下载。你可先<a href="trial.html" class="ds-link">免费体验网页端诊断</a>或查看<a href="docs.html?article=desktop-install" class="ds-link">桌面安装指南</a>。</span>
+            </div>
+
+            <details class="dl-hash-box">
+              <summary class="dl-hash-summary">安装包 SHA-256 校验值与校验命令</summary>
+              <div class="dl-hash-body">
+                <div class="dl-hash-top">
+                  <span>SHA-256</span>
+                  <button type="button" class="dl-copy-btn" data-copy="f00df9298fe3dc03383038cb6356771b53327a5f5a6a5d84f633888a754e9e98">复制摘要</button>
+                </div>
+                <code class="dl-hash-code">f00df9298fe3dc03383038cb6356771b53327a5f5a6a5d84f633888a754e9e98</code>
+                <div class="dl-cmd">shasum -a 256 ~/Downloads/Sage-0.3.0-arm64.dmg</div>
+              </div>
+            </details>
+          </div>
+
+          <div class="ds-sheet dl-pkg-card dl-pkg-card-win">
+            <div class="dl-pkg-head">
+              <h3 class="dl-pkg-title">Windows 客户端（64 位）</h3>
+              <span class="ds-tag">暂未开放</span>
+            </div>
+
+            <div class="dl-meta-row">
+              <span class="ds-tag tabular-nums">Sage-0.3.0-x64.exe</span>
+              <span class="ds-tag">Windows 10 / 11</span>
+              <span class="ds-tag">x64 架构</span>
+              <span class="ds-tag">三端权益互通</span>
+            </div>
+
+            <p class="dl-pkg-desc">
+              与 macOS 版共用同一套账号、53 位专家、94 份跨境技能和四个本地核算器，工作区数据与订阅权益跨端同步。
+            </p>
+
+            <div class="dl-pkg-actions">
+              <button type="button" id="dl-win-btn" class="ds-btn ds-btn-secondary ds-btn-lg dl-btn-disabled" disabled aria-disabled="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.25L21 3v8.5h-9.5V4.25ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.25V12.5Z"/></svg>
+                <span>下载 Windows 版（暂未开放）</span>
+              </button>
+              <a class="ds-btn ds-btn-secondary ds-btn-lg" href="trial.html">先用网页端体验</a>
+            </div>
+
+            <div class="dl-win-note-bar">
+              <span>签名校验完成后开放下载；当前可用网页端或 <a href="docs.html?article=sage-store-api" class="ds-link">API / MCP</a>。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-check-section">
+          <h3 class="dl-check-title">这一版更新了什么</h3>
+          <ul class="pp-lattice cols-6">
+            <li><p class="pp-cell-title">新版桌面协同中枢</p><p class="pp-cell-text">任务、专家、知识和工具在一个窗口里。</p></li>
+            <li><p class="pp-cell-title">53 位专家和 94 份技能</p><p class="pp-cell-text">装好就有，按任务需要加载。</p></li>
+            <li><p class="pp-cell-title">四个核算器</p><p class="pp-cell-text">毛利与保本 ROAS、头程运费、Listing 合规、1688 阶梯报价。</p></li>
+            <li><p class="pp-cell-title">接入 Sage Store</p><p class="pp-cell-text">Store 里选用的能力可以挂进工作区。</p></li>
+            <li><p class="pp-cell-title">六层知识库</p><p class="pp-cell-text">按层管理权限，专家只读得到你有权看的资料。</p></li>
+            <li><p class="pp-cell-title">写回与更新更稳</p><p class="pp-cell-text">表格写回失败自动恢复，更新包校验通过才安装。</p></li>
+          </ul>
+        </div>
+        <div class="dl-check-section">
+          <h3 class="dl-check-title">安装前核对</h3>
+          <dl class="dl-checklist">
+            <div class="dl-check-row">
+              <dt>系统要求</dt>
+              <dd>macOS 13 及以上（Apple Silicon）已开放下载；Intel 机型与 Windows 64 位客户端暂未开放。</dd>
+            </div>
+            <div class="dl-check-row">
+              <dt>首次打开</dt>
+              <dd>被系统拦截时，到「系统设置 → 隐私与安全性」里选「仍要打开」。</dd>
+            </div>
+            <div class="dl-check-row">
+              <dt>先看架构与编排</dt>
+              <dd>想先了解多端协同与专家分工，<a href="../index.html#ecosystem" class="ds-link">查看三端架构</a>或<a href="team.html#tm-orch" class="ds-link">查看编排流程 →</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.copy || "";
+          const done = () => {
+            btn.textContent = "已复制";
+            setTimeout(() => { btn.textContent = "复制摘要"; }, 1400);
+          };
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(val).then(done).catch(() => {
+              if (fallbackCopy(val)) done();
+              else btn.textContent = "请手动选中复制";
+            });
+          } else if (fallbackCopy(val)) {
+            done();
+          } else {
+            btn.textContent = "请手动选中复制";
+          }
+        });
+      });
+
+      const dmgBtn = document.getElementById("dl-dmg-btn");
+      const fallbackNotice = document.getElementById("dl-fallback-notice");
+      if (dmgBtn && fallbackNotice) {
+        dmgBtn.addEventListener("click", (e) => {
+          if (dmgBtn.dataset.verified === "ok") return;
+          e.preventDefault();
+          const href = dmgBtn.getAttribute("href");
+          fetch(href, { method: "HEAD", cache: "no-store" })
+            .then((res) => {
+              if (res.ok) {
+                dmgBtn.dataset.verified = "ok";
+                fallbackNotice.hidden = true;
+                dmgBtn.click();
+              } else {
+                fallbackNotice.hidden = false;
+              }
+            })
+            .catch(() => {
+              fallbackNotice.hidden = false;
+            });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

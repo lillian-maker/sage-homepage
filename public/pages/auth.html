@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>登录 · Sage</title>
+  <meta name="description" content="使用邮箱或手机号验证码登录或注册 Sage 账户。" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    .au-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 0 72px;
+      min-height: calc(100svh - var(--topbar-h) - 220px);
+    }
+    .au-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 28px;
+    }
+    .au-head {
+      margin-bottom: 20px;
+    }
+    .au-logo {
+      height: 28px;
+      width: auto;
+      margin-bottom: 14px;
+    }
+    .au-title {
+      font-size: 24px;
+    }
+    .au-lead {
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .au-return-note {
+      margin: 10px 0 18px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--sage-steel-soft);
+      border: 1px solid var(--sage-steel-rim);
+      font-size: 12px;
+      color: var(--sage-steel-deep);
+    }
+    .au-return-note[hidden] { display: none; }
+    .au-mode-track {
+      width: 100%;
+      margin-bottom: 18px;
+    }
+    .au-mode-track .ds-seg-btn {
+      flex: 1;
+    }
+    @media (max-width: 1023px) {
+      .au-mode-track .ds-seg-btn {
+        height: 40px;
+      }
+    }
+    .au-field {
+      margin-bottom: 14px;
+    }
+    .au-field-last {
+      margin-bottom: 16px;
+    }
+    .au-code-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+    .au-agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .au-agree input {
+      margin-top: 2px;
+      accent-color: var(--sage-steel);
+      flex-shrink: 0;
+    }
+    .au-feedback {
+      margin-top: 12px;
+    }
+    .au-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+    .au-divider::before,
+    .au-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-hairline);
+    }
+    .au-foot-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      line-height: 1.5;
+      text-align: left;
+    }
+  </style>
+</head>
+<body class="canvas-mist">
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <div class="sage-ruler au-wrap">
+      <div class="ds-sheet au-card">
+        <div class="au-head">
+          <img class="au-logo" src="../assets/brand/sage-logo-product.svg" alt="Sage" width="90" height="39" />
+          <h1 class="ds-h1 au-title">登录或注册 Sage</h1>
+          <p class="ds-lead au-lead">验证身份后进入个人或企业计费账户。</p>
+        </div>
+
+        <div class="au-return-note" id="au-return-note" hidden></div>
+
+        <div class="ds-seg-track au-mode-track" role="tablist" aria-label="登录方式">
+          <button type="button" class="ds-seg-btn" data-mode="email" aria-selected="true">邮箱验证码</button>
+          <button type="button" class="ds-seg-btn" data-mode="phone" aria-selected="false">手机验证码</button>
+          <button type="button" class="ds-seg-btn" data-mode="password" aria-selected="false">密码登录</button>
+        </div>
+
+        <form id="au-form" novalidate>
+          <div class="au-field">
+            <label class="ds-label" id="au-id-label" for="au-id">工作邮箱</label>
+            <input class="ds-input" id="au-id" type="email" autocomplete="email" placeholder="name@company.com" />
+            <p class="ds-error" id="au-id-err" hidden></p>
+          </div>
+
+          <div id="au-otp-group" class="au-field-last">
+            <label class="ds-label" for="au-code">6 位验证码</label>
+            <div class="au-code-row">
+              <input class="ds-input tabular-nums" id="au-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="输入验证码" />
+              <button type="button" id="au-send-code" class="ds-btn ds-btn-secondary">发送验证码</button>
+            </div>
+            <p class="ds-error" id="au-code-err" hidden></p>
+          </div>
+
+          <div id="au-pwd-group" hidden class="au-field-last">
+            <label class="ds-label" for="au-pwd">账户密码</label>
+            <input class="ds-input" id="au-pwd" type="password" autocomplete="current-password" placeholder="输入至少 8 位密码" />
+            <p class="ds-error" id="au-pwd-err" hidden></p>
+          </div>
+
+          <label class="au-agree">
+            <input type="checkbox" id="au-agree" />
+            <span>我已阅读并同意 <a href="terms.html" class="ds-link">《服务条款》</a> 与 <a href="privacy.html" class="ds-link">《隐私政策》</a>。</span>
+          </label>
+
+          <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-block">登录 / 注册</button>
+          <div id="au-feedback" hidden class="ds-notice au-feedback" role="status" aria-live="polite">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span id="au-feedback-text"></span>
+          </div>
+        </form>
+
+        <div class="au-divider"><span>其他登录方式</span></div>
+        <button type="button" id="au-google" class="ds-btn ds-btn-secondary ds-btn-block">使用 Google 账号继续</button>
+        <p class="au-foot-note">
+          使用 Google 登录仅验证账号身份，不共享你的 Sage 任务资料。
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const RETURN_LABELS = {
+        "/index.html": "Sage 首页",
+        "/pages/team.html": "AI 团队",
+        "/pages/enterprise.html": "企业服务",
+        "/pages/pricing.html": "价格方案",
+        "/pages/docs.html": "帮助文档",
+        "/pages/download.html": "下载 Sage",
+        "/pages/trial.html": "免费体验",
+        "/pages/billing.html": "订阅与账单",
+        "/pages/profile.html": "个人设置",
+        "/pages/notifications.html": "通知中心",
+        "/pages/checkout.html": "确认订阅",
+      };
+      const params = new URLSearchParams(location.search);
+      const ret = params.get("return");
+      if (ret && ret.startsWith("/") && !ret.startsWith("//")) {
+        const cleanPath = ret.split("?")[0].split("#")[0];
+        const note = document.getElementById("au-return-note");
+        note.hidden = false;
+        note.textContent = "登录验证完成后将返回：" + (RETURN_LABELS[cleanPath] || "上一页面");
+      }
+
+      let mode = "email";
+      const idLabel = document.getElementById("au-id-label");
+      const idInput = document.getElementById("au-id");
+      const idErr = document.getElementById("au-id-err");
+      const codeInput = document.getElementById("au-code");
+      const codeErr = document.getElementById("au-code-err");
+      const pwdInput = document.getElementById("au-pwd");
+      const pwdErr = document.getElementById("au-pwd-err");
+      const otpGroup = document.getElementById("au-otp-group");
+      const pwdGroup = document.getElementById("au-pwd-group");
+      const fb = document.getElementById("au-feedback");
+      const fbText = document.getElementById("au-feedback-text");
+
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const PHONE_RE = /^1[3-9]\d{9}$/;
+
+      function showNotice(msg) {
+        fb.hidden = false;
+        fbText.textContent = msg;
+      }
+
+      function clearErrs() {
+        [idErr, codeErr, pwdErr].forEach((el) => { el.hidden = true; el.textContent = ""; });
+        [idInput, codeInput, pwdInput].forEach((el) => el.removeAttribute("aria-invalid"));
+      }
+
+      function validateId(val) {
+        if (!val) return mode === "phone" ? "请先填写手机号" : mode === "email" ? "请先填写邮箱地址" : "请填写邮箱或手机号";
+        if (mode === "email" && !EMAIL_RE.test(val)) return "请输入有效的邮箱地址（如 name@company.com）";
+        if (mode === "phone" && !PHONE_RE.test(val)) return "请输入有效的 11 位中国大陆手机号";
+        if (mode === "password" && !EMAIL_RE.test(val) && !PHONE_RE.test(val)) return "请输入有效的邮箱或 11 位手机号";
+        return "";
+      }
+
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.mode;
+          document.querySelectorAll("[data-mode]").forEach((b) => {
+            b.setAttribute("aria-selected", String(b === btn));
+          });
+          clearErrs();
+          fb.hidden = true;
+          if (mode === "phone") {
+            idLabel.textContent = "手机号";
+            idInput.type = "tel";
+            idInput.setAttribute("autocomplete", "tel");
+            idInput.setAttribute("inputmode", "tel");
+            idInput.placeholder = "输入 11 位手机号";
+            otpGroup.hidden = false;
+            pwdGroup.hidden = true;
+          } else if (mode === "password") {
+            idLabel.textContent = "邮箱或手机号";
+            idInput.type = "text";
+            idInput.setAttribute("autocomplete", "username");
+            idInput.setAttribute("inputmode", "text");
+            idInput.placeholder = "name@company.com 或手机号";
+            otpGroup.hidden = true;
+            pwdGroup.hidden = false;
+          } else {
+            idLabel.textContent = "工作邮箱";
+            idInput.type = "email";
+            idInput.setAttribute("autocomplete", "email");
+            idInput.setAttribute("inputmode", "email");
+            idInput.placeholder = "name@company.com";
+            otpGroup.hidden = false;
+            pwdGroup.hidden = true;
+          }
+        });
+      });
+
+      document.getElementById("au-send-code").addEventListener("click", () => {
+        clearErrs();
+        const err = validateId(idInput.value.trim());
+        if (err) {
+          idErr.textContent = err;
+          idErr.hidden = false;
+          idInput.setAttribute("aria-invalid", "true");
+          fb.hidden = true;
+          idInput.focus();
+          return;
+        }
+        showNotice("当前演示环境尚未连接线上验证码通道，请待正式账户服务开放后登录。");
+      });
+
+      document.getElementById("au-google").addEventListener("click", () => {
+        showNotice("Google 登录通道随正式账户服务开放，当前未发起第三方授权跳转。");
+      });
+
+      document.getElementById("au-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearErrs();
+        const idProblem = validateId(idInput.value.trim());
+        if (idProblem) {
+          idErr.textContent = idProblem;
+          idErr.hidden = false;
+          idInput.setAttribute("aria-invalid", "true");
+          fb.hidden = true;
+          idInput.focus();
+          return;
+        }
+        if (mode === "password") {
+          const pwd = pwdInput.value;
+          if (!pwd) {
+            pwdErr.textContent = "请输入账户密码";
+            pwdErr.hidden = false;
+            pwdInput.setAttribute("aria-invalid", "true");
+            fb.hidden = true;
+            pwdInput.focus();
+            return;
+          }
+          if (pwd.length < 8) {
+            pwdErr.textContent = "密码长度至少 8 位";
+            pwdErr.hidden = false;
+            pwdInput.setAttribute("aria-invalid", "true");
+            fb.hidden = true;
+            pwdInput.focus();
+            return;
+          }
+        } else {
+          const code = codeInput.value.trim();
+          if (!/^\d{6}$/.test(code)) {
+            codeErr.textContent = "请输入 6 位数字验证码";
+            codeErr.hidden = false;
+            codeInput.setAttribute("aria-invalid", "true");
+            fb.hidden = true;
+            codeInput.focus();
+            return;
+          }
+        }
+        if (!document.getElementById("au-agree").checked) {
+          showNotice("请先勾选同意《服务条款》与《隐私政策》。");
+          document.getElementById("au-agree").focus();
+          return;
+        }
+        showNotice("当前为静态展示环境，未连接线上认证服务端，未创建或修改任何账户会话。");
+      });
+    })();
+  </script>
+</body>
+</html>

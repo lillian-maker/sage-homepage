@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>通知中心 · Sage</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="sage-ds-v2.css" />
+  <link rel="stylesheet" href="../assets/css/motion.css" />
+  <script src="sage-shell-v2.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <style>
+    .nt-info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    @media (min-width: 860px) {
+      .nt-info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .ac-empty-well {
+      padding: 28px 24px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .ac-empty-well p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <header id="sage-shell-header"></header>
+
+  <main id="main" class="ds-main">
+    <div class="sage-ruler">
+      <div class="ac-shell">
+        <aside class="ac-side" aria-label="账户中心导航">
+          <div class="ac-group-title">账户</div>
+          <a class="ac-nav-link" href="profile.html">个人信息</a>
+          <a class="ac-nav-link" href="profile.html#security">安全设置</a>
+          <a class="ac-nav-link" href="profile.html#api-keys">API Key</a>
+          <a class="ac-nav-link" href="notifications.html" aria-current="page">通知</a>
+          <div class="ac-group-title is-spaced">用量与账单</div>
+          <a class="ac-nav-link" href="profile.html#usage">用量明细</a>
+          <a class="ac-nav-link" href="billing.html">订阅与账单</a>
+          <a class="ac-nav-link" href="profile.html#organization">企业管理</a>
+          <div class="ac-group-title is-spaced">任务</div>
+          <a class="ac-nav-link" href="profile.html#runs">运行记录</a>
+          <a class="ac-nav-link" href="profile.html#review">待验收与申诉</a>
+        </aside>
+
+        <section class="ac-pane" aria-labelledby="nt-title">
+          <h1 id="nt-title" class="ac-h1">通知中心</h1>
+          <p class="ac-lead">集中接收安全提醒、待审批确认卡与订单变动通知；每项待办仅提醒一次，收件与任务详情状态同步。</p>
+          <div class="nt-info-grid">
+            <div class="ac-info-card">
+              <strong>待确认执行授权卡</strong>
+              <p>涉及预算调整、改价、Listing 变更或草稿写回时集中提醒一次，点击直达对应任务确认节点。</p>
+            </div>
+            <div class="ac-info-card">
+              <strong>连接器与账户安全</strong>
+              <p>SP-API / Shopify OAuth 令牌即将过期、异常同步中断或新设备登录时推送安全提示。</p>
+            </div>
+            <div class="ac-info-card">
+              <strong>订单与额度提醒</strong>
+              <p>订阅周期到期前、Sage Credits 低于安全阈值、发票开具完成或退款状态变动时同步告知。</p>
+            </div>
+          </div>
+          <div class="ds-well ac-empty-well">
+            <p>请登录后查看属于你本人账户的通知记录。</p>
+            <a href="auth.html?return=%2Fpages%2Fnotifications.html" class="ds-btn ds-btn-primary">登录查看通知</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="sage-shell-footer"></footer>
+</body>
+</html>
