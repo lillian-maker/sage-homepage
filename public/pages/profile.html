@@ -28,10 +28,58 @@
     .ac-row:last-child { border-bottom: 0; }
     .ac-row strong { color: var(--ink-primary); font-weight: 600; flex-shrink: 0; }
     .ac-row span { color: var(--ink-muted); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+    .ac-side-shell {
+      display: contents;
+    }
+    .ac-side-fade {
+      display: none;
+    }
     .ac-side .ac-nav-link:focus-visible {
       outline: 2px solid var(--sage-steel);
       outline-offset: -2px;
       border-radius: 8px;
+    }
+    @media (max-width: 899px) {
+      .ac-side-shell {
+        display: block;
+        position: relative;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .ac-side-shell .ac-side {
+        padding: 8px 2px;
+        scroll-padding-inline: 32px;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+      }
+      .ac-side-fade {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 1px;
+        width: 28px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 180ms ease;
+        z-index: 2;
+      }
+      .ac-side-fade-l {
+        left: 0;
+        background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+      }
+      .ac-side-fade-r {
+        right: 0;
+        background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+      }
+      .ac-side-shell.has-fade-left .ac-side-fade-l,
+      .ac-side-shell.has-fade-right .ac-side-fade-r {
+        opacity: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ac-side-fade {
+        transition: none;
+      }
     }
     @keyframes pf-view-in {
       from {
@@ -63,20 +111,24 @@
   <main id="main" class="ds-main">
     <div class="sage-ruler">
       <div class="ac-shell">
-        <aside class="ac-side" aria-label="个人设置导航">
-          <div class="ac-group-title">账户</div>
-          <a class="ac-nav-link" href="#information" data-view="information">个人信息</a>
-          <a class="ac-nav-link" href="#security" data-view="security">安全设置</a>
-          <a class="ac-nav-link" href="#api-keys" data-view="api-keys">API Key</a>
-          <a class="ac-nav-link" href="notifications.html">通知</a>
-          <div class="ac-group-title is-spaced">用量与账单</div>
-          <a class="ac-nav-link" href="#usage" data-view="usage">用量明细</a>
-          <a class="ac-nav-link" href="billing.html">订阅与账单</a>
-          <a class="ac-nav-link" href="#organization" data-view="organization">企业管理</a>
-          <div class="ac-group-title is-spaced">任务</div>
-          <a class="ac-nav-link" href="#runs" data-view="runs">运行记录</a>
-          <a class="ac-nav-link" href="#review" data-view="review">待验收与申诉</a>
-        </aside>
+        <div class="ac-side-shell" id="ac-side-shell">
+          <span class="ac-side-fade ac-side-fade-l" aria-hidden="true"></span>
+          <aside class="ac-side" aria-label="个人设置导航">
+            <div class="ac-group-title">账户</div>
+            <a class="ac-nav-link" href="#information" data-view="information">个人信息</a>
+            <a class="ac-nav-link" href="#security" data-view="security">安全设置</a>
+            <a class="ac-nav-link" href="#api-keys" data-view="api-keys">API Key</a>
+            <a class="ac-nav-link" href="notifications.html">通知</a>
+            <div class="ac-group-title is-spaced">用量与账单</div>
+            <a class="ac-nav-link" href="#usage" data-view="usage">用量明细</a>
+            <a class="ac-nav-link" href="billing.html">订阅与账单</a>
+            <a class="ac-nav-link" href="#organization" data-view="organization">企业管理</a>
+            <div class="ac-group-title is-spaced">任务</div>
+            <a class="ac-nav-link" href="#runs" data-view="runs">运行记录</a>
+            <a class="ac-nav-link" href="#review" data-view="review">待验收与申诉</a>
+          </aside>
+          <span class="ac-side-fade ac-side-fade-r" aria-hidden="true"></span>
+        </div>
 
         <section class="ac-pane" aria-labelledby="pf-title">
           <h1 id="pf-title" class="ac-h1">个人信息</h1>
@@ -105,23 +157,64 @@
         runs: { title: "运行记录", lead: "查看历史任务执行状态、版本产物与外部回执。", rows: [["状态说明", "排队 / 进行中 / 待你处理 / 已暂停 / 已完成"], ["断点恢复", "网络中断后可从最近确认节点恢复"], ["结果核验", "外部动作以真实平台回执为准"]] },
         review: { title: "待验收与申诉", lead: "集中处理待确认验收的成果与异常复核申诉。", rows: [["验收机制", "按清单逐条附依据，全部满足后验收"], ["返工保留", "退回仅返工对应部分并保留历史版本"], ["人工复核", "涉及毛利底线与违规申诉强制人工签收"]] }
       };
+      const sideShell = document.getElementById("ac-side-shell");
+      const side = sideShell ? sideShell.querySelector(".ac-side") : null;
       const navLinks = Array.from(document.querySelectorAll(".ac-side .ac-nav-link[data-view]"));
       const titleEl = document.getElementById("pf-title");
       const leadEl = document.getElementById("pf-lead");
       const bodyEl = document.getElementById("pf-body");
       const loginBtn = document.getElementById("pf-login-btn");
       const animatedEls = [titleEl, leadEl, bodyEl];
+      const mobileQuery = window.matchMedia ? window.matchMedia("(max-width: 899px)") : null;
       const reducedMotionQuery = window.matchMedia
         ? window.matchMedia("(prefers-reduced-motion: reduce)")
         : null;
       let hasRendered = false;
       let currentId = null;
+      let userScrolledSide = false;
+
+      function isMobile() {
+        return mobileQuery ? mobileQuery.matches : window.innerWidth < 900;
+      }
+
+      function syncSideFades() {
+        if (!sideShell || !side) return;
+        if (!isMobile()) {
+          sideShell.classList.remove("has-fade-left", "has-fade-right");
+          return;
+        }
+        const maxScroll = Math.max(0, side.scrollWidth - side.clientWidth);
+        sideShell.classList.toggle("has-fade-left", side.scrollLeft > 4);
+        sideShell.classList.toggle("has-fade-right", maxScroll - side.scrollLeft > 4);
+      }
+
+      function scrollActiveLink(activeLink, behavior) {
+        if (!activeLink) return;
+        if (isMobile()) {
+          if (!side || side.scrollWidth <= side.clientWidth + 1) {
+            syncSideFades();
+            return;
+          }
+          const nextBehavior =
+            behavior === "smooth" && !(reducedMotionQuery && reducedMotionQuery.matches)
+              ? "smooth"
+              : "instant";
+          activeLink.scrollIntoView({ inline: "center", block: "nearest", behavior: nextBehavior });
+          syncSideFades();
+        } else {
+          activeLink.scrollIntoView({ inline: "nearest", block: "nearest" });
+        }
+      }
 
       function setActiveView(viewId, options) {
         const opts = options || {};
         const h = "#" + viewId;
         if (location.hash !== h) history.pushState(null, "", h);
-        render({ focusLink: Boolean(opts.focusLink), scrollLink: opts.scrollLink !== false });
+        render({
+          focusLink: Boolean(opts.focusLink),
+          scrollLink: opts.scrollLink !== false,
+          scrollBehavior: opts.scrollBehavior || "smooth"
+        });
       }
 
       function render(options) {
@@ -158,11 +251,24 @@
 
         if (activeLink) {
           if (opts.focusLink) activeLink.focus({ preventScroll: true });
-          if (opts.scrollLink) activeLink.scrollIntoView({ inline: "nearest", block: "nearest" });
+          if (opts.scrollLink) scrollActiveLink(activeLink, opts.scrollBehavior || "smooth");
         }
 
+        syncSideFades();
         hasRendered = true;
         currentId = id;
+      }
+
+      if (side) {
+        side.addEventListener("scroll", syncSideFades, { passive: true });
+        side.addEventListener("pointerdown", () => { userScrolledSide = true; }, { passive: true });
+        side.addEventListener("touchstart", () => { userScrolledSide = true; }, { passive: true });
+        side.addEventListener("wheel", () => { userScrolledSide = true; }, { passive: true });
+        window.addEventListener("resize", syncSideFades, { passive: true });
+        if (typeof ResizeObserver === "function") {
+          const ro = new ResizeObserver(syncSideFades);
+          ro.observe(side);
+        }
       }
 
       animatedEls.forEach((el) => {
@@ -174,7 +280,7 @@
       navLinks.forEach((a, idx) => {
         a.addEventListener("click", (e) => {
           e.preventDefault();
-          setActiveView(a.dataset.view, { scrollLink: true });
+          setActiveView(a.dataset.view, { scrollLink: true, scrollBehavior: "smooth" });
         });
         a.addEventListener("keydown", (e) => {
           let nextIdx = -1;
@@ -184,13 +290,27 @@
           else if (e.key === "End") nextIdx = navLinks.length - 1;
           else return;
           e.preventDefault();
-          setActiveView(navLinks[nextIdx].dataset.view, { focusLink: true, scrollLink: true });
+          setActiveView(navLinks[nextIdx].dataset.view, {
+            focusLink: true,
+            scrollLink: true,
+            scrollBehavior: "smooth"
+          });
         });
       });
 
-      window.addEventListener("hashchange", () => render({ scrollLink: true }));
-      window.addEventListener("popstate", () => render({ scrollLink: true }));
-      render({ scrollLink: false });
+      window.addEventListener("hashchange", () => render({ scrollLink: true, scrollBehavior: "smooth" }));
+      window.addEventListener("popstate", () => render({ scrollLink: true, scrollBehavior: "smooth" }));
+      render({ scrollLink: isMobile(), scrollBehavior: "instant" });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (!userScrolledSide && isMobile()) {
+            const active = side ? side.querySelector('.ac-nav-link[aria-current="page"]') : null;
+            if (active) scrollActiveLink(active, "instant");
+          }
+          syncSideFades();
+        });
+      }
     })();
   </script>
 </body>

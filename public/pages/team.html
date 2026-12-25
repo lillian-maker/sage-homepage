@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>AI 团队 · Sage</title>
   <meta name="description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sage" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="AI 团队 · Sage" />
+  <meta property="og:description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
+  <meta property="og:url" content="https://lillian-maker.github.io/sage-homepage/pages/team.html" />
+  <meta property="og:image" content="https://lillian-maker.github.io/sage-homepage/assets/og/sage-share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sage · 出海品牌的 AI 原生团队" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 团队 · Sage" />
+  <meta name="twitter:description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
+  <meta name="twitter:image" content="https://lillian-maker.github.io/sage-homepage/assets/og/sage-share.jpg" />
   <link rel="icon" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="sage-ds-v2.css" />
   <link rel="stylesheet" href="../assets/css/motion.css" />
@@ -1423,107 +1437,141 @@
     /* =================================================================
        S4 ROSTER — 3 + 50 HD Portrait Role Cards (ZERO NICKNAMES)
        ================================================================= */
-    .tm-problem-bar {
+    /* Unified Two-Row Filter Console */
+    .tm-filter-shell {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.075);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
+    }
+    .tm-filter-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 0 auto 22px;
-      max-width: 1080px;
+      gap: 12px;
+      min-width: 0;
+      padding: 10px 0;
     }
-    .tm-prob-label {
-      font-size: 12.5px;
+    .tm-filter-row:first-child {
+      padding-top: 2px;
+    }
+    .tm-filter-row + .tm-filter-row {
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      padding-bottom: 2px;
+    }
+    .tm-filter-label {
+      flex: 0 0 76px;
+      width: 76px;
+      font-size: 12px;
       font-weight: 500;
+      line-height: 1.4;
       color: var(--ink-subtle);
-      margin-right: 2px;
       white-space: nowrap;
+      text-align: left;
     }
-    @media (max-width: 639px) {
-      .tm-prob-label {
-        width: 100%;
-        text-align: center;
-        margin-right: 0;
-        margin-bottom: 2px;
-      }
-    }
-    .tm-prob-chip {
+    .tm-filter-row-domains .tm-filter-label {
+      align-self: flex-start;
+      height: 32px;
       display: inline-flex;
       align-items: center;
-      height: 32px;
-      padding: 0 13px;
-      border-radius: 9999px;
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      background: #ffffff;
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
-      transition: border-color 160ms var(--tm-ease), background-color 160ms var(--tm-ease), color 160ms var(--tm-ease), box-shadow 160ms var(--tm-ease);
     }
-    .tm-prob-chip:hover {
-      border-color: rgba(57, 99, 151, 0.32);
-      color: var(--ink-primary);
+    .tm-problem-bar {
+      display: flex;
+      flex: 1 1 auto;
+      min-width: 0;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      margin: 0;
     }
-    .tm-prob-chip[aria-pressed="true"] {
-      border-color: rgba(57, 99, 151, 0.38);
-      background: var(--tm-steel-soft);
-      color: var(--tm-steel-deep);
-      font-weight: 600;
-      box-shadow: 0 0 0 1px rgba(57, 99, 151, 0.14);
+    .tm-roster-scroll-shell {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
     }
-    .tm-prob-chip:focus-visible {
-      outline: none;
-      border-color: var(--tm-steel);
-      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.18);
-    }
-
     .tm-roster-bar-wrap {
-      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-      margin-bottom: 22px;
+      margin: -4px;
+      padding: 4px;
+      border-bottom: 0;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .tm-roster-bar-wrap::-webkit-scrollbar { display: none; }
+    .tm-roster-fade-l,
+    .tm-roster-fade-r {
+      position: absolute;
+      top: 0;
+      bottom: 6px;
+      width: 28px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 160ms ease;
+      z-index: 2;
+    }
+    .tm-roster-fade-l {
+      left: 0;
+      background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+    .tm-roster-fade-r {
+      right: 0;
+      background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+    .tm-roster-scroll-shell.has-fade-l .tm-roster-fade-l,
+    .tm-roster-scroll-shell.has-fade-r .tm-roster-fade-r {
+      opacity: 1;
+    }
     #tm-roster-tabs {
       position: relative;
       display: inline-flex;
       min-width: 100%;
-      justify-content: center;
-      gap: 4px;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
     }
+    .tm-prob-chip,
     .tm-rtab {
       position: relative;
-      height: 44px;
-      padding: 0 13px;
-      border: 0;
-      background: transparent;
-      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: #f6f8fb;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      font-family: inherit;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--ink-muted);
-      cursor: pointer;
+      line-height: 1;
+      color: var(--ink-secondary);
       white-space: nowrap;
-      transition: color 180ms ease;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
-    @media (max-width: 1120px) {
-      #tm-roster-tabs { gap: 2px; }
-      .tm-rtab { padding: 0 9px; font-size: 12.5px; }
+    .tm-prob-chip:hover,
+    .tm-rtab:hover {
+      background: rgba(57, 99, 151, 0.06);
+      border-color: rgba(57, 99, 151, 0.2);
+      color: var(--ink-primary);
     }
-    @media (max-width: 920px) {
-      #tm-roster-tabs { justify-content: flex-start; }
-    }
-    .tm-rtab:hover { color: var(--ink-primary); }
-    .tm-rtab:focus-visible {
-      outline: none;
-      box-shadow: inset 0 0 0 2px rgba(57, 99, 151, 0.25);
-      border-radius: 6px;
-    }
+    .tm-prob-chip[aria-pressed="true"],
     .tm-rtab[aria-selected="true"] {
+      background: var(--tm-steel-soft);
+      border-color: rgba(57, 99, 151, 0.34);
       color: var(--tm-steel-deep);
       font-weight: 600;
+    }
+    .tm-prob-chip:focus-visible,
+    .tm-rtab:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(57, 99, 151, 0.38);
+      z-index: 1;
     }
     .tm-rline {
       position: absolute;
@@ -1533,7 +1581,45 @@
       background: rgba(57, 99, 151, 0.18);
       border-radius: 2px;
       overflow: hidden;
+      pointer-events: none;
       transition: transform 260ms var(--tm-ease), width 260ms var(--tm-ease);
+    }
+    @media (max-width: 1220px) {
+      .tm-filter-shell { padding: 10px 14px; }
+      .tm-filter-row { gap: 10px; }
+      .tm-filter-label { flex: 0 0 64px; width: 64px; font-size: 11.5px; }
+      .tm-filter-row-domains .tm-filter-label { height: 30px; }
+      .tm-prob-chip,
+      .tm-rtab { height: 30px; padding: 0 8px; font-size: 12px; }
+      #tm-roster-tabs { gap: 4px; }
+    }
+    @media (max-width: 1120px) {
+      .tm-filter-shell { padding: 12px 14px; }
+      .tm-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 0;
+      }
+      .tm-filter-row:first-child { padding-top: 2px; }
+      .tm-filter-row + .tm-filter-row { padding-bottom: 2px; }
+      .tm-filter-label,
+      .tm-filter-row-domains .tm-filter-label {
+        flex: none;
+        width: auto;
+        height: auto;
+        font-size: 12px;
+      }
+      .tm-prob-chip,
+      .tm-rtab { height: 31px; padding: 0 8px; font-size: 12px; }
+      .tm-problem-bar { gap: 6px; }
+      #tm-roster-tabs { gap: 4px; }
+    }
+    @media (max-width: 899px) {
+      .tm-filter-shell { padding: 12px; }
+      .tm-prob-chip,
+      .tm-rtab { height: 32px; padding: 0 11px; font-size: 12.5px; }
+      #tm-roster-tabs { gap: 6px; }
     }
     .tm-rline-fill {
       display: block;
@@ -2488,18 +2574,29 @@
           <p class="tm-sub">切换专业域，查看岗位职责、主要交付与独立复核安排。</p>
         </div>
 
-        <div class="tm-problem-bar" role="group" aria-label="按常见经营难题点将">
-          <span class="tm-prob-label">按常见经营难题点将：</span>
-          <button type="button" class="tm-prob-chip" data-didx="2" data-ridx="0" aria-pressed="false">新品选品与 VOC 痛点</button>
-          <button type="button" class="tm-prob-chip" data-didx="3" data-ridx="2" aria-pressed="false">首批补货与断货预警</button>
-          <button type="button" class="tm-prob-chip" data-didx="4" data-ridx="5" aria-pressed="false">定价促销与 Listing 增长</button>
-          <button type="button" class="tm-prob-chip" data-didx="5" data-ridx="3" aria-pressed="false">广告投放与达人扩量</button>
-          <button type="button" class="tm-prob-chip" data-didx="7" data-ridx="0" aria-pressed="false">毛利对账与站点合规</button>
-        </div>
+        <div class="tm-filter-shell" role="region" aria-label="专业域与经营难题筛选">
+          <div class="tm-filter-row">
+            <span class="tm-filter-label">按经营难题</span>
+            <div class="tm-problem-bar" role="group" aria-label="按常见经营难题点将">
+              <button type="button" class="tm-prob-chip" data-didx="2" data-ridx="0" aria-pressed="false">新品选品与 VOC 痛点</button>
+              <button type="button" class="tm-prob-chip" data-didx="3" data-ridx="2" aria-pressed="false">首批补货与断货预警</button>
+              <button type="button" class="tm-prob-chip" data-didx="4" data-ridx="5" aria-pressed="false">定价促销与 Listing 增长</button>
+              <button type="button" class="tm-prob-chip" data-didx="5" data-ridx="3" aria-pressed="false">广告投放与达人扩量</button>
+              <button type="button" class="tm-prob-chip" data-didx="7" data-ridx="0" aria-pressed="false">毛利对账与站点合规</button>
+            </div>
+          </div>
 
-        <div class="tm-roster-bar-wrap" id="tm-roster-bar-wrap">
-          <div id="tm-roster-tabs" role="tablist" aria-label="专业域岗位目录">
-            <span class="tm-rline" id="tm-rline" aria-hidden="true"><span class="tm-rline-fill" id="tm-rline-fill"></span></span>
+          <div class="tm-filter-row tm-filter-row-domains">
+            <span class="tm-filter-label">按专业域</span>
+            <div class="tm-roster-scroll-shell" id="tm-roster-scroll-shell">
+              <div class="tm-roster-bar-wrap" id="tm-roster-bar-wrap">
+                <div id="tm-roster-tabs" role="tablist" aria-label="专业域岗位目录">
+                  <span class="tm-rline" id="tm-rline" aria-hidden="true"><span class="tm-rline-fill" id="tm-rline-fill"></span></span>
+                </div>
+              </div>
+              <span class="tm-roster-fade-l" aria-hidden="true"></span>
+              <span class="tm-roster-fade-r" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
 
@@ -2957,6 +3054,7 @@
       var rosterSec = document.getElementById("roster");
       var probChips = document.querySelectorAll(".tm-prob-chip");
       var rBarWrap = document.getElementById("tm-roster-bar-wrap");
+      var rScrollShell = document.getElementById("tm-roster-scroll-shell");
       var rTabs = document.getElementById("tm-roster-tabs");
       var rLine = document.getElementById("tm-rline");
       var rLineFill = document.getElementById("tm-rline-fill");
@@ -3026,11 +3124,19 @@
         }, ROSTER_INTERVAL);
       }
 
+      function syncRosterFade() {
+        if (!rBarWrap || !rScrollShell) return;
+        var maxScroll = rBarWrap.scrollWidth - rBarWrap.clientWidth;
+        rScrollShell.classList.toggle("has-fade-l", maxScroll > 4 && rBarWrap.scrollLeft > 4);
+        rScrollShell.classList.toggle("has-fade-r", maxScroll > 4 && rBarWrap.scrollLeft < maxScroll - 4);
+      }
+
       function moveRLine() {
         var btn = rTabs.querySelector('[aria-selected="true"]');
         if (!btn) return;
         rLine.style.width = btn.offsetWidth + "px";
         rLine.style.transform = "translateX(" + btn.offsetLeft + "px)";
+        syncRosterFade();
       }
 
       function centerActiveTabInWrap() {
@@ -3246,6 +3352,17 @@
       syncToggleUI();
       restartProgressBar();
       startRosterTimer();
+      if (rBarWrap) {
+        rBarWrap.addEventListener("scroll", syncRosterFade, { passive: true });
+        if (window.ResizeObserver) {
+          new ResizeObserver(function () {
+            moveRLine();
+          }).observe(rBarWrap);
+        }
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(moveRLine);
+      }
       window.addEventListener("resize", moveRLine);
     })();
   </script>
