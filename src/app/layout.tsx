@@ -53,6 +53,34 @@ export const viewport: Viewport = {
   themeColor: "#030408",
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lillian-maker.github.io/sage-homepage/#organization",
+      name: "Sage",
+      legalName: "深圳市众妙之门科技有限公司",
+      url: "https://lillian-maker.github.io/sage-homepage/",
+      logo: "https://lillian-maker.github.io/sage-homepage/assets/brand/sage-logo-product.svg",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://lillian-maker.github.io/sage-homepage/#software",
+      name: "Sage",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "macOS, Web",
+      inLanguage: "zh-CN",
+      url: "https://lillian-maker.github.io/sage-homepage/",
+      image: "https://lillian-maker.github.io/sage-homepage/assets/og/sage-share.jpg",
+      description: metadata.description,
+      publisher: {
+        "@id": "https://lillian-maker.github.io/sage-homepage/#organization",
+      },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -61,6 +89,10 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className={inter.variable}>
       <body id="top" className="min-h-screen bg-background text-foreground antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-primary-foreground"

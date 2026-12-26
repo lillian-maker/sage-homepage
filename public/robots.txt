@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lillian-maker.github.io/sage-homepage/sitemap.xml
