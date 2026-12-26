@@ -583,7 +583,15 @@
       .tm-node-desc { font-size: 10px; letter-spacing: -0.01em; }
     }
     @media (min-width: 1000px) and (max-width: 1199px) {
+      .tm-cols {
+        grid-template-columns:
+          minmax(0, 0.96fr)
+          minmax(0, 1.03fr)
+          minmax(0, 0.98fr)
+          minmax(0, 1.17fr);
+      }
       .tm-node-name { white-space: nowrap; }
+      .tm-node-desc { font-size: 9.5px; letter-spacing: -0.02em; }
     }
 
     /* Sculpted Diff Review Card (Col 4 visual focal point) */
@@ -708,6 +716,11 @@
       .tm-gate { padding: 12px 9px 11px; }
       .tm-diff-row { font-size: 10px; padding: 4px 6px; }
       .tm-diff-v em { display: none; }
+    }
+    @media (min-width: 920px) and (max-width: 1019px) {
+      .tm-gate { padding: 11px 7px 10px; }
+      .tm-diff-row { font-size: 9.5px; padding: 4px 5px; gap: 4px; }
+      .tm-diff-v del { margin-right: 2px; }
     }
     .tm-gate-btn {
       width: 100%;
