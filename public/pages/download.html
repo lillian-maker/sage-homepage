@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
   <title>下载 Sage · 桌面客户端 · Sage</title>
   <meta name="description" content="下载 Sage 桌面客户端（macOS 13 及以上，Apple Silicon arm64），版本 0.3.0，已通过 Apple 公证。" />
   <link rel="canonical" href="https://lillian-maker.github.io/sage-homepage/pages/download.html" />
@@ -414,6 +415,13 @@
       color: var(--ink-muted);
       line-height: 1.6;
       font-size: 13px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dl-cmd-copy,
+      .dl-copy-btn,
+      .ds-btn {
+        transition: none !important;
+      }
     }
   </style>
 </head>

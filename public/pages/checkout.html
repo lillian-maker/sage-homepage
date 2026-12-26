@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
   <title>确认订阅 · Sage</title>
   <meta name="description" content="核对 Sage 订阅方案、席位和购买周期。到期不自动续费。" />
   <meta name="robots" content="noindex,nofollow" />
   <link rel="icon" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="sage-ds-v2.css" />
   <link rel="stylesheet" href="../assets/css/motion.css" />
-  <script src="sage-commerce-v2.js"></script>
+  <script src="sage-commerce-v2.js" defer></script>
   <script src="sage-shell-v2.js" defer></script>
   <script src="../assets/js/motion.js" defer></script>
   <style>
@@ -393,8 +394,9 @@
   <script>
     (function () {
       "use strict";
-      const commerce = window.SAGE_COMMERCE;
-      const PLANS = Object.fromEntries(commerce.plans.filter((p) => !p.custom && p.code !== "trial").map((p) => [p.code, p]));
+      function init() {
+        const commerce = window.SAGE_COMMERCE;
+        const PLANS = Object.fromEntries(commerce.plans.filter((p) => !p.custom && p.code !== "trial").map((p) => [p.code, p]));
       const params = new URLSearchParams(location.search);
       const plan = PLANS[params.get("plan")] || PLANS.pro;
       let cycle = params.get("cycle") === "annual" ? "annual" : "monthly";
@@ -564,6 +566,12 @@
           try { sessionStorage.setItem(NOTIFY_KEY, value); } catch (_) {}
           showNotifySaved(value);
         });
+      }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, { once: true });
+      } else {
+        init();
       }
     })();
   </script>

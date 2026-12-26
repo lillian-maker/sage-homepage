@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
   <title>AI 团队 · Sage</title>
   <meta name="description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
   <meta property="og:type" content="website" />
@@ -499,9 +500,6 @@
       margin-bottom: -1px;
       white-space: nowrap;
     }
-    @media (min-width: 920px) and (max-width: 1199px) {
-      .tm-col-head { font-size: 10px; letter-spacing: 0.01em; }
-    }
 
     .tm-node {
       position: relative;
@@ -512,12 +510,6 @@
       box-shadow: var(--tm-shadow-card);
       transition: border-color 260ms var(--tm-ease), box-shadow 260ms var(--tm-ease), transform 260ms var(--tm-ease), opacity 260ms var(--tm-ease);
       cursor: default;
-    }
-    @media (min-width: 920px) and (max-width: 1199px) {
-      .tm-node { padding: 9px 9px; border-radius: 10px; }
-      .tm-node-top { gap: 5px; }
-      .tm-node-top .tm-av.is-sm { width: 20px; height: 20px; }
-      .tm-node-name { font-size: 10.5px; }
     }
     .tm-node:hover,
     .tm-node.is-hi {
@@ -539,9 +531,6 @@
       line-height: 1.28;
       word-break: break-word;
     }
-    @media (min-width: 920px) and (max-width: 1199px) {
-      .tm-node-name { font-size: 10.5px; }
-    }
     .tm-node-check {
       margin-left: auto;
       font-size: 11px;
@@ -554,9 +543,6 @@
       font-size: 11px;
       line-height: 1.42;
       color: var(--ink-muted);
-    }
-    @media (min-width: 920px) and (max-width: 1199px) {
-      .tm-node-desc { font-size: 10.5px; }
     }
     .tm-node-role {
       margin-top: 6px;
@@ -573,6 +559,31 @@
     .tm-node-role.is-rev {
       background: var(--tm-steel-soft);
       color: var(--tm-steel-deep);
+    }
+    @media (min-width: 920px) and (max-width: 1199px) {
+      .tm-wb-body {
+        grid-template-columns: 86px minmax(0, 1fr) 166px;
+      }
+      .tm-wb-nav { padding: 18px 7px; }
+      .tm-canvas { padding: 22px 10px 24px; }
+      .tm-cols {
+        grid-template-columns:
+          minmax(0, 0.96fr)
+          minmax(0, 1.00fr)
+          minmax(0, 0.99fr)
+          minmax(0, 1.19fr);
+        gap: 20px;
+      }
+      .tm-col-head { font-size: 10px; letter-spacing: 0.01em; }
+      .tm-node { padding: 9px 7px; border-radius: 10px; }
+      .tm-node-top { gap: 4px; }
+      .tm-node-top .tm-av.is-sm { width: 20px; height: 20px; }
+      .tm-node-name { font-size: 10.5px; letter-spacing: -0.01em; }
+      .tm-node-check { font-size: 10px; }
+      .tm-node-desc { font-size: 10px; letter-spacing: -0.01em; }
+    }
+    @media (min-width: 1000px) and (max-width: 1199px) {
+      .tm-node-name { white-space: nowrap; }
     }
 
     /* Sculpted Diff Review Card (Col 4 visual focal point) */
@@ -694,7 +705,8 @@
     }
     .tm-diff-v .is-ok-txt { color: var(--tm-green); }
     @media (min-width: 920px) and (max-width: 1199px) {
-      .tm-diff-row { font-size: 10.5px; padding: 4px 6px; }
+      .tm-gate { padding: 12px 9px 11px; }
+      .tm-diff-row { font-size: 10px; padding: 4px 6px; }
       .tm-diff-v em { display: none; }
     }
     .tm-gate-btn {
@@ -2310,7 +2322,7 @@
                     <div class="tm-col-head">牵头接单</div>
                     <div class="tm-node" data-nid="lead" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" alt="Amazon 业务经营" />
+                        <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" width="24" height="24" alt="Amazon 业务经营" />
                         <span class="tm-node-name">Amazon 业务经营</span>
                       </div>
                       <div class="tm-node-desc">拆解目标与 18% 净利基线</div>
@@ -2323,21 +2335,21 @@
                     <div class="tm-col-head">多岗同步核算</div>
                     <div class="tm-node" data-nid="c1" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm" src="../assets/people/AGT-015.webp" alt="采购与合同履约" />
+                        <img class="tm-av is-sm" src="../assets/people/AGT-015.webp" width="24" height="24" alt="采购与合同履约" />
                         <span class="tm-node-name">采购与合同履约</span>
                       </div>
                       <div class="tm-node-desc">1688 阶梯价与头程材积重</div>
                     </div>
                     <div class="tm-node" data-nid="c2" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm" src="../assets/people/AGT-026.webp" alt="定价促销管理" />
+                        <img class="tm-av is-sm" src="../assets/people/AGT-026.webp" width="24" height="24" alt="定价促销管理" />
                         <span class="tm-node-name">定价促销管理</span>
                       </div>
                       <div class="tm-node-desc">毛利与保本 ROAS 实测 19.4%</div>
                     </div>
                     <div class="tm-node" data-nid="c3" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm" src="../assets/people/AGT-016.webp" alt="需求预测与补货计划" loading="lazy" decoding="async" />
+                        <img class="tm-av is-sm" src="../assets/people/AGT-016.webp" width="24" height="24" alt="需求预测与补货计划" loading="lazy" decoding="async" />
                         <span class="tm-node-name">需求预测与补货计划</span>
                       </div>
                       <div class="tm-node-desc">35 天安全库存与箱规表</div>
@@ -2349,7 +2361,7 @@
                     <div class="tm-col-head">财务与合规交叉复核</div>
                     <div class="tm-node" data-nid="r1" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-040.webp" alt="GMV 结算与对账" loading="lazy" decoding="async" />
+                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-040.webp" width="24" height="24" alt="GMV 结算与对账" loading="lazy" decoding="async" />
                         <span class="tm-node-name">GMV 结算与对账</span>
                         <span class="tm-node-check" aria-hidden="true">✓</span>
                       </div>
@@ -2358,7 +2370,7 @@
                     </div>
                     <div class="tm-node" data-nid="r2" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-044.webp" alt="产品合规与隐私" loading="lazy" decoding="async" />
+                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-044.webp" width="24" height="24" alt="产品合规与隐私" loading="lazy" decoding="async" />
                         <span class="tm-node-name">产品合规与隐私</span>
                         <span class="tm-node-check" aria-hidden="true">✓</span>
                       </div>
@@ -2406,7 +2418,7 @@
               <!-- Right Slim Unified Report Rail -->
               <aside class="tm-report" id="tm-report" aria-label="主责统一汇报">
                 <div class="tm-report-head">
-                  <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" alt="Amazon 业务经营" loading="lazy" decoding="async" />
+                  <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" width="24" height="24" alt="Amazon 业务经营" loading="lazy" decoding="async" />
                   <span>主责统一汇报</span>
                 </div>
                 <div class="tm-report-pill">单一出口 · 3 条专岗侧聊已收纳</div>

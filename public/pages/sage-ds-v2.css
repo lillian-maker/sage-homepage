@@ -2302,3 +2302,34 @@ img {
 .mv-text-link:hover {
   color: var(--sage-steel-deep);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .ds-btn,
+  .ds-faq-list,
+  .ds-faq-item,
+  .ds-faq-item summary,
+  .ds-faq-item summary::after,
+  .ds-faq-body,
+  .sage-header,
+  .sage-dropdown,
+  .sage-topbar,
+  .sage-topbar-bg,
+  .sage-nav-link,
+  .sage-nav-trigger,
+  .sage-nav-trigger svg,
+  .sage-mega,
+  .sage-mega-item-link,
+  .sage-mega-arrow,
+  .sage-mega-title,
+  .sage-action-login,
+  .sage-action-trial,
+  .sage-action-download,
+  .ac-nav-link,
+  .ac-tab-link {
+    transition: none !important;
+    animation: none !important;
+  }
+}
