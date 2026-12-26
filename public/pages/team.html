@@ -11,6 +11,7 @@
   <meta property="og:title" content="AI 团队 · Sage" />
   <meta property="og:description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
   <meta property="og:url" content="https://lillian-maker.github.io/sage-homepage/pages/team.html" />
+  <link rel="canonical" href="https://lillian-maker.github.io/sage-homepage/pages/team.html" />
   <meta property="og:image" content="https://lillian-maker.github.io/sage-homepage/assets/og/sage-share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -498,6 +499,9 @@
       margin-bottom: -1px;
       white-space: nowrap;
     }
+    @media (min-width: 920px) and (max-width: 1199px) {
+      .tm-col-head { font-size: 10px; letter-spacing: 0.01em; }
+    }
 
     .tm-node {
       position: relative;
@@ -821,6 +825,51 @@
       box-shadow: 0 0 0 3px rgba(200, 138, 46, 0.16);
     }
     .tm-rep-item.is-wait b { color: var(--tm-amber); }
+
+    .tm-orch-trace {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 8px 16px;
+      background: #fafbfd;
+      border-top: 1px solid var(--tm-hair-soft);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      transition: background-color 200ms var(--tm-ease), color 200ms var(--tm-ease);
+    }
+    .tm-orch-trace i {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+      transition: background-color 200ms var(--tm-ease), box-shadow 200ms var(--tm-ease);
+    }
+    .tm-orch-trace-txt {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tm-orch-trace.is-active {
+      background: #f4f8fc;
+      color: var(--tm-steel-deep);
+    }
+    .tm-orch-trace.is-active i {
+      background: var(--tm-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.16);
+    }
+    .tm-orch-trace strong {
+      font-weight: 600;
+      color: var(--tm-steel-deep);
+    }
+    @media (max-width: 639px) {
+      .tm-orch-trace { padding: 8px 12px; align-items: flex-start; }
+      .tm-orch-trace i { margin-top: 5px; }
+      .tm-orch-trace-txt { white-space: normal; }
+    }
 
     #tm-orch.sm-offscreen .tm-wire-pulse {
       animation-play-state: paused !important;
@@ -1429,6 +1478,86 @@
       color: var(--ink-secondary);
     }
     .tm-micro-flow b { color: var(--tm-steel-deep); font-weight: 600; }
+
+    .tm-fg-mobile-steps {
+      display: none;
+    }
+    @media (max-width: 919px) {
+      .tm-fg-mobile-steps {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 16px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: #f6f8fb;
+        border: 1px solid var(--tm-hair-soft);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+      .tm-fg-mobile-steps b {
+        color: var(--tm-steel-deep);
+        font-weight: 600;
+      }
+      .tm-fg-mobile-steps span.tm-ms-arr {
+        color: var(--tm-steel);
+        opacity: 0.7;
+      }
+    }
+    .tm-fg-readout {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 9px 28px;
+      background: #fafbfd;
+      border-top: 1px solid var(--tm-hair-soft);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      transition: background-color 200ms var(--tm-ease), color 200ms var(--tm-ease);
+    }
+    .tm-fg-readout i {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+      transition: background-color 200ms var(--tm-ease), box-shadow 200ms var(--tm-ease);
+    }
+    .tm-fg-readout-txt {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tm-fg-readout.is-active {
+      background: #f4f8fc;
+      color: var(--tm-steel-deep);
+    }
+    .tm-fg-readout.is-active i {
+      background: var(--tm-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.16);
+    }
+    .tm-fg-readout strong {
+      font-weight: 600;
+      color: var(--tm-steel-deep);
+    }
+    @media (max-width: 919px) {
+      .tm-fg-readout {
+        padding: 9px 16px;
+        align-items: flex-start;
+        font-size: 11.5px;
+      }
+      .tm-fg-readout i { margin-top: 5px; }
+      .tm-fg-readout-txt { white-space: normal; }
+    }
+    @media (max-width: 639px) {
+      .tm-fn.is-pill { white-space: normal; }
+    }
 
     #tm-graphs.sm-offscreen .tm-wire-pulse {
       animation-play-state: paused !important;
@@ -2178,8 +2307,8 @@
                 <div class="tm-cols">
                   <!-- Col 1: Lead -->
                   <div class="tm-col">
-                    <div class="tm-col-head">主责拆解</div>
-                    <div class="tm-node" data-nid="lead">
+                    <div class="tm-col-head">牵头接单</div>
+                    <div class="tm-node" data-nid="lead" tabindex="0">
                       <div class="tm-node-top">
                         <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" alt="Amazon 业务经营" />
                         <span class="tm-node-name">Amazon 业务经营</span>
@@ -2191,24 +2320,24 @@
 
                   <!-- Col 2: Parallel & Deterministic Calculation -->
                   <div class="tm-col">
-                    <div class="tm-col-head">并行与确定性核算</div>
-                    <div class="tm-node" data-nid="c1">
+                    <div class="tm-col-head">多岗同步核算</div>
+                    <div class="tm-node" data-nid="c1" tabindex="0">
                       <div class="tm-node-top">
                         <img class="tm-av is-sm" src="../assets/people/AGT-015.webp" alt="采购与合同履约" />
                         <span class="tm-node-name">采购与合同履约</span>
                       </div>
                       <div class="tm-node-desc">1688 阶梯价与头程材积重</div>
                     </div>
-                    <div class="tm-node" data-nid="c2">
+                    <div class="tm-node" data-nid="c2" tabindex="0">
                       <div class="tm-node-top">
                         <img class="tm-av is-sm" src="../assets/people/AGT-026.webp" alt="定价促销管理" />
                         <span class="tm-node-name">定价促销管理</span>
                       </div>
                       <div class="tm-node-desc">毛利与保本 ROAS 实测 19.4%</div>
                     </div>
-                    <div class="tm-node" data-nid="c3">
+                    <div class="tm-node" data-nid="c3" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm" src="../assets/people/AGT-016.webp" alt="需求预测与补货计划" />
+                        <img class="tm-av is-sm" src="../assets/people/AGT-016.webp" alt="需求预测与补货计划" loading="lazy" decoding="async" />
                         <span class="tm-node-name">需求预测与补货计划</span>
                       </div>
                       <div class="tm-node-desc">35 天安全库存与箱规表</div>
@@ -2217,19 +2346,19 @@
 
                   <!-- Col 3: Independent Cross-Review -->
                   <div class="tm-col">
-                    <div class="tm-col-head">异岗独立复核</div>
-                    <div class="tm-node" data-nid="r1">
+                    <div class="tm-col-head">财务与合规交叉复核</div>
+                    <div class="tm-node" data-nid="r1" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-040.webp" alt="GMV 结算与对账" />
+                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-040.webp" alt="GMV 结算与对账" loading="lazy" decoding="async" />
                         <span class="tm-node-name">GMV 结算与对账</span>
                         <span class="tm-node-check" aria-hidden="true">✓</span>
                       </div>
                       <div class="tm-node-desc">财务费率口径核对通过 ✓</div>
                       <span class="tm-node-role is-rev">独立复核</span>
                     </div>
-                    <div class="tm-node" data-nid="r2">
+                    <div class="tm-node" data-nid="r2" tabindex="0">
                       <div class="tm-node-top">
-                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-044.webp" alt="产品合规与隐私" />
+                        <img class="tm-av is-sm is-rev" src="../assets/people/AGT-044.webp" alt="产品合规与隐私" loading="lazy" decoding="async" />
                         <span class="tm-node-name">产品合规与隐私</span>
                         <span class="tm-node-check" aria-hidden="true">✓</span>
                       </div>
@@ -2240,8 +2369,8 @@
 
                   <!-- Col 4: Diff Review Card -->
                   <div class="tm-col">
-                    <div class="tm-col-head">关键把关</div>
-                    <div class="tm-node tm-gate is-await" id="tm-gate" data-nid="gate">
+                    <div class="tm-col-head">老板终审放行</div>
+                    <div class="tm-node tm-gate is-await" id="tm-gate" data-nid="gate" tabindex="0">
                       <div class="tm-gate-head">
                         <span class="tm-gate-title"><span class="tm-gate-dot" aria-hidden="true"></span>文件修改稿审查卡</span>
                         <span class="tm-gate-state" id="tm-gate-state">待你确认</span>
@@ -2277,7 +2406,7 @@
               <!-- Right Slim Unified Report Rail -->
               <aside class="tm-report" id="tm-report" aria-label="主责统一汇报">
                 <div class="tm-report-head">
-                  <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" alt="Amazon 业务经营" />
+                  <img class="tm-av is-sm is-lead" src="../assets/people/AGT-021.webp" alt="Amazon 业务经营" loading="lazy" decoding="async" />
                   <span>主责统一汇报</span>
                 </div>
                 <div class="tm-report-pill">单一出口 · 3 条专岗侧聊已收纳</div>
@@ -2289,6 +2418,10 @@
                   <div class="tm-rep-item" data-rstep="4"><i></i><span id="tm-rstep4-txt">回写与沉淀知识中心</span><b id="tm-rstep4-mark">○</b></div>
                 </div>
               </aside>
+            </div>
+            <div class="tm-orch-trace" id="tm-orch-trace" aria-live="polite">
+              <i aria-hidden="true"></i>
+              <span class="tm-orch-trace-txt" id="tm-orch-trace-txt">悬停任意专家或审查节点，查看「职责分工 → 交付依据 → 复核把关」链路</span>
             </div>
           </div>
         </div>
@@ -2376,9 +2509,10 @@
           <article class="tm-fg-card" id="tm-fg-expert" aria-label="专家图谱架构拓扑">
             <div class="tm-fg-head">
               <h3 class="tm-fg-title"><span class="tm-fg-num">01</span>专家图谱 · 53 席岗位职责装配与异岗复核拓扑</h3>
-              <span class="tm-fg-badge">3 位管理统筹 · 8 大域 50 专岗</span>
+              <span class="tm-fg-badge">一人派活 · 自动成团与交叉复核</span>
             </div>
             <div class="tm-fg-stage" data-fg-stage="expert">
+              <div class="tm-fg-mobile-steps" aria-hidden="true"><b>步骤 01</b> 装配 <span class="tm-ms-arr">→</span> <b>02</b> 协同 <span class="tm-ms-arr">→</span> <b>03</b> 复核交付</div>
               <svg class="tm-fg-svg" aria-hidden="true"></svg>
               <div class="tm-fg-grid">
                 <!-- Stage 01 -->
@@ -2386,12 +2520,12 @@
                   <div class="tm-fg-step-label"><b>01</b>岗位职责装配</div>
                   <div class="tm-fg-body">
                     <div class="tm-fg-stack">
-                      <div class="tm-fn is-pill" data-gnid="e_req">必需职责模块</div>
-                      <div class="tm-fn is-pill" data-gnid="e_opt">可选职责模块</div>
-                      <div class="tm-fn is-pill" data-gnid="e_eval">胜任评测基线</div>
+                      <div class="tm-fn is-pill" data-gnid="e_req" tabindex="0">必需职责模块</div>
+                      <div class="tm-fn is-pill" data-gnid="e_opt" tabindex="0">可选职责模块</div>
+                      <div class="tm-fn is-pill" data-gnid="e_eval" tabindex="0">胜任评测基线</div>
                     </div>
                     <div class="tm-fg-stack is-fixed">
-                      <div class="tm-fn is-steel is-center" data-gnid="e_seat">标准专岗席位</div>
+                      <div class="tm-fn is-steel is-center" data-gnid="e_seat" tabindex="0">标准专岗席位</div>
                     </div>
                   </div>
                   <div class="tm-fg-foot">职责模块按事项动态装配</div>
@@ -2402,12 +2536,12 @@
                   <div class="tm-fg-step-label"><b>02</b>主责牵头与并行协同</div>
                   <div class="tm-fg-body">
                     <div class="tm-fg-stack is-fixed">
-                      <div class="tm-fn is-steel is-center" data-gnid="e_lead">单一主责拆解</div>
+                      <div class="tm-fn is-steel is-center" data-gnid="e_lead" tabindex="0">单一主责拆解</div>
                     </div>
                     <div class="tm-fg-stack">
-                      <div class="tm-fn is-pill" data-gnid="e_p1">协作专岗 · 渠道与增长</div>
-                      <div class="tm-fn is-pill" data-gnid="e_p2">协作专岗 · 库存与补货</div>
-                      <div class="tm-fn is-pill" data-gnid="e_p3">协作专岗 · 采购与成本</div>
+                      <div class="tm-fn is-pill" data-gnid="e_p1" tabindex="0">协作专岗 · 渠道与增长</div>
+                      <div class="tm-fn is-pill" data-gnid="e_p2" tabindex="0">协作专岗 · 库存与补货</div>
+                      <div class="tm-fn is-pill" data-gnid="e_p3" tabindex="0">协作专岗 · 采购与成本</div>
                     </div>
                   </div>
                   <div class="tm-fg-foot">主会话统一汇报 · 侧聊分离 · 数据视野隔离</div>
@@ -2418,16 +2552,20 @@
                   <div class="tm-fg-step-label"><b>03</b>异岗独立复核与交付</div>
                   <div class="tm-fg-body">
                     <div class="tm-fg-stack">
-                      <div class="tm-fn is-center" data-gnid="e_r1">财务口径复核席</div>
-                      <div class="tm-fn is-center" data-gnid="e_r2">合规风控复核席</div>
+                      <div class="tm-fn is-center" data-gnid="e_r1" tabindex="0">财务口径复核席</div>
+                      <div class="tm-fn is-center" data-gnid="e_r2" tabindex="0">合规风控复核席</div>
                     </div>
                     <div class="tm-fg-stack is-fixed">
-                      <div class="tm-fn is-steel is-center" data-gnid="e_out">三步标准结构化交付</div>
+                      <div class="tm-fn is-steel is-center" data-gnid="e_out" tabindex="0">三步标准结构化交付</div>
                     </div>
                   </div>
                   <div class="tm-fg-foot">执行与复核分权 · 过程留痕可查</div>
                 </div>
               </div>
+            </div>
+            <div class="tm-fg-readout" data-fg-readout="expert" aria-live="polite">
+              <i aria-hidden="true"></i>
+              <span class="tm-fg-readout-txt">悬停任意节点查看岗位协同说明 · 从职责装配到异岗独立复核，全程留痕可追溯</span>
             </div>
           </article>
 
@@ -2435,9 +2573,10 @@
           <article class="tm-fg-card" id="tm-fg-skill" aria-label="技能图谱与核算器架构拓扑">
             <div class="tm-fg-head">
               <h3 class="tm-fg-title"><span class="tm-fg-num">02</span>技能图谱 · 94 项跨境技能挂载与四大确定性核算</h3>
-              <span class="tm-fg-badge">就绪预检门禁 · 钥匙串凭证隔离</span>
+              <span class="tm-fg-badge">确定性算账 · 接口异常自动兜底</span>
             </div>
             <div class="tm-fg-stage" data-fg-stage="skill">
+              <div class="tm-fg-mobile-steps" aria-hidden="true"><b>步骤 01</b> 预检 <span class="tm-ms-arr">→</span> <b>02</b> 契约 <span class="tm-ms-arr">→</span> <b>03</b> 确定性核算</div>
               <svg class="tm-fg-svg" aria-hidden="true"></svg>
               <div class="tm-fg-grid">
                 <!-- Stage 01 -->
@@ -2445,11 +2584,11 @@
                   <div class="tm-fg-step-label"><b>01</b>按事项挂载预检</div>
                   <div class="tm-fg-body">
                     <div class="tm-fg-stack">
-                      <div class="tm-fn is-pill" data-gnid="s_bind">岗位技能绑定</div>
-                      <div class="tm-fn is-pill" data-gnid="s_auth">连接与授权核验</div>
+                      <div class="tm-fn is-pill" data-gnid="s_bind" tabindex="0">岗位技能绑定</div>
+                      <div class="tm-fn is-pill" data-gnid="s_auth" tabindex="0">连接与授权核验</div>
                     </div>
                     <div class="tm-fg-stack is-fixed">
-                      <div class="tm-fn is-lock" data-gnid="s_gate">
+                      <div class="tm-fn is-lock" data-gnid="s_gate" tabindex="0">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         <span>必选项未就绪<br />自动锁止</span>
                       </div>
@@ -2463,9 +2602,9 @@
                   <div class="tm-fg-step-label"><b>02</b>94 项垂类技能契约</div>
                   <div class="tm-fg-body is-col">
                     <div class="tm-fg-row3">
-                      <div class="tm-fn is-center" data-gnid="s_pre">前置条件校验</div>
-                      <div class="tm-fn is-steel is-center" data-gnid="s_io">结构化输入输出契约</div>
-                      <div class="tm-fn is-center" data-gnid="s_post">结果验收标准</div>
+                      <div class="tm-fn is-center" data-gnid="s_pre" tabindex="0">前置条件校验</div>
+                      <div class="tm-fn is-steel is-center" data-gnid="s_io" tabindex="0">结构化输入输出契约</div>
+                      <div class="tm-fn is-center" data-gnid="s_post" tabindex="0">结果验收标准</div>
                     </div>
                     <div class="tm-fg-arc-space">
                       <span class="tm-fg-arc-note">同契约替代路径</span>
@@ -2479,10 +2618,10 @@
                   <div class="tm-fg-step-label"><b>03</b>四大确定性核算器</div>
                   <div class="tm-fg-body is-col">
                     <div class="tm-calc-grid">
-                      <div class="tm-fn" data-gnid="s_c1">毛利与保本 ROAS</div>
-                      <div class="tm-fn" data-gnid="s_c2">头程材积重与运费</div>
-                      <div class="tm-fn" data-gnid="s_c3">Listing 合规预检</div>
-                      <div class="tm-fn" data-gnid="s_c4">1688 阶梯报价</div>
+                      <div class="tm-fn" data-gnid="s_c1" tabindex="0">毛利与保本 ROAS</div>
+                      <div class="tm-fn" data-gnid="s_c2" tabindex="0">头程材积重与运费</div>
+                      <div class="tm-fn" data-gnid="s_c3" tabindex="0">Listing 合规预检</div>
+                      <div class="tm-fn" data-gnid="s_c4" tabindex="0">1688 阶梯报价</div>
                     </div>
                     <div class="tm-keychain-bar">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -2492,15 +2631,20 @@
                 </div>
               </div>
             </div>
+            <div class="tm-fg-readout" data-fg-readout="skill" aria-live="polite">
+              <i aria-hidden="true"></i>
+              <span class="tm-fg-readout-txt">悬停任意节点查看技能校验链路 · 授权缺失提前拦截，单点异常自动切换替代路径</span>
+            </div>
           </article>
 
           <!-- Full-Width Graph 03: Knowledge Graph -->
           <article class="tm-fg-card" id="tm-fg-knowledge" aria-label="知识图谱与修改稿回写拓扑">
             <div class="tm-fg-head">
               <h3 class="tm-fg-title"><span class="tm-fg-num">03</span>知识图谱 · 本机六层归属知识库与统一经营语义</h3>
-              <span class="tm-fg-badge">本机优先存储 · Diff 确认回写</span>
+              <span class="tm-fg-badge">沉淀自家公式 · 口径冲突主动预警</span>
             </div>
             <div class="tm-fg-stage" data-fg-stage="knowledge">
+              <div class="tm-fg-mobile-steps" aria-hidden="true"><b>步骤 01</b> 索引 <span class="tm-ms-arr">→</span> <b>02</b> 六层语义 <span class="tm-ms-arr">→</span> <b>03</b> 审查回写</div>
               <svg class="tm-fg-svg" aria-hidden="true"></svg>
               <div class="tm-fg-grid">
                 <!-- Stage 01 -->
@@ -2508,12 +2652,12 @@
                   <div class="tm-fg-step-label"><b>01</b>本机资料与智能索引</div>
                   <div class="tm-fg-body">
                     <div class="tm-fg-stack">
-                      <div class="tm-fn is-pill" data-gnid="k_dir">本机业务文件夹</div>
-                      <div class="tm-fn is-pill" data-gnid="k_xls">报价与箱规 .xlsx</div>
-                      <div class="tm-fn is-pill" data-gnid="k_sop">站点合规手册</div>
+                      <div class="tm-fn is-pill" data-gnid="k_dir" tabindex="0">本机业务文件夹</div>
+                      <div class="tm-fn is-pill" data-gnid="k_xls" tabindex="0">报价与箱规 .xlsx</div>
+                      <div class="tm-fn is-pill" data-gnid="k_sop" tabindex="0">站点合规手册</div>
                     </div>
                     <div class="tm-fg-stack is-fixed">
-                      <div class="tm-fn is-steel is-center" data-gnid="k_idx">章节结构<br />智能索引</div>
+                      <div class="tm-fn is-steel is-center" data-gnid="k_idx" tabindex="0">章节结构<br />智能索引</div>
                     </div>
                   </div>
                   <div class="tm-fg-foot">本机优先索引，原文不出域</div>
@@ -2524,14 +2668,14 @@
                   <div class="tm-fg-step-label"><b>02</b>六层归属与标准经营语义</div>
                   <div class="tm-fg-body is-col" data-gnid="k_tiers_box">
                     <div class="tm-tier-row">
-                      <span class="tm-tier-chip" data-tier="1" data-gnid="kt1">我的</span>
-                      <span class="tm-tier-chip" data-tier="2" data-gnid="kt2">组织</span>
-                      <span class="tm-tier-chip" data-tier="3" data-gnid="kt3">业务域</span>
-                      <span class="tm-tier-chip" data-tier="4" data-gnid="kt4">业务场景</span>
-                      <span class="tm-tier-chip" data-tier="5" data-gnid="kt5">公司</span>
-                      <span class="tm-tier-chip is-accent" data-tier="6" data-gnid="kt6">Sage 知识包</span>
+                      <span class="tm-tier-chip" data-tier="1" data-gnid="kt1" tabindex="0">我的</span>
+                      <span class="tm-tier-chip" data-tier="2" data-gnid="kt2" tabindex="0">组织</span>
+                      <span class="tm-tier-chip" data-tier="3" data-gnid="kt3" tabindex="0">业务域</span>
+                      <span class="tm-tier-chip" data-tier="4" data-gnid="kt4" tabindex="0">业务场景</span>
+                      <span class="tm-tier-chip" data-tier="5" data-gnid="kt5" tabindex="0">公司</span>
+                      <span class="tm-tier-chip is-accent" data-tier="6" data-gnid="kt6" tabindex="0">Sage 知识包</span>
                     </div>
-                    <div class="tm-sem-card" data-gnid="k_sem">
+                    <div class="tm-sem-card" data-gnid="k_sem" tabindex="0">
                       <div class="tm-sem-title">25 类核心经营实体 · 106 项标准术语</div>
                       <div class="tm-sem-chips">
                         <span>店铺</span>
@@ -2548,18 +2692,22 @@
                 <div class="tm-fg-stage-col">
                   <div class="tm-fg-step-label"><b>03</b>文件 Diff 审查与反哺</div>
                   <div class="tm-fg-body is-col is-diff-col">
-                    <div class="tm-fn is-steel" data-gnid="k_diff">
+                    <div class="tm-fn is-steel" data-gnid="k_diff" tabindex="0">
                       <div class="tm-fn-title">文件修改稿 Diff 审查</div>
                       <div class="tm-fn-sub">基于 .xlsx 单元格级对比，确认后原子回写源文件</div>
                       <div class="tm-micro-flow">源版本 <span>↔</span> <b>修改稿 Diff</b> <span>→</span> 原子回写</div>
                     </div>
-                    <div class="tm-fn" data-gnid="k_fb">
+                    <div class="tm-fn" data-gnid="k_fb" tabindex="0">
                       <div class="tm-fn-title">有效产物反哺知识中心</div>
                       <div class="tm-fn-sub">核准成果写回知识库，持续校准决策基线</div>
                     </div>
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="tm-fg-readout" data-fg-readout="knowledge" aria-live="polite">
+              <i aria-hidden="true"></i>
+              <span class="tm-fg-readout-txt">悬停任意节点查看知识沉淀流向 · 本机优先索引，修改稿逐格确认后原子回写</span>
             </div>
           </article>
         </div>
@@ -2708,34 +2856,39 @@
         return html;
       }
 
-      function bindLineageHover(container, svg, nodeSelector, idAttr, edges) {
+      function bindLineageHover(container, svg, nodeSelector, idAttr, edges, onActivate, onClear) {
         if (!container || !svg) return;
         var nodes = container.querySelectorAll(nodeSelector);
         function clear() {
           nodes.forEach(function (n) { n.classList.remove("is-hi", "is-dim"); });
           svg.querySelectorAll("[data-from]").forEach(function (el) { el.classList.remove("is-hi", "is-dim"); });
+          if (onClear) onClear();
+        }
+        function activate(node) {
+          var id = node.getAttribute(idAttr);
+          if (!id) return;
+          var related = new Set([id]);
+          edges.forEach(function (e) {
+            if (e[0] === id || e[1] === id) { related.add(e[0]); related.add(e[1]); }
+          });
+          nodes.forEach(function (n) {
+            var nid = n.getAttribute(idAttr);
+            n.classList.toggle("is-hi", nid === id);
+            n.classList.toggle("is-dim", !related.has(nid));
+          });
+          svg.querySelectorAll("[data-from]").forEach(function (el) {
+            var f = el.getAttribute("data-from"), t = el.getAttribute("data-to");
+            var hit = f === id || t === id;
+            el.classList.toggle("is-hi", hit);
+            el.classList.toggle("is-dim", !hit);
+          });
+          if (onActivate) onActivate(id);
         }
         nodes.forEach(function (node) {
-          node.addEventListener("pointerenter", function () {
-            var id = node.getAttribute(idAttr);
-            if (!id) return;
-            var related = new Set([id]);
-            edges.forEach(function (e) {
-              if (e[0] === id || e[1] === id) { related.add(e[0]); related.add(e[1]); }
-            });
-            nodes.forEach(function (n) {
-              var nid = n.getAttribute(idAttr);
-              n.classList.toggle("is-hi", nid === id);
-              n.classList.toggle("is-dim", !related.has(nid));
-            });
-            svg.querySelectorAll("[data-from]").forEach(function (el) {
-              var f = el.getAttribute("data-from"), t = el.getAttribute("data-to");
-              var hit = f === id || t === id;
-              el.classList.toggle("is-hi", hit);
-              el.classList.toggle("is-dim", !hit);
-            });
-          });
+          node.addEventListener("pointerenter", function () { activate(node); });
           node.addEventListener("pointerleave", clear);
+          node.addEventListener("focus", function () { activate(node); });
+          node.addEventListener("blur", clear);
         });
       }
 
@@ -2801,7 +2954,36 @@
       if (statusPill) {
         statusPill.addEventListener("click", function () { setApproved(!approved); });
       }
-      bindLineageHover(canvas, wiresSvg, "[data-nid]", "data-nid", heroEdges);
+      var ORCH_TRACE_IDLE = "悬停任意专家或审查节点，查看「职责分工 → 交付依据 → 复核把关」链路";
+      var ORCH_TRACE_MAP = {
+        lead: ["Amazon 业务经营", "拆解经营目标与 18% 净利基线 → 并行派发采购、定价、补货三岗"],
+        c1: ["采购与合同履约", "核算 1688 阶梯价与头程材积重 → 提交财务口径独立复核"],
+        c2: ["定价促销管理", "实测毛利与保本 ROAS 19.4% → 同步提交财务与合规交叉复核"],
+        c3: ["需求预测与补货计划", "核对 35 天安全库存与装箱表 → 提交财务交叉复核"],
+        r1: ["GMV 结算与对账", "独立核验费率、退货与仓储口径 → 放行至文件修改稿审查卡"],
+        r2: ["产品合规与隐私", "独立排查 Listing 合规与禁词风险 → 放行至文件修改稿审查卡"],
+        gate: ["文件修改稿审查卡", "确认前零源文件改动 → 点击确认后原子回写 .xlsx 并留痕"]
+      };
+      var orchTraceEl = document.getElementById("tm-orch-trace");
+      var orchTraceTxt = document.getElementById("tm-orch-trace-txt");
+      bindLineageHover(
+        canvas,
+        wiresSvg,
+        "[data-nid]",
+        "data-nid",
+        heroEdges,
+        function (id) {
+          var entry = ORCH_TRACE_MAP[id];
+          if (!entry || !orchTraceEl || !orchTraceTxt) return;
+          orchTraceEl.classList.add("is-active");
+          orchTraceTxt.innerHTML = "<strong>" + esc(entry[0]) + "</strong> · " + esc(entry[1]);
+        },
+        function () {
+          if (!orchTraceEl || !orchTraceTxt) return;
+          orchTraceEl.classList.remove("is-active");
+          orchTraceTxt.textContent = ORCH_TRACE_IDLE;
+        }
+      );
 
       /* -------------------------------------------------------------
          S2: 3-Checkpoint Interactive Switcher
@@ -2868,10 +3050,72 @@
         });
       }
 
+      var FG_READOUT_IDLE = {
+        expert: "悬停任意节点查看岗位协同说明 · 从职责装配到异岗独立复核，全程留痕可追溯",
+        skill: "悬停任意节点查看技能校验链路 · 授权缺失提前拦截，单点异常自动切换替代路径",
+        knowledge: "悬停任意节点查看知识沉淀流向 · 本机优先索引，修改稿逐格确认后原子回写"
+      };
+      var FG_READOUT_MAP = {
+        e_req: ["必需职责模块", "输入：当前经营事项类型 → 输出：必配的核心岗位能力与职责边界"],
+        e_opt: ["可选职责模块", "输入：站点与品类复杂度 → 输出：按需挂载的增长、物流或法务专岗"],
+        e_eval: ["胜任评测基线", "输入：历史交付标准与红线规则 → 输出：该席位上岗验收门槛"],
+        e_seat: ["标准专岗席位", "输入：装配后的职责与评测标准 → 输出：权责清晰的可协作专岗席位"],
+        e_lead: ["单一主责拆解", "输入：业务目标与约束 → 输出：任务拆解清单，唯一对口向你汇报"],
+        e_p1: ["协作专岗 · 渠道与增长", "输入：主责派发的定价与搜索子任务 → 输出：带来源依据的增长建议"],
+        e_p2: ["协作专岗 · 库存与补货", "输入：在途库存与安全天数 → 输出：补货区间与断货预警表"],
+        e_p3: ["协作专岗 · 采购与成本", "输入：1688 阶梯价与箱规参数 → 输出：到岸成本与交期风险清单"],
+        e_r1: ["财务口径复核席", "输入：多岗测算与费率参数 → 输出：独立核算校验结论，杜绝自审"],
+        e_r2: ["合规风控复核席", "输入：上架文案、禁词与站点法规 → 输出：风险项排查与放行意见"],
+        e_out: ["三步标准结构化交付", "输入：经独立复核通过的方案 → 输出：结论、证据与待确认修改稿"],
+        s_bind: ["岗位技能绑定", "输入：专岗职责清单 → 输出：当前事项所需的工具与核算器清单"],
+        s_auth: ["连接与授权核验", "输入：本机钥匙串与只读授权状态 → 输出：通道可用性预检结果"],
+        s_gate: ["必选项未就绪自动锁止", "输入：缺失的授权或参数 → 输出：提前拦截执行，避免带病出结果"],
+        s_pre: ["前置条件校验", "输入：表格字段与币种单位 → 输出：校验通过后才放行进入核算"],
+        s_io: ["结构化输入输出契约", "输入：标准化业务字段 → 输出：字段严格对齐的可复核计算结果"],
+        s_post: ["结果验收标准", "输入：核算输出与阈值规则 → 输出：达标结果送下游，异常触发兜底"],
+        s_c1: ["毛利与保本 ROAS", "输入：售价、佣金、头程与退货率 → 输出：确定性净利与保本线"],
+        s_c2: ["头程材积重与运费", "输入：外箱尺寸、毛重与渠道费率 → 输出：计费重与单件运费明细"],
+        s_c3: ["Listing 合规预检", "输入：标题、五点描述与站点词库 → 输出：违规风险词定位与修改建议"],
+        s_c4: ["1688 阶梯报价", "输入：起订量阶梯与采购数量 → 输出：梯度单价与成本对比表"],
+        k_dir: ["本机业务文件夹", "输入：你指定的本机目录 → 输出：原文不出域的安全读取范围"],
+        k_xls: ["报价与箱规 .xlsx", "输入：成本表、补货表与装箱单 → 输出：单元格级结构化数据视图"],
+        k_sop: ["站点合规手册", "输入：自家运营规范与法规文档 → 输出：可引用的规则章节条目"],
+        k_idx: ["章节结构智能索引", "输入：多格式本机业务文件 → 输出：带页码与单元格位置的索引"],
+        k_tiers_box: ["六层归属体系", "输入：个人、团队到公司的沉淀资料 → 输出：按归属隔离的规则范围"],
+        kt1: ["我的", "输入：个人工作偏好与常用模板 → 输出：仅本人可见的私有记忆"],
+        kt2: ["组织", "输入：跨小组通用协作规范 → 输出：团队共享的统一口径基准"],
+        kt3: ["业务域", "输入：财务、采购或渠道专用公式 → 输出：同域专岗优先调用规则"],
+        kt4: ["业务场景", "输入：上新、补货或大促复盘经验 → 输出：匹配场景自动加载的方法"],
+        kt5: ["公司", "输入：企业净利底线与审批红线 → 输出：全员生效的硬约束与预警"],
+        kt6: ["Sage 知识包", "输入：内置跨境方法论与站点法规 → 输出：开箱即用的基础参照库"],
+        k_sem: ["统一经营语义层", "输入：不同表里的别名与字段 → 输出：25 类实体与 106 项一致口径，冲突主动预警"],
+        k_diff: ["文件修改稿 Diff 审查", "输入：原表与修改稿单元格差异 → 输出：你逐格确认后才原子回写"],
+        k_fb: ["有效产物反哺知识中心", "输入：已确认回写的核准成果 → 输出：沉淀为自家公式，持续校准后续判断"]
+      };
+
       Object.keys(FG_EDGES).forEach(function (key) {
         var stage = document.querySelector('[data-fg-stage="' + key + '"]');
         if (!stage) return;
-        bindLineageHover(stage, stage.querySelector(".tm-fg-svg"), "[data-gnid]", "data-gnid", FG_EDGES[key]);
+        var readoutEl = document.querySelector('[data-fg-readout="' + key + '"]');
+        var readoutTxt = readoutEl ? readoutEl.querySelector(".tm-fg-readout-txt") : null;
+        bindLineageHover(
+          stage,
+          stage.querySelector(".tm-fg-svg"),
+          "[data-gnid]",
+          "data-gnid",
+          FG_EDGES[key],
+          function (id) {
+            var entry = FG_READOUT_MAP[id];
+            if (!entry || !readoutEl || !readoutTxt) return;
+            readoutEl.classList.add("is-active");
+            readoutTxt.innerHTML = "<strong>" + esc(entry[0]) + "</strong> · " + esc(entry[1]);
+          },
+          function () {
+            if (!readoutEl || !readoutTxt) return;
+            readoutEl.classList.remove("is-active");
+            readoutTxt.textContent = FG_READOUT_IDLE[key];
+          }
+        );
       });
 
       // Gentle progressive highlight on the 6-layer knowledge cascade

@@ -18,6 +18,9 @@ const SITE_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lillian-maker.github.io/sage-homepage/"),
+  alternates: {
+    canonical: "./",
+  },
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   icons: {

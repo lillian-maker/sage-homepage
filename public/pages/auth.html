@@ -26,6 +26,39 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    .au-skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 50;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .au-skip-link:focus-visible {
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 10px 16px;
+      overflow: visible;
+      clip: auto;
+      border-radius: 8px;
+      background: var(--sage-steel);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.25;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+      outline: 2px solid var(--sage-steel-deep);
+      outline-offset: 2px;
+    }
+
     .au-shell {
       width: 100%;
       max-width: 368px;
@@ -682,6 +715,7 @@
   </style>
 </head>
 <body class="au-body">
+  <a href="#main" class="au-skip-link">跳转到正文</a>
   <main id="main" class="au-shell">
     <!-- 1. Brand Logo -->
     <a id="au-home-link" class="au-brand" href="../#top" aria-label="返回 Sage 首页">
