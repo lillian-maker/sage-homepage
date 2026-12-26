@@ -7,7 +7,9 @@
     "build": "next build",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "design:lint": "npx -y @google/design.md lint DESIGN.md"
+    "design:lint": "npx -y @google/design.md lint DESIGN.md",
+    "perf:budget": "node scripts/verify-perf-budget.mjs",
+    "perf:budget:bundle": "node scripts/verify-perf-budget.mjs --bundle-only"
   },
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.84",

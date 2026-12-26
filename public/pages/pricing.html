@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="sage-ds-v2.css" />
   <link rel="stylesheet" href="../assets/css/motion.css" />
   <script src="sage-commerce-v2.js" defer></script>
+  <script src="sage-i18n-v2.js" defer></script>
   <script src="sage-shell-v2.js" defer></script>
   <script src="../assets/js/motion.js" defer></script>
   <style>
@@ -553,7 +554,7 @@
     .pr-matrix th:first-child {
       position: sticky;
       left: 0;
-      background: #ffffff;
+      background: #f6f8fb;
       color: var(--ink-subtle);
       width: 190px;
       padding-left: 0;
@@ -568,7 +569,7 @@
     .pr-matrix td:first-child {
       position: sticky;
       left: 0;
-      background: #ffffff;
+      background: #f6f8fb;
       font-weight: 500;
       color: var(--ink-primary);
       padding-left: 0;
@@ -618,6 +619,483 @@
     .pr-faq-foot a:hover {
       text-decoration: underline;
     }
+
+    /* Section 1.5: Cross-Border Margin, Break-Even ROAS & ROI Calculator */
+    html[lang="en"] .mv-nw {
+      white-space: normal;
+    }
+    .rc-nw {
+      white-space: nowrap;
+    }
+    #roi-calc .mv-sec-head {
+      max-width: 860px;
+    }
+    #roi-calc-heading {
+      text-wrap: balance;
+    }
+    #rc-sub {
+      max-width: 780px;
+      text-wrap: balance;
+    }
+    .rc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 10px;
+      margin: 0 auto 28px;
+    }
+    .rc-preset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+    .rc-preset-btn:hover {
+      background: var(--bg-mist);
+      border-color: var(--sage-steel-rim);
+      color: var(--ink-primary);
+    }
+    .rc-preset-btn:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 2px;
+    }
+    .rc-preset-btn[aria-pressed="true"] {
+      background: var(--sage-steel-soft);
+      border-color: var(--sage-steel);
+      color: var(--sage-steel-deep);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(57, 99, 151, 0.1);
+    }
+
+    .rc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+      text-align: left;
+    }
+    @media (min-width: 920px) {
+      .rc-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 24px;
+      }
+    }
+
+    .rc-inputs,
+    .rc-output {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 18px 40px -22px rgba(15, 23, 42, 0.09);
+    }
+    @media (max-width: 639px) {
+      .rc-inputs,
+      .rc-output {
+        padding: 20px 18px;
+      }
+    }
+
+    .rc-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .rc-panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+    .rc-panel-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 9999px;
+      background: var(--bg-mist);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rc-field-list {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .rc-field {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .rc-field:last-child {
+      padding-bottom: 2px;
+      border-bottom: 0;
+    }
+    .rc-field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+    .rc-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .rc-num-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 118px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--ink-subtle);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+      flex-shrink: 0;
+    }
+    .rc-num-wrap:focus-within {
+      border-color: var(--sage-steel);
+      box-shadow: 0 0 0 2px rgba(57, 99, 151, 0.14);
+    }
+    .rc-num-prefix,
+    .rc-num-unit {
+      color: var(--ink-subtle);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .rc-num-prefix {
+      margin-right: 2px;
+    }
+    .rc-num-unit {
+      margin-left: 4px;
+    }
+    .rc-num {
+      width: 48px;
+      min-width: 0;
+      flex: 1 1 auto;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .rc-num::-webkit-outer-spin-button,
+    .rc-num::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .rc-num.is-wide {
+      width: 56px;
+    }
+
+    .rc-range {
+      --pct: 50%;
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 20px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .rc-range:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    .rc-range::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to right, var(--sage-steel) 0%, var(--sage-steel) var(--pct), #e2e8f0 var(--pct), #e2e8f0 100%);
+    }
+    .rc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--sage-steel);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .rc-range:hover::-webkit-slider-thumb {
+      transform: scale(1.08);
+      box-shadow: 0 2px 6px rgba(57, 99, 151, 0.24);
+    }
+    .rc-range::-moz-range-track {
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to right, var(--sage-steel) 0%, var(--sage-steel) var(--pct), #e2e8f0 var(--pct), #e2e8f0 100%);
+    }
+    .rc-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--sage-steel);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+    }
+
+    .rc-output {
+      gap: 18px;
+    }
+    .rc-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .rc-kpi {
+      min-width: 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--bg-mist);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .rc-kpi.is-steel {
+      background: var(--sage-steel-soft);
+      border-color: rgba(57, 99, 151, 0.18);
+    }
+    .rc-kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+    .rc-kpi-val {
+      margin-top: 6px;
+      font-size: clamp(21px, 2vw, 27px);
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rc-kpi.is-steel .rc-kpi-val {
+      color: var(--sage-steel-deep);
+    }
+    .rc-kpi-sub {
+      margin-top: 5px;
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--ink-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rc-bar-block {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f9fafc;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .rc-bar-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .rc-bar-head strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .rc-bar-track {
+      display: flex;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: #e2e8f0;
+      gap: 1px;
+    }
+    .rc-bar-seg {
+      height: 100%;
+      transition: width 160ms ease;
+    }
+    .rc-bar-seg.seg-cogs { background: #cbd5e1; }
+    .rc-bar-seg.seg-fee { background: #94a3b8; }
+    .rc-bar-seg.seg-ret { background: #64748b; }
+    .rc-bar-seg.seg-acos { background: #334155; }
+    .rc-bar-seg.seg-net { background: var(--sage-steel); }
+    .rc-bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .rc-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .rc-leg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .rc-rec {
+      margin-top: auto;
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--sage-steel-soft);
+      border: 1px solid rgba(57, 99, 151, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rc-rec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rc-rec-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage-steel-deep);
+      letter-spacing: 0.01em;
+    }
+    .rc-rec-cycle {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid rgba(57, 99, 151, 0.2);
+      color: var(--sage-steel-deep);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .rc-rec-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rc-rec-plan {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+    .rc-rec-price {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--sage-steel-deep);
+      white-space: nowrap;
+    }
+    .rc-rec-meta {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .rc-rec-share {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .rc-rec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-top: 2px;
+    }
+    .rc-rec-actions .ds-btn {
+      flex: 1 1 180px;
+    }
+    .rc-ent-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sage-steel-deep);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .rc-ent-link:hover {
+      text-decoration: underline;
+    }
+    .rc-foot {
+      margin: 14px auto 0;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rc-preset-btn,
+      .rc-num-wrap,
+      .rc-range::-webkit-slider-thumb,
+      .rc-bar-seg {
+        transition: none !important;
+      }
+      .rc-range:hover::-webkit-slider-thumb {
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body data-nav-active="pricing">
@@ -625,7 +1103,7 @@
 
   <main id="main" class="ds-main">
     <!-- 1. Centered Monumental Hero + 4 Equal-Weight Flagship Plans -->
-    <section class="mv-hero" aria-labelledby="pricing-title">
+    <section class="mv-hero" id="plans" aria-labelledby="pricing-title">
       <div class="sage-ruler">
         <div class="mv-hero-head">
           <h1 id="pricing-title" class="mv-h1"><span class="mv-nw">选择适合你的</span> <span class="mv-nw">Sage 计划</span></h1>
@@ -644,6 +1122,7 @@
             <span><strong>1 Credit = ¥1.00</strong></span>
             <span>人民币含税价</span>
             <span>买一期用一期，不自动续费</span>
+            <a href="#roi-calc" class="ds-link" style="font-size:13px;">毛利与回本测算器 ↓</a>
             <a href="#credits" class="ds-link" style="font-size:13px;">本地核算器 0 Credit · 查看任务消耗参考 ↓</a>
           </div>
         </div>
@@ -676,8 +1155,183 @@
       </div>
     </section>
 
+    <!-- 1.5 Interactive Cross-Border Margin, Break-Even ROAS & ROI Calculator -->
+    <section class="mv-band-alt" id="roi-calc" aria-labelledby="roi-calc-heading">
+      <div class="sage-ruler">
+        <div class="mv-sec-head">
+          <h2 id="roi-calc-heading" class="mv-h2">毛利、保本 ROAS 与方案回本测算</h2>
+          <p class="mv-sub" id="rc-sub">输入单品与月销口径，按 Sage 本地核算器同源公式实时测算净毛利与匹配档位（本地核算 0 Credit）。</p>
+        </div>
+
+        <div class="rc-presets" role="group" aria-label="测算预设场景">
+          <button type="button" class="rc-preset-btn" data-rc-preset="solo" aria-pressed="true">单店主力品（美站 $39.9）</button>
+          <button type="button" class="rc-preset-btn" data-rc-preset="growth" aria-pressed="false">成长型品牌（多店 $59.0）</button>
+          <button type="button" class="rc-preset-btn" data-rc-preset="enterprise" aria-pressed="false">多品牌出海企业（矩阵 $48.0）</button>
+        </div>
+
+        <div class="rc-grid">
+          <div class="rc-inputs">
+            <div class="rc-panel-head">
+              <h3 class="rc-panel-title" id="rc-inputs-title">单品与团队口径</h3>
+              <span class="rc-panel-tag" id="rc-inputs-tag">0 Credit · 本地实时核算</span>
+            </div>
+
+            <div class="rc-field-list">
+              <div class="rc-field">
+                <div class="rc-field-head">
+                  <label class="rc-label" for="rc-price" id="rc-lbl-price">客单价</label>
+                  <span class="rc-num-wrap">
+                    <span class="rc-num-prefix">$</span>
+                    <input type="number" class="rc-num" id="rc-price" min="10" max="200" step="0.5" value="39.9" inputmode="decimal" />
+                    <span class="rc-num-unit">USD</span>
+                  </span>
+                </div>
+                <input type="range" class="rc-range" id="rc-price-range" min="10" max="200" step="0.5" value="39.9" aria-labelledby="rc-lbl-price" />
+              </div>
+
+              <div class="rc-field">
+                <div class="rc-field-head">
+                  <label class="rc-label" for="rc-orders" id="rc-lbl-orders">月订单量</label>
+                  <span class="rc-num-wrap">
+                    <input type="number" class="rc-num is-wide" id="rc-orders" min="100" max="30000" step="100" value="1200" inputmode="numeric" />
+                    <span class="rc-num-unit" data-rc-unit="orders">单</span>
+                  </span>
+                </div>
+                <input type="range" class="rc-range" id="rc-orders-range" min="100" max="30000" step="100" value="1200" aria-labelledby="rc-lbl-orders" />
+              </div>
+
+              <div class="rc-field">
+                <div class="rc-field-head">
+                  <label class="rc-label" for="rc-cogs" id="rc-lbl-cogs">单位采购+头程成本</label>
+                  <span class="rc-num-wrap">
+                    <span class="rc-num-prefix">$</span>
+                    <input type="number" class="rc-num" id="rc-cogs" min="2" max="100" step="0.5" value="13.5" inputmode="decimal" />
+                    <span class="rc-num-unit">USD</span>
+                  </span>
+                </div>
+                <input type="range" class="rc-range" id="rc-cogs-range" min="2" max="100" step="0.5" value="13.5" aria-labelledby="rc-lbl-cogs" />
+              </div>
+
+              <div class="rc-field">
+                <div class="rc-field-head">
+                  <label class="rc-label" for="rc-fee" id="rc-lbl-fee">平台佣金+履约费率</label>
+                  <span class="rc-num-wrap">
+                    <input type="number" class="rc-num" id="rc-fee" min="10" max="45" step="0.5" value="30" inputmode="decimal" />
+                    <span class="rc-num-unit">%</span>
+                  </span>
+                </div>
+                <input type="range" class="rc-range" id="rc-fee-range" min="10" max="45" step="0.5" value="30" aria-labelledby="rc-lbl-fee" />
+              </div>
+
+              <div class="rc-field">
+                <div class="rc-field-head">
+                  <label class="rc-label" for="rc-return" id="rc-lbl-return">退货与损耗预提</label>
+                  <span class="rc-num-wrap">
+                    <input type="number" class="rc-num" id="rc-return" min="0" max="15" step="0.5" value="5" inputmode="decimal" />
+                    <span class="rc-num-unit">%</span>
+                  </span>
+                </div>
+                <input type="range" class="rc-range" id="rc-return-range" min="0" max="15" step="0.5" value="5" aria-labelledby="rc-lbl-return" />
+              </div>
+
+              <div class="rc-field">
+                <div class="rc-field-head">
+                  <label class="rc-label" for="rc-acos" id="rc-lbl-acos">目标广告费率 ACoS</label>
+                  <span class="rc-num-wrap">
+                    <input type="number" class="rc-num" id="rc-acos" min="5" max="40" step="0.5" value="18" inputmode="decimal" />
+                    <span class="rc-num-unit">%</span>
+                  </span>
+                </div>
+                <input type="range" class="rc-range" id="rc-acos-range" min="5" max="40" step="0.5" value="18" aria-labelledby="rc-lbl-acos" />
+              </div>
+
+              <div class="rc-field">
+                <div class="rc-field-head">
+                  <label class="rc-label" for="rc-headcount" id="rc-lbl-headcount">运营团队规模</label>
+                  <span class="rc-num-wrap">
+                    <input type="number" class="rc-num" id="rc-headcount" min="1" max="30" step="1" value="2" inputmode="numeric" />
+                    <span class="rc-num-unit" data-rc-unit="people">人</span>
+                  </span>
+                </div>
+                <input type="range" class="rc-range" id="rc-headcount-range" min="1" max="30" step="1" value="2" aria-labelledby="rc-lbl-headcount" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rc-output" aria-live="polite">
+            <div class="rc-panel-head">
+              <h3 class="rc-panel-title" id="rc-output-title">实时测算结果</h3>
+              <span class="rc-panel-tag" id="rc-fx-tag">1 USD = ¥7.20</span>
+            </div>
+
+            <div class="rc-kpi-grid">
+              <div class="rc-kpi is-steel">
+                <div class="rc-kpi-label" id="rc-kpi-roas-lbl">保本 ROAS</div>
+                <div class="rc-kpi-val" id="rc-roas-val">3.21x</div>
+                <div class="rc-kpi-sub" id="rc-roas-sub">保本 ACoS 31.2%</div>
+              </div>
+              <div class="rc-kpi">
+                <div class="rc-kpi-label" id="rc-kpi-unit-lbl">单件净利</div>
+                <div class="rc-kpi-val" id="rc-unit-val">$5.25</div>
+                <div class="rc-kpi-sub" id="rc-unit-sub">净利率 13.2%</div>
+              </div>
+              <div class="rc-kpi">
+                <div class="rc-kpi-label" id="rc-kpi-gmv-lbl">预估月 GMV</div>
+                <div class="rc-kpi-val" id="rc-gmv-val">¥34.5 万</div>
+                <div class="rc-kpi-sub" id="rc-gmv-sub">$47,880 / 月</div>
+              </div>
+              <div class="rc-kpi">
+                <div class="rc-kpi-label" id="rc-kpi-net-lbl">预估月净贡献</div>
+                <div class="rc-kpi-val" id="rc-net-val">¥4.5 万</div>
+                <div class="rc-kpi-sub" id="rc-net-sub">$6,304 / 月</div>
+              </div>
+            </div>
+
+            <div class="rc-bar-block">
+              <div class="rc-bar-head">
+                <span id="rc-bar-title">单件营收结构拆分</span>
+                <strong id="rc-bar-status">广告前毛利 31.2%</strong>
+              </div>
+              <div class="rc-bar-track" aria-hidden="true">
+                <span class="rc-bar-seg seg-cogs" id="rc-seg-cogs"></span>
+                <span class="rc-bar-seg seg-fee" id="rc-seg-fee"></span>
+                <span class="rc-bar-seg seg-ret" id="rc-seg-ret"></span>
+                <span class="rc-bar-seg seg-acos" id="rc-seg-acos"></span>
+                <span class="rc-bar-seg seg-net" id="rc-seg-net"></span>
+              </div>
+              <div class="rc-bar-legend">
+                <span class="rc-leg-item"><i class="rc-leg-dot" style="background:#cbd5e1;"></i><span id="rc-leg-cogs">采购 33.8%</span></span>
+                <span class="rc-leg-item"><i class="rc-leg-dot" style="background:#94a3b8;"></i><span id="rc-leg-fee">平台 30.0%</span></span>
+                <span class="rc-leg-item"><i class="rc-leg-dot" style="background:#64748b;"></i><span id="rc-leg-ret">退货 5.0%</span></span>
+                <span class="rc-leg-item"><i class="rc-leg-dot" style="background:#334155;"></i><span id="rc-leg-acos">广告 18.0%</span></span>
+                <span class="rc-leg-item"><i class="rc-leg-dot" style="background:var(--sage-steel);"></i><span id="rc-leg-net">净利 13.2%</span></span>
+              </div>
+            </div>
+
+            <div class="rc-rec">
+              <div class="rc-rec-top">
+                <span class="rc-rec-kicker" id="rc-rec-kicker">匹配 Sage 方案</span>
+                <span class="rc-rec-cycle" id="rc-rec-cycle">按月计费</span>
+              </div>
+              <div class="rc-rec-main">
+                <span class="rc-rec-plan" id="rc-rec-plan">Pro+</span>
+                <span class="rc-rec-price" id="rc-rec-price">¥499 / 月</span>
+              </div>
+              <p class="rc-rec-meta" id="rc-rec-meta">1 席 · 月含 320 Credits · <span class="rc-rec-share">约占月 GMV 0.14%</span></p>
+              <div class="rc-rec-actions">
+                <a id="rc-cta" class="ds-btn ds-btn-primary ds-btn-lg" href="checkout.html?plan=pro_plus&amp;cycle=monthly">订阅 Pro+</a>
+                <a id="rc-ent-link" class="rc-ent-link" href="enterprise.html#contact" hidden>评估私有化部署 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="rc-foot" id="rc-foot">按 1 USD = ¥7.20 估算；公式与 Sage 本地核算器一致，不消耗 Credits，仅供参考。</p>
+      </div>
+    </section>
+
     <!-- 2. Unified Entitlement Ledger: Full App vs Store À La Carte -->
-    <section class="mv-band-alt" id="credits" aria-labelledby="credits-heading">
+    <section class="mv-band" id="credits" aria-labelledby="credits-heading">
       <div class="sage-ruler">
         <div class="mv-sec-head">
           <h2 id="credits-heading" class="mv-h2"><span class="mv-nw">一次订阅各端通用，</span><span class="mv-nw">也能按需单买</span></h2>
@@ -764,7 +1418,7 @@
     </section>
 
     <!-- 3. Borderless Horizontal-Line Comparison Matrix -->
-    <section class="mv-band" id="compare" aria-labelledby="compare-heading">
+    <section class="mv-band-alt" id="compare" aria-labelledby="compare-heading">
       <div class="sage-ruler">
         <div class="mv-sec-head">
           <h2 id="compare-heading" class="mv-h2">各版本权益对照</h2>
@@ -874,7 +1528,7 @@
     </section>
 
     <!-- 4. Centered 800px Narrow FAQ -->
-    <section class="mv-band-alt" id="faq" aria-labelledby="faq-heading">
+    <section class="mv-band" id="faq" aria-labelledby="faq-heading">
       <div class="sage-ruler">
         <div class="mv-sec-head">
           <h2 id="faq-heading" class="mv-h2">常见计费问题</h2>
@@ -919,6 +1573,7 @@
     (function () {
       "use strict";
       var CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      var FX = 7.20;
       var params = new URLSearchParams(location.search);
       var cycle = params.get("cycle") === "annual" ? "annual" : "monthly";
       var planParam = params.get("plan");
@@ -935,11 +1590,302 @@
       var reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
       var refs = null;
 
+      var PRESETS = {
+        solo: { price: 39.9, orders: 1200, cogs: 13.5, fee: 30, ret: 5, acos: 18, headcount: 2 },
+        growth: { price: 59.0, orders: 4500, cogs: 18.0, fee: 29, ret: 4.5, acos: 16, headcount: 5 },
+        enterprise: { price: 48.0, orders: 15000, cogs: 14.5, fee: 28, ret: 4, acos: 15, headcount: 12 }
+      };
+
+      var FIELD_META = [
+        { key: "price", id: "rc-price", rangeId: "rc-price-range", min: 10, max: 200, step: 0.5, integer: false },
+        { key: "orders", id: "rc-orders", rangeId: "rc-orders-range", min: 100, max: 30000, step: 100, integer: true },
+        { key: "cogs", id: "rc-cogs", rangeId: "rc-cogs-range", min: 2, max: 100, step: 0.5, integer: false },
+        { key: "fee", id: "rc-fee", rangeId: "rc-fee-range", min: 10, max: 45, step: 0.5, integer: false },
+        { key: "ret", id: "rc-return", rangeId: "rc-return-range", min: 0, max: 15, step: 0.5, integer: false },
+        { key: "acos", id: "rc-acos", rangeId: "rc-acos-range", min: 5, max: 40, step: 0.5, integer: false },
+        { key: "headcount", id: "rc-headcount", rangeId: "rc-headcount-range", min: 1, max: 30, step: 1, integer: true }
+      ];
+
+      var calcState = {
+        price: 39.9,
+        orders: 1200,
+        cogs: 13.5,
+        fee: 30,
+        ret: 5,
+        acos: 18,
+        headcount: 2
+      };
+
+      var calcRefs = null;
+
+      function getLang() {
+        if (window.SageI18n && typeof window.SageI18n.getLang === "function") {
+          return window.SageI18n.getLang() === "en" ? "en" : "zh";
+        }
+        return document.documentElement.lang === "en" ? "en" : "zh";
+      }
+
+      var CARD_COPY = {
+        zh: {
+          pro: {
+            name: "Pro",
+            desc: "单人全量版",
+            unit: "/ 月",
+            metaLabel: "1 席 · 每月含",
+            metaStrong: "120 Credits",
+            cta: "订阅 Pro",
+            features: [
+              "包含 Sage Store 全部官方能力",
+              "53 位 AI 专家在本机协同",
+              "含 1 个店铺接入与本地核算工具",
+              "支持 API / MCP 调用与按需充值"
+            ]
+          },
+          teams: {
+            name: "Teams",
+            desc: "成长型团队 · 3 席起",
+            unit: "/ 席 / 月",
+            stepGroupAria: "Teams 席位",
+            decAria: "减少席位",
+            incAria: "增加席位",
+            cta: "订阅 Teams",
+            features: [
+              "含 Pro 全部权益与 Store 能力",
+              "多人接力协作，共享工作区规则",
+              "含 5 个店铺与每席 2 款监测商品",
+              "对外执行先确认，支持共享充值"
+            ]
+          },
+          enterprise: {
+            name: "Enterprise",
+            desc: "多品牌企业 · 10 席起",
+            unit: "/ 席 / 月",
+            stepGroupAria: "Enterprise 席位",
+            decAria: "减少 Enterprise 席位",
+            incAria: "增加 Enterprise 席位",
+            cta: "订阅 Enterprise",
+            features: [
+              "多品牌、多部门空间与权限隔离",
+              "含 30 个店铺与 50 款监测商品",
+              "接入飞书、企微审批与 90 天日志",
+              "企业共享额度池，支持对公专票"
+            ]
+          },
+          custom: {
+            name: "私有化部署",
+            desc: "大型企业与自有服务器",
+            priceVal: "按需定制",
+            note: "按服务器环境与对接系统范围评估",
+            metaLabel: "企业专享环境",
+            metaStrong: "专属额度方案",
+            cta: "预约评估",
+            features: [
+              "部署在企业自有服务器或专享云",
+              "业务数据与企业知识库留在内部",
+              "对接现有店铺、ERP 与仓储系统",
+              "包含团队带教与专属响应保障"
+            ]
+          },
+          chrome: {
+            segAria: "计费周期",
+            monthly: "按月计费",
+            annual: "按年计费",
+            annualBadge: "年付最高省 2 个月",
+            taxLabel: "人民币含税价",
+            noRenewLabel: "买一期用一期，不自动续费",
+            calcLink: "毛利与回本测算器 ↓",
+            creditsLink: "本地核算器 0 Credit · 查看任务消耗参考 ↓",
+            freeName: "免费体验",
+            freeDesc: '含一次性 10 Credits，可承载已购 <span class="mv-nw">Store 能力。</span>',
+            proPlusName: "Pro+ 个人进阶",
+            ultraName: "Ultra 个人旗舰"
+          }
+        },
+        en: {
+          pro: {
+            name: "Pro",
+            desc: "Solo full edition",
+            unit: "/ mo",
+            metaLabel: "1 seat · monthly",
+            metaStrong: "120 Credits",
+            cta: "Subscribe to Pro",
+            features: [
+              "Includes all official Sage Store skills",
+              "53 AI specialists collaborating locally",
+              "1 store connection & local calculators",
+              "API / MCP access & pay-as-you-go top-ups"
+            ]
+          },
+          teams: {
+            name: "Teams",
+            desc: "Growing teams · 3+ seats",
+            unit: "/ seat / mo",
+            stepGroupAria: "Teams seats",
+            decAria: "Decrease seats",
+            incAria: "Increase seats",
+            cta: "Subscribe to Teams",
+            features: [
+              "All Pro features & Store skills",
+              "Multi-user workflows & shared rules",
+              "5 stores & 2 tracked products per seat",
+              "Approval-gated actions & shared pool"
+            ]
+          },
+          enterprise: {
+            name: "Enterprise",
+            desc: "Multi-brand · 10+ seats",
+            unit: "/ seat / mo",
+            stepGroupAria: "Enterprise seats",
+            decAria: "Decrease Enterprise seats",
+            incAria: "Increase Enterprise seats",
+            cta: "Subscribe to Enterprise",
+            features: [
+              "Multi-brand workspaces & isolation",
+              "30 stores & 50 tracked products",
+              "Feishu / WeCom approval & 90-day logs",
+              "Shared credit pool & corporate invoicing"
+            ]
+          },
+          custom: {
+            name: "Private Deployment",
+            desc: "Large enterprises & on-prem",
+            priceVal: "Custom",
+            note: "Scoped to server & integration requirements",
+            metaLabel: "Dedicated infra",
+            metaStrong: "Custom pool",
+            cta: "Book Evaluation",
+            features: [
+              "Hosted on your servers or dedicated VPC",
+              "Business data & knowledge stay internal",
+              "Connects existing stores, ERP & WMS",
+              "Onboarding coaching & dedicated SLA"
+            ]
+          },
+          chrome: {
+            segAria: "Billing cycle",
+            monthly: "Monthly",
+            annual: "Annual",
+            annualBadge: "Save up to 2 months annually",
+            taxLabel: "RMB tax-inclusive",
+            noRenewLabel: "Prepaid, no auto-renewal",
+            calcLink: "Margin & ROI Calculator ↓",
+            creditsLink: "Local calc 0 Credit · Credit guide ↓",
+            freeName: "Free Trial",
+            freeDesc: "Includes 10 one-time Credits and runs purchased Store skills.",
+            proPlusName: "Pro+ Personal Plus",
+            ultraName: "Ultra Personal Flagship"
+          }
+        }
+      };
+
+      var CALC_COPY = {
+        zh: {
+          heading: "毛利、保本 ROAS 与方案回本测算",
+          sub: "输入单品与月销口径，按 Sage 本地核算器同源公式实时测算净毛利与匹配档位（本地核算 0 Credit）。",
+          presetsAria: "测算预设场景",
+          presets: {
+            solo: "单店主力品（美站 $39.9）",
+            growth: "成长型品牌（多店 $59.0）",
+            enterprise: "多品牌出海企业（矩阵 $48.0）"
+          },
+          inputsTitle: "单品与团队口径",
+          inputsTag: "0 Credit · 本地实时核算",
+          outputTitle: "实时测算结果",
+          labels: {
+            price: "客单价",
+            orders: "月订单量",
+            cogs: "单位采购+头程成本",
+            fee: "平台佣金+履约费率",
+            ret: "退货与损耗预提",
+            acos: "目标广告费率 ACoS",
+            headcount: "运营团队规模"
+          },
+          unitOrders: "单",
+          unitPeople: "人",
+          kpiRoas: "保本 ROAS",
+          kpiUnit: "单件净利",
+          kpiGmv: "预估月 GMV",
+          kpiNet: "预估月净贡献",
+          barTitle: "单件营收结构拆分",
+          legCogs: "采购",
+          legFee: "平台",
+          legRet: "退货",
+          legAcos: "广告",
+          legNet: "净利",
+          legLoss: "亏损",
+          recKicker: "匹配 Sage 方案",
+          entLink: "评估私有化部署 →",
+          foot: "按 1 USD = ¥7.20 估算；公式与 Sage 本地核算器一致，不消耗 Credits，仅供参考。"
+        },
+        en: {
+          heading: "Gross Margin, Break-Even ROAS & ROI Calculator",
+          sub: "Enter unit economics and monthly volume to compute net margin and the right Sage tier using our local formula (0 Credit).",
+          presetsAria: "Calculator presets",
+          presets: {
+            solo: "Hero SKU (US $39.9)",
+            growth: "Growth Brand (Multi-Store $59.0)",
+            enterprise: "Multi-Brand Matrix ($48.0)"
+          },
+          inputsTitle: "Unit & Team Inputs",
+          inputsTag: "0 Credit · Local calc",
+          outputTitle: "Live Estimates",
+          labels: {
+            price: "Average Order Value",
+            orders: "Monthly Orders",
+            cogs: "COGS + Freight / Unit",
+            fee: "Platform + Fulfillment Fee",
+            ret: "Returns & Shrinkage",
+            acos: "Target ACoS",
+            headcount: "Ops Team Size"
+          },
+          unitOrders: "orders",
+          unitPeople: "ppl",
+          kpiRoas: "Break-Even ROAS",
+          kpiUnit: "Unit Net Profit",
+          kpiGmv: "Est. Monthly GMV",
+          kpiNet: "Est. Monthly Net",
+          barTitle: "Unit Revenue Breakdown",
+          legCogs: "COGS",
+          legFee: "Fees",
+          legRet: "Returns",
+          legAcos: "Ads",
+          legNet: "Net",
+          legLoss: "Loss",
+          recKicker: "Recommended Sage Plan",
+          entLink: "Evaluate Private Deployment →",
+          foot: "Estimated at 1 USD = ¥7.20; same formula as Sage local calculators, consumes 0 Credits, for reference only."
+        }
+      };
+
       function yuan(n) {
-        return "¥" + n.toLocaleString("zh-CN");
+        return "¥" + Math.round(n).toLocaleString("en-US");
       }
       function num(n) {
-        return n.toLocaleString("zh-CN");
+        return Math.round(n).toLocaleString("en-US");
+      }
+      function formatUsd(n) {
+        var abs = Math.abs(n);
+        var formatted = abs.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (n < 0 ? "-$" : "$") + formatted;
+      }
+      function formatUsdShort(n) {
+        var abs = Math.abs(n);
+        var formatted = Math.round(abs).toLocaleString("en-US");
+        return (n < 0 ? "-$" : "$") + formatted;
+      }
+      function formatRmbWan(n, lang) {
+        var sign = n < 0 ? "-" : "";
+        var abs = Math.abs(n);
+        if (lang === "en") {
+          if (abs >= 1000000) {
+            return sign + "¥" + (abs / 1000000).toFixed(2) + "M";
+          }
+          if (abs >= 1000) {
+            return sign + "¥" + (abs / 1000).toFixed(1) + "K";
+          }
+          return sign + "¥" + Math.round(abs).toLocaleString("en-US");
+        }
+        return sign + "¥" + (abs / 10000).toFixed(1) + " 万";
       }
 
       function swapAnim(el, animate) {
@@ -987,20 +1933,17 @@
         var defs = [
           {
             key: "pro",
+            cardId: "Pro",
             name: "Pro",
             desc: "单人全量版",
             priceHtml: '<span class="pr-price-val"></span><span class="pr-price-unit">/ 月</span>',
-            metaHtml: '<span>1 席 · 每月含</span><strong>120 Credits</strong>',
+            metaHtml: '<span class="pr-meta-label">1 席 · 每月含</span><strong>120 Credits</strong>',
             cta: "订阅 Pro",
-            features: [
-              "包含 Sage Store 全部官方能力",
-              "53 位 AI 专家在本机协同",
-              "含 1 个店铺接入与本地核算工具",
-              "支持 API / MCP 调用与按需充值"
-            ]
+            features: CARD_COPY.zh.pro.features
           },
           {
             key: "teams",
+            cardId: "Teams",
             name: "Teams",
             desc: "成长型团队 · 3 席起",
             priceHtml: '<span class="pr-price-val"></span><span class="pr-price-unit">/ 席 / 月</span>',
@@ -1012,15 +1955,11 @@
               '</span>' +
               '<strong></strong>',
             cta: "订阅 Teams",
-            features: [
-              "含 Pro 全部权益与 Store 能力",
-              "多人接力协作，共享工作区规则",
-              "含 5 个店铺与每席 2 款监测商品",
-              "对外执行先确认，支持共享充值"
-            ]
+            features: CARD_COPY.zh.teams.features
           },
           {
             key: "enterprise",
+            cardId: "Enterprise",
             name: "Enterprise",
             desc: "多品牌企业 · 10 席起",
             priceHtml: '<span class="pr-price-val"></span><span class="pr-price-unit">/ 席 / 月</span>',
@@ -1032,33 +1971,24 @@
               '</span>' +
               '<strong></strong>',
             cta: "订阅 Enterprise",
-            features: [
-              "多品牌、多部门空间与权限隔离",
-              "含 30 个店铺与 50 款监测商品",
-              "接入飞书、企微审批与 90 天日志",
-              "企业共享额度池，支持对公专票"
-            ]
+            features: CARD_COPY.zh.enterprise.features
           },
           {
             key: "custom",
+            cardId: "私有化部署",
             name: "私有化部署",
             desc: "大型企业与自有服务器",
             priceHtml: '<span class="pr-price-val is-custom">按需定制</span>',
             note: "按服务器环境与对接系统范围评估",
-            metaHtml: '<span>企业专享环境</span><strong>专属额度方案</strong>',
+            metaHtml: '<span class="pr-meta-label">企业专享环境</span><strong>专属额度方案</strong>',
             cta: "预约评估",
             href: "enterprise.html#contact",
-            features: [
-              "部署在企业自有服务器或专享云",
-              "业务数据与企业知识库留在内部",
-              "对接现有店铺、ERP 与仓储系统",
-              "包含团队带教与专属响应保障"
-            ]
+            features: CARD_COPY.zh.custom.features
           }
         ];
 
         grid.innerHTML = defs.map(function (c) {
-          return '<article class="pr-card" data-plan-card="' + c.name + '">' +
+          return '<article class="pr-card" data-plan-card="' + c.cardId + '">' +
             '<h3 class="pr-card-name">' + c.name + '</h3>' +
             '<p class="pr-card-desc">' + c.desc + '</p>' +
             '<div class="pr-price-block">' +
@@ -1076,9 +2006,23 @@
         var proCard = grid.querySelector('[data-plan-card="Pro"]');
         var teamsCard = grid.querySelector('[data-plan-card="Teams"]');
         var entCard = grid.querySelector('[data-plan-card="Enterprise"]');
+        var customCard = grid.querySelector('[data-plan-card="私有化部署"]');
+        var anchorLinks = Array.prototype.slice.call(document.querySelectorAll(".pr-anchor-strip a"));
+        var anchorSpans = Array.prototype.slice.call(document.querySelectorAll(".pr-anchor-strip > span"));
+        var extraItems = Array.prototype.slice.call(document.querySelectorAll("#extra-tiers .pr-extra-item"));
 
         refs = {
+          segGroup: document.querySelector(".pr-seg"),
           cycleBtns: Array.prototype.slice.call(document.querySelectorAll("[data-cycle]")),
+          annualBadge: document.querySelector(".pr-annual-badge"),
+          taxSpan: anchorSpans[1] || null,
+          noRenewSpan: anchorSpans[2] || null,
+          calcAnchor: anchorLinks.filter(function (a) { return a.getAttribute("href") === "#roi-calc"; })[0] || null,
+          creditsAnchor: anchorLinks.filter(function (a) { return a.getAttribute("href") === "#credits"; })[0] || null,
+          freeName: extraItems[0] ? extraItems[0].querySelector(".pr-extra-name") : null,
+          freeDesc: extraItems[0] ? extraItems[0].querySelector(".pr-extra-desc") : null,
+          proPlusName: extraItems[1] ? extraItems[1].querySelector(".pr-extra-name") : null,
+          ultraName: extraItems[2] ? extraItems[2].querySelector(".pr-extra-name") : null,
           extras: ["pro_plus", "ultra"].map(function (code) {
             return {
               code: code,
@@ -1088,27 +2032,57 @@
             };
           }),
           pro: {
+            card: proCard,
+            name: proCard.querySelector(".pr-card-name"),
+            desc: proCard.querySelector(".pr-card-desc"),
+            unit: proCard.querySelector(".pr-price-unit"),
             priceVal: proCard.querySelector(".pr-price-val"),
             note: proCard.querySelector(".pr-price-note"),
-            cta: proCard.querySelector(".pr-btn-equal")
+            metaLabel: proCard.querySelector(".pr-meta-label"),
+            metaStrong: proCard.querySelector(".pr-meta-slot strong"),
+            cta: proCard.querySelector(".pr-btn-equal"),
+            list: proCard.querySelector(".pr-list")
           },
           teams: {
+            card: teamsCard,
+            name: teamsCard.querySelector(".pr-card-name"),
+            desc: teamsCard.querySelector(".pr-card-desc"),
+            unit: teamsCard.querySelector(".pr-price-unit"),
             priceVal: teamsCard.querySelector(".pr-price-val"),
             note: teamsCard.querySelector(".pr-price-note"),
+            stepper: teamsCard.querySelector(".pr-stepper"),
             stepVal: teamsCard.querySelector(".pr-step-val"),
             dec: document.getElementById("pr-seat-dec"),
             inc: document.getElementById("pr-seat-inc"),
             credits: teamsCard.querySelector(".pr-meta-slot strong"),
-            cta: teamsCard.querySelector(".pr-btn-equal")
+            cta: teamsCard.querySelector(".pr-btn-equal"),
+            list: teamsCard.querySelector(".pr-list")
           },
           enterprise: {
+            card: entCard,
+            name: entCard.querySelector(".pr-card-name"),
+            desc: entCard.querySelector(".pr-card-desc"),
+            unit: entCard.querySelector(".pr-price-unit"),
             priceVal: entCard.querySelector(".pr-price-val"),
             note: entCard.querySelector(".pr-price-note"),
+            stepper: entCard.querySelector(".pr-stepper"),
             stepVal: entCard.querySelector(".pr-step-val"),
             dec: document.getElementById("pr-ent-seat-dec"),
             inc: document.getElementById("pr-ent-seat-inc"),
             credits: entCard.querySelector(".pr-meta-slot strong"),
-            cta: entCard.querySelector(".pr-btn-equal")
+            cta: entCard.querySelector(".pr-btn-equal"),
+            list: entCard.querySelector(".pr-list")
+          },
+          custom: {
+            card: customCard,
+            name: customCard.querySelector(".pr-card-name"),
+            desc: customCard.querySelector(".pr-card-desc"),
+            priceVal: customCard.querySelector(".pr-price-val"),
+            note: customCard.querySelector(".pr-price-note"),
+            metaLabel: customCard.querySelector(".pr-meta-label"),
+            metaStrong: customCard.querySelector(".pr-meta-slot strong"),
+            cta: customCard.querySelector(".pr-btn-equal"),
+            list: customCard.querySelector(".pr-list")
           }
         };
 
@@ -1142,20 +2116,90 @@
             if (next === cycle) return;
             cycle = next;
             updateCards(true);
+            updateCalc();
           });
         });
       }
 
+      function renderFeatureList(ul, features) {
+        var nextHtml = features.map(function (f) { return '<li>' + CHECK + '<span>' + f + '</span></li>'; }).join("");
+        if (ul && ul.innerHTML !== nextHtml) ul.innerHTML = nextHtml;
+      }
+
       function updateCards(animate) {
         if (!refs) return;
+        var lang = getLang();
+        var cc = CARD_COPY[lang];
+
+        if (refs.segGroup) refs.segGroup.setAttribute("aria-label", cc.chrome.segAria);
         refs.cycleBtns.forEach(function (btn) {
           var pressed = String(btn.dataset.cycle === cycle);
           if (btn.getAttribute("aria-pressed") !== pressed) {
             btn.setAttribute("aria-pressed", pressed);
           }
+          var nextLabel = btn.dataset.cycle === "annual" ? cc.chrome.annual : cc.chrome.monthly;
+          if (btn.textContent !== nextLabel) btn.textContent = nextLabel;
         });
+        if (refs.annualBadge && refs.annualBadge.textContent !== cc.chrome.annualBadge) {
+          refs.annualBadge.textContent = cc.chrome.annualBadge;
+        }
+        if (refs.taxSpan && refs.taxSpan.textContent !== cc.chrome.taxLabel) refs.taxSpan.textContent = cc.chrome.taxLabel;
+        if (refs.noRenewSpan && refs.noRenewSpan.textContent !== cc.chrome.noRenewLabel) refs.noRenewSpan.textContent = cc.chrome.noRenewLabel;
+        if (refs.calcAnchor && refs.calcAnchor.textContent !== cc.chrome.calcLink) refs.calcAnchor.textContent = cc.chrome.calcLink;
+        if (refs.creditsAnchor && refs.creditsAnchor.textContent !== cc.chrome.creditsLink) refs.creditsAnchor.textContent = cc.chrome.creditsLink;
 
-        var extraMeta = {
+        if (refs.freeName && refs.freeName.textContent !== cc.chrome.freeName) refs.freeName.textContent = cc.chrome.freeName;
+        if (refs.freeDesc && refs.freeDesc.innerHTML !== cc.chrome.freeDesc) refs.freeDesc.innerHTML = cc.chrome.freeDesc;
+        if (refs.proPlusName && refs.proPlusName.textContent !== cc.chrome.proPlusName) refs.proPlusName.textContent = cc.chrome.proPlusName;
+        if (refs.ultraName && refs.ultraName.textContent !== cc.chrome.ultraName) refs.ultraName.textContent = cc.chrome.ultraName;
+
+        // Static card text sync for both zh & en
+        if (refs.pro.desc.textContent !== cc.pro.desc) refs.pro.desc.textContent = cc.pro.desc;
+        if (refs.pro.unit.textContent !== cc.pro.unit) refs.pro.unit.textContent = cc.pro.unit;
+        if (refs.pro.metaLabel.textContent !== cc.pro.metaLabel) refs.pro.metaLabel.textContent = cc.pro.metaLabel;
+        if (refs.pro.metaStrong.textContent !== cc.pro.metaStrong) refs.pro.metaStrong.textContent = cc.pro.metaStrong;
+        if (refs.pro.cta.textContent !== cc.pro.cta) refs.pro.cta.textContent = cc.pro.cta;
+        renderFeatureList(refs.pro.list, cc.pro.features);
+
+        if (refs.teams.desc.textContent !== cc.teams.desc) refs.teams.desc.textContent = cc.teams.desc;
+        if (refs.teams.unit.textContent !== cc.teams.unit) refs.teams.unit.textContent = cc.teams.unit;
+        refs.teams.stepper.setAttribute("aria-label", cc.teams.stepGroupAria);
+        refs.teams.dec.setAttribute("aria-label", cc.teams.decAria);
+        refs.teams.inc.setAttribute("aria-label", cc.teams.incAria);
+        if (refs.teams.cta.textContent !== cc.teams.cta) refs.teams.cta.textContent = cc.teams.cta;
+        renderFeatureList(refs.teams.list, cc.teams.features);
+
+        if (refs.enterprise.desc.textContent !== cc.enterprise.desc) refs.enterprise.desc.textContent = cc.enterprise.desc;
+        if (refs.enterprise.unit.textContent !== cc.enterprise.unit) refs.enterprise.unit.textContent = cc.enterprise.unit;
+        refs.enterprise.stepper.setAttribute("aria-label", cc.enterprise.stepGroupAria);
+        refs.enterprise.dec.setAttribute("aria-label", cc.enterprise.decAria);
+        refs.enterprise.inc.setAttribute("aria-label", cc.enterprise.incAria);
+        if (refs.enterprise.cta.textContent !== cc.enterprise.cta) refs.enterprise.cta.textContent = cc.enterprise.cta;
+        renderFeatureList(refs.enterprise.list, cc.enterprise.features);
+
+        if (refs.custom.name.textContent !== cc.custom.name) refs.custom.name.textContent = cc.custom.name;
+        if (refs.custom.desc.textContent !== cc.custom.desc) refs.custom.desc.textContent = cc.custom.desc;
+        if (refs.custom.priceVal.textContent !== cc.custom.priceVal) refs.custom.priceVal.textContent = cc.custom.priceVal;
+        if (refs.custom.note.textContent !== cc.custom.note) refs.custom.note.textContent = cc.custom.note;
+        if (refs.custom.metaLabel.textContent !== cc.custom.metaLabel) refs.custom.metaLabel.textContent = cc.custom.metaLabel;
+        if (refs.custom.metaStrong.textContent !== cc.custom.metaStrong) refs.custom.metaStrong.textContent = cc.custom.metaStrong;
+        if (refs.custom.cta.textContent !== cc.custom.cta) refs.custom.cta.textContent = cc.custom.cta;
+        renderFeatureList(refs.custom.list, cc.custom.features);
+
+        var extraMeta = lang === "en" ? {
+          pro_plus: {
+            price: cycle === "annual" ? "¥449 / mo" : "¥499 / mo",
+            desc: cycle === "annual"
+              ? "10% off annual ¥5,388 / yr · 320 Credits / mo · 3 stores."
+              : "320 Credits / mo · 3 stores & 3 tracked products."
+          },
+          ultra: {
+            price: cycle === "annual" ? "¥1,790 / mo" : "¥1,990 / mo",
+            desc: cycle === "annual"
+              ? "10% off annual ¥21,480 / yr · 1,300 Credits / mo · BYO key."
+              : "1,300 Credits / mo · 10 stores, 15 products & BYO key."
+          }
+        } : {
           pro_plus: {
             price: cycle === "annual" ? "¥449 / 月" : "¥499 / 月",
             desc: cycle === "annual"
@@ -1186,9 +2230,13 @@
         setText(refs.pro.priceVal, cycle === "annual" ? "¥179" : "¥199", animate);
         setHtml(
           refs.pro.note,
-          cycle === "annual"
-            ? '¥2,148 / 年<span class="pr-discount-tag">年付享 9 折</span>'
-            : "按月购买 · 年付享 9 折",
+          lang === "en"
+            ? (cycle === "annual"
+              ? '¥2,148 / yr<span class="pr-discount-tag">10% off</span>'
+              : "Monthly billing · 10% off annual")
+            : (cycle === "annual"
+              ? '¥2,148 / 年<span class="pr-discount-tag">年付享 9 折</span>'
+              : "按月购买 · 年付享 9 折"),
           animate
         );
         var proHref = "checkout.html?plan=pro&cycle=" + cycle;
@@ -1197,40 +2245,391 @@
         setText(refs.teams.priceVal, yuan(teamsUnit), animate);
         setHtml(
           refs.teams.note,
-          cycle === "annual"
-            ? teamsSeats + ' 席 ' + yuan(teamsTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
-            : teamsSeats + " 席合计 " + yuan(teamsTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）",
+          lang === "en"
+            ? (cycle === "annual"
+              ? teamsSeats + ' seats · ' + yuan(teamsTotal) + ' / yr<span class="pr-discount-tag">2 mo free</span>'
+              : teamsSeats + " seats total " + yuan(teamsTotal) + " / mo · pay 10, get 12 mo")
+            : (cycle === "annual"
+              ? teamsSeats + ' 席 ' + yuan(teamsTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
+              : teamsSeats + " 席合计 " + yuan(teamsTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）"),
           animate
         );
-        var teamsStepText = teamsSeats + " 席";
+        var teamsStepText = lang === "en" ? teamsSeats + " seats" : teamsSeats + " 席";
         if (refs.teams.stepVal.textContent !== teamsStepText) refs.teams.stepVal.textContent = teamsStepText;
         setDisabled(refs.teams.dec, teamsSeats <= 3, refs.teams.inc);
         setDisabled(refs.teams.inc, teamsSeats >= 1000, refs.teams.dec);
-        setText(refs.teams.credits, num(teamsSeats * 200) + " Credits / 月", animate);
+        setText(refs.teams.credits, num(teamsSeats * 200) + (lang === "en" ? " Credits / mo" : " Credits / 月"), animate);
         var teamsHref = "checkout.html?plan=teams&cycle=" + cycle + "&seats=" + teamsSeats;
         if (refs.teams.cta.getAttribute("href") !== teamsHref) refs.teams.cta.setAttribute("href", teamsHref);
 
         setText(refs.enterprise.priceVal, yuan(entUnit), animate);
         setHtml(
           refs.enterprise.note,
-          cycle === "annual"
-            ? entSeats + ' 席 ' + yuan(entTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
-            : entSeats + " 席合计 " + yuan(entTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）",
+          lang === "en"
+            ? (cycle === "annual"
+              ? entSeats + ' seats · ' + yuan(entTotal) + ' / yr<span class="pr-discount-tag">2 mo free</span>'
+              : entSeats + " seats total " + yuan(entTotal) + " / mo · pay 10, get 12 mo")
+            : (cycle === "annual"
+              ? entSeats + ' 席 ' + yuan(entTotal) + ' / 年<span class="pr-discount-tag">年付免 2 个月</span>'
+              : entSeats + " 席合计 " + yuan(entTotal) + " / 月 · 年付免 2 个月（付 10 享 12 个月）"),
           animate
         );
-        var entStepText = entSeats + " 席";
+        var entStepText = lang === "en" ? entSeats + " seats" : entSeats + " 席";
         if (refs.enterprise.stepVal.textContent !== entStepText) refs.enterprise.stepVal.textContent = entStepText;
         setDisabled(refs.enterprise.dec, entSeats <= 10, refs.enterprise.inc);
         setDisabled(refs.enterprise.inc, entSeats >= 1000, refs.enterprise.dec);
-        setText(refs.enterprise.credits, num(entSeats * 400) + " Credits / 月", animate);
+        setText(refs.enterprise.credits, num(entSeats * 400) + (lang === "en" ? " Credits / mo" : " Credits / 月"), animate);
         var entHref = "checkout.html?plan=enterprise&cycle=" + cycle + "&seats=" + entSeats;
         if (refs.enterprise.cta.getAttribute("href") !== entHref) refs.enterprise.cta.setAttribute("href", entHref);
 
         syncURL();
       }
 
+      function clampField(meta, val) {
+        if (!isFinite(val)) return calcState[meta.key];
+        var next = Math.max(meta.min, Math.min(meta.max, val));
+        return meta.integer ? Math.round(next) : Math.round(next * 10) / 10;
+      }
+
+      function setRangeFill(rangeEl, meta, val) {
+        if (!rangeEl) return;
+        var pct = ((val - meta.min) / (meta.max - meta.min)) * 100;
+        pct = Math.max(0, Math.min(100, pct));
+        rangeEl.style.setProperty("--pct", pct.toFixed(2) + "%");
+      }
+
+      function matchesPreset(preset) {
+        return FIELD_META.every(function (m) {
+          return Math.abs(calcState[m.key] - preset[m.key]) < 0.001;
+        });
+      }
+
+      function initCalc() {
+        var section = document.getElementById("roi-calc");
+        if (!section) return;
+
+        calcRefs = {
+          heading: document.getElementById("roi-calc-heading"),
+          sub: document.getElementById("rc-sub"),
+          presetsGroup: section.querySelector(".rc-presets"),
+          presetBtns: Array.prototype.slice.call(section.querySelectorAll("[data-rc-preset]")),
+          inputsTitle: document.getElementById("rc-inputs-title"),
+          inputsTag: document.getElementById("rc-inputs-tag"),
+          outputTitle: document.getElementById("rc-output-title"),
+          labels: {
+            price: document.getElementById("rc-lbl-price"),
+            orders: document.getElementById("rc-lbl-orders"),
+            cogs: document.getElementById("rc-lbl-cogs"),
+            fee: document.getElementById("rc-lbl-fee"),
+            ret: document.getElementById("rc-lbl-return"),
+            acos: document.getElementById("rc-lbl-acos"),
+            headcount: document.getElementById("rc-lbl-headcount")
+          },
+          unitOrders: section.querySelector('[data-rc-unit="orders"]'),
+          unitPeople: section.querySelector('[data-rc-unit="people"]'),
+          kpiRoasLbl: document.getElementById("rc-kpi-roas-lbl"),
+          kpiUnitLbl: document.getElementById("rc-kpi-unit-lbl"),
+          kpiGmvLbl: document.getElementById("rc-kpi-gmv-lbl"),
+          kpiNetLbl: document.getElementById("rc-kpi-net-lbl"),
+          roasVal: document.getElementById("rc-roas-val"),
+          roasSub: document.getElementById("rc-roas-sub"),
+          unitVal: document.getElementById("rc-unit-val"),
+          unitSub: document.getElementById("rc-unit-sub"),
+          gmvVal: document.getElementById("rc-gmv-val"),
+          gmvSub: document.getElementById("rc-gmv-sub"),
+          netVal: document.getElementById("rc-net-val"),
+          netSub: document.getElementById("rc-net-sub"),
+          barTitle: document.getElementById("rc-bar-title"),
+          barStatus: document.getElementById("rc-bar-status"),
+          segCogs: document.getElementById("rc-seg-cogs"),
+          segFee: document.getElementById("rc-seg-fee"),
+          segRet: document.getElementById("rc-seg-ret"),
+          segAcos: document.getElementById("rc-seg-acos"),
+          segNet: document.getElementById("rc-seg-net"),
+          legCogs: document.getElementById("rc-leg-cogs"),
+          legFee: document.getElementById("rc-leg-fee"),
+          legRet: document.getElementById("rc-leg-ret"),
+          legAcos: document.getElementById("rc-leg-acos"),
+          legNet: document.getElementById("rc-leg-net"),
+          recKicker: document.getElementById("rc-rec-kicker"),
+          recCycle: document.getElementById("rc-rec-cycle"),
+          recPlan: document.getElementById("rc-rec-plan"),
+          recPrice: document.getElementById("rc-rec-price"),
+          recMeta: document.getElementById("rc-rec-meta"),
+          cta: document.getElementById("rc-cta"),
+          entLink: document.getElementById("rc-ent-link"),
+          foot: document.getElementById("rc-foot"),
+          fields: FIELD_META.map(function (meta) {
+            return {
+              meta: meta,
+              numInput: document.getElementById(meta.id),
+              rangeInput: document.getElementById(meta.rangeId)
+            };
+          })
+        };
+
+        calcRefs.presetBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var preset = PRESETS[btn.dataset.rcPreset];
+            if (!preset) return;
+            FIELD_META.forEach(function (meta) {
+              calcState[meta.key] = preset[meta.key];
+            });
+            calcRefs.fields.forEach(function (f) {
+              f.numInput.value = String(calcState[f.meta.key]);
+              f.rangeInput.value = String(calcState[f.meta.key]);
+              setRangeFill(f.rangeInput, f.meta, calcState[f.meta.key]);
+            });
+            updateCalc();
+          });
+        });
+
+        calcRefs.fields.forEach(function (f) {
+          f.rangeInput.addEventListener("input", function () {
+            var next = clampField(f.meta, parseFloat(f.rangeInput.value));
+            calcState[f.meta.key] = next;
+            f.numInput.value = String(next);
+            setRangeFill(f.rangeInput, f.meta, next);
+            updateCalc();
+          });
+
+          f.numInput.addEventListener("input", function () {
+            var parsed = parseFloat(f.numInput.value);
+            if (!isFinite(parsed)) return;
+            var next = clampField(f.meta, parsed);
+            calcState[f.meta.key] = next;
+            f.rangeInput.value = String(next);
+            setRangeFill(f.rangeInput, f.meta, next);
+            updateCalc();
+          });
+
+          f.numInput.addEventListener("blur", function () {
+            var parsed = parseFloat(f.numInput.value);
+            var next = clampField(f.meta, isFinite(parsed) ? parsed : calcState[f.meta.key]);
+            calcState[f.meta.key] = next;
+            f.numInput.value = String(next);
+            f.rangeInput.value = String(next);
+            setRangeFill(f.rangeInput, f.meta, next);
+            updateCalc();
+          });
+
+          setRangeFill(f.rangeInput, f.meta, calcState[f.meta.key]);
+        });
+      }
+
+      function getRecommendedPlan(headcount, orders) {
+        if (headcount <= 1 && orders <= 1500) {
+          return {
+            code: "pro",
+            name: "Pro",
+            seats: 1,
+            perSeat: false,
+            unitMonthly: 199,
+            unitAnnual: 179,
+            credits: 120,
+            href: "checkout.html?plan=pro&cycle=" + cycle,
+            showEntLink: false
+          };
+        }
+        if (headcount <= 2 && orders <= 3000) {
+          return {
+            code: "pro_plus",
+            name: "Pro+",
+            seats: 1,
+            perSeat: false,
+            unitMonthly: 499,
+            unitAnnual: 449,
+            credits: 320,
+            href: "checkout.html?plan=pro_plus&cycle=" + cycle,
+            showEntLink: false
+          };
+        }
+        if (headcount <= 9) {
+          var tSeats = Math.max(3, Math.round(headcount));
+          return {
+            code: "teams",
+            name: "Teams",
+            seats: tSeats,
+            perSeat: true,
+            unitMonthly: 599,
+            unitAnnual: 499,
+            credits: tSeats * 200,
+            href: "checkout.html?plan=teams&cycle=" + cycle + "&seats=" + tSeats,
+            showEntLink: false
+          };
+        }
+        var eSeats = Math.max(10, Math.round(headcount));
+        return {
+          code: "enterprise",
+          name: "Enterprise",
+          seats: eSeats,
+          perSeat: true,
+          unitMonthly: 1190,
+          unitAnnual: 990,
+          credits: eSeats * 400,
+          href: "checkout.html?plan=enterprise&cycle=" + cycle + "&seats=" + eSeats,
+          showEntLink: true
+        };
+      }
+
+      function updateCalc() {
+        if (!calcRefs) return;
+        var lang = getLang();
+        var t = CALC_COPY[lang];
+
+        // Static calculator chrome sync
+        if (lang === "en") {
+          var enHeadHtml = 'Gross Margin, <span class="rc-nw">Break-Even</span> ROAS &amp; ROI Calculator';
+          if (calcRefs.heading.innerHTML !== enHeadHtml) calcRefs.heading.innerHTML = enHeadHtml;
+        } else if (calcRefs.heading.textContent !== t.heading) {
+          calcRefs.heading.textContent = t.heading;
+        }
+        if (calcRefs.sub.textContent !== t.sub) calcRefs.sub.textContent = t.sub;
+        calcRefs.presetsGroup.setAttribute("aria-label", t.presetsAria);
+        calcRefs.presetBtns.forEach(function (btn) {
+          var key = btn.dataset.rcPreset;
+          if (t.presets[key] && btn.textContent !== t.presets[key]) btn.textContent = t.presets[key];
+          btn.setAttribute("aria-pressed", String(matchesPreset(PRESETS[key])));
+        });
+        if (calcRefs.inputsTitle.textContent !== t.inputsTitle) calcRefs.inputsTitle.textContent = t.inputsTitle;
+        if (calcRefs.inputsTag.textContent !== t.inputsTag) calcRefs.inputsTag.textContent = t.inputsTag;
+        if (calcRefs.outputTitle.textContent !== t.outputTitle) calcRefs.outputTitle.textContent = t.outputTitle;
+        Object.keys(t.labels).forEach(function (k) {
+          if (calcRefs.labels[k] && calcRefs.labels[k].textContent !== t.labels[k]) {
+            calcRefs.labels[k].textContent = t.labels[k];
+          }
+        });
+        if (calcRefs.unitOrders.textContent !== t.unitOrders) calcRefs.unitOrders.textContent = t.unitOrders;
+        if (calcRefs.unitPeople.textContent !== t.unitPeople) calcRefs.unitPeople.textContent = t.unitPeople;
+        if (calcRefs.kpiRoasLbl.textContent !== t.kpiRoas) calcRefs.kpiRoasLbl.textContent = t.kpiRoas;
+        if (calcRefs.kpiUnitLbl.textContent !== t.kpiUnit) calcRefs.kpiUnitLbl.textContent = t.kpiUnit;
+        if (calcRefs.kpiGmvLbl.textContent !== t.kpiGmv) calcRefs.kpiGmvLbl.textContent = t.kpiGmv;
+        if (calcRefs.kpiNetLbl.textContent !== t.kpiNet) calcRefs.kpiNetLbl.textContent = t.kpiNet;
+        if (calcRefs.barTitle.textContent !== t.barTitle) calcRefs.barTitle.textContent = t.barTitle;
+        if (calcRefs.recKicker.textContent !== t.recKicker) calcRefs.recKicker.textContent = t.recKicker;
+        if (calcRefs.entLink.textContent !== t.entLink) calcRefs.entLink.textContent = t.entLink;
+        if (calcRefs.foot.textContent !== t.foot) calcRefs.foot.textContent = t.foot;
+
+        // Core unit-economics math (same source as Sage local calculator)
+        var price = calcState.price;
+        var orders = calcState.orders;
+        var cogs = calcState.cogs;
+        var feeRatio = calcState.fee / 100;
+        var returnRatio = calcState.ret / 100;
+        var acosRatio = calcState.acos / 100;
+        var cogsRatio = price > 0 ? cogs / price : 0;
+        var preAdMarginRatio = 1 - cogsRatio - feeRatio - returnRatio;
+        var netMarginRatio = preAdMarginRatio - acosRatio;
+        var unitNetUsd = price * netMarginRatio;
+        var monthlyGmvUsd = price * orders;
+        var monthlyGmvRmb = monthlyGmvUsd * FX;
+        var monthlyNetUsd = unitNetUsd * orders;
+        var monthlyNetRmb = monthlyNetUsd * FX;
+
+        // KPI readouts
+        if (preAdMarginRatio > 0.0001) {
+          calcRefs.roasVal.textContent = (1 / preAdMarginRatio).toFixed(2) + "x";
+          calcRefs.roasSub.textContent = (lang === "en" ? "Break-even ACoS " : "保本 ACoS ") + (preAdMarginRatio * 100).toFixed(1) + "%";
+        } else {
+          calcRefs.roasVal.textContent = "—";
+          calcRefs.roasSub.textContent = preAdMarginRatio < -0.0001
+            ? (lang === "en" ? "Negative pre-ad margin" : "广告前毛利为负")
+            : (lang === "en" ? "No break-even margin" : "无保本空间");
+        }
+
+        var safeNetRatio = Math.abs(netMarginRatio) < 0.00005 ? 0 : netMarginRatio;
+        var safePreAdRatio = Math.abs(preAdMarginRatio) < 0.00005 ? 0 : preAdMarginRatio;
+        var safeUnitNet = Math.abs(unitNetUsd) < 0.005 ? 0 : unitNetUsd;
+        var safeMonthlyNetRmb = Math.abs(monthlyNetRmb) < 50 ? 0 : monthlyNetRmb;
+        var safeMonthlyNetUsd = Math.abs(monthlyNetUsd) < 0.5 ? 0 : monthlyNetUsd;
+
+        calcRefs.unitVal.textContent = formatUsd(safeUnitNet);
+        calcRefs.unitSub.textContent = (lang === "en" ? "Net margin " : "净利率 ") + (safeNetRatio * 100).toFixed(1) + "%";
+        calcRefs.gmvVal.textContent = formatRmbWan(monthlyGmvRmb, lang);
+        calcRefs.gmvSub.textContent = formatUsdShort(monthlyGmvUsd) + (lang === "en" ? " / mo" : " / 月");
+        calcRefs.netVal.textContent = formatRmbWan(safeMonthlyNetRmb, lang);
+        calcRefs.netSub.textContent = formatUsdShort(safeMonthlyNetUsd) + (lang === "en" ? " / mo" : " / 月");
+
+        // Breakdown bar (strictly monochrome slate + --sage-steel)
+        var cogsPct = Math.max(0, cogsRatio * 100);
+        var feePct = Math.max(0, feeRatio * 100);
+        var retPct = Math.max(0, returnRatio * 100);
+        var acosPct = Math.max(0, acosRatio * 100);
+        var netPctPos = Math.max(0, netMarginRatio * 100);
+        var barSum = Math.max(100, cogsPct + feePct + retPct + acosPct + netPctPos);
+
+        calcRefs.segCogs.style.width = ((cogsPct / barSum) * 100).toFixed(2) + "%";
+        calcRefs.segFee.style.width = ((feePct / barSum) * 100).toFixed(2) + "%";
+        calcRefs.segRet.style.width = ((retPct / barSum) * 100).toFixed(2) + "%";
+        calcRefs.segAcos.style.width = ((acosPct / barSum) * 100).toFixed(2) + "%";
+        calcRefs.segNet.style.width = ((netPctPos / barSum) * 100).toFixed(2) + "%";
+
+        if (safePreAdRatio > 0 && safeNetRatio < 0) {
+          calcRefs.barStatus.textContent = lang === "en"
+            ? "ACoS above break-even (" + (safePreAdRatio * 100).toFixed(1) + "%)"
+            : "ACoS 高于保本线 " + (safePreAdRatio * 100).toFixed(1) + "%";
+        } else {
+          calcRefs.barStatus.textContent = (lang === "en" ? "Pre-ad margin " : "广告前毛利 ") + (safePreAdRatio * 100).toFixed(1) + "%";
+        }
+
+        calcRefs.legCogs.textContent = t.legCogs + " " + cogsPct.toFixed(1) + "%";
+        calcRefs.legFee.textContent = t.legFee + " " + feePct.toFixed(1) + "%";
+        calcRefs.legRet.textContent = t.legRet + " " + retPct.toFixed(1) + "%";
+        calcRefs.legAcos.textContent = t.legAcos + " " + acosPct.toFixed(1) + "%";
+        calcRefs.legNet.textContent = (safeNetRatio < 0 ? t.legLoss : t.legNet) + " " + (safeNetRatio * 100).toFixed(1) + "%";
+
+        // Recommended Sage Plan synced with active billing cycle
+        var rec = getRecommendedPlan(calcState.headcount, calcState.orders);
+        var unitPrice = cycle === "annual" ? rec.unitAnnual : rec.unitMonthly;
+        var monthlyCost = rec.perSeat ? unitPrice * rec.seats : unitPrice;
+        var gmvSharePct = monthlyGmvRmb > 0 ? (monthlyCost / monthlyGmvRmb) * 100 : 0;
+        var shareText = gmvSharePct < 0.01 ? "<0.01%" : gmvSharePct.toFixed(2) + "%";
+
+        calcRefs.recCycle.textContent = cycle === "annual"
+          ? (lang === "en" ? "Annual" : "按年计费")
+          : (lang === "en" ? "Monthly" : "按月计费");
+        calcRefs.recPlan.textContent = rec.name;
+
+        if (lang === "en") {
+          calcRefs.recPrice.textContent = rec.perSeat
+            ? yuan(unitPrice) + " / seat / mo · " + yuan(monthlyCost) + " / mo"
+            : yuan(monthlyCost) + " / mo";
+          calcRefs.recMeta.innerHTML =
+            rec.seats + (rec.seats === 1 ? " seat" : " seats") +
+            " · " + num(rec.credits) + " Credits / mo" +
+            (cycle === "annual" ? " · billed annually" : "") +
+            ' · <span class="rc-rec-share">~' + shareText + " of monthly GMV</span>";
+          calcRefs.cta.textContent = "Choose " + rec.name;
+        } else {
+          calcRefs.recPrice.textContent = rec.perSeat
+            ? yuan(unitPrice) + " / 席 / 月 · 合计 " + yuan(monthlyCost) + " / 月"
+            : yuan(monthlyCost) + " / 月";
+          calcRefs.recMeta.innerHTML =
+            rec.seats + " 席 · 月含 " + num(rec.credits) + " Credits" +
+            (cycle === "annual" ? "（年付折算月均）" : "") +
+            ' · <span class="rc-rec-share">约占月 GMV ' + shareText + "</span>";
+          calcRefs.cta.textContent = "订阅 " + rec.name;
+        }
+
+        if (calcRefs.cta.getAttribute("href") !== rec.href) {
+          calcRefs.cta.setAttribute("href", rec.href);
+        }
+        calcRefs.entLink.hidden = !rec.showEntLink;
+      }
+
       initCards();
+      initCalc();
       updateCards(false);
+      updateCalc();
+
+      window.addEventListener("sage:lang-change", function () {
+        updateCards(false);
+        updateCalc();
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        updateCards(false);
+        updateCalc();
+      });
     })();
   </script>
 </body>

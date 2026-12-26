@@ -11,6 +11,14 @@ import {
   type BusinessScenarioNode,
   type PlatformTag,
 } from "@/data/sage-data";
+import {
+  BUSINESS_SCENARIOS_EN,
+  DUTY_LABEL_EN,
+  EXPERT_NAME_EN,
+  PLATFORM_LABEL_EN,
+  localizeExpertsToEn,
+} from "@/data/sage-data-en";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type PlatformFilter = "全部" | PlatformTag;
@@ -33,6 +41,8 @@ function getFilteredFocusAreas(scenario: BusinessScenarioNode, pf: PlatformFilte
 }
 
 export function TeamSection() {
+  const { lang } = useLang();
+  const isEn = lang === "en";
   const [selection, setSelection] = React.useState(() => ({
     scenarioIndex: 0,
     focusId: BUSINESS_SCENARIOS[0].focusAreas[0].id,
@@ -46,7 +56,8 @@ export function TeamSection() {
 
   const sectionRef = React.useRef<HTMLElement>(null);
 
-  const activeScenario = BUSINESS_SCENARIOS[selection.scenarioIndex];
+  const baseScenario = BUSINESS_SCENARIOS[selection.scenarioIndex];
+  const activeScenario = isEn ? BUSINESS_SCENARIOS_EN[selection.scenarioIndex] : baseScenario;
   const visibleFocusAreas = React.useMemo(
     () => getFilteredFocusAreas(activeScenario, platformFilter),
     [activeScenario, platformFilter],
@@ -56,10 +67,13 @@ export function TeamSection() {
     visibleFocusAreas.findIndex((f) => f.id === selection.focusId),
   );
   const activeFocus = visibleFocusAreas[currentFocusIndex] ?? visibleFocusAreas[0];
-  const activeExperts = React.useMemo(
-    () => getExpertsForFocus(activeScenario, activeFocus),
-    [activeScenario, activeFocus],
-  );
+  const baseFocus =
+    baseScenario.focusAreas.find((f) => f.id === activeFocus.id) ?? baseScenario.focusAreas[0];
+  const activeExperts = React.useMemo(() => {
+    const raw = getExpertsForFocus(baseScenario, baseFocus);
+    return isEn ? localizeExpertsToEn(raw) : raw;
+  }, [baseScenario, baseFocus, isEn]);
+  const leadNameDisplay = isEn ? (EXPERT_NAME_EN[baseFocus.lead] ?? activeFocus.lead) : activeFocus.lead;
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -195,10 +209,28 @@ export function TeamSection() {
               id="team-title"
               className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-foreground lg:text-section"
             >
-              十大经营场景，<span data-sm-count="53" className="tabular-nums">53</span> 位 AI 专家动态协同
+              {isEn ? (
+                <>
+                  10 business scenarios,{" "}
+                  <span data-sm-count="53" className="tabular-nums">53</span> AI specialists
+                </>
+              ) : (
+                <>
+                  十大经营场景，<span data-sm-count="53" className="tabular-nums">53</span> 位 AI 专家动态协同
+                </>
+              )}
             </h2>
             <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
-              覆盖 <span data-sm-count="52" className="tabular-nums">52</span> 项细分业务与 <span data-sm-count="117" className="tabular-nums">117</span> 项实际工作，按任务实时组队接力、独立复核交付。
+              {isEn ? (
+                <>
+                  Covering <span data-sm-count="52" className="tabular-nums">52</span> focus areas and{" "}
+                  <span data-sm-count="117" className="tabular-nums">117</span> live workflows—staffed dynamically and cross-reviewed.
+                </>
+              ) : (
+                <>
+                  覆盖 <span data-sm-count="52" className="tabular-nums">52</span> 项细分业务与 <span data-sm-count="117" className="tabular-nums">117</span> 项实际工作，按任务实时组队接力、独立复核交付。
+                </>
+              )}
             </p>
           </div>
 
@@ -211,13 +243,13 @@ export function TeamSection() {
             <div className="shrink-0 self-start lg:self-auto">
               <div
                 role="group"
-                aria-label="切换十大经营场景"
+                aria-label={isEn ? "Switch business scenario" : "切换十大经营场景"}
                 className="inline-flex items-center gap-2.5"
               >
                 <button
                   type="button"
                   onClick={() => selectScenarioByIndex(selection.scenarioIndex - 1)}
-                  aria-label="上一经营场景"
+                  aria-label={isEn ? "Previous business scenario" : "上一经营场景"}
                   className="team-nav-btn cursor-pointer"
                 >
                   <AppIcon name="chevron-left" size={16} />
@@ -239,7 +271,7 @@ export function TeamSection() {
                 <button
                   type="button"
                   onClick={() => selectScenarioByIndex(selection.scenarioIndex + 1)}
-                  aria-label="下一经营场景"
+                  aria-label={isEn ? "Next business scenario" : "下一经营场景"}
                   className="team-nav-btn cursor-pointer"
                 >
                   <AppIcon name="chevron-right" size={16} />
@@ -256,7 +288,7 @@ export function TeamSection() {
                 variant="segmented"
                 mobileScroll
                 activeKey={platformFilter}
-                aria-label="按适用平台筛选细分场景"
+                aria-label={isEn ? "Filter focus areas by platform" : "按适用平台筛选细分场景"}
                 className="team-platform-tray"
               >
                 {PLATFORM_FILTERS.map((pf) => {
@@ -269,7 +301,7 @@ export function TeamSection() {
                       className="team-platform-trigger"
                     >
                       {iconName ? <AppIcon name={iconName} size={14} className="shrink-0 opacity-80" /> : null}
-                      <span>{pf}</span>
+                      <span>{isEn ? PLATFORM_LABEL_EN[pf] : pf}</span>
                     </TabsTrigger>
                   );
                 })}
@@ -292,7 +324,9 @@ export function TeamSection() {
             <p className="text-sm text-muted-foreground">
               <span>{activeScenario.summary}</span>
               <span className="ml-2 text-caption font-medium text-primary tabular-nums">
-                · {visibleFocusAreas.length} 项细分
+                {isEn
+                  ? `· ${visibleFocusAreas.length} focus areas`
+                  : `· ${visibleFocusAreas.length} 项细分`}
               </span>
             </p>
 
@@ -308,7 +342,7 @@ export function TeamSection() {
                   mobileScroll={false}
                   desktopScroll={false}
                   activeKey={activeFocus.id}
-                  aria-label="当前场景细分业务"
+                  aria-label={isEn ? "Focus areas in active scenario" : "当前场景细分业务"}
                   className="sub-scenario-tray"
                 >
                   {visibleFocusAreas.map((focus) => {
@@ -360,12 +394,15 @@ export function TeamSection() {
                     >
                       <span className="min-w-0 text-foreground">
                         <strong className="font-semibold text-primary">
-                          {activeFocus.lead}牵头 · 工作范围：
+                          {isEn
+                            ? `Led by ${leadNameDisplay} · Scope: `
+                            : `${activeFocus.lead}牵头 · 工作范围：`}
                         </strong>
                         <span className="text-muted-foreground">{activeFocus.tasks}</span>
                       </span>
                       <span className="team-scope-count-pill shrink-0">
-                        {currentFocusIndex + 1} / {visibleFocusAreas.length} · {activeFocus.platform}
+                        {currentFocusIndex + 1} / {visibleFocusAreas.length} ·{" "}
+                        {isEn ? PLATFORM_LABEL_EN[activeFocus.platform] : activeFocus.platform}
                       </span>
                     </motion.div>
                   </AnimatePresence>
@@ -382,7 +419,9 @@ export function TeamSection() {
                       {activeScenario.question}
                     </div>
                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-caption text-muted-foreground">
-                      <span className="shrink-0 font-medium text-muted-foreground">协作步骤：</span>
+                      <span className="shrink-0 font-medium text-muted-foreground">
+                        {isEn ? "Workflow:" : "协作步骤："}
+                      </span>
                       {activeScenario.workflowStages.map((stage, idx) => (
                         <React.Fragment key={stage}>
                           {idx > 0 ? (
@@ -444,7 +483,7 @@ export function TeamSection() {
                                       : "duty-badge-collab",
                                 )}
                               >
-                                {expert.duty}
+                                {isEn ? DUTY_LABEL_EN[expert.duty] : expert.duty}
                               </span>
                             </div>
                             <span className="mt-1 block truncate text-caption leading-snug text-muted-foreground">
@@ -461,7 +500,7 @@ export function TeamSection() {
                 <div className="team-deliverable-well flex h-full min-w-0 flex-col justify-between gap-2.5">
                   <div>
                     <div className="text-caption font-semibold text-foreground">
-                      交付成果
+                      {isEn ? "Deliverables" : "交付成果"}
                     </div>
 
                     <div className="mt-1.5 space-y-1.5">
@@ -481,7 +520,7 @@ export function TeamSection() {
                   <div className="team-guardrail-box">
                     <div className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
                       <AppIcon name="shield-alert" size={14} className="shrink-0 text-[var(--gate-amber-deep)]" />
-                      <span>复核要求</span>
+                      <span>{isEn ? "Review Gate" : "复核要求"}</span>
                     </div>
                     <p className="mt-1 text-caption leading-relaxed text-muted-foreground">
                       {activeFocus.guardNote}

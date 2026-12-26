@@ -122,6 +122,7 @@
         </nav>
 
         <div class="sage-actions">
+          <button type="button" class="sage-lang-btn" id="sage-lang-toggle" data-lang-toggle="true" aria-label="Switch to English"><span data-lang-opt="zh" class="is-active">中</span><span class="sage-lang-sep" aria-hidden="true">/</span><span data-lang-opt="en">EN</span></button>
           <a class="sage-action-login" href="auth.html?return=${returnEncoded}">登录</a>
           <a class="sage-action-download" href="download.html">下载 Sage</a>
           <button type="button" class="sage-mobile-btn" id="sage-mobile-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="sage-mobile-menu">
@@ -145,6 +146,10 @@
         <a href="pricing.html"${cur("pricing")}>价格</a>
         <a href="docs.html"${cur("docs")}>文档</a>
         <a href="billing.html">订阅与账单</a>
+        <div class="sage-mobile-lang-row">
+          <span class="sage-mobile-lang-label">语言</span>
+          <button type="button" class="sage-lang-btn" id="sage-mobile-lang-toggle" data-lang-toggle="true" aria-label="Switch to English"><span data-lang-opt="zh" class="is-active">中</span><span class="sage-lang-sep" aria-hidden="true">/</span><span data-lang-opt="en">EN</span></button>
+        </div>
         <a href="auth.html?return=${returnEncoded}">登录</a>
         <div class="sage-mobile-cta-row">
           <a href="download.html" class="ds-btn ds-btn-primary">下载 Sage</a>
@@ -174,6 +179,32 @@
 
     productBtn && productBtn.addEventListener("click", () => setMegaOpen(mega.hidden));
     mobileBtn && mobileBtn.addEventListener("click", () => setMobileOpen(mobileMenu.hidden));
+
+    function syncLangButtons(lang) {
+      const next = lang === "en" ? "en" : "zh";
+      header.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+        btn.setAttribute("aria-label", next === "zh" ? "Switch to English" : "切换为中文");
+        btn.querySelectorAll("[data-lang-opt]").forEach((opt) => {
+          opt.classList.toggle("is-active", opt.getAttribute("data-lang-opt") === next);
+        });
+      });
+    }
+
+    header.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        if (window.SageI18n && typeof window.SageI18n.toggle === "function") {
+          e._sageLangHandled = true;
+          window.SageI18n.toggle();
+        }
+      });
+    });
+
+    if (window.SageI18n && typeof window.SageI18n.getLang === "function") {
+      syncLangButtons(window.SageI18n.getLang());
+    }
+    window.addEventListener("sage:lang-change", (e) => {
+      syncLangButtons((e && e.detail && e.detail.lang) || "zh");
+    });
 
     document.addEventListener("mousedown", (e) => {
       if (nav && !nav.contains(e.target)) setMegaOpen(false);

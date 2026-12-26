@@ -218,10 +218,13 @@ img {
   }
 }
 
-@media (min-width: 920px) and (max-width: 1023px) {
+@media (min-width: 920px) and (max-width: 1080px) {
   .sage-nav-link,
   .sage-nav-trigger {
-    padding: 0 10px;
+    padding: 0 8px;
+  }
+  .sage-actions {
+    gap: 6px;
   }
   .sage-mega {
     width: min(720px, calc(100vw - 32px));
@@ -485,6 +488,67 @@ img {
   gap: 8px;
 }
 
+.sage-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.sage-lang-btn:hover {
+  border-color: var(--sage-steel-rim);
+  background: var(--bg-mist);
+  color: var(--sage-steel-deep);
+}
+
+.sage-lang-btn:focus-visible {
+  outline: 2px solid var(--sage-steel);
+  outline-offset: 2px;
+}
+
+.sage-lang-btn [data-lang-opt] {
+  opacity: 0.55;
+  color: var(--ink-muted);
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.sage-lang-btn [data-lang-opt].is-active {
+  opacity: 1;
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.sage-lang-sep {
+  opacity: 0.35;
+  font-weight: 400;
+}
+
+.sage-mobile-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.sage-mobile-lang-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
 .sage-action-login {
   display: none;
   align-items: center;
@@ -548,6 +612,8 @@ img {
 }
 
 @media (min-width: 640px) {
+  .sage-lang-btn,
+  .sage-lang-btn [data-lang-opt],
   .sage-action-login,
   .sage-action-trial,
   .sage-action-download {
@@ -2324,6 +2390,8 @@ img {
   .sage-mega-item-link,
   .sage-mega-arrow,
   .sage-mega-title,
+  .sage-lang-btn,
+  .sage-lang-btn [data-lang-opt],
   .sage-action-login,
   .sage-action-trial,
   .sage-action-download,

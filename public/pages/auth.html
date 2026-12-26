@@ -9,6 +9,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <link rel="icon" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="sage-ds-v2.css" />
+  <script src="sage-i18n-v2.js" defer></script>
   <style>
     html, body {
       height: 100%;
@@ -706,7 +707,56 @@
       }
     }
 
+    .au-lang-btn {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .au-lang-btn:hover {
+      border-color: var(--sage-steel-rim);
+      background: var(--bg-mist);
+      color: var(--sage-steel-deep);
+    }
+    .au-lang-btn:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 2px;
+    }
+    .au-lang-btn [data-lang-opt] {
+      opacity: 0.55;
+      color: var(--ink-muted);
+    }
+    .au-lang-btn [data-lang-opt].is-active {
+      opacity: 1;
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .au-lang-sep {
+      opacity: 0.35;
+      font-weight: 400;
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .au-lang-btn {
+        transition: none !important;
+      }
       .au-panel,
       .au-success,
       .au-spin {
@@ -717,6 +767,7 @@
 </head>
 <body class="au-body">
   <a href="#main" class="au-skip-link">跳转到正文</a>
+  <button type="button" class="au-lang-btn" id="au-lang-toggle" data-lang-toggle="true" aria-label="Switch to English"><span data-lang-opt="zh" class="is-active">中</span><span class="au-lang-sep" aria-hidden="true">/</span><span data-lang-opt="en">EN</span></button>
   <main id="main" class="au-shell">
     <!-- 1. Brand Logo -->
     <a id="au-home-link" class="au-brand" href="../#top" aria-label="返回 Sage 首页">

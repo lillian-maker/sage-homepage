@@ -6,6 +6,8 @@ import {
   EXPERT_DIRECTORY,
   GLOBE_ORBIT_ROLES,
 } from "@/data/sage-data";
+import { GLOBE_ORBIT_ROLES_EN } from "@/data/sage-data-en";
+import { useLang } from "@/lib/i18n";
 
 const FOCUS_AVATAR_BY_LABEL: Record<string, string> = (() => {
   const map: Record<string, string> = {};
@@ -93,8 +95,16 @@ function shuffled<T>(items: readonly T[]): T[] {
 }
 
 export function HeroGlobe() {
+  const { lang } = useLang();
+  const langRef = React.useRef(lang);
+  langRef.current = lang;
+  const syncLangLabelsRef = React.useRef<(() => void) | null>(null);
   const stageRef = React.useRef<HTMLDivElement>(null);
   const orbitRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    syncLangLabelsRef.current?.();
+  }, [lang]);
 
   React.useEffect(() => {
     const stage = stageRef.current;
@@ -135,12 +145,20 @@ export function HeroGlobe() {
       return id;
     };
 
+    const formatRole = (canonicalRole: string) =>
+      langRef.current === "en" ? (GLOBE_ORBIT_ROLES_EN[canonicalRole] ?? canonicalRole) : canonicalRole;
+
+    const getCanvasLabel = () =>
+      langRef.current === "en"
+        ? "Rotating globe showing global cross-border brand collaboration"
+        : "持续转动的地球，展示全球出海品牌经营协同";
+
     const mountCanvas = () => {
       const prev = stage.querySelector("canvas[role='img']");
       if (prev) prev.remove();
       const canvas = document.createElement("canvas");
       canvas.setAttribute("role", "img");
-      canvas.setAttribute("aria-label", "持续转动的地球，展示全球出海品牌经营协同");
+      canvas.setAttribute("aria-label", getCanvasLabel());
       canvas.className = "hero-globe-canvas relative z-[2] block h-full w-full";
       const optics = stage.querySelector(".hero-globe-optics");
       if (optics) {
@@ -399,7 +417,7 @@ export function HeroGlobe() {
 
       const roleSpan = document.createElement("span");
       roleSpan.className = "orbit-role";
-      roleSpan.textContent = initRole;
+      roleSpan.textContent = formatRole(initRole);
 
       inner.append(avatarFrame, roleSpan);
       outer.appendChild(inner);
@@ -519,7 +537,7 @@ export function HeroGlobe() {
 
         pill.roleIdx = nextIdx;
         pill.roleText = nextRole;
-        pill.roleEl.textContent = nextRole;
+        pill.roleEl.textContent = formatRole(nextRole);
         pill.avatarEl.src = nextAvatar;
 
         const measuredW = pill.innerEl.offsetWidth || pill.width;
@@ -557,6 +575,16 @@ export function HeroGlobe() {
         rotateOnePill();
         scheduleNextRotation();
       }, delay);
+    };
+
+    syncLangLabelsRef.current = () => {
+      if (disposed) return;
+      for (const pill of pillStates) {
+        pill.roleEl.textContent = formatRole(pill.roleText);
+      }
+      const c = stage.querySelector("canvas[role='img']");
+      if (c) c.setAttribute("aria-label", getCanvasLabel());
+      reclampActivePills();
     };
 
     placeInitialPills();
@@ -905,6 +933,7 @@ void main(){
 
     return () => {
       disposed = true;
+      syncLangLabelsRef.current = null;
       suspend();
       for (const id of activeTimeouts) window.clearTimeout(id);
       activeTimeouts.clear();

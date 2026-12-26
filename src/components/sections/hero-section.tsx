@@ -7,21 +7,26 @@ import { TextEffect } from "@/components/motion/text-effect";
 import { HeroGlobe } from "@/components/sections/hero-globe";
 import { Button } from "@/components/ui/button";
 import { HERO_LIVE_PULSES } from "@/data/sage-data";
+import { HERO_LIVE_PULSES_EN } from "@/data/sage-data-en";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function HeroSection() {
+  const { lang } = useLang();
+  const isEn = lang === "en";
+  const pulses = isEn ? HERO_LIVE_PULSES_EN : HERO_LIVE_PULSES;
   const [pulseIdx, setPulseIdx] = React.useState(0);
   const [hudPaused, setHudPaused] = React.useState(false);
-  const activePulse = HERO_LIVE_PULSES[pulseIdx];
+  const activePulse = pulses[pulseIdx];
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (hudPaused || mq.matches) return;
     const timer = window.setInterval(() => {
-      setPulseIdx((prev) => (prev + 1) % HERO_LIVE_PULSES.length);
+      setPulseIdx((prev) => (prev + 1) % pulses.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [hudPaused, pulseIdx]);
+  }, [hudPaused, pulseIdx, pulses.length]);
 
   return (
     <section
@@ -34,28 +39,49 @@ export function HeroSection() {
       <div className="hero-inner-grid">
         <div className="hero-foreground-col">
           <TextEffect id="hero-title" className="hero-h1-single">
-            <span className="hero-title-prefix">出海品牌的 </span>
-            <span className="hero-title-core">AI 原生团队</span>
+            {isEn ? (
+              <span className="block whitespace-normal text-[clamp(27px,3.1vw,44px)] leading-[1.12] tracking-[-0.02em]">
+                <span className="hero-title-core block">AI-Native Team</span>
+                <span className="hero-title-prefix block">for Cross-Border Brands</span>
+              </span>
+            ) : (
+              <>
+                <span className="hero-title-prefix">出海品牌的 </span>
+                <span className="hero-title-core">AI 原生团队</span>
+              </>
+            )}
           </TextEffect>
 
           <div className="hero-subtitle-group">
             <p className="hero-subtitle text-base text-pretty sm:text-lg">
-              <span className="block">帮你接手选品、建站、增长、补货到利润复盘等经营日常。</span>
-              <span className="block">
-                <span className="inline-block">53 位 AI 专家分工协同、交叉复核，</span>
-                <span className="inline-block">判断有据可查，关键行动由你确认。</span>
-              </span>
+              {isEn ? (
+                <>
+                  <span className="block">From sourcing and launch to growth, restock, and P&amp;L close.</span>
+                  <span className="block">
+                    <span className="inline-block">53 AI specialists collaborate and cross-check—</span>
+                    <span className="inline-block">backed by evidence, approved by you.</span>
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="block">帮你接手选品、建站、增长、补货到利润复盘等经营日常。</span>
+                  <span className="block">
+                    <span className="inline-block">53 位 AI 专家分工协同、交叉复核，</span>
+                    <span className="inline-block">判断有据可查，关键行动由你确认。</span>
+                  </span>
+                </>
+              )}
             </p>
           </div>
 
           <div className="hero-cta-row">
             <Magnet>
               <Button asChild variant="primary" size="hero" className="btn-hero-primary">
-                <a href="pages/download.html">下载 Sage</a>
+                <a href="pages/download.html">{isEn ? "Download Sage" : "下载 Sage"}</a>
               </Button>
             </Magnet>
             <Button asChild variant="heroSecondary" size="hero" className="btn-hero-secondary">
-              <a href="pages/trial.html">免费体验</a>
+              <a href="pages/trial.html">{isEn ? "Try Free" : "免费体验"}</a>
             </Button>
           </div>
 
@@ -89,16 +115,16 @@ export function HeroSection() {
 
             <div
               role="tablist"
-              aria-label="切换一线协同示例"
+              aria-label={isEn ? "Switch live workflow example" : "切换一线协同示例"}
               className="telemetry-dots"
             >
-              {HERO_LIVE_PULSES.map((item, idx) => (
+              {pulses.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   role="tab"
                   aria-selected={idx === pulseIdx}
-                  aria-label={`查看 ${item.lead} 示例`}
+                  aria-label={isEn ? `View ${item.lead} example` : `查看 ${item.lead} 示例`}
                   onClick={() => setPulseIdx(idx)}
                   className={cn(
                     "telemetry-dot",
@@ -118,7 +144,7 @@ export function HeroSection() {
           href="#ecosystem"
           className="hero-scroll-cue pointer-events-auto inline-flex flex-col items-center px-3 py-0.5 text-caption font-medium text-hero-muted transition-colors hover:text-hero-fg"
         >
-          向下探索 Sage 生态
+          {isEn ? "Explore Sage Ecosystem" : "向下探索 Sage 生态"}
         </a>
       </div>
       <div

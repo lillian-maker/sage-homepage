@@ -9,9 +9,18 @@ import {
   PRODUCT_VIDEO_CHAPTERS,
   type ArchNodeId,
 } from "@/data/sage-data";
+import {
+  NAV_WORKBENCH_PRODUCTS_EN,
+  PRODUCT_VIDEO_CHAPTERS_EN,
+} from "@/data/sage-data-en";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function EcosystemSection() {
+  const { lang } = useLang();
+  const isEn = lang === "en";
+  const chapters = isEn ? PRODUCT_VIDEO_CHAPTERS_EN : PRODUCT_VIDEO_CHAPTERS;
+  const workbenchProducts = isEn ? NAV_WORKBENCH_PRODUCTS_EN : NAV_WORKBENCH_PRODUCTS;
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [activeIndex, setActiveIndex] = React.useState(0);
@@ -150,10 +159,12 @@ export function EcosystemSection() {
               id="ecosystem-title"
               className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-foreground lg:text-section"
             >
-              多端协同，基于同一套实时经营数据
+              {isEn ? "Multi-surface collaboration on one live ledger" : "多端协同，基于同一套实时经营数据"}
             </h2>
             <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
-              Sage App 协同推进，工作台专岗深耕，Sage Store 按需接入其他 AI。
+              {isEn
+                ? "Sage App orchestrates, Workbench executes specialist workflows, and Sage Store connects other AIs."
+                : "Sage App 协同推进，工作台专岗深耕，Sage Store 按需接入其他 AI。"}
             </p>
           </div>
 
@@ -168,7 +179,7 @@ export function EcosystemSection() {
                     <i />
                   </span>
                   <span className="truncate text-center text-micro font-medium tracking-normal text-hero-muted">
-                    Sage App 桌面端操作实录
+                    {isEn ? "Sage App Desktop Walkthrough" : "Sage App 桌面端操作实录"}
                   </span>
                   <span className="flex justify-end">
                     <button
@@ -178,7 +189,7 @@ export function EcosystemSection() {
                       className="inline-flex h-6 shrink-0 items-center gap-1 whitespace-nowrap rounded-sm border border-[var(--glass-ocean-border)] bg-[var(--hero-glass)] px-2 text-micro font-medium text-hero-fg transition-colors duration-150 hover:bg-hero-glow-mid cursor-pointer"
                     >
                       <AppIcon name={isPlaying ? "pause" : "play"} size={12} className="shrink-0 text-hero-silver" />
-                      <span>{isPlaying ? "暂停" : "播放"}</span>
+                      <span>{isPlaying ? (isEn ? "Pause" : "暂停") : isEn ? "Play" : "播放"}</span>
                     </button>
                   </span>
                 </div>
@@ -191,7 +202,7 @@ export function EcosystemSection() {
                     loop
                     preload="none"
                     poster="assets/video/sage-home-demo-poster.jpg"
-                    aria-label="Sage App 桌面端操作实录视频"
+                    aria-label={isEn ? "Sage App desktop demo video" : "Sage App 桌面端操作实录视频"}
                     className="block h-full w-full origin-[45%_52%] scale-125 object-cover object-[45%_52%] sm:origin-center sm:scale-100 sm:object-center"
                   >
                     <source src="assets/video/sage-home-demo.mp4" type="video/mp4" />
@@ -202,19 +213,19 @@ export function EcosystemSection() {
               {/* Full-width 4-chapter row */}
               <div className="min-w-0">
                 <Tabs
-                  value={PRODUCT_VIDEO_CHAPTERS[activeIndex]?.id ?? "clarify"}
+                  value={chapters[activeIndex]?.id ?? "clarify"}
                   onValueChange={(value) => {
-                    const idx = PRODUCT_VIDEO_CHAPTERS.findIndex((c) => c.id === value);
+                    const idx = chapters.findIndex((c) => c.id === value);
                     if (idx >= 0) handleSeekChapter(idx);
                   }}
                   className="min-w-0 w-full"
                 >
                   <TabsList
                     variant="underline"
-                    aria-label="演示视频阶段章节"
+                    aria-label={isEn ? "Demo video chapters" : "演示视频阶段章节"}
                     className="grid w-full grid-cols-2 gap-2 border-b-0 sm:grid-cols-4 sm:gap-2"
                   >
-                    {PRODUCT_VIDEO_CHAPTERS.map((chapter, index) => {
+                    {chapters.map((chapter, index) => {
                       const isActive = index === activeIndex;
                       const fillRatio =
                         index < activeIndex
@@ -282,15 +293,15 @@ export function EcosystemSection() {
             {/* RIGHT: Symmetric "Three-Ends-One-Base" Topology */}
             <aside
               id="ecosystem-stage"
-              aria-label="Sage 三端一底座关系"
+              aria-label={isEn ? "Sage three-surface architecture" : "Sage 三端一底座关系"}
               className="flex min-w-0 scroll-mt-24 flex-col"
             >
               <div className="mb-2.5 flex items-baseline justify-between gap-2">
                 <span className="text-sm font-semibold text-foreground">
-                  生态分工与协同流向
+                  {isEn ? "Ecosystem Topology" : "生态分工与协同流向"}
                 </span>
                 <span className="rounded-sm bg-primary-soft px-2 py-0.5 text-micro font-medium text-primary">
-                  一次权益全端互通
+                  {isEn ? "One plan, all surfaces" : "一次权益全端互通"}
                 </span>
               </div>
 
@@ -318,12 +329,22 @@ export function EcosystemSection() {
                       {isPlaying ? (
                         <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
                       ) : null}
-                      <span>{isPlaying ? "正在播放" : "桌面协同中枢"}</span>
+                      <span>
+                        {isPlaying
+                          ? isEn
+                            ? "Playing"
+                            : "正在播放"
+                          : isEn
+                            ? "Desktop Hub"
+                            : "桌面协同中枢"}
+                      </span>
                       <AppIcon name="arrow-right" size={12} className="transition-transform duration-150 group-hover:translate-x-0.5" />
                     </span>
                   </div>
                   <p className="mt-1.5 pl-8 text-caption font-normal leading-snug text-muted-foreground">
-                    承接多专家协同编排与关键变更待审
+                    {isEn
+                      ? "Multi-specialist orchestration & approval gates"
+                      : "承接多专家协同编排与关键变更待审"}
                   </p>
                 </a>
 
@@ -345,13 +366,13 @@ export function EcosystemSection() {
                     <div className="flex justify-center">
                       <span className="eco-bus-pill">
                         <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                        <span>调动专岗 · 成果回流</span>
+                        <span>{isEn ? "Dispatch · Return results" : "调动专岗 · 成果回流"}</span>
                       </span>
                     </div>
                     <div className="hidden justify-center sm:flex">
                       <span className="eco-bus-pill">
                         <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                        <span>装配能力 · 权益互通</span>
+                        <span>{isEn ? "Equip skills · Shared access" : "装配能力 · 权益互通"}</span>
                       </span>
                     </div>
                   </div>
@@ -378,12 +399,14 @@ export function EcosystemSection() {
                         <span className="eco-node-icon" aria-hidden="true">
                           <AppIcon name="wrench" size={14} />
                         </span>
-                        <span className="text-sm font-semibold text-foreground">工作台</span>
+                        <span className="text-sm font-semibold text-foreground">
+                          {isEn ? "Workbench" : "工作台"}
+                        </span>
                       </span>
-                      <span className="eco-web-tag">网页端</span>
+                      <span className="eco-web-tag">{isEn ? "Web" : "网页端"}</span>
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-1.5">
-                      {NAV_WORKBENCH_PRODUCTS.map((wp) => (
+                      {workbenchProducts.map((wp) => (
                         <span
                           key={wp.name}
                           className="eco-wb-chip whitespace-nowrap"
@@ -400,7 +423,7 @@ export function EcosystemSection() {
                     </svg>
                     <span className="eco-bus-pill">
                       <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                      <span>装配能力 · 权益互通</span>
+                      <span>{isEn ? "Equip skills · Shared access" : "装配能力 · 权益互通"}</span>
                     </span>
                   </div>
 
@@ -417,11 +440,17 @@ export function EcosystemSection() {
                           </span>
                           <span className="text-sm font-semibold text-foreground whitespace-nowrap">Sage Store</span>
                         </span>
-                        <span className="eco-web-tag">网页端</span>
+                        <span className="eco-web-tag">{isEn ? "Web" : "网页端"}</span>
                       </div>
                       <p className="mt-2.5 text-caption font-normal leading-relaxed text-muted-foreground">
-                        {"按工作流单买，支持 Sage App 和 API 接入"}
-                        <span className="whitespace-nowrap">其他 AI</span>
+                        {isEn ? (
+                          "Buy workflows individually; connect Sage App or other AIs via API."
+                        ) : (
+                          <>
+                            {"按工作流单买，支持 Sage App 和 API 接入"}
+                            <span className="whitespace-nowrap">其他 AI</span>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
@@ -443,17 +472,19 @@ export function EcosystemSection() {
                   </svg>
                   <span className="eco-bus-pill">
                     <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                    <span>同口径供数 · 授权互通</span>
+                    <span>{isEn ? "Shared data · Unified auth" : "同口径供数 · 授权互通"}</span>
                   </span>
                 </div>
 
                 {/* Tier 3: Dark Architectural Pedestal (Centered) */}
                 <div className="eco-pedestal-dark text-center">
                   <div className="text-sm font-semibold text-hero-fg">
-                    统一经营数据与权限底座
+                    {isEn ? "Unified Data & Permission Foundation" : "统一经营数据与权限底座"}
                   </div>
                   <p className="mt-1 text-caption font-normal leading-snug text-hero-muted">
-                    同口径供数 · 任务编排与留痕 · 写前确认
+                    {isEn
+                      ? "Consistent metrics · Audit trail · Approval gates"
+                      : "同口径供数 · 任务编排与留痕 · 写前确认"}
                   </p>
                 </div>
               </div>

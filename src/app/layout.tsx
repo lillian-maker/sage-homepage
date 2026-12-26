@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { LangProvider } from "@/lib/i18n";
 import "./globals.css";
 import "../../public/assets/css/motion.css";
 
@@ -102,7 +103,9 @@ export default function RootLayout({
         >
           跳转到正文
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <LangProvider>{children}</LangProvider>
+        </MotionProvider>
         <Script src="assets/js/motion.js" strategy="afterInteractive" />
       </body>
     </html>

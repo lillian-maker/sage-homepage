@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ONBOARDING_PATHS } from "@/data/sage-data";
+import { ONBOARDING_PATHS_EN } from "@/data/sage-data-en";
+import { useLang } from "@/lib/i18n";
 
 interface FormErrors {
   company?: string;
@@ -18,6 +20,9 @@ interface FormErrors {
 }
 
 export function ClosingContactSection() {
+  const { lang } = useLang();
+  const isEn = lang === "en";
+  const onboardingPaths = isEn ? ONBOARDING_PATHS_EN : ONBOARDING_PATHS;
   const [company, setCompany] = React.useState("");
   const [phone, setPhone] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -43,19 +48,21 @@ export function ClosingContactSection() {
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (company.trim().length < 2) {
-      next.company = "请填写至少 2 个字符的公司或品牌名称";
+      next.company = isEn
+        ? "Please enter at least 2 characters for your company or brand."
+        : "请填写至少 2 个字符的公司或品牌名称";
     }
     const cleanPhone = phone.replace(/[\s-]/g, "");
     if (!cleanPhone) {
-      next.phone = "请填写手机号";
+      next.phone = isEn ? "Please enter a phone number." : "请填写手机号";
     } else if (!/^(\+?\d{7,15}|1[3-9]\d{9})$/.test(cleanPhone)) {
-      next.phone = "请填写有效联系电话";
+      next.phone = isEn ? "Please enter a valid phone number." : "请填写有效联系电话";
     }
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = "请填写有效邮箱格式";
+      next.email = isEn ? "Please enter a valid email address." : "请填写有效邮箱格式";
     }
     if (!goal.trim()) {
-      next.goal = "请简述待解决的业务场景";
+      next.goal = isEn ? "Please briefly describe your target workflow." : "请简述待解决的业务场景";
     }
     return next;
   };
@@ -123,14 +130,16 @@ export function ClosingContactSection() {
                     id="contact-title"
                     className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-hero-fg lg:text-section"
                   >
-                    把你想解决的场景交给我们
+                    {isEn ? "Bring us your hardest workflow" : "把你想解决的场景交给我们"}
                   </h2>
                   <p className="mt-3 max-w-[44ch] text-base leading-[1.65] text-hero-muted text-pretty lg:text-lg">
-                    留下你的站点和目标，1 个工作日内帮你搭好脱敏测试环境。
+                    {isEn
+                      ? "Share your stores and goals. We’ll prepare an anonymized sandbox within 1 business day."
+                      : "留下你的站点和目标，1 个工作日内帮你搭好脱敏测试环境。"}
                   </p>
 
                   <div className="mt-8 space-y-3 lg:mt-9">
-                    {ONBOARDING_PATHS.map((path, idx) => (
+                    {onboardingPaths.map((path, idx) => (
                       <a
                         key={path.title}
                         href={path.href}
@@ -164,14 +173,14 @@ export function ClosingContactSection() {
 
                 <div className="contact-selfserve-bar mt-6 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-caption font-medium text-hero-silver">
-                    支持脱敏数据实测验证
+                    {isEn ? "Validate with anonymized data" : "支持脱敏数据实测验证"}
                   </p>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <a href="pages/download.html" className="btn-contact-subtle">
-                      下载 Sage
+                      {isEn ? "Download Sage" : "下载 Sage"}
                     </a>
                     <a href="pages/trial.html" className="btn-contact-subtle">
-                      免费体验
+                      {isEn ? "Try Free" : "免费体验"}
                     </a>
                   </div>
                 </div>
@@ -180,7 +189,7 @@ export function ClosingContactSection() {
               {/* Right: Flagship Elevated Form Pod */}
               <div className="contact-form-pod flex h-full flex-col">
                 <h3 className="text-base font-semibold tracking-normal text-balance text-hero-fg">
-                  预约产品演示
+                  {isEn ? "Book a product demo" : "预约产品演示"}
                 </h3>
 
                 {submitted ? (
@@ -197,10 +206,12 @@ export function ClosingContactSection() {
                       />
                       <div>
                         <p className="text-base font-semibold text-hero-fg">
-                          已收到预约信息
+                          {isEn ? "Request received" : "已收到预约信息"}
                         </p>
                         <p className="mt-1 text-sm leading-relaxed text-hero-muted">
-                          我们将在 1 个工作日内通过预留手机号联系你，并围绕「{company.trim()}」的场景准备演示。
+                          {isEn
+                            ? `We’ll reach out within 1 business day with a tailored walkthrough for “${company.trim()}”.`
+                            : `我们将在 1 个工作日内通过预留手机号联系你，并围绕「${company.trim()}」的场景准备演示。`}
                         </p>
                         <button
                           type="button"
@@ -219,7 +230,7 @@ export function ClosingContactSection() {
                           }}
                           className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-ai-cyan-glow hover:underline cursor-pointer"
                         >
-                          重新填写预约信息
+                          {isEn ? "Submit another request" : "重新填写预约信息"}
                         </button>
                       </div>
                     </div>
@@ -228,7 +239,7 @@ export function ClosingContactSection() {
                   <form onSubmit={handleSubmit} noValidate className="mt-4 flex flex-col gap-3.5">
                     <div>
                       <Label htmlFor="contact-company" className="text-hero-silver">
-                        公司名称
+                        {isEn ? "Company" : "公司名称"}
                       </Label>
                       <Input
                         id="contact-company"
@@ -237,7 +248,7 @@ export function ClosingContactSection() {
                         required
                         autoComplete="organization"
                         maxLength={100}
-                        placeholder="填写公司或品牌"
+                        placeholder={isEn ? "Company or brand name" : "填写公司或品牌"}
                         value={company}
                         onChange={(e) => {
                           setCompany(e.target.value);
@@ -258,7 +269,7 @@ export function ClosingContactSection() {
                     <div className="grid gap-3.5 sm:grid-cols-2">
                       <div>
                         <Label htmlFor="contact-phone" className="text-hero-silver">
-                          手机号
+                          {isEn ? "Phone" : "手机号"}
                         </Label>
                         <Input
                           id="contact-phone"
@@ -268,7 +279,7 @@ export function ClosingContactSection() {
                           required
                           autoComplete="tel"
                           maxLength={30}
-                          placeholder="填写手机号"
+                          placeholder={isEn ? "Phone number" : "填写手机号"}
                           value={phone}
                           onChange={(e) => {
                             setPhone(e.target.value);
@@ -288,7 +299,7 @@ export function ClosingContactSection() {
 
                       <div>
                         <Label htmlFor="contact-email" className="text-hero-silver">
-                          工作邮箱（选填）
+                          {isEn ? "Work email (optional)" : "工作邮箱（选填）"}
                         </Label>
                         <Input
                           id="contact-email"
@@ -318,7 +329,7 @@ export function ClosingContactSection() {
 
                     <div>
                       <Label htmlFor="contact-goal" className="text-hero-silver">
-                        业务场景
+                        {isEn ? "Target workflow" : "业务场景"}
                       </Label>
                       <Textarea
                         id="contact-goal"
@@ -327,7 +338,7 @@ export function ClosingContactSection() {
                         rows={2}
                         required
                         maxLength={2000}
-                        placeholder="简述待解决场景"
+                        placeholder={isEn ? "Briefly describe what you want to solve" : "简述待解决场景"}
                         value={goal}
                         onChange={(e) => {
                           setGoal(e.target.value);
@@ -347,11 +358,15 @@ export function ClosingContactSection() {
 
                     <div className="flex flex-col gap-3 pt-1">
                       <Button type="submit" variant="primary" className="btn-contact-submit">
-                        提交预约
+                        {isEn ? "Request Demo" : "提交预约"}
                       </Button>
                       <p className="inline-flex items-center justify-center gap-1.5 text-caption leading-relaxed text-hero-muted">
                         <AppIcon name="shield-check" size={13} className="shrink-0 text-hero-silver" />
-                        <span>信息仅用于预约沟通，90 天内清除。</span>
+                        <span>
+                          {isEn
+                            ? "Used only to schedule your demo; deleted within 90 days."
+                            : "信息仅用于预约沟通，90 天内清除。"}
+                        </span>
                       </p>
                     </div>
                   </form>
@@ -368,7 +383,7 @@ export function ClosingContactSection() {
           <div className="hairline-fade-dark mb-5" aria-hidden="true" />
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_repeat(4,minmax(0,0.725fr))] lg:gap-5">
             <div className="flex flex-col gap-2">
-              <a href="#top" aria-label="Sage 首页" className="inline-flex min-h-8 w-fit items-center">
+              <a href="#top" aria-label={isEn ? "Sage Home" : "Sage 首页"} className="inline-flex min-h-8 w-fit items-center">
                 <img
                   src="assets/brand/sage-logo-website.svg"
                   alt="Sage"
@@ -380,46 +395,48 @@ export function ClosingContactSection() {
                 />
               </a>
               <p className="text-caption leading-relaxed text-hero-muted">
-                AI 专家协同，立足真实经营。
+                {isEn
+                  ? "AI specialists grounded in live ops."
+                  : "AI 专家协同，立足真实经营。"}
               </p>
             </div>
 
             <div>
-              <div className="footer-col-heading">产品</div>
+              <div className="footer-col-heading">{isEn ? "Products" : "产品"}</div>
               <ul className="footer-col-list">
                 <li><a href="pages/download.html">Sage App</a></li>
                 <li><span aria-disabled="true" className="footer-static-item">Sage Store</span></li>
-                <li><span aria-disabled="true" className="footer-static-item">工作台</span></li>
+                <li><span aria-disabled="true" className="footer-static-item">{isEn ? "Workbench" : "工作台"}</span></li>
               </ul>
             </div>
 
             <div>
-              <div className="footer-col-heading">了解 Sage</div>
+              <div className="footer-col-heading">{isEn ? "Explore" : "了解 Sage"}</div>
               <ul className="footer-col-list">
-                <li><a href="pages/team.html">AI 团队</a></li>
-                <li><a href="#team">经营场景</a></li>
-                <li><a href="pages/enterprise.html">企业服务</a></li>
-                <li><a href="pages/pricing.html">价格</a></li>
+                <li><a href="pages/team.html">{isEn ? "AI Team" : "AI 团队"}</a></li>
+                <li><a href="#team">{isEn ? "Scenarios" : "经营场景"}</a></li>
+                <li><a href="pages/enterprise.html">{isEn ? "Enterprise" : "企业服务"}</a></li>
+                <li><a href="pages/pricing.html">{isEn ? "Pricing" : "价格"}</a></li>
               </ul>
             </div>
 
             <div>
-              <div className="footer-col-heading">资源</div>
+              <div className="footer-col-heading">{isEn ? "Resources" : "资源"}</div>
               <ul className="footer-col-list">
-                <li><a href="pages/docs.html">文档</a></li>
-                <li><a href="pages/docs.html?article=sage-store-api">API 与 MCP 接入</a></li>
-                <li><a href="pages/download.html">下载 Sage</a></li>
-                <li><a href="#contact">预约演示</a></li>
+                <li><a href="pages/docs.html">{isEn ? "Docs" : "文档"}</a></li>
+                <li><a href="pages/docs.html?article=sage-store-api">{isEn ? "API & MCP" : "API 与 MCP 接入"}</a></li>
+                <li><a href="pages/download.html">{isEn ? "Download" : "下载 Sage"}</a></li>
+                <li><a href="#contact">{isEn ? "Book Demo" : "预约演示"}</a></li>
               </ul>
             </div>
 
             <div>
-              <div className="footer-col-heading">账户</div>
+              <div className="footer-col-heading">{isEn ? "Account" : "账户"}</div>
               <ul className="footer-col-list">
-                <li><a href="pages/auth.html?return=%2F">登录</a></li>
-                <li><a href="pages/billing.html">订阅与账单</a></li>
-                <li><a href="pages/trial.html">免费体验</a></li>
-                <li><a href="pages/notifications.html">通知</a></li>
+                <li><a href="pages/auth.html?return=%2F">{isEn ? "Sign In" : "登录"}</a></li>
+                <li><a href="pages/billing.html">{isEn ? "Billing" : "订阅与账单"}</a></li>
+                <li><a href="pages/trial.html">{isEn ? "Try Free" : "免费体验"}</a></li>
+                <li><a href="pages/notifications.html">{isEn ? "Notifications" : "通知"}</a></li>
               </ul>
             </div>
           </div>
@@ -427,18 +444,22 @@ export function ClosingContactSection() {
             <ul className="footer-legal-list">
               <li>
                 <a href="pages/privacy.html" className="inline-flex min-h-8 items-center py-0.5 hover:text-hero-fg">
-                  隐私政策
+                  {isEn ? "Privacy Policy" : "隐私政策"}
                 </a>
               </li>
               <li>
                 <a href="pages/terms.html" className="inline-flex min-h-8 items-center py-0.5 hover:text-hero-fg">
-                  服务条款
+                  {isEn ? "Terms of Service" : "服务条款"}
                 </a>
               </li>
             </ul>
             <ul className="footer-legal-list">
               <li>
-                <span>© 2026 深圳市众妙之门科技有限公司</span>
+                <span>
+                  {isEn
+                    ? "© 2026 Shenzhen Zhongmiao Zhimen Technology Co., Ltd."
+                    : "© 2026 深圳市众妙之门科技有限公司"}
+                </span>
               </li>
               <li>
                 <a

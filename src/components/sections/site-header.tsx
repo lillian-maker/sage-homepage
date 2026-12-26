@@ -10,9 +10,17 @@ import {
   NAV_WORKBENCH_PRODUCTS,
   type NavProductItem,
 } from "@/data/sage-data";
+import {
+  NAV_PRODUCT_ITEMS_EN,
+  NAV_STORE_EN,
+  NAV_WORKBENCH_PRODUCTS_EN,
+} from "@/data/sage-data-en";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
+  const { lang, toggleLang } = useLang();
+  const isEn = lang === "en";
   const [isLightNav, setIsLightNav] = React.useState(false);
   const [productOpen, setProductOpen] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -85,7 +93,11 @@ export function SiteHeader() {
     }
   };
 
-  const appItem = NAV_PRODUCT_ITEMS[0];
+  const productItems = isEn ? NAV_PRODUCT_ITEMS_EN : NAV_PRODUCT_ITEMS;
+  const storeInfo = isEn ? NAV_STORE_EN : NAV_STORE;
+  const workbenchProducts = isEn ? NAV_WORKBENCH_PRODUCTS_EN : NAV_WORKBENCH_PRODUCTS;
+  const appItem = productItems[0];
+  const webTag = isEn ? "Web" : "网页端";
 
   return (
     /* Backdrop blur lives on an isolated sibling layer below so Chromium never creates
@@ -111,7 +123,7 @@ export function SiteHeader() {
       <div className="mx-auto grid h-16 max-w-[1260px] grid-cols-[1fr_auto] items-center gap-4 px-5 lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] lg:px-8">
         <a
           href="#top"
-          aria-label="Sage 首页"
+          aria-label={isEn ? "Sage Home" : "Sage 首页"}
           className="inline-flex min-h-11 items-center justify-self-start rounded-md"
         >
           <img
@@ -129,7 +141,7 @@ export function SiteHeader() {
 
         <nav
           ref={navRef}
-          aria-label="主导航"
+          aria-label={isEn ? "Primary navigation" : "主导航"}
           onBlur={(event) => {
             if (
               productOpen &&
@@ -139,7 +151,7 @@ export function SiteHeader() {
               setProductOpen(false);
             }
           }}
-          className="relative hidden items-center gap-1 lg:flex"
+          className="relative hidden items-center gap-0.5 xl:gap-1 lg:flex"
         >
           <button
             ref={productTriggerRef}
@@ -148,7 +160,7 @@ export function SiteHeader() {
             aria-controls={productOpen ? "nav-product-menu" : undefined}
             onClick={() => setProductOpen((prev) => !prev)}
             className={cn(
-              "inline-flex min-h-11 items-center gap-1.5 rounded-md px-3.5 text-sm font-medium transition-[background-color,color] duration-150 cursor-pointer",
+              "inline-flex min-h-11 items-center gap-1 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer xl:gap-1.5 xl:px-3.5",
               isLightNav
                 ? productOpen
                   ? "bg-surface-subtle text-primary"
@@ -158,7 +170,7 @@ export function SiteHeader() {
                   : "text-hero-fg/90 hover:bg-[var(--hero-glass)] hover:text-hero-fg",
             )}
           >
-            <span>产品</span>
+            <span>{isEn ? "Products" : "产品"}</span>
             <AppIcon
               name="chevron-down"
               size={16}
@@ -174,7 +186,7 @@ export function SiteHeader() {
               <motion.div
                 id="nav-product-menu"
                 role="region"
-                aria-label="Sage 产品"
+                aria-label={isEn ? "Sage Products" : "Sage 产品"}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: 6 }}
@@ -195,7 +207,7 @@ export function SiteHeader() {
                         isLightNav ? "text-muted-foreground" : "text-hero-silver/80",
                       )}
                     >
-                      平台与商店
+                      {isEn ? "Platforms & Store" : "平台与商店"}
                     </div>
                     <div className="flex flex-col gap-1.5">
                       {appItem ? (
@@ -274,7 +286,7 @@ export function SiteHeader() {
                                 isLightNav ? "text-foreground" : "text-hero-fg",
                               )}
                             >
-                              {NAV_STORE.name}
+                              {storeInfo.name}
                             </span>
                             <span
                               className={cn(
@@ -284,7 +296,7 @@ export function SiteHeader() {
                                   : "bg-hero-surface text-hero-silver",
                               )}
                             >
-                              网页端
+                              {webTag}
                             </span>
                           </span>
                           <span
@@ -293,7 +305,7 @@ export function SiteHeader() {
                               isLightNav ? "text-muted-foreground" : "text-hero-silver/80",
                             )}
                           >
-                            {NAV_STORE.role}
+                            {storeInfo.role}
                           </span>
                         </span>
                       </div>
@@ -314,7 +326,7 @@ export function SiteHeader() {
                           isLightNav ? "text-muted-foreground" : "text-hero-silver/80",
                         )}
                       >
-                        工作台
+                        {isEn ? "Workbench" : "工作台"}
                       </span>
                       <span
                         className={cn(
@@ -324,11 +336,11 @@ export function SiteHeader() {
                             : "bg-hero-surface text-hero-silver",
                         )}
                       >
-                        网页端
+                        {webTag}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 gap-1">
-                      {NAV_WORKBENCH_PRODUCTS.map((wp) => (
+                      {workbenchProducts.map((wp) => (
                         <div
                           key={wp.name}
                           aria-disabled="true"
@@ -374,7 +386,9 @@ export function SiteHeader() {
                       : "bg-hero-surface/70 text-hero-muted",
                   )}
                 >
-                  网页端工作台与 Sage Store 随账户订阅同步开通；三端共用一套账号、数据口径与权限。
+                  {isEn
+                    ? "Web workbench and Sage Store unlock with your plan—one account, data layer, and permission set."
+                    : "网页端工作台与 Sage Store 随账户订阅同步开通；三端共用一套账号、数据口径与权限。"}
                 </div>
               </motion.div>
             ) : null}
@@ -383,50 +397,89 @@ export function SiteHeader() {
           <a
             href="pages/team.html"
             className={cn(
-              "inline-flex min-h-11 items-center rounded-md px-3.5 text-sm font-medium transition-[background-color,color] duration-150",
+              "inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 xl:px-3.5",
               isLightNav
                 ? "text-foreground hover:bg-surface-subtle hover:text-primary"
                 : "text-hero-fg/90 hover:bg-[var(--hero-glass)] hover:text-hero-fg",
             )}
           >
-            AI 团队
+            {isEn ? "AI Team" : "AI 团队"}
           </a>
           <a
             href="pages/enterprise.html"
             className={cn(
-              "inline-flex min-h-11 items-center rounded-md px-3.5 text-sm font-medium transition-[background-color,color] duration-150",
+              "inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 xl:px-3.5",
               isLightNav
                 ? "text-foreground hover:bg-surface-subtle hover:text-primary"
                 : "text-hero-fg/90 hover:bg-[var(--hero-glass)] hover:text-hero-fg",
             )}
           >
-            企业服务
+            {isEn ? "Enterprise" : "企业服务"}
           </a>
           <a
             href="pages/pricing.html"
             className={cn(
-              "inline-flex min-h-11 items-center rounded-md px-3.5 text-sm font-medium transition-[background-color,color] duration-150",
+              "inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 xl:px-3.5",
               isLightNav
                 ? "text-foreground hover:bg-surface-subtle hover:text-primary"
                 : "text-hero-fg/90 hover:bg-[var(--hero-glass)] hover:text-hero-fg",
             )}
           >
-            价格
+            {isEn ? "Pricing" : "价格"}
           </a>
           <a
             href="pages/docs.html"
             className={cn(
-              "inline-flex min-h-11 items-center rounded-md px-3.5 text-sm font-medium transition-[background-color,color] duration-150",
+              "inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 xl:px-3.5",
               isLightNav
                 ? "text-foreground hover:bg-surface-subtle hover:text-primary"
                 : "text-hero-fg/90 hover:bg-[var(--hero-glass)] hover:text-hero-fg",
             )}
           >
-            文档
+            {isEn ? "Docs" : "文档"}
           </a>
         </nav>
 
         <div className="flex items-center justify-self-end gap-2">
+          <button
+            type="button"
+            onClick={toggleLang}
+            data-lang-toggle="true"
+            aria-label={lang === "zh" ? "Switch to English" : "切换为中文"}
+            className={cn(
+              "inline-flex h-9 shrink-0 items-center gap-1 rounded-md border px-2.5 text-caption font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-150 cursor-pointer",
+              isLightNav
+                ? "border-border bg-background/80 text-muted-foreground hover:border-primary/35 hover:bg-surface-subtle hover:text-foreground"
+                : "border-[var(--glass-ocean-border)] bg-[var(--hero-glass)] text-hero-silver/80 hover:border-hero-silver/40 hover:text-hero-fg",
+            )}
+          >
+            <span
+              className={cn(
+                lang === "zh"
+                  ? isLightNav
+                    ? "font-semibold text-foreground"
+                    : "font-semibold text-hero-fg"
+                  : "opacity-70",
+              )}
+            >
+              中
+            </span>
+            <span aria-hidden="true" className="opacity-45">
+              /
+            </span>
+            <span
+              className={cn(
+                lang === "en"
+                  ? isLightNav
+                    ? "font-semibold text-foreground"
+                    : "font-semibold text-hero-fg"
+                  : "opacity-70",
+              )}
+            >
+              EN
+            </span>
+          </button>
+
           <a
             href="pages/auth.html?return=%2F"
             className={cn(
@@ -436,16 +489,24 @@ export function SiteHeader() {
                 : "text-hero-fg/90 hover:bg-[var(--hero-glass)] hover:text-hero-fg",
             )}
           >
-            登录
+            {isEn ? "Sign In" : "登录"}
           </a>
 
           <Button asChild variant="primary" size="nav" className="hidden h-10 whitespace-nowrap sm:inline-flex">
-            <a href="pages/download.html">下载 Sage</a>
+            <a href="pages/download.html">{isEn ? "Download" : "下载 Sage"}</a>
           </Button>
 
           <button
             type="button"
-            aria-label={mobileOpen ? "关闭导航菜单" : "打开导航菜单"}
+            aria-label={
+              mobileOpen
+                ? isEn
+                  ? "Close navigation menu"
+                  : "关闭导航菜单"
+                : isEn
+                  ? "Open navigation menu"
+                  : "打开导航菜单"
+            }
             aria-expanded={mobileOpen}
             aria-controls={mobileOpen ? "mobile-nav" : undefined}
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -464,7 +525,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <nav
           id="mobile-nav"
-          aria-label="移动端导航"
+          aria-label={isEn ? "Mobile navigation" : "移动端导航"}
           className={cn(
             "max-h-[calc(100svh-64px)] overflow-y-auto px-5 py-4 lg:hidden",
             isLightNav
@@ -473,7 +534,9 @@ export function SiteHeader() {
           )}
         >
           <div className="flex flex-col gap-1">
-            <div className="px-3 pb-1 pt-1 text-micro font-semibold opacity-80">产品</div>
+            <div className="px-3 pb-1 pt-1 text-micro font-semibold opacity-80">
+              {isEn ? "Products" : "产品"}
+            </div>
             {appItem ? (
               <a
                 href={appItem.href}
@@ -488,7 +551,7 @@ export function SiteHeader() {
               aria-disabled="true"
               className="flex min-h-11 cursor-default select-none items-center justify-between rounded-md px-3 text-base font-medium"
             >
-              <span>{NAV_STORE.name}</span>
+              <span>{storeInfo.name}</span>
               <span
                 className={cn(
                   "rounded-sm px-1.5 py-0.5 text-micro font-medium",
@@ -497,12 +560,14 @@ export function SiteHeader() {
                     : "bg-hero-surface text-hero-silver",
                 )}
               >
-                网页端
+                {webTag}
               </span>
             </div>
-            <div className="mt-1 px-3 pb-1 pt-2 text-micro font-semibold opacity-80">工作台</div>
+            <div className="mt-1 px-3 pb-1 pt-2 text-micro font-semibold opacity-80">
+              {isEn ? "Workbench" : "工作台"}
+            </div>
             <div className="flex flex-wrap gap-1.5 px-3 pb-2">
-              {NAV_WORKBENCH_PRODUCTS.map((wp) => (
+              {workbenchProducts.map((wp) => (
                 <span
                   key={wp.name}
                   aria-disabled="true"
@@ -518,46 +583,88 @@ export function SiteHeader() {
               ))}
             </div>
             <div className="mt-1 border-t border-current/10 px-3 pb-1 pt-3 text-micro font-semibold opacity-80">
-              了解 Sage
+              {isEn ? "Explore Sage" : "了解 Sage"}
             </div>
             <a
               href="pages/team.html"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-11 items-center rounded-md px-3 text-base font-medium"
             >
-              AI 团队
+              {isEn ? "AI Team" : "AI 团队"}
             </a>
             <a
               href="pages/enterprise.html"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-11 items-center rounded-md px-3 text-base font-medium"
             >
-              企业服务
+              {isEn ? "Enterprise" : "企业服务"}
             </a>
             <a
               href="pages/pricing.html"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-11 items-center rounded-md px-3 text-base font-medium"
             >
-              价格
+              {isEn ? "Pricing" : "价格"}
             </a>
             <a
               href="pages/docs.html"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-11 items-center rounded-md px-3 text-base font-medium"
             >
-              文档
+              {isEn ? "Docs" : "文档"}
             </a>
+            <div className="flex min-h-11 items-center justify-between rounded-md px-3">
+              <span className="text-base font-medium opacity-90">
+                {isEn ? "Language" : "语言"}
+              </span>
+              <button
+                type="button"
+                onClick={toggleLang}
+                aria-label={lang === "zh" ? "Switch to English" : "切换为中文"}
+                className={cn(
+                  "inline-flex h-8 shrink-0 items-center gap-1 rounded-md border px-2.5 text-caption font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-150 cursor-pointer",
+                  isLightNav
+                    ? "border-border bg-background/80 text-muted-foreground hover:border-primary/35 hover:bg-surface-subtle hover:text-foreground"
+                    : "border-[var(--glass-ocean-border)] bg-[var(--hero-glass)] text-hero-silver/80 hover:border-hero-silver/40 hover:text-hero-fg",
+                )}
+              >
+                <span
+                  className={cn(
+                    lang === "zh"
+                      ? isLightNav
+                        ? "font-semibold text-foreground"
+                        : "font-semibold text-hero-fg"
+                      : "opacity-70",
+                  )}
+                >
+                  中
+                </span>
+                <span aria-hidden="true" className="opacity-45">
+                  /
+                </span>
+                <span
+                  className={cn(
+                    lang === "en"
+                      ? isLightNav
+                        ? "font-semibold text-foreground"
+                        : "font-semibold text-hero-fg"
+                      : "opacity-70",
+                  )}
+                >
+                  EN
+                </span>
+              </button>
+            </div>
             <a
               href="pages/auth.html?return=%2F"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-11 items-center rounded-md px-3 text-base font-medium"
             >
-              登录
+              {isEn ? "Sign In" : "登录"}
             </a>
             <div className="pt-2">
               <Button asChild variant="primary" className="w-full">
-                <a href="pages/download.html">下载 Sage</a>
+                <a href="pages/download.html">{isEn ? "Download" : "下载 Sage"}</a>
               </Button>
             </div>
           </div>
