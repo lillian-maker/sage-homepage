@@ -130,12 +130,12 @@ export function ClosingContactSection() {
                     id="contact-title"
                     className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-hero-fg lg:text-section"
                   >
-                    {isEn ? "Bring one real problem" : "先拿一个真实问题试试"}
+                    {isEn ? "Bring us your hardest workflow" : "把你想解决的场景交给我们"}
                   </h2>
                   <p className="mt-3 max-w-[44ch] text-base leading-[1.65] text-hero-muted text-pretty lg:text-lg">
                     {isEn
-                      ? "Leave your details — we’ll run it on anonymized data within one business day."
-                      : "留个联系方式，1 个工作日内用脱敏数据跑给你看。"}
+                      ? "Share your stores and goals. We’ll prepare an anonymized sandbox within 1 business day."
+                      : "留下你的站点和目标，1 个工作日内帮你搭好脱敏测试环境。"}
                   </p>
 
                   <div className="mt-8 space-y-3 lg:mt-9">

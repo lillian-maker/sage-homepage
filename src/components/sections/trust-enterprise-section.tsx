@@ -63,12 +63,12 @@ export function TrustEnterpriseSection() {
                   id="trust-title"
                   className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-foreground lg:text-section"
                 >
-                  {isEn ? "AI does the work. You make the calls." : "AI 干活，你说了算"}
+                  {isEn ? "Built for live operations you can trust" : "为什么敢把真实执行交给 Sage"}
                 </h2>
                 <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty xl:whitespace-nowrap lg:text-lg">
                   {isEn
-                    ? "AI drafts and analyzes. You approve every change. Fourteen days later, we reconcile the P&L."
-                    : "方案和草稿 AI 出；改不改、发不发，你拍板；赚没赚，14 天后对账。"}
+                    ? "AI drafts plans; humans own approvals, proof checks, and final P&L verification."
+                    : "分析与方案由 AI 产出，关键授权、依据复核与盈亏核验归人掌控。"}
                 </p>
               </div>
 

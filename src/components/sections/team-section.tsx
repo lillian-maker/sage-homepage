@@ -211,23 +211,24 @@ export function TeamSection() {
             >
               {isEn ? (
                 <>
-                  From launch to repeat purchase, every job has an owner.
+                  10 business scenarios,{" "}
+                  <span data-sm-count="53" className="tabular-nums">53</span> AI specialists
                 </>
               ) : (
                 <>
-                  从开店到复购，每件事都有专人接手
+                  十大经营场景，<span data-sm-count="53" className="tabular-nums">53</span> 位 AI 专家动态协同
                 </>
               )}
             </h2>
             <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
               {isEn ? (
                 <>
-                  <span data-sm-count="53" className="tabular-nums">53</span> AI specialists across <span data-sm-count="52" className="tabular-nums">52</span> focus areas and{" "}
-                  <span data-sm-count="117" className="tabular-nums">117</span> workflows — teamed per task, cross-checked before delivery.
+                  Covering <span data-sm-count="52" className="tabular-nums">52</span> focus areas and{" "}
+                  <span data-sm-count="117" className="tabular-nums">117</span> live workflows—staffed dynamically and cross-reviewed.
                 </>
               ) : (
                 <>
-                  <span data-sm-count="53" className="tabular-nums">53</span> 位 AI 专家，覆盖 <span data-sm-count="52" className="tabular-nums">52</span> 项业务、<span data-sm-count="117" className="tabular-nums">117</span> 项工作，按事组队、交叉复核后交付。
+                  覆盖 <span data-sm-count="52" className="tabular-nums">52</span> 项细分业务与 <span data-sm-count="117" className="tabular-nums">117</span> 项实际工作，按任务实时组队接力、独立复核交付。
                 </>
               )}
             </p>

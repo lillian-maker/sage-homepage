@@ -159,12 +159,12 @@ export function EcosystemSection() {
               id="ecosystem-title"
               className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-foreground lg:text-section"
             >
-              {isEn ? "One account. The full Sage suite." : "一个账号，用上 Sage 生态全套产品"}
+              {isEn ? "Multi-surface collaboration on one live ledger" : "多端协同，基于同一套实时经营数据"}
             </h2>
             <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
               {isEn
-                ? "Desktop runs the team, web workbenches go deep, the Store adds skills by the piece."
-                : "桌面端管协同，网页端做专活，商店里按件加能力。"}
+                ? "Sage App orchestrates, Workbench executes specialist workflows, and Sage Store connects other AIs."
+                : "Sage App 协同推进，工作台专岗深耕，Sage Store 按需接入其他 AI。"}
             </p>
           </div>
 
