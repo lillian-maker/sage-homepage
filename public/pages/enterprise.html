@@ -141,26 +141,6 @@
       margin: 0 auto 46px;
       text-align: center;
     }
-    .en-split-head {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 34px;
-      text-align: left;
-    }
-    @media (min-width: 920px) {
-      .en-split-head {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 32px;
-      }
-      .en-split-head .en-sub {
-        margin: 0;
-        max-width: 390px;
-        text-align: right;
-      }
-    }
 
     /* =================================================================
        S1 HERO — Ref 644 NexaCore Control (3-col horizontal + spirograph dial)
@@ -1015,10 +995,6 @@
       font-weight: 600;
       color: var(--ink-primary);
     }
-    .en-sz-hint {
-      font-size: 12px;
-      color: var(--ink-subtle);
-    }
     .en-sz-seg {
       display: inline-flex;
       flex-wrap: wrap;
@@ -1368,13 +1344,6 @@
       outline: 2px solid var(--en-steel);
       outline-offset: 2px;
     }
-    .en-sz-note {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--ink-subtle);
-      text-align: center;
-    }
 
     .ent-prefill-bar {
       margin-bottom: 18px;
@@ -1677,7 +1646,7 @@
     <!-- S2 Console: Ref 661 Nimbus Demo (single #0B1220 window) -->
     <section class="en-band-mist" aria-labelledby="en-con-heading">
       <div class="sage-ruler">
-        <div class="en-split-head">
+        <div class="en-sec-head">
           <h2 class="en-h2" id="en-con-heading">一个空间管清数据、<span class="mv-nw">规则与审批</span></h2>
           <p class="en-sub">不推翻现有系统，把只读连接、业务口径与审批边界放进同一张控制台。</p>
         </div>
@@ -1736,7 +1705,7 @@
     <!-- S4 Security: Ref 662 Nimbus Security -->
     <section class="en-band-mist" id="en-security" aria-labelledby="en-sec-heading">
       <div class="sage-ruler">
-        <div class="en-split-head">
+        <div class="en-sec-head">
           <h2 class="en-h2" id="en-sec-heading">安全与权限边界</h2>
           <p class="en-sub">以只读方式连接既有系统，所有外部写入须经确认批准。</p>
         </div>
@@ -1904,7 +1873,6 @@
             <div class="en-sz-group">
               <div class="en-sz-label-row">
                 <span class="en-sz-label" id="en-sz-lbl-stack">拟接入系统</span>
-                <span class="en-sz-hint" id="en-sz-hint-stack">可多选</span>
               </div>
               <div class="en-sz-chips" role="group" aria-labelledby="en-sz-lbl-stack">
                 <label class="en-sz-chip"><input type="checkbox" name="sz-stack" value="Amazon" checked /><span data-sz-label="stack.Amazon">Amazon</span></label>
@@ -1918,7 +1886,6 @@
             <div class="en-sz-group">
               <div class="en-sz-label-row">
                 <span class="en-sz-label" id="en-sz-lbl-sec">安全与合规要求</span>
-                <span class="en-sz-hint" id="en-sz-hint-sec">默认已启用核心隔离项</span>
               </div>
               <div class="en-sz-checks" role="group" aria-labelledby="en-sz-lbl-sec">
                 <label class="en-sz-check"><input type="checkbox" name="sz-sec" value="iso" checked /><span data-sz-label="sec.iso">多品牌 / 多部门空间严格隔离</span></label>
@@ -1961,7 +1928,6 @@
               <button type="button" class="en-sz-apply" id="en-sizing-apply">带入配置并预约评估 ↓</button>
               <button type="button" class="en-sz-copy" id="en-sz-copy-link" aria-live="polite">复制自检配置链接</button>
             </div>
-            <p class="en-sz-note" id="en-sz-note">带入后仍可在下方自由调整，评估阶段不产生任何费用。</p>
           </aside>
         </div>
       </div>
@@ -2525,9 +2491,7 @@
           lblSeats: "团队席位规模",
           lblStores: "在营店铺数",
           lblStack: "拟接入系统",
-          hintStack: "可多选",
           lblSec: "安全与合规要求",
-          hintSec: "默认已启用核心隔离项",
           badge: "推荐部署路径",
           cadenceLbl: "预计落地周期",
           sceneLbl: "匹配关注场景",
@@ -2537,7 +2501,6 @@
           copyDone: "已复制链接 ✓",
           fromRoiBase: "已从毛利测算器带入规模口径",
           fromRoiDismissAria: "关闭提示",
-          note: "带入后仍可在下方自由调整，评估阶段不产生任何费用。",
           modeTagPrefix: "对应表单：",
           clearBtn: "清除带入",
           seats: { s10: "10–25 席", s26: "26–80 席", s80: "80 席以上" },
@@ -2593,9 +2556,7 @@
           lblSeats: "Team Seats",
           lblStores: "Active Stores",
           lblStack: "Systems to Connect",
-          hintStack: "Multi-select",
           lblSec: "Security & Compliance Requirements",
-          hintSec: "Core isolation safeguards enabled by default",
           badge: "Recommended Path",
           cadenceLbl: "Estimated Cadence",
           sceneLbl: "Matched Focus Scene",
@@ -2605,7 +2566,6 @@
           copyDone: "Link Copied ✓",
           fromRoiBase: "Pre-filled from ROI Calculator",
           fromRoiDismissAria: "Dismiss",
-          note: "You can freely adjust any field below. Scoping carries zero fee.",
           modeTagPrefix: "Form track: ",
           clearBtn: "Clear",
           seats: { s10: "10–25 seats", s26: "26–80 seats", s80: "80+ seats" },
@@ -2856,9 +2816,7 @@
         document.getElementById("en-sz-lbl-seats").textContent = dict.lblSeats;
         document.getElementById("en-sz-lbl-stores").textContent = dict.lblStores;
         document.getElementById("en-sz-lbl-stack").textContent = dict.lblStack;
-        document.getElementById("en-sz-hint-stack").textContent = dict.hintStack;
         document.getElementById("en-sz-lbl-sec").textContent = dict.lblSec;
-        document.getElementById("en-sz-hint-sec").textContent = dict.hintSec;
         document.getElementById("en-sz-badge").textContent = dict.badge;
         document.getElementById("en-sz-mode-tag").textContent = dict.modeTagPrefix + modeLabel;
         document.getElementById("en-sz-rec-title").textContent = track.title;
@@ -2870,7 +2828,6 @@
         document.getElementById("en-sz-sg-lbl").textContent = dict.sgLbl;
         document.getElementById("en-sizing-apply").textContent = dict.applyBtn;
         if (szCopyBtn) szCopyBtn.textContent = szCopiedActive ? dict.copyDone : dict.copyBtn;
-        document.getElementById("en-sz-note").textContent = dict.note;
         renderFromRoiBanner();
 
         var labelMap = {

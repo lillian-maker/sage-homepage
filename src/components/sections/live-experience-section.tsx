@@ -745,8 +745,8 @@ export function LiveExperienceSection() {
                 className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-foreground lg:text-section"
               >
                 {isEn
-                  ? "Siloed tools miss the picture; teams find the optimum"
-                  : "单点只看局部，多岗联合算出最优解"}
+                  ? "Generic AI answers one question; Sage teams find the optimum"
+                  : "普通 AI 只答一个问题，Sage 多岗联合找出最优解"}
               </h2>
               <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
                 {isEn
