@@ -249,8 +249,7 @@ Sage 知识包	Sage Pack
 有效产物反哺知识中心	Verified Outputs Feed KB
 核准成果写回知识库，持续校准决策基线	Approved outputs calibrate future baselines
 悬停任意节点查看知识沉淀流向 · 本机优先索引，修改稿逐格确认后原子回写	Hover any node to trace knowledge flow · Local-first with atomic diff writes
-3 位管理统筹，8 大专业域 50 个专岗	3 Executive Leads & 50 Specialists Across 8 Domains
-切换专业域，查看岗位职责、主要交付与独立复核安排。	Filter by domain to inspect ownership, standard deliverables, and cross-review seats.
+53 席岗位专家，覆盖出海经营全链路	53 AI Specialists Covering Full-Funnel Cross-Border Ops
 按经营难题	By Challenge
 新品选品与 VOC 痛点	Product Discovery & VOC
 首批补货与断货预警	Restock & Stockout Risk
