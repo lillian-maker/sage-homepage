@@ -1047,17 +1047,17 @@
        Open porcelain canvas · zero box-in-box · fiber-optic curves
        ================================================================= */
     .tm-eq-pill {
-      margin: 18px auto 0;
+      margin: 14px auto 0;
       display: inline-flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 6px 10px;
-      padding: 6px 18px;
-      border-radius: 9999px;
-      background: #f8fafc;
-      border: 1px solid var(--tm-hair);
-      font-size: 13px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--ink-secondary);
     }
@@ -1940,189 +1940,6 @@
       min-width: 0;
     }
 
-    /* Zero-Jump Role Spotlight Brief Card (lives OUTSIDE #tm-roster-panel) */
-    .tm-spotlight {
-      margin-top: 18px;
-      padding: 22px 24px;
-      border-radius: 16px;
-      background: #ffffff;
-      border: 1px solid rgba(57, 99, 151, 0.16);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025), 0 14px 32px -18px rgba(57, 99, 151, 0.16);
-    }
-    .tm-spotlight-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
-      align-items: center;
-    }
-    @media (min-width: 1024px) {
-      .tm-spotlight-inner {
-        grid-template-columns: minmax(228px, 0.88fr) minmax(0, 1.85fr) auto;
-        gap: 28px;
-      }
-    }
-    .tm-spotlight-inner.is-anim {
-      animation: tmSpotIn 220ms var(--tm-ease) both;
-    }
-    @keyframes tmSpotIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tm-spot-id {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-    .tm-av.is-lg {
-      width: 52px;
-      height: 52px;
-    }
-    .tm-spot-id-meta {
-      min-width: 0;
-      flex: 1;
-    }
-    .tm-spot-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--ink-primary);
-    }
-    .tm-spot-badges {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .tm-spot-dom {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      background: #f6f8fb;
-      border: 1px solid var(--tm-hair);
-      color: var(--ink-secondary);
-      font-size: 11px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .tm-spot-seat {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      background: #f6f8fb;
-      border: 1px solid var(--tm-hair);
-      color: var(--ink-muted);
-      font-size: 11px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .tm-spot-seat.is-rev {
-      background: var(--tm-steel-soft);
-      border-color: rgba(57, 99, 151, 0.24);
-      color: var(--tm-steel-deep);
-      font-weight: 600;
-    }
-    .tm-spot-body {
-      display: grid;
-      gap: 8px;
-      padding: 14px 0;
-      border-top: 1px solid var(--tm-hair-soft);
-      border-bottom: 1px solid var(--tm-hair-soft);
-      min-width: 0;
-    }
-    @media (min-width: 1024px) {
-      .tm-spot-body {
-        padding: 0 24px;
-        border-top: 0;
-        border-bottom: 0;
-        border-left: 1px solid var(--tm-hair-soft);
-        border-right: 1px solid var(--tm-hair-soft);
-      }
-    }
-    .tm-spot-row {
-      display: grid;
-      grid-template-columns: 82px minmax(0, 1fr);
-      gap: 10px;
-      align-items: baseline;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    @media (max-width: 479px) {
-      .tm-spot-row {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2px;
-      }
-    }
-    .tm-spot-k {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-subtle);
-      white-space: nowrap;
-    }
-    .tm-spot-v {
-      color: var(--ink-secondary);
-      min-width: 0;
-    }
-    .tm-spot-v strong {
-      color: var(--ink-primary);
-      font-weight: 600;
-    }
-    .tm-spot-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    @media (min-width: 640px) and (max-width: 1023px) {
-      .tm-spot-actions {
-        flex-direction: row;
-        align-items: center;
-      }
-    }
-    .tm-spot-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 40px;
-      padding: 0 18px;
-      border-radius: 10px;
-      background: var(--tm-steel);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 500;
-      text-decoration: none;
-      white-space: nowrap;
-      box-shadow: 0 8px 20px -12px rgba(57, 99, 151, 0.65);
-      transition: background-color 150ms ease, transform 150ms ease;
-    }
-    .tm-spot-cta:hover {
-      background: var(--tm-steel-deep);
-      transform: translateY(-1px);
-    }
-    .tm-spot-cta:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.28);
-    }
-    .tm-spot-sublink {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--tm-steel-deep);
-      text-align: center;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .tm-spot-sublink:hover { text-decoration: underline; }
-    .tm-spot-sublink:focus-visible {
-      outline: 2px solid rgba(57, 99, 151, 0.35);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
     /* S5 Closing — Dark Cosmic Commercial Conversion Chamber */
     .tm-close-chamber {
       position: relative;
@@ -2268,8 +2085,7 @@
       .tm-svg-pulse,
       .tm-svg-ring,
       .tm-gs-live i,
-      .tm-rline-fill,
-      .tm-spotlight-inner.is-anim { animation: none !important; }
+      .tm-rline-fill { animation: none !important; }
       .tm-rline-fill { transform: scaleX(1) !important; }
       * { transition-duration: 0.01ms !important; }
     }
@@ -2778,8 +2594,6 @@
         </div>
 
         <div id="tm-roster-panel" role="tabpanel" aria-live="off"></div>
-
-        <aside class="tm-spotlight" id="tm-spotlight" aria-label="当前专岗点将任务简报" aria-live="off"></aside>
       </div>
     </section>
 
@@ -2789,14 +2603,14 @@
         <div class="tm-close-chamber">
           <div class="tm-close-chamber-in">
             <h2 class="tm-h2" id="tm-close-title">把 53 位跨境专家接入你的日常经营</h2>
-            <p class="tm-sub">无需重组团队，先从一次免费专家诊断或本机桌面客户端开始。</p>
+            <p class="tm-sub">无需重组团队，先从一件正在发生的事试起。</p>
             <div class="tm-close-chips" aria-label="核心保障">
               <span><i aria-hidden="true"></i>53 位专岗开箱即用</span>
               <span><i aria-hidden="true"></i>本地核算器 0 Credit</span>
               <span><i aria-hidden="true"></i>关键修改确认后再写回</span>
             </div>
             <div class="tm-close-actions">
-              <a href="trial.html" class="tm-btn-steel">免费体验一次专家诊断 →</a>
+              <a href="trial.html" class="tm-btn-steel">免费体验</a>
               <a href="download.html" class="tm-btn-ghost-dark">下载 Sage 桌面客户端</a>
               <a href="enterprise.html#contact" class="tm-link-dark">预约企业定制演示 →</a>
             </div>
@@ -3312,18 +3126,6 @@
         }
       ];
 
-      var DOMAIN_PROMPTS = {
-        mgmt: "结合本季 Amazon 与独立站目标，梳理各业务线的资源优先级与关键阶段里程碑。",
-        org: "复盘上周经营偏差，拆分需要协同跟进的事项并列出核查依据与先后顺序。",
-        prod: "汇总近期欧美站点高赞与差评 VOC，提炼最值得优先改进的 3 个产品痛点与证据。",
-        sup: "基于当前库存周转与头程在途数据，测算未来 60 天安全补货区间与断货风险 SKU。",
-        chn: "对照竞品售价与历史转化，测算主推 SKU 的券后毛利底线并生成 Listing 优化稿。",
-        brd: "筛查近 30 天高耗低转广告词包，给出预算调优方案与可复用的达人筛选标准。",
-        svc: "分类近期高频售后工单，区分物流与产品体验问题并给出有依据的回复与补救建议。",
-        fin: "核对本周期平台结算、退货及仓储扣费差异，输出带原始凭据定位的对账清单。",
-        data: "统一核心经营指标统计口径，核查同步链路状态并记录本次能力变更与验收结果。"
-      };
-
       var rosterSec = document.getElementById("roster");
       var probChips = document.querySelectorAll(".tm-prob-chip");
       var rBarWrap = document.getElementById("tm-roster-bar-wrap");
@@ -3332,12 +3134,10 @@
       var rLine = document.getElementById("tm-rline");
       var rLineFill = document.getElementById("tm-rline-fill");
       var rPanel = document.getElementById("tm-roster-panel");
-      var rSpotlight = document.getElementById("tm-spotlight");
       var rToggleBtn = document.getElementById("tm-roster-toggle");
       var rToggleTxt = document.getElementById("tm-roster-toggle-txt");
       var activeDom = 0;
       var activeRoleIdx = 0;
-      var hasMountedSpotlight = false;
       var ROSTER_INTERVAL = 2100;
       var userPaused = REDUCED_MOTION;
       var isHoveringRoster = false;
@@ -3435,51 +3235,11 @@
         });
       }
 
-      function renderSpotlight(animate) {
-        if (!rSpotlight) return;
-        var d = ROSTER[activeDom];
-        var row = d.rows[activeRoleIdx] || d.rows[0];
-        var isRev = Boolean(row[3]);
-        var promptTxt = DOMAIN_PROMPTS[d.id] || DOMAIN_PROMPTS.org;
-        var reviewTxt = isRev
-          ? "本岗承担独立复核把关，不自审自批"
-          : "关键财务测算与对外修改自动挂载独立复核席";
-        var trialHref = (d.id === "chn" || d.id === "brd")
-          ? "trial.html?track=shopify"
-          : "trial.html?track=voc";
-        var shouldAnim = Boolean(animate && hasMountedSpotlight && !REDUCED_MOTION);
-
-        rSpotlight.innerHTML =
-          '<div class="tm-spotlight-inner' + (shouldAnim ? " is-anim" : "") + '">' +
-            '<div class="tm-spot-id">' +
-              '<img class="tm-av is-lg' + (isRev ? " is-rev" : "") + '" src="../assets/people/' + esc(row[4]) + '" alt="' + esc(row[0]) + '" width="52" height="52" loading="lazy" decoding="async" />' +
-              '<div class="tm-spot-id-meta">' +
-                '<h3 class="tm-spot-title">' + esc(row[0]) + '</h3>' +
-                '<div class="tm-spot-badges">' +
-                  '<span class="tm-spot-dom">' + esc(d.name) + '</span>' +
-                  '<span class="tm-spot-seat' + (isRev ? " is-rev" : "") + '">' + (isRev ? "独立复核席" : "业务协作席") + '</span>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="tm-spot-body">' +
-              '<div class="tm-spot-row"><span class="tm-spot-k">典型一句派活</span><span class="tm-spot-v">' + esc(promptTxt) + '</span></div>' +
-              '<div class="tm-spot-row"><span class="tm-spot-k">标准交付成品</span><span class="tm-spot-v"><strong>' + esc(row[2]) + '</strong>（带出处与可追溯依据）</span></div>' +
-              '<div class="tm-spot-row"><span class="tm-spot-k">复核把关</span><span class="tm-spot-v">' + esc(reviewTxt) + '</span></div>' +
-            '</div>' +
-            '<div class="tm-spot-actions">' +
-              '<a class="tm-spot-cta" href="' + trialHref + '">免费试派一次诊断 →</a>' +
-              '<a class="tm-spot-sublink" href="download.html">下载 Sage 启用</a>' +
-            '</div>' +
-          '</div>';
-        hasMountedSpotlight = true;
-      }
-
       function selectRole(ridx) {
         var d = ROSTER[activeDom];
         if (!d || ridx < 0 || ridx >= d.rows.length) return;
         activeRoleIdx = ridx;
         syncRoleCardPressed();
-        renderSpotlight(true);
         startRosterTimer();
         restartProgressBar();
       }
@@ -3496,7 +3256,6 @@
         moveRLine();
         centerActiveTabInWrap();
         renderRosterPanel();
-        renderSpotlight(true);
         if (isManual) {
           startRosterTimer();
         }
@@ -3620,7 +3379,6 @@
       renderRosterTabs();
       syncProblemChips();
       renderRosterPanel();
-      renderSpotlight(false);
       requestAnimationFrame(moveRLine);
       syncToggleUI();
       restartProgressBar();

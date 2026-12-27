@@ -274,6 +274,7 @@ Sage 知识包	Sage Pack
 下载 Sage 启用	Download Sage to Enable
 下载 Sage 桌面客户端	Download Sage Desktop
 把 53 位跨境专家接入你的日常经营	Bring 53 Cross-Border Specialists Into Daily Ops
+无需重组团队，先从一件正在发生的事试起。	No reorg required—start with one live business problem.
 无需重组团队，先从一次免费专家诊断或本机桌面客户端开始。	No reorg required—start with a free diagnostic or the macOS desktop app.
 53 位专岗开箱即用	53 roles ready out of the box
 本地核算器 0 Credit	Local calculators: 0 Credits
