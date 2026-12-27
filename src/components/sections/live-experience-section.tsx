@@ -4,6 +4,8 @@ import * as React from "react";
 import { motion } from "motion/react";
 import { InView } from "@/components/motion/in-view";
 import { SlidingNumber } from "@/components/motion/sliding-number";
+import { StockTrajectoryChart } from "@/components/sections/stock-trajectory-chart";
+import { VocWorkbenchVisual } from "@/components/sections/voc-workbench-visual";
 import { AppIcon } from "@/components/ui/app-icon";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CASE_STOCK_CONFLICT, CASE_VOC_INSIGHT } from "@/data/sage-data";
@@ -21,8 +23,8 @@ function CaseContextBar({
   isEn: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-2.5 pb-5 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption">
+    <div className="flex flex-col gap-2.5 pb-4 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         {facts.map((fact) => (
           <div key={fact.label} className="flex items-baseline gap-1 whitespace-nowrap">
             <span className="text-muted-foreground">{fact.label}</span>
@@ -52,7 +54,7 @@ function CaseContextBar({
             />
           ))}
         </div>
-        <span className="text-sm font-medium text-muted-foreground whitespace-nowrap tabular-nums">
+        <span className="whitespace-nowrap text-xs font-medium tabular-nums text-muted-foreground">
           {isEn
             ? `${experts[0]?.name} + ${experts.length - 1} specialists`
             : `${experts[0]?.name}等 ${experts.length} 位专家`}
@@ -61,11 +63,11 @@ function CaseContextBar({
 
       {/* Expanded named legend on tablet/desktop (>= 640px) */}
       <div
-        className="hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1.5 xl:flex-nowrap shrink-0"
+        className="hidden shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 sm:flex xl:flex-nowrap"
         aria-label={isEn ? "Collaborating AI specialists" : "参与协同的 AI 专家"}
       >
         {experts.map((expert) => (
-          <div key={expert.name} className="inline-flex items-center gap-1.5 shrink-0">
+          <div key={expert.name} className="inline-flex shrink-0 items-center gap-1.5">
             <img
               src={expert.avatar}
               alt={`${expert.role || expert.name}`}
@@ -75,7 +77,7 @@ function CaseContextBar({
               decoding="async"
               className="h-5 w-5 shrink-0 rounded-full object-cover"
             />
-            <span className="text-micro font-medium text-foreground whitespace-nowrap">
+            <span className="whitespace-nowrap text-xs font-medium text-foreground">
               {expert.name}
               {expert.role && expert.role !== expert.name ? (
                 <span className="ml-1 font-normal text-muted-foreground">· {expert.role}</span>
@@ -106,11 +108,11 @@ function OptimalHeaderWithStrategyTabs({
   return (
     <div
       data-optimal-header
-      className="flex flex-col gap-2 border-b border-border pb-2 sm:h-11 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pb-0"
+      className="flex flex-col gap-2 border-b border-border pb-2 sm:h-10 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pb-0"
     >
       <span
         data-optimal-status
-        className="inline-flex w-fit shrink-0 items-center gap-1.5 text-caption font-semibold text-primary"
+        className="inline-flex w-fit shrink-0 items-center gap-1.5 text-xs font-semibold text-primary"
       >
         <AppIcon name="check" size={14} className="h-3.5 w-3.5 shrink-0" />
         <span>
@@ -138,7 +140,7 @@ function OptimalHeaderWithStrategyTabs({
               key={opt.id}
               value={opt.id}
               variant="underline"
-              className="px-0.5 py-2.5"
+              className="px-0.5 py-2"
             >
               {opt.shortLabel}
             </TabsTrigger>
@@ -149,10 +151,10 @@ function OptimalHeaderWithStrategyTabs({
   );
 }
 
-function BlindspotFailureCard({
+function CompactBlindspotCard({
   label,
   headline,
-  steps,
+  summary,
   impactLabel,
   impactValue,
   lossLabel,
@@ -161,7 +163,7 @@ function BlindspotFailureCard({
 }: {
   label: string;
   headline: string;
-  steps: Array<{ label: string; detail: string }>;
+  summary: string;
   impactLabel: string;
   impactValue: string;
   lossLabel: string;
@@ -171,55 +173,36 @@ function BlindspotFailureCard({
   return (
     <div
       data-blindspot-card
-      className="sm-spot flex h-full min-w-0 flex-col justify-between rounded-lg border border-border bg-surface-subtle p-4 sm:p-5 lg:p-6"
+      className="sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-border bg-surface-subtle p-4 sm:p-5"
     >
-      <div className="flex flex-1 flex-col justify-between">
-        <div>
-          <div
-            data-blindspot-header
-            className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 sm:h-11 sm:pb-0"
-          >
-            <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-muted-foreground">
-              <AppIcon name="x" size={14} className="h-3.5 w-3.5 shrink-0" />
-              <span>{isEn ? "Siloed AI" : "普通 AI 的判断"}</span>
-            </span>
-            <span className="text-caption font-medium text-foreground">{label}</span>
-          </div>
-
-          <h3 className="mt-3 text-base font-medium leading-snug tracking-normal text-balance text-foreground lg:mt-4">
-            {headline}
-          </h3>
+      <div>
+        <div
+          data-blindspot-header
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 sm:h-10 sm:pb-0"
+        >
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+            <AppIcon name="x" size={14} className="h-3.5 w-3.5 shrink-0" />
+            <span>{isEn ? "Siloed AI" : "普通 AI 的判断"}</span>
+          </span>
+          <span className="text-xs font-medium text-foreground">{label}</span>
         </div>
 
-        <div className="my-auto py-4 space-y-3">
-          {steps.map((step) => (
-            <div key={step.label} className="flex items-start gap-2 text-sm leading-relaxed">
-              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-border-strong" aria-hidden="true" />
-              <div className="min-w-0">
-                <span className="font-semibold text-foreground">
-                  {step.label}
-                  {isEn ? ": " : "："}
-                </span>
-                <span className="text-muted-foreground">{step.detail}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <h3 className="mt-3 text-[15px] font-semibold leading-snug text-balance text-foreground">
+          {headline}
+        </h3>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{summary}</p>
       </div>
 
-      <div
-        data-blindspot-footer
-        className="mt-4 border-t border-border pt-3 sm:mt-5"
-      >
+      <div data-blindspot-footer className="mt-4 border-t border-border pt-3">
         <div className="grid grid-cols-2 items-baseline gap-3 tabular-nums">
           <div>
-            <div className="text-micro text-muted-foreground">{impactLabel}</div>
+            <div className="text-xs text-muted-foreground">{impactLabel}</div>
             <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-foreground">
               {impactValue}
             </div>
           </div>
           <div>
-            <div className="text-micro text-muted-foreground">{lossLabel}</div>
+            <div className="text-xs text-muted-foreground">{lossLabel}</div>
             <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-foreground">
               {lossValue}
             </div>
@@ -230,7 +213,15 @@ function BlindspotFailureCard({
   );
 }
 
-function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn: boolean }) {
+function StockConflictSandbox({
+  switcher,
+  isEn,
+  reducedMotion,
+}: {
+  switcher: React.ReactNode;
+  isEn: boolean;
+  reducedMotion: boolean;
+}) {
   const data = isEn ? CASE_STOCK_CONFLICT_EN : CASE_STOCK_CONFLICT;
   const [selectedSageId, setSelectedSageId] = React.useState<string>(
     CASE_STOCK_CONFLICT.sageOptions[0].id,
@@ -246,75 +237,58 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
     activeSage.milestones.find((m) => m.id === activeMilestoneId) ?? activeSage.milestones[2];
 
   const deltaVsSingleWan = Number((activeSage.netProfitWan - singleMode.netProfitWan).toFixed(1));
+  const singleAbsWan = Math.abs(singleMode.netProfitWan);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-background p-4 sm:p-6 lg:p-8">
-      <div className="mb-5 border-b border-border pb-4">{switcher}</div>
+    <div className="overflow-hidden rounded-xl border border-border bg-background p-4 sm:p-6 lg:p-7">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+        {switcher}
+        <span className="text-xs tabular-nums text-muted-foreground">
+          {isEn ? "14-day live simulation" : "14 天动态推演 · 实时联动"}
+        </span>
+      </div>
+
       <CaseContextBar facts={data.facts} experts={data.experts} isEn={isEn} />
 
-      <div>
-        <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-7">
-          <BlindspotFailureCard
+      <div className="space-y-4">
+        {/* Compact Top Decision Cards */}
+        <div className="grid items-stretch gap-3.5 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-4">
+          <CompactBlindspotCard
             label={singleMode.label}
             headline={singleMode.headline}
-            steps={singleMode.steps}
-            impactLabel={isEn ? "After Day 5 sell-out" : "第 5 天售罄后"}
-            impactValue={isEn ? "7d stockout" : "断货 7 天"}
+            summary={singleMode.rationale}
+            impactLabel={isEn ? "Stockout" : "断货时长"}
+            impactValue={isEn ? "7 days" : "7 天"}
             lossLabel={isEn ? "14-day net loss" : "14 天净亏损"}
-            lossValue={isEn ? "¥68K" : "¥6.8 万"}
+            lossValue={isEn ? "-¥68K" : "-¥6.8 万"}
             isEn={isEn}
           />
 
-          {/* RIGHT: Elevated Pure White Optimal Sheet (aligned top/bottom lines & enriched grounded points) */}
           <div
             data-optimal-card
-            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-lg bg-background p-4 sm:p-5 lg:p-6"
+            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-[var(--sage-steel)]/25 bg-background p-4 sm:p-5"
           >
-            <div className="flex flex-1 flex-col justify-between">
-              <div>
-                <OptimalHeaderWithStrategyTabs
-                  recommended={activeSage.recommended}
-                  options={data.sageOptions}
-                  activeId={activeSage.id}
-                  onChange={setSelectedSageId}
-                  ariaLabel={isEn ? "Switch inventory simulation strategy" : "切换全局推演策略"}
-                  isEn={isEn}
-                />
-
-                <h3 className="mt-3 text-base font-medium leading-snug tracking-normal text-balance text-foreground lg:mt-4">
-                  {activeSage.headline}
-                </h3>
-              </div>
-
-              <div className="my-auto py-4 space-y-3">
-                <div className="flex items-start gap-2 text-sm leading-relaxed">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <span className="font-semibold text-foreground">
-                      {isEn ? "How Sage acts: " : "Sage 怎么做："}
-                    </span>
-                    <span className="text-muted-foreground">{activeSage.rationale}</span>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2 text-sm leading-relaxed">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <span className="font-semibold text-foreground">
-                      {isEn ? "The math: " : "这笔账怎么算："}
-                    </span>
-                    <span className="text-muted-foreground">{activeSage.optimalReason}</span>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <OptimalHeaderWithStrategyTabs
+                recommended={activeSage.recommended}
+                options={data.sageOptions}
+                activeId={activeSage.id}
+                onChange={setSelectedSageId}
+                ariaLabel={isEn ? "Switch inventory simulation strategy" : "切换全局推演策略"}
+                isEn={isEn}
+              />
+              <h3 className="mt-3 text-[15px] font-semibold leading-snug text-balance text-foreground">
+                {activeSage.headline}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                {activeSage.optimalReason}
+              </p>
             </div>
 
-            <div
-              data-optimal-footer
-              className="mt-4 border-t border-border pt-3 sm:mt-5"
-            >
+            <div data-optimal-footer className="mt-4 border-t border-border pt-3">
               <div className="grid grid-cols-3 items-baseline gap-3 tabular-nums">
                 <div>
-                  <div className="text-micro text-muted-foreground">
+                  <div className="text-xs text-muted-foreground">
                     {isEn ? "14-day net" : "14 天净贡献"}
                   </div>
                   <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
@@ -327,7 +301,7 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
                   </div>
                 </div>
                 <div>
-                  <div className="text-micro text-muted-foreground">
+                  <div className="text-xs text-muted-foreground">
                     {isEn ? "Stockout days" : "断货天数"}
                   </div>
                   <div
@@ -343,7 +317,7 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
                   </div>
                 </div>
                 <div>
-                  <div className="text-micro text-muted-foreground">
+                  <div className="text-xs text-muted-foreground">
                     {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
                   </div>
                   <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
@@ -360,22 +334,70 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
           </div>
         </div>
 
-        {/* Lightweight Subordinate 14-Day Decision Scrubber (low visual footprint) */}
-        <div className="mt-4 border-t border-border pt-3.5 sm:mt-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-              <span className="text-sm font-semibold text-foreground">
-                {isEn
-                  ? "14-day pacing simulation (select a stage)"
-                  : "未来 14 天怎么走（点阶段看对比）"}
-              </span>
+        {/* Center Hero Chart: 14-Day Stock Curve + Zero-Axis Net Contribution Bar */}
+        <div className="space-y-4 rounded-[12px] border border-border bg-surface-subtle/60 p-4 sm:p-5">
+          <StockTrajectoryChart
+            singleLabel={singleMode.label}
+            singleTrajectory={singleMode.dailyTrajectory}
+            singleOutOfStockDays={singleMode.dayOutOfStock}
+            sageOptionId={activeSage.id}
+            sageLabel={activeSage.shortLabel}
+            sageTrajectory={activeSage.dailyTrajectory}
+            sageOutOfStockDays={activeSage.dayOutOfStock}
+            summaryTag={activeSage.summaryTag}
+            dayRange={activeMilestone.dayRange}
+            animateOnChange={!reducedMotion}
+            reducedMotion={reducedMotion}
+            isEn={isEn}
+          />
+
+          <div className="grid items-center gap-3 border-t border-border pt-3 text-xs sm:grid-cols-[152px_1fr_auto]">
+            <span className="font-semibold text-foreground/85">
+              {isEn ? "14-day net vs. ¥0" : "14 天净贡献零轴对比"}
+            </span>
+            <div className="space-y-1.5">
+              <div className="relative flex h-6 items-center tabular-nums">
+                <div className="flex w-1/2 justify-end pr-0.5">
+                  <div
+                    className="flex h-4 items-center justify-end rounded-l-[4px] bg-[#94a3b8] pr-2 font-semibold text-white"
+                    style={{ width: `${(singleAbsWan / 8) * 100}%` }}
+                  >
+                    <span className="whitespace-nowrap text-xs leading-none">
+                      {isEn ? `-¥${Math.round(singleAbsWan * 10)}K` : `-¥${singleAbsWan.toFixed(1)} 万`}
+                    </span>
+                  </div>
+                </div>
+                <div className="h-6 w-[1.5px] shrink-0 bg-[#334155]" />
+                <div className="flex w-1/2 justify-start pl-0.5">
+                  <div
+                    className="flex h-4 items-center rounded-r-[4px] bg-[var(--sage-steel)] pl-2 font-semibold text-white transition-[width] duration-300"
+                    style={{ width: `${(activeSage.netProfitWan / 8) * 100}%` }}
+                  >
+                    <span className="whitespace-nowrap text-xs leading-none">
+                      {isEn
+                        ? `+¥${Math.round(activeSage.netProfitWan * 10)}K`
+                        : `+¥${activeSage.netProfitWan.toFixed(1)} 万`}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex justify-between text-xs tabular-nums text-muted-foreground">
+                <span>{isEn ? "-¥80K (siloed loss)" : "-¥8 万（普通 AI 净亏）"}</span>
+                <span className="font-medium text-foreground/80">{isEn ? "¥0 break-even" : "¥0 盈亏平衡"}</span>
+                <span>{isEn ? "+¥80K (Sage net)" : "+¥8 万（Sage 净贡献）"}</span>
+              </div>
             </div>
-            <span className="text-caption text-muted-foreground tabular-nums">
-              {activeSage.summaryTag}
+            <span className="w-fit rounded-[6px] border border-[var(--sage-steel)]/20 bg-[var(--sage-steel-soft)] px-2.5 py-1 font-semibold tabular-nums text-[var(--sage-steel-deep)] whitespace-nowrap">
+              {isEn
+                ? `Gap +¥${Math.round(deltaVsSingleWan * 10)}K`
+                : `净差额 +¥${deltaVsSingleWan.toFixed(1)} 万`}
             </span>
           </div>
+        </div>
 
-          <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-2.5">
+        {/* Bottom 4 Interactive Stage Cards */}
+        <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {activeSage.milestones.map((milestone) => {
               const selected = milestone.id === activeMilestone.id;
               return (
@@ -388,51 +410,35 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
                   onFocus={() => setActiveMilestoneId(milestone.id)}
                   onClick={() => setActiveMilestoneId(milestone.id)}
                   className={cn(
-                    "flex flex-col justify-between rounded-md border px-3 py-2 text-left transition-colors cursor-pointer",
+                    "rounded-[9px] border px-3 py-2.5 text-left transition-colors cursor-pointer",
                     selected
-                      ? "border-border bg-surface-subtle"
-                      : "border-transparent bg-transparent hover:bg-surface-subtle/60",
+                      ? "border-[var(--sage-steel)]/40 bg-[var(--sage-steel-soft)]/70"
+                      : "border-border bg-background hover:bg-surface-subtle",
                   )}
                 >
-                  <div>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-micro font-medium text-muted-foreground tabular-nums whitespace-nowrap">
-                        {milestone.dayWindow}
-                      </span>
-                      <span
-                        data-rhythm-metric
-                        className={cn(
-                          "text-micro font-semibold tabular-nums whitespace-nowrap",
-                          milestone.tone === "warn" ? "text-muted-foreground" : "text-primary",
-                        )}
-                      >
-                        {milestone.statusLabel}
-                      </span>
-                    </div>
-                    <div className="mt-0.5 truncate text-sm font-semibold leading-snug text-foreground">
-                      {milestone.title}
-                    </div>
-                  </div>
-
-                  <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-surface-elevated">
-                    <div
-                      style={{ width: `${milestone.barPct}%` }}
+                  <div className="flex items-baseline justify-between gap-2 text-xs tabular-nums">
+                    <span className="whitespace-nowrap text-muted-foreground">
+                      {milestone.dayWindow}
+                    </span>
+                    <span
+                      data-rhythm-metric
                       className={cn(
-                        "h-full rounded-full transition-[width] duration-200",
-                        milestone.tone === "warn"
-                          ? "bg-border-strong"
-                          : milestone.tone === "caution"
-                            ? "bg-primary/65"
-                            : "bg-primary",
+                        "whitespace-nowrap font-semibold",
+                        milestone.tone === "warn" ? "text-muted-foreground" : "text-primary",
                       )}
-                    />
+                    >
+                      {milestone.statusLabel}
+                    </span>
+                  </div>
+                  <div className="mt-1 truncate text-[13px] font-semibold text-foreground">
+                    {milestone.title}
                   </div>
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-caption">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-0.5 text-xs">
             <span className="text-foreground">
               <strong className="font-semibold text-primary">
                 {activeMilestone.dayWindow} · {activeSage.shortLabel}
@@ -451,7 +457,15 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
   );
 }
 
-function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn: boolean }) {
+function VocInsightSandbox({
+  switcher,
+  isEn,
+  reducedMotion,
+}: {
+  switcher: React.ReactNode;
+  isEn: boolean;
+  reducedMotion: boolean;
+}) {
   const data = isEn ? CASE_VOC_INSIGHT_EN : CASE_VOC_INSIGHT;
   const [selectedSageId, setSelectedSageId] = React.useState<string>(
     CASE_VOC_INSIGHT.sageOptions[0].id,
@@ -469,73 +483,60 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
   const deltaVsSingleWan = Number((activeSage.netProfitWan - singleMode.netProfitWan).toFixed(1));
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-background p-4 sm:p-6 lg:p-8">
-      <div className="mb-5 border-b border-border pb-4">{switcher}</div>
+    <div className="overflow-hidden rounded-xl border border-border bg-background p-4 sm:p-6 lg:p-7">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+        {switcher}
+        <span className="text-xs tabular-nums text-muted-foreground">
+          {isEn ? "90-day VOC diagnostic workbench" : "90 天评论与退货诊断驾驶舱"}
+        </span>
+      </div>
+
       <CaseContextBar facts={data.facts} experts={data.experts} isEn={isEn} />
 
-      <div>
-        <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-7">
-          <BlindspotFailureCard
+      <div className="space-y-4">
+        {/* Compact Top Decision Cards */}
+        <div className="grid items-stretch gap-3.5 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-4">
+          <CompactBlindspotCard
             label={singleMode.label}
             headline={singleMode.headline}
-            steps={singleMode.steps}
+            summary={
+              isEn
+                ? "Followed 72% look praise without linking return tickets to Day 14 latch failure."
+                : "只看到 72% 外观好评热词，没把退货单和第 14 天卡扣松动关联。"
+            }
             impactLabel={isEn ? "Return rate" : "退货结果"}
-            impactValue={isEn ? "13.8% returns" : "退货 13.8%"}
-            lossLabel={isEn ? "90-day net loss" : "3 个月净亏损"}
-            lossValue={isEn ? "¥84K" : "¥8.4 万"}
+            impactValue={isEn ? "13.8%" : "13.8%"}
+            lossLabel={isEn ? "90-day net loss" : "90 天净亏损"}
+            lossValue={isEn ? "-¥84K" : "-¥8.4 万"}
             isEn={isEn}
           />
 
           <div
             data-optimal-card
-            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-lg bg-background p-4 sm:p-5 lg:p-6"
+            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-[var(--sage-steel)]/25 bg-background p-4 sm:p-5"
           >
-            <div className="flex flex-1 flex-col justify-between">
-              <div>
-                <OptimalHeaderWithStrategyTabs
-                  recommended={activeSage.recommended}
-                  options={data.sageOptions}
-                  activeId={activeSage.id}
-                  onChange={setSelectedSageId}
-                  ariaLabel={isEn ? "Switch VOC retooling strategy" : "切换 VOC 改款决策方案"}
-                  isEn={isEn}
-                />
-
-                <h3 className="mt-3 text-base font-medium leading-snug tracking-normal text-balance text-foreground lg:mt-4">
-                  {activeSage.headline}
-                </h3>
-              </div>
-
-              <div className="my-auto py-4 space-y-3">
-                <div className="flex items-start gap-2 text-sm leading-relaxed">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <span className="font-semibold text-foreground">
-                      {isEn ? "Cross-review: " : "多岗怎么核："}
-                    </span>
-                    <span className="text-muted-foreground">{activeSage.rationale}</span>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2 text-sm leading-relaxed">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <span className="font-semibold text-foreground">
-                      {isEn ? "The math: " : "这笔账怎么算："}
-                    </span>
-                    <span className="text-muted-foreground">{activeSage.optimalReason}</span>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <OptimalHeaderWithStrategyTabs
+                recommended={activeSage.recommended}
+                options={data.sageOptions}
+                activeId={activeSage.id}
+                onChange={setSelectedSageId}
+                ariaLabel={isEn ? "Switch VOC retooling strategy" : "切换 VOC 改款决策方案"}
+                isEn={isEn}
+              />
+              <h3 className="mt-3 text-[15px] font-semibold leading-snug text-balance text-foreground">
+                {activeSage.headline}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                {activeSage.optimalReason}
+              </p>
             </div>
 
-            <div
-              data-optimal-footer
-              className="mt-4 border-t border-border pt-3 sm:mt-5"
-            >
+            <div data-optimal-footer className="mt-4 border-t border-border pt-3">
               <div className="grid grid-cols-3 items-baseline gap-3 tabular-nums">
                 <div>
-                  <div className="text-micro text-muted-foreground">
-                    {isEn ? "90-day net" : "3 个月净贡献"}
+                  <div className="text-xs text-muted-foreground">
+                    {isEn ? "90-day net" : "90 天净贡献"}
                   </div>
                   <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
                     <SlidingNumber
@@ -547,7 +548,7 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
                   </div>
                 </div>
                 <div>
-                  <div className="text-micro text-muted-foreground">
+                  <div className="text-xs text-muted-foreground">
                     {isEn ? "Est. return rate" : "预期退货率"}
                   </div>
                   <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-foreground">
@@ -555,7 +556,7 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
                   </div>
                 </div>
                 <div>
-                  <div className="text-micro text-muted-foreground">
+                  <div className="text-xs text-muted-foreground">
                     {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
                   </div>
                   <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
@@ -572,102 +573,18 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
           </div>
         </div>
 
-        {/* Lightweight Subordinate VOC Evidence Breakdown */}
-        <div className="mt-4 border-t border-border pt-3.5 sm:mt-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-foreground">
-              {isEn ? (
-                <>
-                  <span data-sm-count="1840" className="tabular-nums">1,840</span> reviews &amp; return tickets — what actually went wrong
-                </>
-              ) : (
-                <>
-                  <span data-sm-count="1840" className="tabular-nums">1,840</span> 条评论和退货单，问题出在哪
-                </>
-              )}
-            </span>
-            <span className="text-caption text-muted-foreground">
-              {isEn
-                ? "Select any cluster for buyer quotes & fix"
-                : "点任意一条，看买家原声和处理方式"}
-            </span>
-          </div>
-
-          <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-2.5">
-            {data.clusters.map((cluster) => {
-              const selected = cluster.id === activeCluster.id;
-              const isRisk = cluster.kind === "risk";
-              return (
-                <button
-                  key={cluster.id}
-                  data-rhythm-card
-                  type="button"
-                  aria-pressed={selected}
-                  onMouseEnter={() => setActiveClusterId(cluster.id)}
-                  onFocus={() => setActiveClusterId(cluster.id)}
-                  onClick={() => setActiveClusterId(cluster.id)}
-                  className={cn(
-                    "flex flex-col justify-between rounded-md border px-3 py-2 text-left transition-colors cursor-pointer",
-                    selected
-                      ? "border-border bg-surface-subtle"
-                      : "border-transparent bg-transparent hover:bg-surface-subtle/60",
-                  )}
-                >
-                  <div>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-micro font-medium text-muted-foreground tabular-nums whitespace-nowrap">
-                        {isRisk
-                          ? isEn
-                            ? "Defect driver"
-                            : "真问题"
-                          : isEn
-                            ? "Decoy signal"
-                            : "表面信号"}
-                      </span>
-                      <span
-                        data-rhythm-metric
-                        className={cn(
-                          "text-micro font-semibold tabular-nums whitespace-nowrap",
-                          isRisk ? "text-foreground" : "text-muted-foreground",
-                        )}
-                      >
-                        {isRisk
-                          ? isEn
-                            ? `${cluster.sharePct}% returns`
-                            : `退货占比 ${cluster.sharePct}%`
-                          : isEn
-                            ? `${cluster.sharePct}% praise`
-                            : `表层好评 ${cluster.sharePct}%`}
-                      </span>
-                    </div>
-                    <div className="mt-0.5 truncate text-sm font-semibold leading-snug text-foreground">
-                      {cluster.label}
-                    </div>
-                  </div>
-
-                  <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-surface-elevated">
-                    <div
-                      style={{ width: `${Math.min(100, cluster.sharePct)}%` }}
-                      className={cn(
-                        "h-full rounded-full transition-[width] duration-200",
-                        isRisk ? "bg-primary" : "bg-border-strong",
-                      )}
-                    />
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-caption">
-            <span className="font-medium text-foreground">{activeCluster.quote}</span>
-            <span className="font-medium text-primary">
-              {activeSage.shortLabel}
-              {isEn ? ": " : "："}
-              {activeSage.resolutions[activeCluster.id]}
-            </span>
-          </div>
-        </div>
+        {/* Rich VOC Workbench Cockpit (Inspired by voc-workbench/#/workbench) */}
+        <VocWorkbenchVisual
+          clusters={data.clusters}
+          activeCluster={activeCluster}
+          onSelectCluster={setActiveClusterId}
+          activeSage={activeSage}
+          singleReturnPct={singleMode.returnRatePct}
+          singleNetWan={singleMode.netProfitWan}
+          sourceSplit={data.sourceSplit}
+          isEn={isEn}
+          reducedMotion={reducedMotion}
+        />
       </div>
     </div>
   );
@@ -717,7 +634,7 @@ export function LiveExperienceSection() {
           variant="segmented"
           className="case-dossier-trigger gap-1.5"
         >
-          <span className="text-micro opacity-75 tabular-nums">{item.code}</span>
+          <span className="text-xs opacity-70 tabular-nums">{item.code}</span>
           <span>{item.label}</span>
         </TabsTrigger>
       ))}
@@ -760,9 +677,13 @@ export function LiveExperienceSection() {
                 key="inventory"
                 initial={hasSwitched && !reducedMotion ? { opacity: 0, y: 4 } : false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               >
-                <StockConflictSandbox switcher={caseSwitcherNode} isEn={isEn} />
+                <StockConflictSandbox
+                  switcher={caseSwitcherNode}
+                  isEn={isEn}
+                  reducedMotion={reducedMotion}
+                />
               </motion.div>
             </TabsContent>
             <TabsContent value="voc" id="case-panel-voc" className="mt-8 lg:mt-10">
@@ -770,9 +691,13 @@ export function LiveExperienceSection() {
                 key="voc"
                 initial={hasSwitched && !reducedMotion ? { opacity: 0, y: 4 } : false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               >
-                <VocInsightSandbox switcher={caseSwitcherNode} isEn={isEn} />
+                <VocInsightSandbox
+                  switcher={caseSwitcherNode}
+                  isEn={isEn}
+                  reducedMotion={reducedMotion}
+                />
               </motion.div>
             </TabsContent>
           </Tabs>

@@ -65,6 +65,17 @@ export interface VocEvidenceCluster {
   sharePct: number;
   kind: "risk" | "blindspot";
   quote: string;
+  priorityTag: string;
+  vsCompDelta: string;
+  compBaseline: string;
+  mentionCount: string;
+  burstWindow: string;
+  channelSource: string;
+  weeklyPulse: number[];
+  peakLabel: string;
+  rootCauses: Array<{ label: string; pct: number }>;
+  evidenceMeta: string;
+  quotes: [string, string];
 }
 
 export interface ScenarioExpert {
@@ -172,8 +183,8 @@ export const HERO_LIVE_PULSES: HeroLivePulse[] = [
     id: "pulse-compliance",
     lead: "产品合规与隐私",
     avatar: "assets/people/AGT-044.webp",
-    summary: "完成德国站主图、五点及预算 +15% 预检",
-    metric: "等你确认后写入",
+    summary: "排查德国站宣称与划线价，替换 3 处风险词",
+    metric: "0 违规上架",
   },
   {
     id: "pulse-finance",
@@ -246,7 +257,7 @@ export const PRODUCT_VIDEO_CHAPTERS: VideoChapter[] = [
     startSeconds: 0,
     timeLabel: "0:00",
     title: "先谈清楚再开工",
-    summary: "说清目标和验收，再组队",
+    summary: "对齐目标与约束再动手",
   },
   {
     id: "overview",
@@ -259,8 +270,8 @@ export const PRODUCT_VIDEO_CHAPTERS: VideoChapter[] = [
     id: "decisions",
     startSeconds: 16,
     timeLabel: "0:16",
-    title: "关键改动等你批",
-    summary: "你点头才执行",
+    title: "方案对比先看清",
+    summary: "变更明细逐项核对",
   },
   {
     id: "reuse",
@@ -578,6 +589,12 @@ export const CASE_VOC_INSIGHT = {
       },
     },
   ] as VocOption[],
+  sourceSplit: {
+    publicCount: 1324,
+    privateCount: 516,
+    publicPct: 72,
+    privatePct: 28,
+  },
   clusters: [
     {
       id: "latch",
@@ -586,6 +603,24 @@ export const CASE_VOC_INSIGHT = {
       sharePct: 38,
       kind: "risk",
       quote: "“前一周手感很好，用到第 14 天卡扣松了接触不良。”",
+      priorityTag: "P0 结构主因",
+      vsCompDelta: "+21.4pp",
+      compBaseline: "16.6%",
+      mentionCount: "412 条",
+      burstWindow: "签收第 14 天",
+      channelSource: "公开差评 248 · 退货单 164",
+      weeklyPulse: [12, 15, 19, 24, 31, 44, 58, 72, 65, 84, 96, 88],
+      peakLabel: "峰值 96 条/周",
+      rootCauses: [
+        { label: "单卡齿公差松动", pct: 52 },
+        { label: "硅胶圈冷热回弹衰减", pct: 31 },
+        { label: "接口镀层插拔磨损", pct: 17 },
+      ],
+      evidenceMeta: "Amazon US · 2★ · 退货单核验",
+      quotes: [
+        "“前一周手感很好，用到第 14 天卡扣松了接触不良，直接申请退货。”",
+        "“合盖越来越松，装包里晃两次就自动弹开，希望能改用双卡扣。”",
+      ],
     },
     {
       id: "led",
@@ -594,6 +629,24 @@ export const CASE_VOC_INSIGHT = {
       sharePct: 19,
       kind: "risk",
       quote: "“放床头整夜太亮了，希望可以直接关掉灯光。”",
+      priorityTag: "P1 体验短板",
+      vsCompDelta: "+9.2pp",
+      compBaseline: "9.8%",
+      mentionCount: "196 条",
+      burstWindow: "首周夜间使用",
+      channelSource: "公开差评 128 · 退货单 68",
+      weeklyPulse: [18, 22, 20, 29, 34, 31, 42, 46, 39, 44, 52, 48],
+      peakLabel: "峰值 52 条/周",
+      rootCauses: [
+        { label: "冷白光亮度无暗档", pct: 58 },
+        { label: "待机常亮无法熄灭", pct: 27 },
+        { label: "导光柱夜间泛光", pct: 15 },
+      ],
+      evidenceMeta: "Amazon US · 3★ · 卧室场景",
+      quotes: [
+        "“放床头整夜太亮了，拿黑胶带贴住才睡得着，希望可以直接关灯。”",
+        "“功能挺稳，就是半夜指示灯刺眼，老人小孩都嫌亮。”",
+      ],
     },
     {
       id: "guide",
@@ -602,6 +655,24 @@ export const CASE_VOC_INSIGHT = {
       sharePct: 14,
       kind: "risk",
       quote: "“前两次按错按键以为坏了，直接申请了退货。”",
+      priorityTag: "P1 上手门槛",
+      vsCompDelta: "+6.5pp",
+      compBaseline: "7.5%",
+      mentionCount: "164 条",
+      burstWindow: "拆箱 24 小时内",
+      channelSource: "公开差评 72 · 客服工单 92",
+      weeklyPulse: [10, 14, 16, 21, 19, 25, 30, 36, 32, 28, 34, 31],
+      peakLabel: "峰值 36 条/周",
+      rootCauses: [
+        { label: "长按 5 秒无明显提示", pct: 46 },
+        { label: "折页说明书字号过小", pct: 34 },
+        { label: "缺首次插电图解卡", pct: 20 },
+      ],
+      evidenceMeta: "客服工单 · 开箱 24h · 误退",
+      quotes: [
+        "“前两次按错按键以为坏了，翻半天说明书没找到配对图，直接退了。”",
+        "“后来问客服才知道要长按五秒，盒盖上印三步图就不用折腾了。”",
+      ],
     },
     {
       id: "surface",
@@ -610,6 +681,24 @@ export const CASE_VOC_INSIGHT = {
       sharePct: 72,
       kind: "blindspot",
       quote: "普通 AI 只盯着 72% 的好评热词，没看到上面这些退货真因。",
+      priorityTag: "表面噪音",
+      vsCompDelta: "+14.8pp",
+      compBaseline: "57.2%",
+      mentionCount: "1,324 条",
+      burstWindow: "首日开箱晒图",
+      channelSource: "公开好评 1,210 · 私域赞誉 114",
+      weeklyPulse: [62, 66, 70, 68, 74, 71, 76, 80, 78, 82, 85, 83],
+      peakLabel: "常态高位 72%",
+      rootCauses: [
+        { label: "磨砂壳体耐看显高级", pct: 54 },
+        { label: "单手握持小巧便携", pct: 31 },
+        { label: "开箱包装礼盒感强", pct: 15 },
+      ],
+      evidenceMeta: "Amazon US · 5★ · 外观热词",
+      quotes: [
+        "“颜值很高、磨砂质感摸着舒服，但普通 AI 误把开箱好评当成出新色信号。”",
+        "“外观尺寸都挺满意，只可惜用两周后卡扣问题拉低了整体复购。”",
+      ],
     },
   ] as VocEvidenceCluster[],
 };

@@ -11,26 +11,35 @@ interface StockTrajectoryChartProps {
   sageLabel: string;
   sageTrajectory: number[];
   sageOutOfStockDays: number;
+  summaryTag: string;
   dayRange: [number, number];
   animateOnChange: boolean;
   reducedMotion: boolean;
+  isEn: boolean;
 }
 
-const CHART_WIDTH = 1300;
-const CHART_HEIGHT = 100;
+const VB_W = 1000;
+const VB_H = 232;
+const X0 = 48;
+const X1 = 980;
+const Y0 = 36;
+const Y1 = 196;
 const MAX_UNITS = 900;
+const PLOT_W = X1 - X0;
+const PLOT_H = Y1 - Y0;
+const STEP = PLOT_W / 13;
+
+function ptX(idx: number): number {
+  return X0 + idx * STEP;
+}
+
+function ptY(val: number): number {
+  const clamped = Math.max(0, Math.min(MAX_UNITS, val));
+  return Y1 - (clamped / MAX_UNITS) * PLOT_H;
+}
 
 function toPolylinePoints(values: number[]): string {
-  const count = values.length;
-  if (count === 0) return "";
-  return values
-    .map((val, index) => {
-      const x = count > 1 ? (index / (count - 1)) * CHART_WIDTH : 0;
-      const clamped = Math.max(0, Math.min(MAX_UNITS, val));
-      const y = CHART_HEIGHT - (clamped / MAX_UNITS) * CHART_HEIGHT;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
+  return values.map((val, i) => `${ptX(i).toFixed(1)},${ptY(val).toFixed(1)}`).join(" ");
 }
 
 export function StockTrajectoryChart({
@@ -41,36 +50,24 @@ export function StockTrajectoryChart({
   sageLabel,
   sageTrajectory,
   sageOutOfStockDays,
+  summaryTag,
   dayRange,
   animateOnChange,
   reducedMotion,
+  isEn,
 }: StockTrajectoryChartProps) {
   const [startDay, endDay] = dayRange;
-  const step = CHART_WIDTH / 13;
-  const bandX =
-    startDay === endDay ? Math.max(0, (startDay - 1.5) * step) : (startDay - 1) * step;
-  const bandEnd =
-    startDay === endDay ? Math.min(CHART_WIDTH, (endDay - 0.5) * step) : (endDay - 1) * step;
-  const bandWidth = Math.max(step, bandEnd - bandX);
+  const bandRawX = startDay === endDay ? ptX(startDay - 1) - STEP * 0.45 : ptX(startDay - 1);
+  const bandRawEnd = startDay === endDay ? ptX(endDay - 1) + STEP * 0.45 : ptX(endDay - 1);
+  const bandX = Math.max(X0, bandRawX);
+  const bandWidth = Math.max(STEP * 0.7, Math.min(X1, bandRawEnd) - bandX);
 
-  const singlePoints = React.useMemo(
-    () => toPolylinePoints(singleTrajectory),
-    [singleTrajectory],
-  );
-  const sagePoints = React.useMemo(
-    () => toPolylinePoints(sageTrajectory),
-    [sageTrajectory],
-  );
+  const singlePoints = React.useMemo(() => toPolylinePoints(singleTrajectory), [singleTrajectory]);
+  const sagePoints = React.useMemo(() => toPolylinePoints(sageTrajectory), [sageTrajectory]);
   const sageAreaPath = React.useMemo(() => {
-    const count = sageTrajectory.length;
-    if (count === 0) return "";
-    const coords = sageTrajectory.map((val, idx) => {
-      const x = count > 1 ? (idx / (count - 1)) * CHART_WIDTH : 0;
-      const clamped = Math.max(0, Math.min(MAX_UNITS, val));
-      const y = CHART_HEIGHT - (clamped / MAX_UNITS) * CHART_HEIGHT;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    });
-    return `M0,${CHART_HEIGHT} L${coords.join(" L")} L${CHART_WIDTH},${CHART_HEIGHT} Z`;
+    if (!sageTrajectory.length) return "";
+    const coords = sageTrajectory.map((v, i) => `${ptX(i).toFixed(1)},${ptY(v).toFixed(1)}`);
+    return `M${X0},${Y1} L${coords.join(" L")} L${X1},${Y1} Z`;
   }, [sageTrajectory]);
 
   const zeroStartIdx = singleTrajectory.findIndex((v) => v <= 0);
@@ -82,181 +79,268 @@ export function StockTrajectoryChart({
     return last;
   })();
 
-  const day4X = 3 * step;
-  const day12X = 11 * step;
-
+  const day4X = ptX(3);
+  const day12X = ptX(11);
   const gradientId = React.useId().replace(/:/g, "");
 
-  const milestoneIndices = [0, 3, 11, sageTrajectory.length - 1].filter(
-    (idx) => idx >= 0 && idx < sageTrajectory.length,
-  );
+  const milestoneIndices =
+    sageOptionId === "hold" ? [0, 5, 12, 13] : [0, 3, 11, sageTrajectory.length - 1];
+
+  const callout1Text =
+    sageOptionId === "expedite"
+      ? isEn
+        ? "Day 4 · Air +600"
+        : "第 4 天 空运 +600"
+      : sageOptionId === "control"
+        ? isEn
+          ? "Day 4 · Pace Stock"
+          : "第 4 天 控投保安全线"
+        : isEn
+          ? "Day 7 · 6d Stockout"
+          : "第 7 天起 断货 6 天";
+
+  const callout2Text = isEn ? "Day 12 · Sea Arrival" : "第 12 天 海运入仓";
+  const callout1W = isEn ? 136 : sageOptionId === "expedite" ? 134 : 148;
+  const callout2W = isEn ? 142 : 126;
 
   return (
-    <div className="chart-terminal-frame flex h-[142px] w-full select-none flex-col xl:h-full xl:min-h-[132px]">
-      {/* Top-left HTML legend positioned cleanly above the curve area */}
-      <div className="mb-1.5 flex flex-wrap items-center gap-x-4 gap-y-0.5 pl-7 leading-tight">
-        <span className="inline-flex items-center gap-1.5 text-micro font-medium text-muted-foreground whitespace-nowrap">
-          <span
-            className="h-0 w-3.5 shrink-0 border-t-2 border-dashed border-muted-foreground"
-            aria-hidden="true"
-          />
-          <span>{singleLabel}</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5 text-micro font-medium text-muted-foreground whitespace-nowrap">
-          <span
-            className="h-[2.5px] w-3.5 shrink-0 rounded-full bg-primary"
-            aria-hidden="true"
-          />
-          <span>{sageLabel}</span>
+    <div className="space-y-3">
+      {/* Legend Row */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+          <span className="font-semibold text-foreground">
+            {isEn ? "14-day available inventory (units)" : "14 天可售库存走势对比（件）"}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground whitespace-nowrap">
+            <span
+              className="h-0 w-4 shrink-0 border-t-2 border-dashed border-[#64748b]"
+              aria-hidden="true"
+            />
+            <span>{singleLabel}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-medium text-foreground/85 whitespace-nowrap">
+            <span
+              className="h-[2.5px] w-4 shrink-0 rounded-full bg-[var(--sage-steel)]"
+              aria-hidden="true"
+            />
+            <span>{sageLabel}</span>
+          </span>
+        </div>
+        <span className="inline-flex items-center rounded-[6px] border border-[var(--sage-steel)]/20 bg-[var(--sage-steel-soft)] px-2 py-0.5 text-xs font-semibold tabular-nums text-[var(--sage-steel-deep)] whitespace-nowrap">
+          {summaryTag}
         </span>
       </div>
 
-      <div className="relative flex-1 min-h-0 pl-7">
-        {/* Left Y-axis numeric ticks only (600 starting height & 0 baseline) */}
-        <span
-          style={{ top: "calc(6px + (100% - 8px) / 3)" }}
-          className="pointer-events-none absolute left-0 -translate-y-1/2 pr-1.5 text-micro font-normal leading-none text-muted-foreground tabular-nums"
+      {/* Responsive SVG Plot Wrapper */}
+      <div className="w-full overflow-x-auto">
+        <svg
+          role="img"
+          aria-label={
+            isEn
+              ? `14-day stock curve: ${sageLabel} (${sageOutOfStockDays}d stockout) vs ${singleLabel} (${singleOutOfStockDays}d stockout)`
+              : `未来 14 天可售库存对比：${sageLabel}（断货 ${sageOutOfStockDays} 天）对比${singleLabel}（断货 ${singleOutOfStockDays} 天）`
+          }
+          viewBox={`0 0 ${VB_W} ${VB_H}`}
+          className="block h-[232px] w-full min-w-[600px] select-none"
         >
-          600
-        </span>
-        <span
-          style={{ bottom: "0px" }}
-          className="pointer-events-none absolute left-0 pr-1.5 text-micro font-normal leading-none text-muted-foreground tabular-nums"
-        >
-          0
-        </span>
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--sage-steel)" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="var(--sage-steel)" stopOpacity="0.01" />
+            </linearGradient>
+          </defs>
 
-        <div className="h-full w-full pt-[6px] pb-[2px]">
-          <div className="relative h-full w-full">
-            <svg
-              role="img"
-              aria-label={`未来 14 天可售库存对比：${sageLabel}（断货 ${sageOutOfStockDays} 天）对比${singleLabel}（断货 ${singleOutOfStockDays} 天）`}
-              viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
-              preserveAspectRatio="none"
-              className="block h-full w-full overflow-visible"
-            >
-              <defs>
-                <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--sage-steel)" stopOpacity="0.16" />
-                  <stop offset="100%" stopColor="var(--sage-steel)" stopOpacity="0.01" />
-                </linearGradient>
-              </defs>
-
-              {/* Horizontal dashed coordinate grid */}
-              {[33.3, 66.6].map((y) => (
+          {/* Horizontal dashed gridlines */}
+          {[900, 600, 300].map((tick) => {
+            const y = ptY(tick);
+            return (
+              <g key={tick}>
                 <line
-                  key={y}
-                  x1={0}
+                  x1={X0}
                   y1={y}
-                  x2={CHART_WIDTH}
+                  x2={X1}
                   y2={y}
-                  stroke="rgba(15, 23, 42, 0.07)"
+                  stroke="#e2e8f0"
                   strokeWidth={1}
                   strokeDasharray="4 4"
-                  vectorEffect="non-scaling-stroke"
                 />
-              ))}
+                <text
+                  x={X0 - 8}
+                  y={y + 4}
+                  textAnchor="end"
+                  fill="#64748b"
+                  fontSize={12}
+                >
+                  {tick}
+                </text>
+              </g>
+            );
+          })}
+          <line x1={X0} y1={Y1} x2={X1} y2={Y1} stroke="#cbd5e1" strokeWidth={1} />
+          <text x={X0 - 8} y={Y1 + 4} textAnchor="end" fill="#64748b" fontSize={12}>
+            0
+          </text>
 
-              {/* Active stage highlight band */}
+          {/* Active stage highlight band */}
+          <rect
+            data-day-range={`${startDay}-${endDay}`}
+            x={bandX}
+            y={Y0}
+            width={bandWidth}
+            height={PLOT_H}
+            rx={4}
+            fill="rgba(57, 99, 151, 0.08)"
+          />
+
+          {/* Ordinary AI zero-stock shaded window */}
+          {singleOutOfStockDays > 0 && zeroStartIdx >= 0 && zeroEndIdx >= zeroStartIdx ? (
+            <g>
               <rect
-                data-day-range={`${startDay}-${endDay}`}
-                x={bandX}
-                y={0}
-                width={bandWidth}
-                height={CHART_HEIGHT}
-                fill="rgba(57, 99, 151, 0.07)"
+                x={ptX(zeroStartIdx)}
+                y={Y0}
+                width={(zeroEndIdx - zeroStartIdx) * STEP}
+                height={PLOT_H}
+                fill="rgba(100, 116, 139, 0.06)"
               />
+              <text
+                x={(ptX(zeroStartIdx) + ptX(zeroEndIdx)) / 2}
+                y={Y1 - 12}
+                textAnchor="middle"
+                fill="#64748b"
+                fontSize={12}
+                fontWeight={600}
+              >
+                {isEn
+                  ? `Siloed AI ${singleOutOfStockDays}d stockout`
+                  : `普通 AI 断货 ${singleOutOfStockDays} 天`}
+              </text>
+            </g>
+          ) : null}
 
-              {/* Subtle neutral slate shading when single-AI hits zero stock */}
-              {singleOutOfStockDays > 0 && zeroStartIdx >= 0 && zeroEndIdx >= zeroStartIdx ? (
-                <rect
-                  x={zeroStartIdx * step}
-                  y={0}
-                  width={Math.max(step, (zeroEndIdx - zeroStartIdx + 0.5) * step)}
-                  height={CHART_HEIGHT}
-                  fill="rgba(100, 116, 139, 0.055)"
-                />
-              ) : null}
+          {/* Vertical milestone guides (Day 4 & Day 12) */}
+          <line
+            x1={day4X}
+            y1={28}
+            x2={day4X}
+            y2={Y1}
+            stroke="var(--sage-steel)"
+            strokeOpacity={0.28}
+            strokeWidth={1}
+            strokeDasharray="3 3"
+          />
+          <line
+            x1={day12X}
+            y1={28}
+            x2={day12X}
+            y2={Y1}
+            stroke="var(--sage-steel)"
+            strokeOpacity={0.28}
+            strokeWidth={1}
+            strokeDasharray="3 3"
+          />
 
-              {/* Vertical dashed replenishment milestones (Day 4 & Day 12) */}
-              {[day4X, day12X].map((mx) => (
-                <line
-                  key={mx}
-                  x1={mx}
-                  y1={0}
-                  x2={mx}
-                  y2={CHART_HEIGHT}
-                  stroke="rgba(57, 99, 151, 0.24)"
-                  strokeWidth={1}
-                  strokeDasharray="3 3"
-                  vectorEffect="non-scaling-stroke"
-                />
-              ))}
+          {/* Area fill & curves */}
+          <motion.path
+            key={`${sageOptionId}-area`}
+            initial={animateOnChange && !reducedMotion ? { opacity: 0 } : false}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            d={sageAreaPath}
+            fill={`url(#${gradientId})`}
+          />
 
-              {/* Zero baseline */}
-              <line
-                x1={0}
-                y1={CHART_HEIGHT}
-                x2={CHART_WIDTH}
-                y2={CHART_HEIGHT}
-                strokeWidth={1}
-                vectorEffect="non-scaling-stroke"
-                className="stroke-border"
-              />
+          <polyline
+            points={singlePoints}
+            fill="none"
+            stroke="#64748b"
+            strokeWidth={2}
+            strokeDasharray="6 4"
+            strokeLinejoin="round"
+          />
 
-              {/* Optimal area gradient fill */}
-              <motion.path
-                key={`${sageOptionId}-area`}
-                initial={animateOnChange && !reducedMotion ? { opacity: 0 } : false}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-                d={sageAreaPath}
-                fill={`url(#${gradientId})`}
-              />
+          <motion.polyline
+            key={sageOptionId}
+            initial={animateOnChange && !reducedMotion ? { opacity: 0 } : false}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            points={sagePoints}
+            fill="none"
+            stroke="var(--sage-steel)"
+            strokeWidth={2.75}
+            strokeLinejoin="round"
+          />
 
-              {/* Single-AI dashed cool-slate curve */}
-              <polyline
-                points={singlePoints}
-                fill="none"
-                stroke="#64748b"
-                strokeWidth={1.75}
-                strokeDasharray="5 4"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-              />
-
-              {/* Optimal solid steel-blue curve */}
-              <motion.polyline
-                key={sageOptionId}
-                initial={animateOnChange && !reducedMotion ? { opacity: 0 } : false}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-                points={sagePoints}
-                fill="none"
+          {/* Hollow inflection rings */}
+          {milestoneIndices
+            .filter((idx) => idx >= 0 && idx < sageTrajectory.length)
+            .map((idx) => (
+              <circle
+                key={`${sageOptionId}-dot-${idx}`}
+                cx={ptX(idx)}
+                cy={ptY(sageTrajectory[idx])}
+                r={4.5}
+                fill="#ffffff"
                 stroke="var(--sage-steel)"
                 strokeWidth={2.5}
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
               />
-            </svg>
+            ))}
 
-            {/* Undistorted HTML hollow inflection rings anchored pixel-accurately over Day 1, 4, 12, 14 */}
-            {milestoneIndices.map((idx) => {
-              const val = sageTrajectory[idx] ?? 0;
-              const leftPct = (idx / Math.max(1, sageTrajectory.length - 1)) * 100;
-              const clamped = Math.max(0, Math.min(MAX_UNITS, val));
-              const topPct = 100 - (clamped / MAX_UNITS) * 100;
-              return (
-                <span
-                  key={idx}
-                  aria-hidden="true"
-                  style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                  className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--sage-steel)] bg-background shadow-sm"
-                />
-              );
-            })}
-          </div>
-        </div>
+          {/* Top milestone badges cleanly above y=36 plot line */}
+          <g>
+            <rect
+              x={day4X - callout1W / 2}
+              y={4}
+              width={callout1W}
+              height={22}
+              rx={6}
+              fill="#eef3f9"
+              stroke="rgba(57, 99, 151, 0.26)"
+            />
+            <text
+              x={day4X}
+              y={19}
+              textAnchor="middle"
+              fill="#2b4c78"
+              fontSize={12}
+              fontWeight={600}
+            >
+              {callout1Text}
+            </text>
+            <rect
+              x={day12X - callout2W / 2}
+              y={4}
+              width={callout2W}
+              height={22}
+              rx={6}
+              fill="#ffffff"
+              stroke="#cbd5e1"
+            />
+            <text
+              x={day12X}
+              y={19}
+              textAnchor="middle"
+              fill="#334155"
+              fontSize={12}
+              fontWeight={500}
+            >
+              {callout2Text}
+            </text>
+          </g>
+
+          {/* X-axis day ticks */}
+          {sageTrajectory.map((_, i) => (
+            <text
+              key={i}
+              x={ptX(i)}
+              y={219}
+              textAnchor="middle"
+              fill="#64748b"
+              fontSize={12}
+            >
+              D{i + 1}
+            </text>
+          ))}
+        </svg>
       </div>
     </div>
   );
