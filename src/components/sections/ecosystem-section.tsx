@@ -21,6 +21,9 @@ export function EcosystemSection() {
   const isEn = lang === "en";
   const chapters = isEn ? PRODUCT_VIDEO_CHAPTERS_EN : PRODUCT_VIDEO_CHAPTERS;
   const workbenchProducts = isEn ? NAV_WORKBENCH_PRODUCTS_EN : NAV_WORKBENCH_PRODUCTS;
+  const storeHighlights = isEn
+    ? ["Buy by workflow", "Plug into Sage App", "API for external AI"]
+    : ["按工作流单买", "直连 Sage App", "API 接入外部 AI"];
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [activeIndex, setActiveIndex] = React.useState(0);
@@ -163,8 +166,8 @@ export function EcosystemSection() {
             </h2>
             <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
               {isEn
-                ? "Sage App orchestrates, Workbench executes specialist workflows, and Sage Store connects other AIs."
-                : "Sage App 协同推进，工作台专岗深耕，Sage Store 按需接入其他 AI。"}
+                ? "Sage App orchestrates, Workbench brings deep vertical MCP tools to the App, and Sage Store connects other AIs."
+                : "Sage App 协同推进，工作台深耕垂直场景并向 App 开放 MCP，Sage Store 按需接入其他 AI。"}
             </p>
           </div>
 
@@ -366,13 +369,13 @@ export function EcosystemSection() {
                     <div className="flex justify-center">
                       <span className="eco-bus-pill">
                         <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                        <span>{isEn ? "Work goes down · Results come back" : "派活下去 · 结果回来"}</span>
+                        <span>{isEn ? "Deep vertical · App tools" : "垂直深度 · App 调用能力"}</span>
                       </span>
                     </div>
                     <div className="hidden justify-center sm:flex">
                       <span className="eco-bus-pill">
                         <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                        <span>{isEn ? "Skills on demand · Shared access" : "装上能力 · 权益共用"}</span>
+                        <span>{isEn ? "On demand · Shared" : "按需装配 · 权益互通"}</span>
                       </span>
                     </div>
                   </div>
@@ -423,35 +426,30 @@ export function EcosystemSection() {
                     </svg>
                     <span className="eco-bus-pill">
                       <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                      <span>{isEn ? "Skills on demand · Shared access" : "装上能力 · 权益共用"}</span>
+                      <span>{isEn ? "On demand · Shared" : "按需装配 · 权益互通"}</span>
                     </span>
                   </div>
 
                   <div
                     id="product-store"
                     aria-disabled="true"
-                    className="eco-node-card eco-node-static flex scroll-mt-28 flex-col justify-between text-left"
+                    className="eco-node-card eco-node-static flex scroll-mt-28 flex-col text-left"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-1.5">
-                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                          <span className="eco-node-icon" aria-hidden="true">
-                            <AppIcon name="store" size={14} />
-                          </span>
-                          <span className="text-sm font-semibold text-foreground whitespace-nowrap">Sage Store</span>
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <span className="eco-node-icon" aria-hidden="true">
+                          <AppIcon name="store" size={14} />
                         </span>
-                        <span className="eco-web-tag">{isEn ? "Web" : "网页端"}</span>
-                      </div>
-                      <p className="mt-2.5 text-caption font-normal leading-relaxed text-muted-foreground">
-                        {isEn ? (
-                          "Buy workflows by the piece — plug them into Sage App or your own AI."
-                        ) : (
-                          <>
-                            {"按工作流单买，也能接进你自己的"}
-                            <span className="whitespace-nowrap">AI</span>
-                          </>
-                        )}
-                      </p>
+                        <span className="text-sm font-semibold text-foreground whitespace-nowrap">Sage Store</span>
+                      </span>
+                      <span className="eco-web-tag">{isEn ? "Web" : "网页端"}</span>
+                    </div>
+                    <div className="mt-2 grid grid-cols-1 gap-1.5">
+                      {storeHighlights.map((item) => (
+                        <span key={item} className="eco-wb-chip whitespace-nowrap">
+                          {item}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -472,14 +470,14 @@ export function EcosystemSection() {
                   </svg>
                   <span className="eco-bus-pill">
                     <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                    <span>{isEn ? "One dataset · One permission set" : "同一套数据 · 同一套权限"}</span>
+                    <span>{isEn ? "Consistent metrics · Shared auth" : "口径一致 · 授权互通"}</span>
                   </span>
                 </div>
 
                 {/* Tier 3: Dark Architectural Pedestal (Centered) */}
                 <div className="eco-pedestal-dark text-center">
                   <div className="text-sm font-semibold text-hero-fg">
-                    {isEn ? "One data and permission foundation" : "一套数据，一套权限"}
+                    {isEn ? "Unified Data & Permission Foundation" : "统一经营数据与权限底座"}
                   </div>
                   <p className="mt-1 text-caption font-normal leading-snug text-hero-muted">
                     {isEn

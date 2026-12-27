@@ -19,11 +19,11 @@ interface StockTrajectoryChartProps {
 }
 
 const VB_W = 1000;
-const VB_H = 232;
+const VB_H = 192;
 const X0 = 48;
 const X1 = 980;
-const Y0 = 36;
-const Y1 = 196;
+const Y0 = 32;
+const Y1 = 164;
 const MAX_UNITS = 900;
 const PLOT_W = X1 - X0;
 const PLOT_H = Y1 - Y0;
@@ -104,7 +104,7 @@ export function StockTrajectoryChart({
   const callout2W = isEn ? 142 : 126;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2.5">
       {/* Legend Row */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
@@ -141,7 +141,7 @@ export function StockTrajectoryChart({
               : `未来 14 天可售库存对比：${sageLabel}（断货 ${sageOutOfStockDays} 天）对比${singleLabel}（断货 ${singleOutOfStockDays} 天）`
           }
           viewBox={`0 0 ${VB_W} ${VB_H}`}
-          className="block h-[232px] w-full min-w-[600px] select-none"
+          className="block h-[188px] w-full min-w-[600px] select-none"
         >
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -205,7 +205,7 @@ export function StockTrajectoryChart({
               />
               <text
                 x={(ptX(zeroStartIdx) + ptX(zeroEndIdx)) / 2}
-                y={Y1 - 12}
+                y={Y1 - 10}
                 textAnchor="middle"
                 fill="var(--muted-foreground)"
                 fontSize={12}
@@ -221,7 +221,7 @@ export function StockTrajectoryChart({
           {/* Vertical milestone guides (Day 4 & Day 12) */}
           <line
             x1={day4X}
-            y1={28}
+            y1={26}
             x2={day4X}
             y2={Y1}
             stroke="var(--sage-steel)"
@@ -231,7 +231,7 @@ export function StockTrajectoryChart({
           />
           <line
             x1={day12X}
-            y1={28}
+            y1={26}
             x2={day12X}
             y2={Y1}
             stroke="var(--sage-steel)"
@@ -286,20 +286,20 @@ export function StockTrajectoryChart({
               />
             ))}
 
-          {/* Top milestone badges cleanly above y=36 plot line */}
+          {/* Top milestone badges cleanly above y=32 plot line */}
           <g>
             <rect
               x={day4X - callout1W / 2}
-              y={4}
+              y={3}
               width={callout1W}
-              height={22}
+              height={21}
               rx={6}
               fill="var(--primary-soft)"
               stroke="var(--sage-steel-rim)"
             />
             <text
               x={day4X}
-              y={19}
+              y={17}
               textAnchor="middle"
               fill="var(--sage-steel-deep)"
               fontSize={12}
@@ -309,16 +309,16 @@ export function StockTrajectoryChart({
             </text>
             <rect
               x={day12X - callout2W / 2}
-              y={4}
+              y={3}
               width={callout2W}
-              height={22}
+              height={21}
               rx={6}
               fill="var(--background)"
               stroke="var(--border-strong)"
             />
             <text
               x={day12X}
-              y={19}
+              y={17}
               textAnchor="middle"
               fill="var(--foreground)"
               fontSize={12}
@@ -333,7 +333,7 @@ export function StockTrajectoryChart({
             <text
               key={i}
               x={ptX(i)}
-              y={219}
+              y={182}
               textAnchor="middle"
               fill="var(--muted-foreground)"
               fontSize={12}

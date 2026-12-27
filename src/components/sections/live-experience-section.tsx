@@ -23,7 +23,7 @@ function CaseContextBar({
   isEn: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-2.5 pb-4 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
+    <div className="flex flex-col gap-2 pb-3.5 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         {facts.map((fact) => (
           <div key={fact.label} className="flex items-baseline gap-1 whitespace-nowrap">
@@ -108,7 +108,7 @@ function OptimalHeaderWithStrategyTabs({
   return (
     <div
       data-optimal-header
-      className="flex flex-col gap-2 border-b border-border pb-2 sm:h-10 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pb-0"
+      className="flex flex-col gap-2 border-b border-border pb-2 sm:h-9 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pb-0"
     >
       <span
         data-optimal-status
@@ -140,7 +140,7 @@ function OptimalHeaderWithStrategyTabs({
               key={opt.id}
               value={opt.id}
               variant="underline"
-              className="px-0.5 py-2"
+              className="px-0.5 py-1.5"
             >
               {opt.shortLabel}
             </TabsTrigger>
@@ -173,12 +173,12 @@ function CompactBlindspotCard({
   return (
     <div
       data-blindspot-card
-      className="sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-border bg-surface-subtle p-4 sm:p-5"
+      className="sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-border bg-surface-subtle p-4 sm:px-5 sm:py-4"
     >
       <div>
         <div
           data-blindspot-header
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 sm:h-10 sm:pb-0"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 sm:h-9 sm:pb-0"
         >
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
             <AppIcon name="x" size={14} className="h-3.5 w-3.5 shrink-0" />
@@ -187,23 +187,23 @@ function CompactBlindspotCard({
           <span className="text-xs font-medium text-foreground">{label}</span>
         </div>
 
-        <h3 className="mt-3 text-[15px] font-semibold leading-snug text-balance text-foreground">
+        <h3 className="mt-2.5 text-[15px] font-semibold leading-snug text-balance text-foreground">
           {headline}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{summary}</p>
+        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{summary}</p>
       </div>
 
-      <div data-blindspot-footer className="mt-4 border-t border-border pt-3">
-        <div className="grid grid-cols-2 items-baseline gap-3 tabular-nums">
-          <div>
+      <div data-blindspot-footer className="mt-3 border-t border-border pt-2.5">
+        <div className="grid grid-cols-2 items-baseline gap-3 tabular-nums xl:flex xl:items-baseline xl:justify-between xl:gap-4">
+          <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
             <div className="text-xs text-muted-foreground">{impactLabel}</div>
-            <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-foreground">
+            <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-foreground xl:mt-0">
               {impactValue}
             </div>
           </div>
-          <div>
+          <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
             <div className="text-xs text-muted-foreground">{lossLabel}</div>
-            <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-foreground">
+            <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-foreground xl:mt-0">
               {lossValue}
             </div>
           </div>
@@ -240,8 +240,8 @@ function StockConflictSandbox({
   const singleAbsWan = Math.abs(singleMode.netProfitWan);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-background p-4 sm:p-6 lg:p-7">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+    <div className="overflow-hidden rounded-xl border border-border bg-background p-4 sm:p-6">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3.5">
         {switcher}
         <span className="text-xs tabular-nums text-muted-foreground">
           {isEn ? "14-day live simulation" : "14 天动态推演 · 实时联动"}
@@ -266,7 +266,7 @@ function StockConflictSandbox({
 
           <div
             data-optimal-card
-            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-[var(--sage-steel)]/25 bg-background p-4 sm:p-5"
+            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-[var(--sage-steel)]/25 bg-background p-4 sm:px-5 sm:py-4"
           >
             <div>
               <OptimalHeaderWithStrategyTabs
@@ -277,21 +277,21 @@ function StockConflictSandbox({
                 ariaLabel={isEn ? "Switch inventory simulation strategy" : "切换全局推演策略"}
                 isEn={isEn}
               />
-              <h3 className="mt-3 text-[15px] font-semibold leading-snug text-balance text-foreground">
+              <h3 className="mt-2.5 text-[15px] font-semibold leading-snug text-balance text-foreground">
                 {activeSage.headline}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                 {activeSage.optimalReason}
               </p>
             </div>
 
-            <div data-optimal-footer className="mt-4 border-t border-border pt-3">
-              <div className="grid grid-cols-3 items-baseline gap-3 tabular-nums">
-                <div>
+            <div data-optimal-footer className="mt-3 border-t border-border pt-2.5">
+              <div className="grid grid-cols-3 items-baseline gap-3 tabular-nums xl:flex xl:items-baseline xl:justify-between xl:gap-4">
+                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
                   <div className="text-xs text-muted-foreground">
                     {isEn ? "14-day net" : "14 天净贡献"}
                   </div>
-                  <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
+                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-primary xl:mt-0">
                     <SlidingNumber
                       value={isEn ? Math.round(activeSage.netProfitWan * 10) : activeSage.netProfitWan}
                       decimals={isEn ? 0 : 1}
@@ -300,13 +300,13 @@ function StockConflictSandbox({
                     />
                   </div>
                 </div>
-                <div>
+                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
                   <div className="text-xs text-muted-foreground">
                     {isEn ? "Stockout days" : "断货天数"}
                   </div>
                   <div
                     className={cn(
-                      "mt-0.5 whitespace-nowrap text-xl font-bold leading-7",
+                      "mt-0.5 whitespace-nowrap text-lg font-bold leading-6 xl:mt-0",
                       activeSage.dayOutOfStock > 0 ? "text-muted-foreground" : "text-foreground",
                     )}
                   >
@@ -316,11 +316,11 @@ function StockConflictSandbox({
                     />
                   </div>
                 </div>
-                <div>
+                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
                   <div className="text-xs text-muted-foreground">
                     {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
                   </div>
-                  <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
+                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-primary xl:mt-0">
                     <SlidingNumber
                       value={isEn ? Math.round(deltaVsSingleWan * 10) : deltaVsSingleWan}
                       decimals={isEn ? 0 : 1}
@@ -335,7 +335,7 @@ function StockConflictSandbox({
         </div>
 
         {/* Center Hero Chart: 14-Day Stock Curve + Zero-Axis Net Contribution Bar */}
-        <div className="space-y-4 rounded-[12px] border border-border bg-surface-subtle/60 p-4 sm:p-5">
+        <div className="space-y-3 rounded-[12px] border border-border bg-surface-subtle/60 p-4 sm:px-5 sm:py-4">
           <StockTrajectoryChart
             singleLabel={singleMode.label}
             singleTrajectory={singleMode.dailyTrajectory}
@@ -355,21 +355,21 @@ function StockConflictSandbox({
             <span className="font-semibold text-foreground/85">
               {isEn ? "14-day net vs. ¥0" : "14 天净贡献零轴对比"}
             </span>
-            <div className="space-y-1.5">
-              <div className="relative flex h-6 items-center tabular-nums">
+            <div className="space-y-1">
+              <div className="relative flex h-5 items-center tabular-nums">
                 <div className="flex w-1/2 items-center justify-end gap-1.5 pr-1">
                   <span className="whitespace-nowrap text-xs font-semibold text-foreground">
                     {isEn ? `-¥${Math.round(singleAbsWan * 10)}K` : `-¥${singleAbsWan.toFixed(1)} 万`}
                   </span>
                   <div
-                    className="h-4 shrink-0 rounded-l-[4px] bg-muted-foreground/55"
+                    className="h-3.5 shrink-0 rounded-l-[4px] bg-muted-foreground/55"
                     style={{ width: `${(singleAbsWan / 8) * 72}%` }}
                   />
                 </div>
-                <div className="h-6 w-[1.5px] shrink-0 bg-foreground/75" />
+                <div className="h-5 w-[1.5px] shrink-0 bg-foreground/75" />
                 <div className="flex w-1/2 items-center justify-start gap-1.5 pl-1">
                   <div
-                    className="h-4 shrink-0 rounded-r-[4px] bg-primary transition-[width] duration-300"
+                    className="h-3.5 shrink-0 rounded-r-[4px] bg-primary transition-[width] duration-300"
                     style={{ width: `${(activeSage.netProfitWan / 8) * 72}%` }}
                   />
                   <span className="whitespace-nowrap text-xs font-semibold text-primary">
@@ -379,7 +379,7 @@ function StockConflictSandbox({
                   </span>
                 </div>
               </div>
-              <div className="flex justify-between text-xs tabular-nums text-muted-foreground">
+              <div className="flex justify-between text-xs leading-4 tabular-nums text-muted-foreground">
                 <span>{isEn ? "-¥80K (siloed loss)" : "-¥8 万（普通 AI 净亏）"}</span>
                 <span className="font-medium text-foreground/80">{isEn ? "¥0 break-even" : "¥0 盈亏平衡"}</span>
                 <span>{isEn ? "+¥80K (Sage net)" : "+¥8 万（Sage 净贡献）"}</span>
@@ -481,8 +481,8 @@ function VocInsightSandbox({
   const deltaVsSingleWan = Number((activeSage.netProfitWan - singleMode.netProfitWan).toFixed(1));
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-background p-4 sm:p-6 lg:p-7">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+    <div className="overflow-hidden rounded-xl border border-border bg-background p-4 sm:p-6">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3.5">
         {switcher}
         <span className="text-xs tabular-nums text-muted-foreground">
           {isEn
@@ -513,7 +513,7 @@ function VocInsightSandbox({
 
           <div
             data-optimal-card
-            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-[var(--sage-steel)]/25 bg-background p-4 sm:p-5"
+            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-[var(--sage-steel)]/25 bg-background p-4 sm:px-5 sm:py-4"
           >
             <div>
               <OptimalHeaderWithStrategyTabs
@@ -524,21 +524,21 @@ function VocInsightSandbox({
                 ariaLabel={isEn ? "Switch VOC retooling strategy" : "切换 VOC 改款决策方案"}
                 isEn={isEn}
               />
-              <h3 className="mt-3 text-[15px] font-semibold leading-snug text-balance text-foreground">
+              <h3 className="mt-2.5 text-[15px] font-semibold leading-snug text-balance text-foreground">
                 {activeSage.headline}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                 {activeSage.optimalReason}
               </p>
             </div>
 
-            <div data-optimal-footer className="mt-4 border-t border-border pt-3">
-              <div className="grid grid-cols-3 items-baseline gap-3 tabular-nums">
-                <div>
+            <div data-optimal-footer className="mt-3 border-t border-border pt-2.5">
+              <div className="grid grid-cols-3 items-baseline gap-3 tabular-nums xl:flex xl:items-baseline xl:justify-between xl:gap-4">
+                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
                   <div className="text-xs text-muted-foreground">
                     {isEn ? "90-day net" : "90 天净贡献"}
                   </div>
-                  <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
+                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-primary xl:mt-0">
                     <SlidingNumber
                       value={isEn ? Math.round(activeSage.netProfitWan * 10) : activeSage.netProfitWan}
                       decimals={isEn ? 0 : 1}
@@ -547,19 +547,19 @@ function VocInsightSandbox({
                     />
                   </div>
                 </div>
-                <div>
+                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
                   <div className="text-xs text-muted-foreground">
                     {isEn ? "Est. return rate" : "预期退货率"}
                   </div>
-                  <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-foreground">
+                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-foreground xl:mt-0">
                     <SlidingNumber value={activeSage.returnRatePct} decimals={1} suffix="%" />
                   </div>
                 </div>
-                <div>
+                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
                   <div className="text-xs text-muted-foreground">
                     {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
                   </div>
-                  <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
+                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-primary xl:mt-0">
                     <SlidingNumber
                       value={isEn ? Math.round(deltaVsSingleWan * 10) : deltaVsSingleWan}
                       decimals={isEn ? 0 : 1}
@@ -672,7 +672,7 @@ export function LiveExperienceSection() {
               </p>
             </div>
 
-            <TabsContent value="inventory" id="case-panel-inventory" className="mt-8 lg:mt-10">
+            <TabsContent value="inventory" id="case-panel-inventory" className="mt-6 lg:mt-8">
               <motion.div
                 key="inventory"
                 initial={hasSwitched && !reducedMotion ? { opacity: 0, y: 4 } : false}
@@ -686,7 +686,7 @@ export function LiveExperienceSection() {
                 />
               </motion.div>
             </TabsContent>
-            <TabsContent value="voc" id="case-panel-voc" className="mt-8 lg:mt-10">
+            <TabsContent value="voc" id="case-panel-voc" className="mt-6 lg:mt-8">
               <motion.div
                 key="voc"
                 initial={hasSwitched && !reducedMotion ? { opacity: 0, y: 4 } : false}
