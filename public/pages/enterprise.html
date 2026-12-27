@@ -880,36 +880,121 @@
       justify-content: center;
     }
 
+    /* S2 Impact Strip (Positive commercial value beneath console) */
+    .en-impact-strip {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      background: #ffffff;
+      border: 1px solid var(--en-hair);
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
+      overflow: hidden;
+    }
+    @media (min-width: 820px) {
+      .en-impact-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .en-impact-item + .en-impact-item {
+        border-top: 0;
+        border-left: 1px solid var(--en-hair-soft);
+      }
+    }
+    .en-impact-item {
+      padding: 18px 22px;
+      text-align: left;
+    }
+    .en-impact-item + .en-impact-item {
+      border-top: 1px solid var(--en-hair-soft);
+    }
+    .en-impact-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+      margin-bottom: 5px;
+    }
+    .en-impact-val {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* S4 Unified 3-Tier Cards beneath Security Grid */
+    .en-tracks-subhead {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--en-hair-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 20px;
+    }
+    .en-tracks-subhead h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .en-tracks-subhead p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
     .en-tier-cols {
+      margin-top: 18px;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 14px;
-      padding-top: 26px;
-      border-top: 1px solid var(--en-hair-soft);
     }
     @media (min-width: 780px) {
       .en-tier-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     }
     .en-tier-col {
       padding: 24px 22px;
-      border-radius: 16px;
-      background: #fafbfd;
+      border-radius: 14px;
+      background: #ffffff;
       border: 1px solid var(--en-hair);
+      box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
     }
-    .en-tier-col h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
+    .en-tier-col.is-featured {
+      border-color: rgba(57, 99, 151, 0.34);
+      box-shadow: 0 10px 26px -18px rgba(57, 99, 151, 0.35);
+    }
+    .en-tier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .en-tier-col h4 {
+      margin: 0;
+      font-size: 17px;
       font-weight: 600;
       color: var(--ink-primary);
+    }
+    .en-tier-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--en-steel-soft);
+      color: var(--en-steel-deep);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
     }
     .en-tier-col p {
       margin: 0;
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.58;
       color: var(--ink-muted);
     }
     .en-track-btn {
@@ -920,7 +1005,7 @@
       height: 40px;
       padding: 0 20px;
       border-radius: 9px;
-      border: 1px solid rgba(15, 23, 42, 0.15);
+      border: 1px solid rgba(15, 23, 42, 0.14);
       background: #ffffff;
       color: var(--ink-primary);
       font-size: 13.5px;
@@ -941,27 +1026,98 @@
     .en-track-btn.is-steel:hover { background: var(--en-steel-deep); border-color: var(--en-steel-deep); }
 
     /* =================================================================
-       S5.5 SIZING — Interactive Deployment & Security Self-Check
+       S5 UNIFIED WORKBENCH — Sizing Controls (Left) + Form (Right)
        ================================================================= */
     #en-sizing {
       scroll-margin-top: calc(var(--topbar-h) + 28px);
     }
-    #en-sizing-sub {
-      max-width: 720px;
-      text-wrap: balance;
-    }
     html[lang="en"] .mv-nw { white-space: normal; }
-    .en-sz-grid {
+    .en-wb-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 20px;
-      align-items: start;
+      align-items: stretch;
     }
     @media (min-width: 960px) {
-      .en-sz-grid {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        gap: 28px;
+      .en-wb-grid {
+        grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+        gap: 24px;
       }
+    }
+    .en-sz-rec-strip {
+      margin-top: auto;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(57, 99, 151, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+    .en-sz-rec-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .en-sz-rec-kicker {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+    .en-sz-rec-line {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+    }
+    .en-sz-rec-line span {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--en-steel-deep);
+    }
+    .en-sz-copy-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .en-sz-copy-inline:hover {
+      background: #f8fafc;
+      border-color: rgba(57, 99, 151, 0.36);
+      color: var(--en-steel-deep);
+    }
+    .en-sz-copy-inline.is-copied {
+      border-color: rgba(57, 99, 151, 0.42);
+      background: var(--en-steel-soft);
+      color: var(--en-steel-deep);
+    }
+    .en-sz-copy-inline:focus-visible {
+      outline: 2px solid var(--en-steel);
+      outline-offset: 2px;
+    }
+    .ent-submit-note {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-subtle);
+      text-align: center;
     }
     .en-sz-controls {
       padding: 28px 26px;
@@ -1390,9 +1546,9 @@
     }
 
     /* =================================================================
-       S6 CONTACT — Preserved Assurance + Sculpted Form Chamber
+       S5 CONTACT — Unified Form Chamber
        ================================================================= */
-    #contact, #cooperation, #standard, #pilot {
+    #contact, #cooperation, #standard, #pilot, #private {
       scroll-margin-top: calc(var(--topbar-h) + 28px);
     }
     .en-contact-grid {
@@ -1437,6 +1593,14 @@
     }
     .en-assure-card svg { color: var(--en-steel); flex-shrink: 0; }
 
+    #en-hero-title {
+      max-width: 1120px;
+      margin-inline: auto;
+      text-wrap: balance;
+    }
+    #contact .en-sub {
+      max-width: 780px;
+    }
     .en-form-chamber {
       padding: 36px 34px;
       border-radius: 20px;
@@ -1445,6 +1609,13 @@
       box-shadow:
         0 28px 64px -20px rgba(15, 23, 42, 0.14),
         0 1px 3px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    #ent-form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
     }
     @media (max-width: 639px) { .en-form-chamber { padding: 24px 18px; } }
     .ent-form-grid {
@@ -1531,7 +1702,7 @@
       color: #ffffff;
     }
     .ent-error { margin-top: 6px; font-size: 12px; color: #8a6a2f; }
-    .ent-submit-row { margin-top: 22px; }
+    .ent-submit-row { margin-top: auto; padding-top: 24px; }
     .ent-done { display: flex; flex-direction: column; gap: 12px; padding: 12px 0; }
     .ent-done[hidden] { display: none; }
     .ent-done h3 { margin: 0; font-size: 20px; color: var(--ink-primary); }
@@ -1549,11 +1720,11 @@
   <header id="sage-shell-header"></header>
 
   <main id="main" class="ds-main">
-    <!-- S1 Hero: Clean Header (No Hero CTA Button) + Precision Isolation Vault Hub -->
+    <!-- S1 Hero: Clean Header + Precision Isolation Vault Hub -->
     <section class="en-hero" aria-labelledby="en-hero-title">
       <div class="sage-ruler">
-        <h1 class="rf-h1" id="en-hero-title">让 AI 读懂你的业务，而不只是一个工具</h1>
-        <p class="rf-lead en-hero-lead-gap">把企业的数据、隐性知识、业务规则与系统，<span class="mv-nw">变成可审计、可交付的能力。</span></p>
+        <h1 class="rf-h1" id="en-hero-title">打通店铺、ERP 与经营规则，在一个隔离空间里落地</h1>
+        <p class="rf-lead en-hero-lead-gap">把分散在平台、账套和老员工脑子里的算账方法，<span class="mv-nw">沉淀为全团队共用的标准流程。</span></p>
 
         <div id="en-hub" aria-label="企业既有系统与业务连接拓扑">
           <svg id="en-hub-wires" aria-hidden="true"></svg>
@@ -1607,48 +1778,48 @@
                   <div class="en-vault-layer"><i aria-hidden="true"></i><span>统一净毛利与业务规则库</span></div>
                   <div class="en-vault-layer"><i aria-hidden="true"></i><span>多品牌 / 多店铺空间隔离</span></div>
                 </div>
-                <div class="en-vault-foot">数据绝不用于任何公共大模型训练</div>
+                <div class="en-vault-foot">数据隔离存储，不用于公共模型训练</div>
               </div>
             </div>
           </div>
 
-          <!-- Right 4 Complete Output Touchpoints -->
+          <!-- Right 4 Enterprise Output Touchpoints -->
           <div class="en-hub-col" id="en-hub-right">
             <div class="en-hub-card" data-node="r0">
               <div class="en-hc-top">
-                <span class="en-hc-title"><span class="en-hc-dot"></span>Sage App 桌面协同中枢</span>
+                <span class="en-hc-title"><span class="en-hc-dot"></span>多品牌经营驾驶舱</span>
               </div>
-              <div class="en-hc-desc">统一承载多专家编排、回执核验与写前确认</div>
+              <div class="en-hc-desc">跨店铺、跨站点汇总毛利、库存与风险预警</div>
             </div>
             <div class="en-hub-card" data-node="r1">
               <div class="en-hc-top">
-                <span class="en-hc-title"><span class="en-hc-dot"></span>6 大专岗网页工作台</span>
+                <span class="en-hc-title"><span class="en-hc-dot"></span>分岗位业务工作台</span>
               </div>
-              <div class="en-hc-desc">VOC · 广告 · Shopify · 审图 · 达人 · AIGC 视频</div>
+              <div class="en-hc-desc">运营、投放、供应链、财务按权限协同执行</div>
             </div>
             <div class="en-hub-card" data-node="r2">
               <div class="en-hc-top">
-                <span class="en-hc-title"><span class="en-hc-dot"></span>飞书 / 企微 / 钉钉审批卡直推</span>
+                <span class="en-hc-title"><span class="en-hc-dot"></span>飞书 / 企微 / 钉钉审批直推</span>
               </div>
-              <div class="en-hc-desc">嵌入既有审批层级，超阈值动作直达责任人</div>
+              <div class="en-hc-desc">超底线调价与预算变更，直接走既有审批链</div>
             </div>
             <div class="en-hub-card" data-node="r3">
               <div class="en-hc-top">
-                <span class="en-hc-title"><span class="en-hc-dot"></span>开放 API / MCP 接入自有工具链</span>
+                <span class="en-hc-title"><span class="en-hc-dot"></span>开放 API / MCP 对接内部系统</span>
               </div>
-              <div class="en-hc-desc">安全对接内部 BI、自动化脚本与业务系统</div>
+              <div class="en-hc-desc">安全接入自有 BI、数据仓库与业务脚本</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- S2 Console: Ref 661 Nimbus Demo (single #0B1220 window) -->
+    <!-- S2 Console + Enterprise Impact Strip -->
     <section class="en-band-mist" aria-labelledby="en-con-heading">
       <div class="sage-ruler">
         <div class="en-sec-head">
           <h2 class="en-h2" id="en-con-heading">一个空间管清数据、<span class="mv-nw">规则与审批</span></h2>
-          <p class="en-sub">不推翻现有系统，把只读连接、业务口径与审批边界放进同一张控制台。</p>
+          <p class="en-sub">不推翻现有 ERP 和办公软件，让只读数据、净利口径与审批流在同张台面运转。</p>
         </div>
 
         <div class="en-bezel">
@@ -1687,10 +1858,25 @@
             </div>
           </div>
         </div>
+
+        <div class="en-impact-strip" aria-label="典型落地提效">
+          <div class="en-impact-item">
+            <div class="en-impact-label">多店月结对账</div>
+            <div class="en-impact-val">3 天人工拉表 → 15 分钟统一口径出表</div>
+          </div>
+          <div class="en-impact-item">
+            <div class="en-impact-label">新品与合规预检</div>
+            <div class="en-impact-val">提前拦下违规词与错价，减少人工漏审</div>
+          </div>
+          <div class="en-impact-item">
+            <div class="en-impact-label">老员工经验沉淀</div>
+            <div class="en-impact-val">头程分摊与退货规则入库，新人同口径上手</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- S3 Four Phases: Ref 643 NexaCore Process -->
+    <!-- S3 Four Phases -->
     <section class="en-band-white" id="roadmap" aria-labelledby="roadmap-heading">
       <div class="sage-ruler">
         <div class="en-sec-head">
@@ -1702,152 +1888,121 @@
       </div>
     </section>
 
-    <!-- S4 Security: Ref 662 Nimbus Security -->
+    <!-- S4 Security Boundaries & Unified 3-Tier Cooperation Options -->
     <section class="en-band-mist" id="en-security" aria-labelledby="en-sec-heading">
       <div class="sage-ruler">
         <div class="en-sec-head">
           <h2 class="en-h2" id="en-sec-heading">安全与权限边界</h2>
-          <p class="en-sub">以只读方式连接既有系统，所有外部写入须经确认批准。</p>
+          <p class="en-sub">默认只读连接既有系统，所有外部写入经确认批准。</p>
         </div>
 
         <div class="en-sec-grid">
-          <!-- Column 1: Access Policy Snippet -->
+          <!-- Column 1: Plain Commercial Access Boundaries -->
           <div class="en-scard">
             <div>
-              <h3>权限控制</h3>
-              <p>按品牌、站点与角色隔离可见范围，建议与写入分离。</p>
+              <h3>分权与只读边界</h3>
+              <p>按品牌、站点与岗位切分可见范围，建议产出与实际写入分离。</p>
             </div>
-            <div class="en-code-box" aria-label="权限策略示例">
-              <div class="en-code-line"><span class="k">access:</span> read_only</div>
-              <div class="en-code-line"><span class="k">write_gate:</span> approval_required</div>
-              <div class="en-code-line"><span class="k">scope:</span> brand / site / role</div>
-              <div class="en-code-line"><span class="k">approval:</span> single_use_token</div>
-              <div class="en-code-line"><span class="k">ai_training:</span> disabled</div>
-              <div class="en-code-line"><span class="k">audit_log:</span> enabled</div>
-              <div class="en-code-line"><span class="k">retention:</span> 90d_auto_clean</div>
+            <div class="en-spec-list">
+              <div class="en-spec-row"><span>系统接入</span><strong>默认只读接口，零生产写入</strong></div>
+              <div class="en-spec-row"><span>可见范围</span><strong>按品牌、站点与岗位隔离</strong></div>
+              <div class="en-spec-row"><span>写前确认</span><strong>外部改动经责任人单次批准</strong></div>
+              <div class="en-spec-row"><span>过程审计</span><strong>全链路读取与审批记录留痕</strong></div>
             </div>
           </div>
 
-          <!-- Column 2: Data Sovereignty & Compliance -->
+          <!-- Column 2: Data Isolation & NDA -->
           <div class="en-scard">
             <div>
-              <h3>数据主权与合规</h3>
-              <p>严守 CTO 级隔离承诺，企业私有数据绝不外流用于模型训练。</p>
+              <h3>数据隔离与保密承诺</h3>
+              <p>企业数据独立隔离，不用于任何公共模型训练。</p>
             </div>
             <div class="en-check-list">
               <div class="en-check-row">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>企业业务数据与私有知识 100% 隔离，绝不用于任何公共大模型训练</span>
+                <span>业务数据与私有知识独立存储，不外流训练公共模型</span>
               </div>
               <div class="en-check-row">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>全链路数据读取与确认卡审批日志留痕可审计</span>
+                <span>支持先行签署双向保密协议（NDA）</span>
               </div>
               <div class="en-check-row">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>先行签署双向保密协议（NDA），测试数据 90 天自动清除</span>
+                <span>脱敏测试数据在评估结束 90 天内自动清除</span>
               </div>
             </div>
           </div>
 
-          <!-- Column 3: Deployment Options -->
+          <!-- Column 3: Deployment Environments -->
           <div class="en-scard">
             <div>
-              <h3>部署方式</h3>
-              <p>支持云端专享隔离空间，或同构部署至企业自有 VPC 与本地服务器。</p>
+              <h3>灵活部署环境</h3>
+              <p>支持云端专享隔离空间，或部署至企业自有 VPC 与本地服务器。</p>
             </div>
             <div class="en-spec-list">
               <div class="en-spec-row"><span>企业专享云</span><strong>10 席起专享隔离空间</strong></div>
               <div class="en-spec-row"><span>VPC 私有云</span><strong>企业专有云环境</strong></div>
-              <div class="en-spec-row"><span>本地同构部署</span><strong>企业自有服务器</strong></div>
+              <div class="en-spec-row"><span>本地部署</span><strong>企业自有服务器</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tracks">
+          <div class="en-tracks-subhead">
+            <h3 id="tracks-heading">三种合作方式</h3>
+            <p>按团队规模、系统对接深度与部署环境选择。</p>
+          </div>
+          <div class="en-tier-cols">
+            <div class="en-tier-col" id="standard">
+              <div>
+                <div class="en-tier-top">
+                  <h4>企业专享云</h4>
+                </div>
+                <p>10 席起快速开通，接入主流平台与 ERP，固化统一净毛利与合规口径。</p>
+              </div>
+              <button type="button" class="en-track-btn" data-pick-track="企业专享云">选择此方式 ↓</button>
+            </div>
+            <div class="en-tier-col is-featured" id="pilot">
+              <div>
+                <div class="en-tier-top">
+                  <h4>企业定制实施</h4>
+                  <span class="en-tier-pill">推荐</span>
+                </div>
+                <p>工程师分 4 阶段联调 ERP 与财务账套，沉淀 SOP 规则库并分岗实操带教。</p>
+              </div>
+              <button type="button" class="en-track-btn is-steel" data-pick-track="企业定制实施">选择此方式 ↓</button>
+            </div>
+            <div class="en-tier-col" id="private">
+              <div>
+                <div class="en-tier-top">
+                  <h4>私有化部署</h4>
+                </div>
+                <p>部署于企业自有 VPC 或本地服务器，支持多级内网审批与全量内部审计。</p>
+              </div>
+              <button type="button" class="en-track-btn" data-pick-track="私有化部署">选择此方式 ↓</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- S5 Cooperation Tracks: Ref 648 NimBus Pricing (ZERO prices) -->
-    <section class="en-band-white" id="tracks" aria-labelledby="tracks-heading">
-      <div class="sage-ruler">
-        <div class="en-tracks-top">
-          <div>
-            <h2 class="en-h2" id="tracks-heading">合作方式与服务保障</h2>
-            <p class="en-sub" style="margin:14px 0 0;text-align:left;">按团队体量、系统对接深度与部署环境选择合适的合作路径。</p>
-          </div>
-          <div class="en-tbl-wrap">
-            <table class="en-matrix">
-              <thead>
-                <tr>
-                  <th scope="col">服务项</th>
-                  <th scope="col" id="standard">企业专享云空间启用</th>
-                  <th scope="col" id="pilot">私有化同构与定制交付</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>适用路径</td>
-                  <td>10 席起企业级权限治理</td>
-                  <td>自有云 VPC / 本地服务器</td>
-                </tr>
-                <tr>
-                  <td>平台与 ERP 只读连接</td>
-                  <td>标准接口与表格同步</td>
-                  <td>工程师定制联调与内网直连</td>
-                </tr>
-                <tr>
-                  <td data-i18n-skip data-i18n-zh="隐性知识与规则沉淀" data-i18n-en="Tacit Know-How & Rules">隐性知识与规则沉淀</td>
-                  <td>净毛利口径与合规禁词建档</td>
-                  <td>SOP / 客诉手册 / 分权规则库</td>
-                </tr>
-                <tr>
-                  <td>办公审批与 API / MCP</td>
-                  <td>飞书 / 企微 / 钉钉审批直推</td>
-                  <td>多级定制审批与内部网关</td>
-                </tr>
-                <tr>
-                  <td>数据主权与日志审计</td>
-                  <td>100% 隔离 · 绝不用于训练</td>
-                  <td>全量留存内部审计 · 驻场带教</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="en-tier-cols" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
-          <div class="en-tier-col">
-            <div>
-              <h3>企业专享云空间启用</h3>
-              <p>10 席起企业级权限治理，快速接入主流店铺平台、ERP 与办公审批，将隐性规则沉淀为统一经营口径。</p>
-            </div>
-            <button type="button" class="en-track-btn" data-pick-track="直接使用 Sage">预约评估</button>
-          </div>
-          <div class="en-tier-col">
-            <div>
-              <h3>私有化同构部署及驻场定制交付</h3>
-              <p>部署于企业自有云 VPC 或本地服务器，包含工程师定制联调、多部门分权配置与分岗位实操带教。</p>
-            </div>
-            <button type="button" class="en-track-btn is-steel" data-pick-track="专项实施">预约评估</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- S5.5 Sizing Self-Check: Interactive Deployment & Security Checklist -->
-    <section class="en-band-mist" id="en-sizing" aria-labelledby="en-sizing-heading" data-i18n-skip>
+    <!-- S5 Unified Sizing & Assessment Workbench (Merges old S5.5 + S6) -->
+    <section class="en-band-white" id="contact" aria-labelledby="coop-heading">
+      <div id="cooperation" aria-hidden="true"></div>
       <div class="sage-ruler">
         <div class="en-sec-head">
-          <h2 class="en-h2" id="en-sizing-heading">部署规模与安全自检清单</h2>
-          <p class="en-sub" id="en-sizing-sub">勾选团队规模、接入系统与合规要求，自动匹配部署路径并一键带入下方评估表单。</p>
+          <h2 class="en-h2" id="coop-heading">配置规模并预约评估</h2>
+          <p class="en-sub">左侧勾选团队规模与接入环境，实时匹配部署方式并同步至右侧表单，1 个工作日内联系你。</p>
         </div>
 
-        <div class="en-sz-from-roi" id="en-sz-from-roi" role="status" aria-live="polite" hidden>
+        <div class="en-sz-from-roi" id="en-sz-from-roi" role="status" aria-live="polite" hidden data-i18n-skip>
           <span class="en-sz-from-roi-text" id="en-sz-from-roi-text"></span>
           <button type="button" class="en-sz-from-roi-close" id="en-sz-from-roi-close" aria-label="关闭提示">×</button>
         </div>
 
-        <div class="en-sz-grid">
-          <div class="en-sz-controls">
+        <div class="en-wb-grid">
+          <!-- Left: Compact Live Sizing Controls -->
+          <div class="en-sz-controls" id="en-sizing" data-i18n-skip>
             <div class="en-sz-group">
               <div class="en-sz-label-row">
                 <span class="en-sz-label" id="en-sz-lbl-seats">团队席位规模</span>
@@ -1885,102 +2040,37 @@
 
             <div class="en-sz-group">
               <div class="en-sz-label-row">
-                <span class="en-sz-label" id="en-sz-lbl-sec">安全与合规要求</span>
+                <span class="en-sz-label" id="en-sz-lbl-sec">部署与合规要求</span>
               </div>
               <div class="en-sz-checks" role="group" aria-labelledby="en-sz-lbl-sec">
                 <label class="en-sz-check"><input type="checkbox" name="sz-sec" value="iso" checked /><span data-sz-label="sec.iso">多品牌 / 多部门空间严格隔离</span></label>
-                <label class="en-sz-check"><input type="checkbox" name="sz-sec" value="im" checked /><span data-sz-label="sec.im">飞书 / 企微 / 钉钉写前审批卡直推</span></label>
                 <label class="en-sz-check"><input type="checkbox" name="sz-sec" value="vpc" /><span data-sz-label="sec.vpc">数据强制驻留企业自有 VPC 或本地服务器</span></label>
                 <label class="en-sz-check"><input type="checkbox" name="sz-sec" value="eu" /><span data-sz-label="sec.eu">欧盟 GPSR / EPR 与站点禁词规则入库</span></label>
-                <label class="en-sz-check"><input type="checkbox" name="sz-sec" value="nda" checked /><span data-sz-label="sec.nda">需先行签署双向保密协议（NDA）与 90 天脱敏清理</span></label>
               </div>
+            </div>
+
+            <div class="en-sz-rec-strip" aria-live="polite">
+              <div class="en-sz-rec-info">
+                <span class="en-sz-rec-kicker" id="en-sz-badge">推荐方式</span>
+                <div class="en-sz-rec-line">
+                  <strong id="en-sz-rec-title">企业专享云</strong>
+                  <span id="en-sz-cadence">1–2 周标准建区</span>
+                </div>
+              </div>
+              <button type="button" class="en-sz-copy-inline" id="en-sz-copy-link" aria-live="polite">复制配置链接</button>
             </div>
           </div>
 
-          <aside class="en-sz-card" aria-live="polite">
-            <div class="en-sz-rec-head">
-              <span class="en-sz-badge" id="en-sz-badge">推荐部署路径</span>
-              <span class="en-sz-mode-tag" id="en-sz-mode-tag">对应表单：标准开通</span>
-            </div>
-            <div>
-              <h3 class="en-sz-rec-title" id="en-sz-rec-title">企业专享云空间启用</h3>
-              <p class="en-sz-rec-why" id="en-sz-rec-why" style="margin-top:8px;">当前为标准席位与主流平台组合，适合快速建区并固化统一净毛利口径。</p>
-            </div>
-
-            <div class="en-sz-well">
-              <div class="en-sz-meta-row">
-                <div class="en-sz-meta">
-                  <span id="en-sz-cadence-lbl">预计落地周期</span>
-                  <strong id="en-sz-cadence">1–2 周标准建区</strong>
-                </div>
-                <div class="en-sz-meta">
-                  <span id="en-sz-scene-lbl">匹配关注场景</span>
-                  <strong id="en-sz-scene">多店净利对账</strong>
-                </div>
-              </div>
-              <div>
-                <p class="en-sz-safeguards-title" id="en-sz-sg-lbl">已匹配安全与治理保障</p>
-                <ul class="en-sz-safeguards" id="en-sz-safeguards"></ul>
-              </div>
-            </div>
-
-            <div class="en-sz-actions">
-              <button type="button" class="en-sz-apply" id="en-sizing-apply">带入配置并预约评估 ↓</button>
-              <button type="button" class="en-sz-copy" id="en-sz-copy-link" aria-live="polite">复制自检配置链接</button>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- S6 Contact: Preserved Assurance + Sculpted Form Chamber -->
-    <section class="en-band-white" id="contact" aria-labelledby="coop-heading">
-      <div id="cooperation" aria-hidden="true"></div>
-      <div class="sage-ruler">
-        <div class="en-contact-grid">
-          <div class="en-assure-col">
-            <h2 id="coop-heading">预约企业评估</h2>
-            <p>1 个工作日内与你沟通脱敏回测与评估安排。</p>
-            <div class="en-assure-cards">
-              <div class="en-assure-card">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <span>数据与知识 100% 隔离，绝不用于公共大模型训练</span>
-              </div>
-              <div class="en-assure-card">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                <span>全链路读取与确认卡审批日志留痕可审计</span>
-              </div>
-              <div class="en-assure-card">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span>先签双向保密协议（NDA），测试数据 90 天清除</span>
-              </div>
-            </div>
-          </div>
-
+          <!-- Right: Streamlined Assessment Form (Zero Duplicate System Checkboxes) -->
           <div class="en-form-chamber">
             <form id="ent-form" novalidate>
-              <div class="ent-prefill-bar" id="ent-prefill-bar" hidden data-i18n-skip>
-                <span class="ent-prefill-text" id="ent-prefill-text"></span>
-                <button type="button" class="ent-prefill-clear" id="ent-prefill-clear">清除带入</button>
-              </div>
               <div class="ent-form-grid">
                 <div class="ent-span-2">
                   <span class="ent-label">合作方式</span>
                   <div class="ent-mode-group" role="radiogroup" aria-label="合作方式">
-                    <label class="ent-mode-label"><input type="radio" name="mode" value="直接使用 Sage" checked />标准开通</label>
-                    <label class="ent-mode-label"><input type="radio" name="mode" value="专项实施" />企业定制实施</label>
+                    <label class="ent-mode-label"><input type="radio" name="mode" value="企业专享云" checked />企业专享云</label>
+                    <label class="ent-mode-label"><input type="radio" name="mode" value="企业定制实施" />企业定制实施</label>
                     <label class="ent-mode-label"><input type="radio" name="mode" value="私有化部署" />私有化部署</label>
-                  </div>
-                </div>
-
-                <div class="ent-span-2">
-                  <span class="ent-label">在用系统</span>
-                  <div class="ent-stack-grid">
-                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="Amazon" />Amazon</label>
-                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="Shopify" />Shopify</label>
-                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="领星 / 赛盒" />领星 / 赛盒</label>
-                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="金蝶 / 自研库" />金蝶 / 自研库</label>
-                    <label class="ent-stack-chip"><input type="checkbox" name="stack" value="飞书 / 企微 / 钉钉" />飞书 / 企微 / 钉钉</label>
                   </div>
                 </div>
 
@@ -2017,7 +2107,8 @@
               </div>
 
               <div class="ent-submit-row">
-                <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg">提交预约</button>
+                <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg" style="width:100%;">提交预约</button>
+                <p class="ent-submit-note">支持先签 NDA，脱敏测试数据 90 天内清除</p>
               </div>
             </form>
 
@@ -2353,7 +2444,7 @@
             {
               badge: "阶段 03", week: "第 3 周",
               title: "核心流程与审批接入",
-              desc: "围绕高频痛点配置协作流程，并将确认卡接入飞书或企微审批。",
+              desc: "围绕高频痛点跑通流程，并对接现有办公审批。",
               deliverable: "定制业务流程包与审批联动链路"
             },
             {
@@ -2382,7 +2473,7 @@
             {
               badge: "Phase 03", week: "Week 3",
               title: "Workflows & Approvals",
-              desc: "Configure top workflows and wire confirmation cards into Feishu or WeCom.",
+              desc: "Roll out top workflows wired into your existing team approvals.",
               deliverable: "Custom workflow pack & approval flow"
             },
             {
@@ -2454,13 +2545,13 @@
 
       var MODE_LABELS = {
         zh: {
-          "直接使用 Sage": "标准开通",
-          "专项实施": "企业定制实施",
+          "企业专享云": "企业专享云",
+          "企业定制实施": "企业定制实施",
           "私有化部署": "私有化部署"
         },
         en: {
-          "直接使用 Sage": "Standard",
-          "专项实施": "Custom Rollout",
+          "企业专享云": "Dedicated Cloud",
+          "企业定制实施": "Enterprise Custom Rollout",
           "私有化部署": "Private Deployment"
         }
       };
@@ -2486,23 +2577,15 @@
 
       var SIZING_I18N = {
         zh: {
-          heading: "部署规模与安全自检清单",
-          sub: "勾选团队规模、接入系统与合规要求，自动匹配部署路径并一键带入下方评估表单。",
           lblSeats: "团队席位规模",
           lblStores: "在营店铺数",
           lblStack: "拟接入系统",
-          lblSec: "安全与合规要求",
-          badge: "推荐部署路径",
-          cadenceLbl: "预计落地周期",
-          sceneLbl: "匹配关注场景",
-          sgLbl: "已匹配安全与治理保障",
-          applyBtn: "带入配置并预约评估 ↓",
-          copyBtn: "复制自检配置链接",
-          copyDone: "已复制链接 ✓",
+          lblSec: "部署与合规要求",
+          badge: "推荐方式",
+          copyBtn: "复制配置链接",
+          copyDone: "已复制 ✓",
           fromRoiBase: "已从毛利测算器带入规模口径",
           fromRoiDismissAria: "关闭提示",
-          modeTagPrefix: "对应表单：",
-          clearBtn: "清除带入",
           seats: { s10: "10–25 席", s26: "26–80 席", s80: "80 席以上" },
           stores: { st5: "5–15 店", st16: "16–50 店", st50: "50 店以上" },
           stack: {
@@ -2514,60 +2597,25 @@
           },
           sec: {
             iso: "多品牌 / 多部门空间严格隔离",
-            im: "飞书 / 企微 / 钉钉写前审批卡直推",
             vpc: "数据强制驻留企业自有 VPC 或本地服务器",
-            eu: "欧盟 GPSR / EPR 与站点禁词规则入库",
-            nda: "需先行签署双向保密协议（NDA）与 90 天脱敏清理"
+            eu: "欧盟 GPSR / EPR 与站点禁词规则入库"
           },
           tracks: {
-            "直接使用 Sage": {
-              title: "企业专享云空间启用",
-              cadence: "1–2 周标准建区",
-              why: "当前为标准席位与主流平台组合，适合快速建区并固化统一净毛利口径。"
-            },
-            "专项实施": {
-              title: "企业定制实施",
-              cadence: "4 周四阶段联调交付",
-              why: "涉及多系统集成、更大店铺规模或复杂口径治理，建议由工程师分四阶段联调交付。"
-            },
-            "私有化部署": {
-              title: "私有化同构部署",
-              cadence: "按服务器与内网环境定制排期",
-              why: "已触发数据驻留或超大规模席位要求，推荐部署至企业自有 VPC 或本地服务器。"
-            }
-          },
-          sgBase: "全链路只读 OAuth 连接，零公共模型训练",
-          sgMap: {
-            iso: "多品牌 / 多部门独立权限空间隔离",
-            im: "飞书 / 企微 / 钉钉写前确认审批卡直推",
-            vpc: "自有 VPC / 本地服务器同构驻留，内网闭环",
-            eu: "欧盟 GPSR / EPR 与站点禁词规则入库预检",
-            nda: "先行签署双向保密协议（NDA），90 天脱敏清理"
-          },
-          prefill: function (s) {
-            return "已带入自检配置：<strong>" + esc(s.trackTitle) + "</strong> · " +
-              esc(s.seatsLabel) + " · " + esc(s.storesLabel) + " · " +
-              s.stackCount + " 个系统 · 关注场景「" + esc(s.sceneLabel) + "」";
+            "企业专享云": { title: "企业专享云", cadence: "1–2 周标准建区" },
+            "企业定制实施": { title: "企业定制实施", cadence: "4 周四阶段联调" },
+            "私有化部署": { title: "私有化部署", cadence: "按内网环境排期" }
           }
         },
         en: {
-          heading: "Deployment Sizing & Security Self-Check",
-          sub: "Select your team size, integrations, and compliance requirements to match the right rollout track and pre-fill the assessment form below.",
           lblSeats: "Team Seats",
           lblStores: "Active Stores",
           lblStack: "Systems to Connect",
-          lblSec: "Security & Compliance Requirements",
-          badge: "Recommended Path",
-          cadenceLbl: "Estimated Cadence",
-          sceneLbl: "Matched Focus Scene",
-          sgLbl: "Matched Security Safeguards",
-          applyBtn: "Apply Config & Request Assessment ↓",
-          copyBtn: "Copy Checklist Link",
-          copyDone: "Link Copied ✓",
+          lblSec: "Hosting & Compliance",
+          badge: "Recommended",
+          copyBtn: "Copy Config Link",
+          copyDone: "Copied ✓",
           fromRoiBase: "Pre-filled from ROI Calculator",
           fromRoiDismissAria: "Dismiss",
-          modeTagPrefix: "Form track: ",
-          clearBtn: "Clear",
           seats: { s10: "10–25 seats", s26: "26–80 seats", s80: "80+ seats" },
           stores: { st5: "5–15 stores", st16: "16–50 stores", st50: "50+ stores" },
           stack: {
@@ -2579,48 +2627,18 @@
           },
           sec: {
             iso: "Strict multi-brand / department workspace isolation",
-            im: "Feishu / WeCom / DingTalk pre-write approval cards",
             vpc: "Mandatory data residency in private VPC or on-premise servers",
-            eu: "EU GPSR / EPR & marketplace ban-list rules in KB",
-            nda: "Mutual NDA upfront with 90-day masked test data purge"
+            eu: "EU GPSR / EPR & marketplace ban-list rules in KB"
           },
           tracks: {
-            "直接使用 Sage": {
-              title: "Dedicated Cloud Activation",
-              cadence: "1–2 weeks standard setup",
-              why: "Standard seat count and core platforms—ideal for rapid provisioning with unified margin rules."
-            },
-            "专项实施": {
-              title: "Enterprise Custom Rollout",
-              cadence: "4-week, 4-phase delivery",
-              why: "Broader store scale, custom ERP links, or deeper KPI governance warrant a 4-phase engineered rollout."
-            },
-            "私有化部署": {
-              title: "Private Deployment",
-              cadence: "Custom schedule per server setup",
-              why: "Triggered by VPC/on-premise residency or 80+ seats—deploy inside your own cloud or servers."
-            }
-          },
-          sgBase: "Read-only OAuth connectors · zero public model training",
-          sgMap: {
-            iso: "Multi-brand & multi-dept RBAC workspace isolation",
-            im: "Pre-write approval cards via Feishu / WeCom / DingTalk",
-            vpc: "Private VPC / on-premise hosting inside your network",
-            eu: "EU GPSR / EPR & restricted-term preflight rules in KB",
-            nda: "Mutual NDA upfront · 90-day auto-purge of pilot data"
-          },
-          prefill: function (s) {
-            return "Applied from self-check: <strong>" + esc(s.trackTitle) + "</strong> · " +
-              esc(s.seatsLabel) + " · " + esc(s.storesLabel) + " · " +
-              s.stackCount + (s.stackCount === 1 ? " system" : " systems") +
-              " · Focus: " + esc(s.sceneLabel);
+            "企业专享云": { title: "Dedicated Cloud", cadence: "1–2 weeks setup" },
+            "企业定制实施": { title: "Enterprise Custom Rollout", cadence: "4-week rollout" },
+            "私有化部署": { title: "Private Deployment", cadence: "Custom schedule" }
           }
         }
       };
 
-      var CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
       var sizingEl = document.getElementById("en-sizing");
-      var szApplyBtn = document.getElementById("en-sizing-apply");
       var szCopyBtn = document.getElementById("en-sz-copy-link");
       var szFromRoiBanner = document.getElementById("en-sz-from-roi");
       var szFromRoiText = document.getElementById("en-sz-from-roi-text");
@@ -2791,42 +2809,39 @@
           mode = "私有化部署";
           scene = "私有化部署";
         } else if (has(stacks, "金蝶 / 自研库") || stores === "st50" || seats === "s26" || stacks.length >= 3) {
-          mode = "专项实施";
+          mode = "企业定制实施";
           if (eu) scene = "GPSR 与 EPR 合规核查";
           else if (has(stacks, "领星 / 赛盒") || has(stacks, "金蝶 / 自研库")) scene = "ERP 只读对接";
           else scene = "多店净利对账";
         } else {
-          mode = "直接使用 Sage";
+          mode = "企业专享云";
           scene = eu ? "GPSR 与 EPR 合规核查" : "多店净利对账";
         }
         return { seats: seats, stores: stores, stacks: stacks, secs: secs, mode: mode, scene: scene };
       }
 
-      function renderSizing() {
+      function renderSizing(syncForm) {
         if (!sizingEl) return;
         var lang = getLang();
         var dict = SIZING_I18N[lang] || SIZING_I18N.zh;
         var st = getSizingState();
         var track = dict.tracks[st.mode];
-        var modeLabel = (MODE_LABELS[lang] && MODE_LABELS[lang][st.mode]) || st.mode;
-        var sceneLabel = (SCENE_LABELS[lang] && SCENE_LABELS[lang][st.scene]) || st.scene;
 
-        document.getElementById("en-sizing-heading").textContent = dict.heading;
-        document.getElementById("en-sizing-sub").textContent = dict.sub;
-        document.getElementById("en-sz-lbl-seats").textContent = dict.lblSeats;
-        document.getElementById("en-sz-lbl-stores").textContent = dict.lblStores;
-        document.getElementById("en-sz-lbl-stack").textContent = dict.lblStack;
-        document.getElementById("en-sz-lbl-sec").textContent = dict.lblSec;
-        document.getElementById("en-sz-badge").textContent = dict.badge;
-        document.getElementById("en-sz-mode-tag").textContent = dict.modeTagPrefix + modeLabel;
-        document.getElementById("en-sz-rec-title").textContent = track.title;
-        document.getElementById("en-sz-rec-why").textContent = track.why;
-        document.getElementById("en-sz-cadence-lbl").textContent = dict.cadenceLbl;
-        document.getElementById("en-sz-cadence").textContent = track.cadence;
-        document.getElementById("en-sz-scene-lbl").textContent = dict.sceneLbl;
-        document.getElementById("en-sz-scene").textContent = sceneLabel;
-        document.getElementById("en-sz-sg-lbl").textContent = dict.sgLbl;
-        document.getElementById("en-sizing-apply").textContent = dict.applyBtn;
+        var elSeats = document.getElementById("en-sz-lbl-seats");
+        var elStores = document.getElementById("en-sz-lbl-stores");
+        var elStack = document.getElementById("en-sz-lbl-stack");
+        var elSec = document.getElementById("en-sz-lbl-sec");
+        var elBadge = document.getElementById("en-sz-badge");
+        var elRecTitle = document.getElementById("en-sz-rec-title");
+        var elCadence = document.getElementById("en-sz-cadence");
+
+        if (elSeats) elSeats.textContent = dict.lblSeats;
+        if (elStores) elStores.textContent = dict.lblStores;
+        if (elStack) elStack.textContent = dict.lblStack;
+        if (elSec) elSec.textContent = dict.lblSec;
+        if (elBadge) elBadge.textContent = dict.badge;
+        if (elRecTitle) elRecTitle.textContent = track.title;
+        if (elCadence) elCadence.textContent = track.cadence;
         if (szCopyBtn) szCopyBtn.textContent = szCopiedActive ? dict.copyDone : dict.copyBtn;
         renderFromRoiBanner();
 
@@ -2843,56 +2858,28 @@
           "stack.kingdee": dict.stack["金蝶 / 自研库"],
           "stack.im": dict.stack["飞书 / 企微 / 钉钉"],
           "sec.iso": dict.sec.iso,
-          "sec.im": dict.sec.im,
           "sec.vpc": dict.sec.vpc,
-          "sec.eu": dict.sec.eu,
-          "sec.nda": dict.sec.nda
+          "sec.eu": dict.sec.eu
         };
         sizingEl.querySelectorAll("[data-sz-label]").forEach(function (el) {
           var key = el.getAttribute("data-sz-label");
           if (key in labelMap) el.textContent = labelMap[key];
         });
 
-        var safeguards = [];
-        var sgOrder = ["vpc", "iso", "im", "eu", "nda"];
-        sgOrder.forEach(function (k) {
-          if (st.secs.indexOf(k) !== -1 && safeguards.length < 3) {
-            safeguards.push(dict.sgMap[k]);
-          }
-        });
-        safeguards.push(dict.sgBase);
-        document.getElementById("en-sz-safeguards").innerHTML = safeguards.slice(0, 4).map(function (txt) {
-          return "<li>" + CHECK_SVG + "<span>" + esc(txt) + "</span></li>";
-        }).join("");
-      }
-
-      function renderPrefillBar() {
-        if (!prefillBar || !prefillText || !prefillClear) return;
-        if (!activePrefill) {
-          prefillBar.hidden = true;
-          return;
+        if (syncForm) {
+          setMode(st.mode);
+          var sceneEl = document.getElementById("ent-scene");
+          if (sceneEl) sceneEl.value = st.scene;
         }
-        var lang = getLang();
-        var dict = SIZING_I18N[lang] || SIZING_I18N.zh;
-        var trackTitle = dict.tracks[activePrefill.mode].title;
-        var sceneLabel = (SCENE_LABELS[lang] && SCENE_LABELS[lang][activePrefill.scene]) || activePrefill.scene;
-        prefillText.innerHTML = dict.prefill({
-          trackTitle: trackTitle,
-          seatsLabel: dict.seats[activePrefill.seats],
-          storesLabel: dict.stores[activePrefill.stores],
-          stackCount: activePrefill.stacks.length,
-          sceneLabel: sceneLabel
-        });
-        prefillClear.textContent = dict.clearBtn;
-        prefillBar.hidden = false;
       }
 
       if (sizingEl) {
+        var hasUrlSizing = /(sz_seats|sz_stores|sz_stack|sz_sec|from=roi)/.test(location.search);
         hydrateSizingFromUrl();
         sizingEl.addEventListener("change", function () {
-          renderSizing();
+          renderSizing(true);
         });
-        renderSizing();
+        renderSizing(hasUrlSizing);
       }
       if (szFromRoiClose) {
         szFromRoiClose.addEventListener("click", function () {
@@ -2920,50 +2907,13 @@
         var p = new URLSearchParams(location.search).get("path");
         var h = location.hash;
         if (p === "private" || h === "#private") setMode("私有化部署");
-        else if (p === "product" || h === "#standard") setMode("直接使用 Sage");
-        else if (p || h === "#pilot") setMode("专项实施");
+        else if (p === "product" || h === "#standard") setMode("企业专享云");
+        else if (p === "fde" || h === "#pilot") setMode("企业定制实施");
       }
       applyRoutePreset();
       window.addEventListener("hashchange", applyRoutePreset);
 
-      if (szApplyBtn) {
-        szApplyBtn.addEventListener("click", function () {
-          var st = getSizingState();
-          setMode(st.mode);
-          form.querySelectorAll('input[name="stack"]').forEach(function (cb) {
-            cb.checked = st.stacks.indexOf(cb.value) !== -1;
-          });
-          var sceneEl = document.getElementById("ent-scene");
-          if (sceneEl) sceneEl.value = st.scene;
-          activePrefill = st;
-          renderPrefillBar();
-          if (!done.hidden) {
-            done.hidden = true;
-            form.hidden = false;
-          }
-          var target = document.getElementById("contact");
-          if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-          var focusCompany = function () {
-            var input = document.getElementById("ent-company");
-            if (input) input.focus({ preventScroll: true });
-          };
-          if (reduceMotion) focusCompany();
-          else setTimeout(focusCompany, 360);
-        });
-      }
-
-      if (prefillClear) {
-        prefillClear.addEventListener("click", function () {
-          activePrefill = null;
-          renderPrefillBar();
-          form.querySelectorAll('input[name="stack"]').forEach(function (cb) { cb.checked = false; });
-          var sceneEl = document.getElementById("ent-scene");
-          if (sceneEl) sceneEl.value = "";
-          applyRoutePreset();
-          var comp = document.getElementById("ent-company");
-          if (comp) comp.focus({ preventScroll: true });
-        });
-      }
+      function renderPrefillBar() {}
 
       function showEntDone(company, mode) {
         lastEntDone = { company: company, mode: mode };
@@ -2990,7 +2940,7 @@
         syncStaticBilingualAttrs();
         renderConsole(conIdx, false);
         renderPhases();
-        renderSizing();
+        renderSizing(false);
         renderPrefillBar();
         if (lastEntDone && !done.hidden) {
           showEntDone(lastEntDone.company, lastEntDone.mode);
@@ -3056,9 +3006,10 @@
           return;
         }
 
+        var st = getSizingState();
         var mode = form.querySelector('input[name="mode"]:checked').value;
         try {
-          sessionStorage.setItem(ENT_KEY, JSON.stringify({ company: company, mode: mode }));
+          sessionStorage.setItem(ENT_KEY, JSON.stringify({ company: company, mode: mode, sizing: st }));
         } catch (_) {}
         showEntDone(company, mode);
       });

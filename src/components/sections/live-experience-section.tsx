@@ -357,28 +357,26 @@ function StockConflictSandbox({
             </span>
             <div className="space-y-1.5">
               <div className="relative flex h-6 items-center tabular-nums">
-                <div className="flex w-1/2 justify-end pr-0.5">
+                <div className="flex w-1/2 items-center justify-end gap-1.5 pr-1">
+                  <span className="whitespace-nowrap text-xs font-semibold text-foreground">
+                    {isEn ? `-¥${Math.round(singleAbsWan * 10)}K` : `-¥${singleAbsWan.toFixed(1)} 万`}
+                  </span>
                   <div
-                    className="flex h-4 items-center justify-end rounded-l-[4px] bg-[#94a3b8] pr-2 font-semibold text-white"
-                    style={{ width: `${(singleAbsWan / 8) * 100}%` }}
-                  >
-                    <span className="whitespace-nowrap text-xs leading-none">
-                      {isEn ? `-¥${Math.round(singleAbsWan * 10)}K` : `-¥${singleAbsWan.toFixed(1)} 万`}
-                    </span>
-                  </div>
+                    className="h-4 shrink-0 rounded-l-[4px] bg-muted-foreground/55"
+                    style={{ width: `${(singleAbsWan / 8) * 72}%` }}
+                  />
                 </div>
-                <div className="h-6 w-[1.5px] shrink-0 bg-[#334155]" />
-                <div className="flex w-1/2 justify-start pl-0.5">
+                <div className="h-6 w-[1.5px] shrink-0 bg-foreground/75" />
+                <div className="flex w-1/2 items-center justify-start gap-1.5 pl-1">
                   <div
-                    className="flex h-4 items-center rounded-r-[4px] bg-[var(--sage-steel)] pl-2 font-semibold text-white transition-[width] duration-300"
-                    style={{ width: `${(activeSage.netProfitWan / 8) * 100}%` }}
-                  >
-                    <span className="whitespace-nowrap text-xs leading-none">
-                      {isEn
-                        ? `+¥${Math.round(activeSage.netProfitWan * 10)}K`
-                        : `+¥${activeSage.netProfitWan.toFixed(1)} 万`}
-                    </span>
-                  </div>
+                    className="h-4 shrink-0 rounded-r-[4px] bg-primary transition-[width] duration-300"
+                    style={{ width: `${(activeSage.netProfitWan / 8) * 72}%` }}
+                  />
+                  <span className="whitespace-nowrap text-xs font-semibold text-primary">
+                    {isEn
+                      ? `+¥${Math.round(activeSage.netProfitWan * 10)}K`
+                      : `+¥${activeSage.netProfitWan.toFixed(1)} 万`}
+                  </span>
                 </div>
               </div>
               <div className="flex justify-between text-xs tabular-nums text-muted-foreground">
@@ -487,7 +485,9 @@ function VocInsightSandbox({
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         {switcher}
         <span className="text-xs tabular-nums text-muted-foreground">
-          {isEn ? "90-day VOC diagnostic workbench" : "90 天评论与退货诊断驾驶舱"}
+          {isEn
+            ? "Kovra S4 Sterilizer · 90d vs. 10 Rivals"
+            : "Kovra S4 台面洗消烘一体机 · 90 天对标 10 款竞品"}
         </span>
       </div>
 
@@ -501,11 +501,11 @@ function VocInsightSandbox({
             headline={singleMode.headline}
             summary={
               isEn
-                ? "Followed 72% look praise without linking return tickets to Day 14 latch failure."
-                : "只看到 72% 外观好评热词，没把退货单和第 14 天卡扣松动关联。"
+                ? "Scanned own review keywords only—saw 22.5% value praise and pushed new colors, missing a +2.2pp fault gap vs. 10 rivals and 0.7% overheat flags risking takedown."
+                : "只扫自家评论词频，看见 22.5% 夸性价比就建议出新色加投；没对比 10 款竞品发现供水故障高出 2.2pp，也漏掉仅占 0.7% 却会触发下架的过热原话。"
             }
             impactLabel={isEn ? "Return rate" : "退货结果"}
-            impactValue={isEn ? "13.8%" : "13.8%"}
+            impactValue="13.6%"
             lossLabel={isEn ? "90-day net loss" : "90 天净亏损"}
             lossValue={isEn ? "-¥84K" : "-¥8.4 万"}
             isEn={isEn}
@@ -614,7 +614,7 @@ export function LiveExperienceSection() {
     {
       id: "voc" as const,
       code: isEn ? "Case 02" : "案例 02",
-      label: isEn ? "VOC Retool Decision" : "好评如潮，要不要出新色",
+      label: isEn ? "Stuck at 4.2★: Push Volume or Fix First?" : "评分卡在 4.2★，继续冲量还是先改品",
     },
   ];
 

@@ -84,7 +84,7 @@ export function StockTrajectoryChart({
   const gradientId = React.useId().replace(/:/g, "");
 
   const milestoneIndices =
-    sageOptionId === "hold" ? [0, 5, 12, 13] : [0, 3, 11, sageTrajectory.length - 1];
+    sageOptionId === "hold" ? [0, 5, 11, 13] : [0, 3, 11, sageTrajectory.length - 1];
 
   const callout1Text =
     sageOptionId === "expedite"
@@ -96,8 +96,8 @@ export function StockTrajectoryChart({
           ? "Day 4 · Pace Stock"
           : "第 4 天 控投保安全线"
         : isEn
-          ? "Day 7 · 6d Stockout"
-          : "第 7 天起 断货 6 天";
+          ? "Day 6 · 6d Stockout"
+          : "第 6 天起 断货 6 天";
 
   const callout2Text = isEn ? "Day 12 · Sea Arrival" : "第 12 天 海运入仓";
   const callout1W = isEn ? 136 : sageOptionId === "expedite" ? 134 : 148;
@@ -113,7 +113,7 @@ export function StockTrajectoryChart({
           </span>
           <span className="inline-flex items-center gap-1.5 text-muted-foreground whitespace-nowrap">
             <span
-              className="h-0 w-4 shrink-0 border-t-2 border-dashed border-[#64748b]"
+              className="h-0 w-4 shrink-0 border-t-2 border-dashed border-muted-foreground"
               aria-hidden="true"
             />
             <span>{singleLabel}</span>
@@ -160,7 +160,7 @@ export function StockTrajectoryChart({
                   y1={y}
                   x2={X1}
                   y2={y}
-                  stroke="#e2e8f0"
+                  stroke="var(--border)"
                   strokeWidth={1}
                   strokeDasharray="4 4"
                 />
@@ -168,7 +168,7 @@ export function StockTrajectoryChart({
                   x={X0 - 8}
                   y={y + 4}
                   textAnchor="end"
-                  fill="#64748b"
+                  fill="var(--muted-foreground)"
                   fontSize={12}
                 >
                   {tick}
@@ -176,8 +176,8 @@ export function StockTrajectoryChart({
               </g>
             );
           })}
-          <line x1={X0} y1={Y1} x2={X1} y2={Y1} stroke="#cbd5e1" strokeWidth={1} />
-          <text x={X0 - 8} y={Y1 + 4} textAnchor="end" fill="#64748b" fontSize={12}>
+          <line x1={X0} y1={Y1} x2={X1} y2={Y1} stroke="var(--border-strong)" strokeWidth={1} />
+          <text x={X0 - 8} y={Y1 + 4} textAnchor="end" fill="var(--muted-foreground)" fontSize={12}>
             0
           </text>
 
@@ -189,7 +189,7 @@ export function StockTrajectoryChart({
             width={bandWidth}
             height={PLOT_H}
             rx={4}
-            fill="rgba(57, 99, 151, 0.08)"
+            fill="var(--sage-steel-soft)"
           />
 
           {/* Ordinary AI zero-stock shaded window */}
@@ -200,13 +200,14 @@ export function StockTrajectoryChart({
                 y={Y0}
                 width={(zeroEndIdx - zeroStartIdx) * STEP}
                 height={PLOT_H}
-                fill="rgba(100, 116, 139, 0.06)"
+                fill="var(--muted-foreground)"
+                fillOpacity={0.07}
               />
               <text
                 x={(ptX(zeroStartIdx) + ptX(zeroEndIdx)) / 2}
                 y={Y1 - 12}
                 textAnchor="middle"
-                fill="#64748b"
+                fill="var(--muted-foreground)"
                 fontSize={12}
                 fontWeight={600}
               >
@@ -252,7 +253,7 @@ export function StockTrajectoryChart({
           <polyline
             points={singlePoints}
             fill="none"
-            stroke="#64748b"
+            stroke="var(--muted-foreground)"
             strokeWidth={2}
             strokeDasharray="6 4"
             strokeLinejoin="round"
@@ -279,7 +280,7 @@ export function StockTrajectoryChart({
                 cx={ptX(idx)}
                 cy={ptY(sageTrajectory[idx])}
                 r={4.5}
-                fill="#ffffff"
+                fill="var(--background)"
                 stroke="var(--sage-steel)"
                 strokeWidth={2.5}
               />
@@ -293,14 +294,14 @@ export function StockTrajectoryChart({
               width={callout1W}
               height={22}
               rx={6}
-              fill="#eef3f9"
-              stroke="rgba(57, 99, 151, 0.26)"
+              fill="var(--primary-soft)"
+              stroke="var(--sage-steel-rim)"
             />
             <text
               x={day4X}
               y={19}
               textAnchor="middle"
-              fill="#2b4c78"
+              fill="var(--sage-steel-deep)"
               fontSize={12}
               fontWeight={600}
             >
@@ -312,14 +313,14 @@ export function StockTrajectoryChart({
               width={callout2W}
               height={22}
               rx={6}
-              fill="#ffffff"
-              stroke="#cbd5e1"
+              fill="var(--background)"
+              stroke="var(--border-strong)"
             />
             <text
               x={day12X}
               y={19}
               textAnchor="middle"
-              fill="#334155"
+              fill="var(--foreground)"
               fontSize={12}
               fontWeight={500}
             >
@@ -334,7 +335,7 @@ export function StockTrajectoryChart({
               x={ptX(i)}
               y={219}
               textAnchor="middle"
-              fill="#64748b"
+              fill="var(--muted-foreground)"
               fontSize={12}
             >
               D{i + 1}

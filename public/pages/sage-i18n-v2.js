@@ -466,6 +466,55 @@ Agent 平台与可靠运行	Agent Reliability
 执行最小权限矩阵与访问审计	Enforces least-privilege access and audits
 权限矩阵与访问证据	IAM Matrix & Audit Log
 让 AI 读懂你的业务，而不只是一个工具	AI that understands your business—not just another tool
+打通店铺、ERP 与经营规则，在一个隔离空间里落地	Unify stores, ERPs, and margin rules inside one isolated space
+把分散在平台、账套和老员工脑子里的算账方法，	Turn spreadsheets, ERP data, and senior know-how 
+沉淀为全团队共用的标准流程。	into one repeatable team workflow.
+数据隔离存储，不用于公共模型训练	Isolated storage · Zero public model training
+多品牌经营驾驶舱	Multi-Brand Command View
+跨店铺、跨站点汇总毛利、库存与风险预警	Roll up margin, inventory, and risk alerts across stores
+分岗位业务工作台	Role-Based Workbenches
+运营、投放、供应链、财务按权限协同执行	Ops, ads, supply, and finance collaborate by role
+飞书 / 企微 / 钉钉审批直推	Feishu / WeCom / DingTalk Approvals
+超底线调价与预算变更，直接走既有审批链	Route margin & budget changes through existing approvers
+开放 API / MCP 对接内部系统	Open API / MCP for Internal Systems
+安全接入自有 BI、数据仓库与业务脚本	Connect BI, warehouses, and internal scripts securely
+不推翻现有 ERP 和办公软件，让只读数据、净利口径与审批流在同张台面运转。	Keep your ERP and chat tools—run read-only data, margin rules, and approvals together.
+典型落地提效	Typical Impact
+多店月结对账	Multi-Store Monthly Close
+3 天人工拉表 → 15 分钟统一口径出表	3 days manual spreadsheets → 15-min unified close
+新品与合规预检	Launch & Compliance Preflight
+提前拦下违规词与错价，减少人工漏审	Catch banned claims and bad prices before launch
+老员工经验沉淀	Retain Senior Know-How
+头程分摊与退货规则入库，新人同口径上手	Codify freight and return rules for consistent onboarding
+默认只读连接既有系统，所有外部写入经确认批准。	Read-only by default; external writes require explicit approval.
+分权与只读边界	Scoped Read-Only Access
+按品牌、站点与岗位切分可见范围，建议产出与实际写入分离。	Isolate visibility by brand, site, and role—drafts never self-execute.
+系统接入	Connectors
+默认只读接口，零生产写入	Read-only APIs · zero prod writes
+可见范围	Visibility
+按品牌、站点与岗位隔离	Scoped by brand, site & role
+写前确认	Pre-Write Gate
+外部改动经责任人单次批准	Single approval per live write
+过程审计	Audit Log
+全链路读取与审批记录留痕	Full read & approval logs
+数据隔离与保密承诺	Data Isolation & NDA
+企业数据独立隔离，不用于任何公共模型训练。	Tenant-isolated data—never used to train public models.
+业务数据与私有知识独立存储，不外流训练公共模型	Isolated storage; zero public model training
+支持先行签署双向保密协议（NDA）	Mutual NDA available upfront
+脱敏测试数据在评估结束 90 天内自动清除	Masked pilot data auto-purges within 90 days
+灵活部署环境	Deployment Options
+支持云端专享隔离空间，或部署至企业自有 VPC 与本地服务器。	Run on dedicated cloud, private VPC, or on-premise servers.
+本地部署	On-Premise
+三种合作方式	Three Engagement Options
+按团队规模、系统对接深度与部署环境选择。	Pick the path that fits your scale, stack, and hosting.
+10 席起快速开通，接入主流平台与 ERP，固化统一净毛利与合规口径。	Fast 10+ seat setup across core stores and ERPs with unified margin rules.
+选择此方式 ↓	Select This Path ↓
+推荐	Recommended
+工程师分 4 阶段联调 ERP 与财务账套，沉淀 SOP 规则库并分岗实操带教。	4-phase rollout integrating ERPs, ledgers, SOPs, and role-based training.
+部署于企业自有 VPC 或本地服务器，支持多级内网审批与全量内部审计。	Deploy in your VPC or servers with multi-stage approvals and internal audits.
+配置规模并预约评估	Size Your Rollout & Book Assessment
+左侧勾选团队规模与接入环境，实时匹配部署方式并同步至右侧表单，1 个工作日内联系你。	Pick your team size and stack on the left—matches sync live to the form. Reply in 1 business day.
+支持先签 NDA，脱敏测试数据 90 天内清除	Mutual NDA available upfront; masked pilot data cleared within 90 days
 把企业的数据、隐性知识、业务规则与系统，	Turn data, tacit know-how, rules, and systems 
 变成可审计、可交付的能力。	into auditable, deliverable capability.
 店铺与广告平台	Stores & Ad Platforms

@@ -22,10 +22,11 @@ interface VocWorkbenchVisualProps {
   reducedMotion: boolean;
 }
 
-const ROOT_COLORS = ["#2b4c78", "#4e77a8", "#8ea9c9"];
+const ROOT_COLORS = ["var(--sage-steel-deep)", "var(--sage-steel)", "var(--border-strong)"];
+const NOISE_CLASSES = ["bg-muted-foreground/75", "bg-muted-foreground/45", "bg-border-strong"];
 
 function buildSmoothSpline(values: number[], w: number, h: number, padTop: number, padBottom: number) {
-  const maxV = Math.max(100, ...values);
+  const maxV = Math.max(4, ...values);
   const minV = 0;
   const usableH = h - padTop - padBottom;
   const stepX = values.length > 1 ? w / (values.length - 1) : 0;
@@ -114,7 +115,7 @@ export function VocWorkbenchVisual({
             <span
               className={cn(
                 "h-1.5 w-1.5 shrink-0 rounded-full",
-                isRisk ? "bg-[var(--sage-steel)]" : "bg-[#94a3b8]",
+                isRisk ? "bg-primary" : "bg-muted-foreground/60",
               )}
               aria-hidden="true"
             />
@@ -137,12 +138,12 @@ export function VocWorkbenchVisual({
           <span className="text-xs text-muted-foreground tabular-nums whitespace-nowrap">
             {cluster.vsCompDelta} {isEn ? "vs med." : "较竞品"}
           </span>
-          <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-[#e2e8f0]">
+          <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-border">
             <div
-              style={{ width: `${Math.min(100, cluster.sharePct)}%` }}
+              style={{ width: `${Math.min(100, Math.max(8, (cluster.sharePct / 25) * 100))}%` }}
               className={cn(
                 "h-full rounded-full transition-[width] duration-200",
-                isRisk ? "bg-[var(--sage-steel)]" : "bg-[#94a3b8]",
+                isRisk ? "bg-primary" : "bg-muted-foreground/60",
               )}
             />
           </div>
@@ -160,23 +161,23 @@ export function VocWorkbenchVisual({
           <div className="space-y-3">
             <div className="flex items-center justify-between border-b border-border pb-2 text-xs">
               <span className="font-semibold text-foreground">
-                {isEn ? "Signal Stream" : "态势信号流"}
+                {isEn ? "Key Signals" : "核心问题与卖点"}
               </span>
               <span className="tabular-nums text-muted-foreground">
-                {isEn ? "1,840 records" : "1,840 条样本"}
+                {isEn ? "vs. 10 rivals" : "对标 10 款竞品"}
               </span>
             </div>
 
             <div className="space-y-1">
               <div className="px-1 text-xs font-medium text-muted-foreground">
-                {isEn ? `True return drivers · ${riskClusters.length}` : `真实退货痛点 · ${riskClusters.length}`}
+                {isEn ? `Safety & key defects · ${riskClusters.length}` : `安全与核心短板 · ${riskClusters.length}`}
               </div>
               {riskClusters.map(renderSignalRow)}
             </div>
 
             <div className="space-y-1 border-t border-dashed border-border pt-2.5">
               <div className="px-1 text-xs font-medium text-muted-foreground">
-                {isEn ? `Surface buzz noise · ${noiseClusters.length}` : `表面好评噪音 · ${noiseClusters.length}`}
+                {isEn ? `Positive praise · ${noiseClusters.length}` : `正向高评卖点 · ${noiseClusters.length}`}
               </div>
               {noiseClusters.map(renderSignalRow)}
             </div>
@@ -186,30 +187,30 @@ export function VocWorkbenchVisual({
           <div className="space-y-1.5 border-t border-border pt-3 text-xs">
             <div className="flex items-center justify-between gap-2 text-muted-foreground">
               <span className="font-medium text-foreground/85">
-                {isEn ? "Source split" : "多源声音构成"}
+                {isEn ? "Reviews vs. tickets" : "评论与工单构成"}
               </span>
               <span className="tabular-nums">
                 {sourceSplit.publicPct}% / {sourceSplit.privatePct}%
               </span>
             </div>
-            <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#e2e8f0]">
+            <div className="flex h-2 w-full overflow-hidden rounded-full bg-border">
               <div
                 style={{ width: `${sourceSplit.publicPct}%` }}
-                className="h-full bg-[var(--sage-steel)]"
+                className="h-full bg-primary"
               />
               <div
                 style={{ width: `${sourceSplit.privatePct}%` }}
-                className="h-full bg-[#94a3b8]"
+                className="h-full bg-muted-foreground/60"
               />
             </div>
             <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums">
               <span className="inline-flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--sage-steel)]" aria-hidden="true" />
-                {isEn ? `Public ${sourceSplit.publicCount.toLocaleString()}` : `公开 ${sourceSplit.publicCount.toLocaleString()}`}
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                {isEn ? `Public ${sourceSplit.publicCount.toLocaleString()}` : `公开评论 ${sourceSplit.publicCount.toLocaleString()}`}
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#94a3b8]" aria-hidden="true" />
-                {isEn ? `Tickets ${sourceSplit.privateCount}` : `退货/工单 ${sourceSplit.privateCount}`}
+                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" aria-hidden="true" />
+                {isEn ? `Tickets & private ${sourceSplit.privateCount}` : `售后与私域 ${sourceSplit.privateCount}`}
               </span>
             </div>
           </div>
@@ -245,7 +246,9 @@ export function VocWorkbenchVisual({
               </div>
             </div>
             <span className="text-xs font-medium tabular-nums text-[var(--sage-steel-deep)] whitespace-nowrap">
-              {activeCluster.vsCompDelta} {isEn ? "vs. category median" : "高于类目中位"}
+              {isEn
+                ? `${activeCluster.vsCompDelta} vs. 10-comp median`
+                : `较 10 竞品中位 ${activeCluster.vsCompDelta}`}
             </span>
           </div>
 
@@ -318,13 +321,13 @@ export function VocWorkbenchVisual({
                       <stop offset="100%" stopColor="var(--sage-steel)" stopOpacity="0.01" />
                     </linearGradient>
                   </defs>
-                  <line x1={0} y1={96} x2={360} y2={96} stroke="#cbd5e1" strokeWidth={1} />
+                  <line x1={0} y1={96} x2={360} y2={96} stroke="var(--border-strong)" strokeWidth={1} />
                   <line
                     x1={0}
                     y1={56}
                     x2={360}
                     y2={56}
-                    stroke="#e2e8f0"
+                    stroke="var(--border)"
                     strokeWidth={1}
                     strokeDasharray="3 3"
                   />
@@ -343,7 +346,7 @@ export function VocWorkbenchVisual({
                     transition={{ duration: 0.24 }}
                     d={spline.line}
                     fill="none"
-                    stroke={activeCluster.kind === "risk" ? "var(--sage-steel)" : "#64748b"}
+                    stroke={activeCluster.kind === "risk" ? "var(--sage-steel)" : "var(--muted-foreground)"}
                     strokeWidth={2.25}
                     strokeLinecap="round"
                   />
@@ -351,8 +354,8 @@ export function VocWorkbenchVisual({
                     cx={spline.peak.x}
                     cy={spline.peak.y}
                     r={4}
-                    fill="#ffffff"
-                    stroke={activeCluster.kind === "risk" ? "var(--sage-steel)" : "#64748b"}
+                    fill="var(--background)"
+                    stroke={activeCluster.kind === "risk" ? "var(--sage-steel)" : "var(--muted-foreground)"}
                     strokeWidth={2.25}
                   />
                 </svg>
@@ -375,22 +378,20 @@ export function VocWorkbenchVisual({
                 </span>
               </div>
 
-              <div className="my-3 flex h-3.5 w-full overflow-hidden rounded-[5px] bg-[#e2e8f0]">
+              <div className="my-3 flex h-3.5 w-full overflow-hidden rounded-[5px] bg-border">
                 {activeCluster.rootCauses.map((rc, idx) => (
                   <div
                     key={rc.label}
                     style={{
                       width: `${rc.pct}%`,
-                      backgroundColor:
-                        activeCluster.kind === "risk"
-                          ? ROOT_COLORS[idx] ?? "#8ea9c9"
-                          : idx === 0
-                            ? "#64748b"
-                            : idx === 1
-                              ? "#94a3b8"
-                              : "#cbd5e1",
+                      ...(activeCluster.kind === "risk"
+                        ? { backgroundColor: ROOT_COLORS[idx] ?? "var(--border-strong)" }
+                        : {}),
                     }}
-                    className="h-full border-r border-white/70 last:border-r-0 transition-[width] duration-300"
+                    className={cn(
+                      "h-full border-r border-background/80 last:border-r-0 transition-[width] duration-300",
+                      activeCluster.kind !== "risk" && (NOISE_CLASSES[idx] ?? "bg-border-strong"),
+                    )}
                     title={`${rc.label} ${rc.pct}%`}
                   />
                 ))}
@@ -401,17 +402,15 @@ export function VocWorkbenchVisual({
                   <li key={rc.label} className="flex items-center justify-between gap-2">
                     <span className="flex min-w-0 items-center gap-2 text-foreground/85">
                       <span
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{
-                          backgroundColor:
-                            activeCluster.kind === "risk"
-                              ? ROOT_COLORS[idx] ?? "#8ea9c9"
-                              : idx === 0
-                                ? "#64748b"
-                                : idx === 1
-                                  ? "#94a3b8"
-                                  : "#cbd5e1",
-                        }}
+                        className={cn(
+                          "h-2 w-2 shrink-0 rounded-full",
+                          activeCluster.kind !== "risk" && (NOISE_CLASSES[idx] ?? "bg-border-strong"),
+                        )}
+                        style={
+                          activeCluster.kind === "risk"
+                            ? { backgroundColor: ROOT_COLORS[idx] ?? "var(--border-strong)" }
+                            : undefined
+                        }
                         aria-hidden="true"
                       />
                       <span className="truncate">{rc.label}</span>
@@ -425,8 +424,8 @@ export function VocWorkbenchVisual({
             </div>
           </div>
 
-          {/* Highlighted Verbatim Quote + Active Strategy Resolution Bar */}
-          <div className="space-y-2.5 rounded-[9px] border border-border bg-surface-subtle/50 px-3.5 py-3 text-xs">
+          {/* Highlighted Verbatim Quote + Competitor Insight + Active Strategy Resolution */}
+          <div className="space-y-2 rounded-[9px] border border-border bg-surface-subtle/50 px-3.5 py-2.5 text-xs">
             <div className="flex items-start justify-between gap-3">
               <p className="text-[13px] leading-relaxed font-medium text-foreground">
                 {activeQuote}
@@ -456,7 +455,16 @@ export function VocWorkbenchVisual({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/80 pt-2">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-border/80 pt-2">
+              <span className="inline-flex shrink-0 items-center rounded-[5px] border border-[var(--sage-steel)]/20 bg-[var(--sage-steel-soft)] px-1.5 py-0.5 text-xs font-semibold text-[var(--sage-steel-deep)]">
+                {isEn ? "Rival Insight" : "竞品洞察"}
+              </span>
+              <span className="min-w-0 flex-1 leading-relaxed text-foreground/90">
+                {activeCluster.compInsight}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2">
               <span className="inline-flex items-center rounded-[5px] border border-border bg-background px-2 py-0.5 text-muted-foreground">
                 {activeCluster.evidenceMeta}
               </span>
@@ -478,22 +486,24 @@ export function VocWorkbenchVisual({
               {isEn ? "Return rate comparison" : "预期退货率对比"}
             </span>
             <span className="rounded-[6px] border border-[var(--sage-steel)]/20 bg-[var(--sage-steel-soft)] px-2 py-0.5 font-semibold tabular-nums text-[var(--sage-steel-deep)]">
-              {isEn ? `-${retDropPts.toFixed(1)} pts` : `下降 ${retDropPts.toFixed(1)} 个百分点`}
+              {isEn
+                ? `-${retDropPts.toFixed(1)} pts vs. siloed AI`
+                : `较普通 AI 低 ${retDropPts.toFixed(1)} 个百分点`}
             </span>
           </div>
           <div className="space-y-1.5 tabular-nums">
             <div className="grid grid-cols-[76px_1fr_46px] items-center gap-2">
               <span className="text-muted-foreground">{isEn ? "Siloed AI" : "普通 AI"}</span>
-              <div className="h-3 overflow-hidden rounded-[4px] bg-[#e2e8f0]">
-                <div className="h-full rounded-[4px] bg-[#94a3b8]" style={{ width: `${(singleReturnPct / 15) * 100}%` }} />
+              <div className="h-3 overflow-hidden rounded-[4px] bg-border">
+                <div className="h-full rounded-[4px] bg-muted-foreground/55" style={{ width: `${(singleReturnPct / 15) * 100}%` }} />
               </div>
               <span className="text-right font-semibold text-foreground">{singleReturnPct.toFixed(1)}%</span>
             </div>
             <div className="grid grid-cols-[76px_1fr_46px] items-center gap-2">
               <span className="truncate font-medium text-foreground/85">{sageShortLabel}</span>
-              <div className="h-3 overflow-hidden rounded-[4px] bg-[#e2e8f0]">
+              <div className="h-3 overflow-hidden rounded-[4px] bg-border">
                 <div
-                  className="h-full rounded-[4px] bg-[var(--sage-steel)] transition-[width] duration-300"
+                  className="h-full rounded-[4px] bg-primary transition-[width] duration-300"
                   style={{ width: `${(activeSage.returnRatePct / 15) * 100}%` }}
                 />
               </div>
@@ -514,26 +524,24 @@ export function VocWorkbenchVisual({
             </span>
           </div>
           <div className="relative mt-2 flex h-6 items-center tabular-nums">
-            <div className="flex w-1/2 justify-end pr-0.5">
+            <div className="flex w-1/2 items-center justify-end gap-1.5 pr-1">
+              <span className="whitespace-nowrap text-xs font-semibold text-foreground">
+                {isEn ? `-¥${Math.round(Math.abs(singleNetWan) * 10)}K` : `-¥${Math.abs(singleNetWan).toFixed(1)} 万`}
+              </span>
               <div
-                className="flex h-4 items-center justify-end rounded-l-[4px] bg-[#94a3b8] pr-2 font-semibold text-white"
-                style={{ width: `${(Math.abs(singleNetWan) / 10) * 100}%` }}
-              >
-                <span className="whitespace-nowrap text-xs leading-none">
-                  {isEn ? `-¥${Math.round(Math.abs(singleNetWan) * 10)}K` : `-¥${Math.abs(singleNetWan).toFixed(1)} 万`}
-                </span>
-              </div>
+                className="h-4 shrink-0 rounded-l-[4px] bg-muted-foreground/55"
+                style={{ width: `${(Math.abs(singleNetWan) / 10) * 72}%` }}
+              />
             </div>
-            <div className="h-6 w-[1.5px] shrink-0 bg-[#334155]" />
-            <div className="flex w-1/2 justify-start pl-0.5">
+            <div className="h-6 w-[1.5px] shrink-0 bg-foreground/75" />
+            <div className="flex w-1/2 items-center justify-start gap-1.5 pl-1">
               <div
-                className="flex h-4 items-center rounded-r-[4px] bg-[var(--sage-steel)] pl-2 font-semibold text-white transition-[width] duration-300"
-                style={{ width: `${(activeSage.netProfitWan / 10) * 100}%` }}
-              >
-                <span className="whitespace-nowrap text-xs leading-none">
-                  {isEn ? `+¥${Math.round(activeSage.netProfitWan * 10)}K` : `+¥${activeSage.netProfitWan.toFixed(1)} 万`}
-                </span>
-              </div>
+                className="h-4 shrink-0 rounded-r-[4px] bg-primary transition-[width] duration-300"
+                style={{ width: `${(activeSage.netProfitWan / 10) * 72}%` }}
+              />
+              <span className="whitespace-nowrap text-xs font-semibold text-primary">
+                {isEn ? `+¥${Math.round(activeSage.netProfitWan * 10)}K` : `+¥${activeSage.netProfitWan.toFixed(1)} 万`}
+              </span>
             </div>
           </div>
           <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
