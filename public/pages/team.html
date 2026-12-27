@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#0b1220" />
   <title>AI 团队 · Sage</title>
-  <meta name="description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
+  <meta name="description" content="了解 Sage 53 位跨境专家的 8 大专业域分工、94 项跨境技能核算器与本机六层经营知识库。" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sage" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:title" content="AI 团队 · Sage" />
-  <meta property="og:description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
+  <meta property="og:description" content="了解 Sage 53 位跨境专家的 8 大专业域分工、94 项跨境技能核算器与本机六层经营知识库。" />
   <meta property="og:url" content="https://lillian-maker.github.io/sage-homepage/pages/team.html" />
   <link rel="canonical" href="https://lillian-maker.github.io/sage-homepage/pages/team.html" />
   <link rel="alternate" hreflang="zh-CN" href="https://lillian-maker.github.io/sage-homepage/pages/team.html" />
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Sage · 出海品牌的 AI 原生团队" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI 团队 · Sage" />
-  <meta name="twitter:description" content="了解 Sage 53 位专业 AI 席位如何按真实跨境任务协同配合、独立复核，并在关键处交由你确认授权。" />
+  <meta name="twitter:description" content="了解 Sage 53 位跨境专家的 8 大专业域分工、94 项跨境技能核算器与本机六层经营知识库。" />
   <meta name="twitter:image" content="https://lillian-maker.github.io/sage-homepage/assets/og/sage-share.jpg" />
   <link rel="icon" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="sage-ds-v2.css" />
@@ -32,11 +32,10 @@
   <script src="../assets/js/motion.js" defer></script>
   <style>
     /* AI Team — Porcelain + --sage-steel Architecture
-       S1 Hero: Sage 桌面工作台 3-pane orchestration canvas (Diff review, zero replay btn, zero nicknames)
-       S2 Contracts: 3 Collaboration & Control Contracts
+       S1 Hero: 53 specialists headline + Sage 桌面工作台 3-pane orchestration canvas
+       S2 Roster: Split Directory (left vertical 9-domain rail + adaptive density cards)
        S3 Graphs: 3 Full-Width Dynamic Vector Architecture Graphs (zero box-in-box, zero jargon)
-       S4 Roster: 3 Coordinators + 8 Domains (50 roles) HD Portrait Badges (zero nicknames)
-       S5 Closing: Clean CTA */
+       S4 Closing: Dark cosmic CTA chamber */
 
     :root {
       --tm-steel: #396397;
@@ -140,7 +139,7 @@
     }
     .tm-h1 {
       margin: 0 auto;
-      max-width: 860px;
+      max-width: 980px;
       font-size: clamp(32px, 3.8vw, 48px);
       line-height: 1.15;
       font-weight: 600;
@@ -150,39 +149,20 @@
     }
     .tm-lead {
       margin: 15px auto 0;
-      max-width: 680px;
+      max-width: 900px;
       font-size: 16.5px;
       line-height: 1.62;
       color: var(--ink-muted);
+      text-wrap: pretty;
     }
-    .tm-facts {
-      margin: 20px auto 34px;
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 8px 10px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      font-variant-numeric: tabular-nums;
-    }
-    .tm-facts span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 9999px;
-      background: #f8fafc;
-      border: 1px solid rgba(15, 23, 42, 0.06);
+    .tm-nw {
       white-space: nowrap;
     }
-    .tm-facts i {
-      width: 5px;
-      height: 5px;
-      border-radius: 9999px;
-      background: var(--tm-steel);
-      opacity: 0.65;
-      display: inline-block;
+    .tm-hero .tm-bezel {
+      margin-top: 34px;
+    }
+    @media (max-width: 767px) {
+      .tm-hero .tm-bezel { margin-top: 24px; }
     }
 
     .tm-orch-shell {
@@ -905,144 +885,6 @@
     }
 
     /* =================================================================
-       S2 THREE COLLABORATION & CONTROL CONTRACTS
-       ================================================================= */
-    .tm-contracts-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
-      align-items: stretch;
-    }
-    @media (min-width: 920px) {
-      .tm-contracts-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    .tm-contract-card {
-      padding: 24px;
-      border-radius: 18px;
-      background: #ffffff;
-      border: 1px solid var(--tm-hair);
-      box-shadow: var(--tm-shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .tm-contract-ui {
-      padding: 16px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--tm-hair-soft);
-      min-height: 132px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-    }
-    .tm-cu-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid var(--tm-hair-soft);
-      font-size: 12px;
-      color: var(--ink-primary);
-      font-weight: 500;
-    }
-    .tm-cu-tag {
-      padding: 2px 7px;
-      border-radius: 9999px;
-      background: var(--tm-steel-soft);
-      color: var(--tm-steel-deep);
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .tm-cu-split {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-    }
-    .tm-cu-box {
-      padding: 10px 8px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid var(--tm-hair-soft);
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-    .tm-cu-box span {
-      display: block;
-      margin-top: 3px;
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--ink-muted);
-    }
-    .tm-cu-box.is-steel {
-      border-color: rgba(57, 99, 151, 0.28);
-      background: #f4f8fc;
-    }
-    .tm-cu-bar {
-      width: 2px;
-      height: 44px;
-      background: rgba(57, 99, 151, 0.28);
-      border-radius: 2px;
-    }
-    .tm-ckpt-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .tm-ckpt-btn {
-      height: 32px;
-      padding: 0 6px;
-      border-radius: 8px;
-      border: 1px solid var(--tm-hair);
-      background: #ffffff;
-      color: var(--ink-muted);
-      font-size: 11.5px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-    }
-    .tm-ckpt-btn[aria-pressed="true"] {
-      background: var(--tm-steel);
-      border-color: var(--tm-steel);
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .tm-ckpt-note {
-      padding: 9px 11px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid var(--tm-hair-soft);
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--ink-secondary);
-    }
-    .tm-contract-card h3 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      line-height: 1.3;
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-    .tm-contract-card p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.62;
-      color: var(--ink-muted);
-    }
-
-    /* =================================================================
        S3 THREE FULL-WIDTH DYNAMIC ARCHITECTURE GRAPHS
        Open porcelain canvas · zero box-in-box · fiber-optic curves
        ================================================================= */
@@ -1593,46 +1435,28 @@
     }
 
     /* =================================================================
-       S4 ROSTER — 3 + 50 HD Portrait Role Cards (ZERO NICKNAMES)
+       S2 ROSTER — Split Directory (Left Vertical Rail + Adaptive Grid)
+       Eliminates blank void on 3-4 role domains while matching global DS
        ================================================================= */
-    /* Unified Two-Row Filter Console */
-    .tm-filter-shell {
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.075);
-      border-radius: 14px;
-      padding: 10px 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
-    }
-    .tm-filter-row {
+    .tm-problem-shell {
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 0;
-      padding: 10px 0;
-    }
-    .tm-filter-row:first-child {
-      padding-top: 2px;
-    }
-    .tm-filter-row + .tm-filter-row {
-      border-top: 1px solid rgba(15, 23, 42, 0.06);
-      padding-bottom: 2px;
+      background: #ffffff;
+      border: 1px solid var(--tm-hair);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
     }
     .tm-filter-label {
-      flex: 0 0 76px;
-      width: 76px;
+      flex: 0 0 auto;
       font-size: 12px;
       font-weight: 500;
       line-height: 1.4;
       color: var(--ink-subtle);
       white-space: nowrap;
       text-align: left;
-    }
-    .tm-filter-row-domains .tm-filter-label {
-      align-self: flex-start;
-      height: 32px;
-      display: inline-flex;
-      align-items: center;
     }
     .tm-problem-bar {
       display: flex;
@@ -1644,54 +1468,7 @@
       gap: 6px;
       margin: 0;
     }
-    .tm-roster-scroll-shell {
-      position: relative;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-    .tm-roster-bar-wrap {
-      margin: -4px;
-      padding: 4px;
-      border-bottom: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .tm-roster-bar-wrap::-webkit-scrollbar { display: none; }
-    .tm-roster-fade-l,
-    .tm-roster-fade-r {
-      position: absolute;
-      top: 0;
-      bottom: 6px;
-      width: 28px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 160ms ease;
-      z-index: 2;
-    }
-    .tm-roster-fade-l {
-      left: 0;
-      background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
-    }
-    .tm-roster-fade-r {
-      right: 0;
-      background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
-    }
-    .tm-roster-scroll-shell.has-fade-l .tm-roster-fade-l,
-    .tm-roster-scroll-shell.has-fade-r .tm-roster-fade-r {
-      opacity: 1;
-    }
-    #tm-roster-tabs {
-      position: relative;
-      display: inline-flex;
-      min-width: 100%;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 6px;
-      padding-bottom: 6px;
-    }
-    .tm-prob-chip,
-    .tm-rtab {
+    .tm-prob-chip {
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -1712,72 +1489,170 @@
       box-shadow: none;
       transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
-    .tm-prob-chip:hover,
-    .tm-rtab:hover {
+    .tm-prob-chip:hover {
       background: rgba(57, 99, 151, 0.06);
       border-color: rgba(57, 99, 151, 0.2);
       color: var(--ink-primary);
     }
-    .tm-prob-chip[aria-pressed="true"],
-    .tm-rtab[aria-selected="true"] {
+    .tm-prob-chip[aria-pressed="true"] {
       background: var(--tm-steel-soft);
       border-color: rgba(57, 99, 151, 0.34);
       color: var(--tm-steel-deep);
       font-weight: 600;
     }
-    .tm-prob-chip:focus-visible,
-    .tm-rtab:focus-visible {
+    .tm-prob-chip:focus-visible {
       outline: none;
       box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(57, 99, 151, 0.38);
       z-index: 1;
     }
+
+    /* Unified Split Directory Stage */
+    .tm-roster-stage {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid var(--tm-hair);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sheet);
+      overflow: hidden;
+    }
+    .tm-roster-rail {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--tm-hair-soft);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .tm-rail-label {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-subtle);
+      padding: 0 2px;
+      white-space: nowrap;
+    }
+    .tm-roster-scroll-shell {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .tm-roster-bar-wrap {
+      margin: -4px;
+      padding: 4px;
+      border-bottom: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tm-roster-bar-wrap::-webkit-scrollbar { display: none; }
+    .tm-roster-fade-l,
+    .tm-roster-fade-r {
+      position: absolute;
+      top: 0;
+      bottom: 4px;
+      width: 28px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 160ms ease;
+      z-index: 2;
+    }
+    .tm-roster-fade-l {
+      left: 0;
+      background: linear-gradient(90deg, #f8fafc 0%, rgba(248, 250, 252, 0) 100%);
+    }
+    .tm-roster-fade-r {
+      right: 0;
+      background: linear-gradient(270deg, #f8fafc 0%, rgba(248, 250, 252, 0) 100%);
+    }
+    .tm-roster-scroll-shell.has-fade-l .tm-roster-fade-l,
+    .tm-roster-scroll-shell.has-fade-r .tm-roster-fade-r {
+      opacity: 1;
+    }
+    #tm-roster-tabs {
+      position: relative;
+      display: inline-flex;
+      flex-direction: row;
+      min-width: 100%;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 4px;
+    }
+    .tm-rtab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+    .tm-rtab:hover {
+      background: rgba(57, 99, 151, 0.05);
+      border-color: rgba(57, 99, 151, 0.2);
+      color: var(--ink-primary);
+    }
+    .tm-rtab[aria-selected="true"] {
+      background: #ffffff;
+      border-color: rgba(57, 99, 151, 0.34);
+      color: var(--tm-steel-deep);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .tm-rtab:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #f8fafc, 0 0 0 4px rgba(57, 99, 151, 0.38);
+      z-index: 1;
+    }
+    .tm-rtab-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tm-rtab-cnt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--ink-subtle);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .tm-rtab[aria-selected="true"] .tm-rtab-cnt {
+      background: var(--tm-steel-soft);
+      color: var(--tm-steel-deep);
+    }
     .tm-rline {
       position: absolute;
-      bottom: 0;
+      top: 0;
       left: 0;
       height: 2px;
-      background: rgba(57, 99, 151, 0.18);
+      background: rgba(57, 99, 151, 0.16);
       border-radius: 2px;
       overflow: hidden;
       pointer-events: none;
       transition: transform 260ms var(--tm-ease), width 260ms var(--tm-ease);
-    }
-    @media (max-width: 1220px) {
-      .tm-filter-shell { padding: 10px 14px; }
-      .tm-filter-row { gap: 10px; }
-      .tm-filter-label { flex: 0 0 64px; width: 64px; font-size: 11.5px; }
-      .tm-filter-row-domains .tm-filter-label { height: 30px; }
-      .tm-prob-chip,
-      .tm-rtab { height: 30px; padding: 0 8px; font-size: 12px; }
-      #tm-roster-tabs { gap: 4px; }
-    }
-    @media (max-width: 1120px) {
-      .tm-filter-shell { padding: 12px 14px; }
-      .tm-filter-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        padding: 10px 0;
-      }
-      .tm-filter-row:first-child { padding-top: 2px; }
-      .tm-filter-row + .tm-filter-row { padding-bottom: 2px; }
-      .tm-filter-label,
-      .tm-filter-row-domains .tm-filter-label {
-        flex: none;
-        width: auto;
-        height: auto;
-        font-size: 12px;
-      }
-      .tm-prob-chip,
-      .tm-rtab { height: 31px; padding: 0 8px; font-size: 12px; }
-      .tm-problem-bar { gap: 6px; }
-      #tm-roster-tabs { gap: 4px; }
-    }
-    @media (max-width: 899px) {
-      .tm-filter-shell { padding: 12px; }
-      .tm-prob-chip,
-      .tm-rtab { height: 32px; padding: 0 11px; font-size: 12.5px; }
-      #tm-roster-tabs { gap: 6px; }
     }
     .tm-rline-fill {
       display: block;
@@ -1789,7 +1664,7 @@
       transform: scaleX(1);
     }
     .tm-rline-fill.is-running {
-      animation: tmTabProgress 2100ms linear forwards;
+      animation: tmTabProgress 3200ms linear forwards;
     }
     .tm-rline-fill.is-paused {
       animation-play-state: paused !important;
@@ -1798,31 +1673,76 @@
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
     }
-    #tm-roster-panel {
-      min-height: 0;
-    }
-    @media (min-width: 640px) {
-      #tm-roster-panel { min-height: 492px; }
-    }
-    @media (min-width: 1024px) {
-      #tm-roster-panel { min-height: 368px; }
-    }
     #roster.sm-offscreen .tm-rline-fill {
       animation-play-state: paused !important;
     }
 
+    .tm-roster-main {
+      padding: 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .tm-roster-domain-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--tm-hair-soft);
+    }
+    .tm-domain-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    #tm-domain-name {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-primary);
+    }
+    .tm-domain-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--tm-steel-soft);
+      color: var(--tm-steel-deep);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .tm-domain-summary {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    #tm-roster-panel {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
     .tm-role-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
+      gap: 10px;
       align-items: stretch;
     }
     @media (min-width: 640px) {
-      .tm-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tm-role-grid.is-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
     }
-    @media (min-width: 1024px) {
-      .tm-role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    }
+
     .tm-role-card {
       width: 100%;
       appearance: none;
@@ -1832,28 +1752,27 @@
       justify-content: space-between;
       align-items: stretch;
       gap: 10px;
-      padding: 15px 16px 13px;
-      border-radius: 14px;
-      background: #ffffff;
+      padding: 14px 16px 13px;
+      border-radius: 12px;
+      background: #f9fafc;
       border: 1px solid var(--tm-hair);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      box-shadow: none;
       font-family: inherit;
       color: inherit;
       text-align: left;
       cursor: pointer;
       transition: border-color 180ms var(--tm-ease), box-shadow 180ms var(--tm-ease), transform 180ms var(--tm-ease), background-color 180ms var(--tm-ease);
     }
-    @media (min-width: 1024px) {
-      .tm-role-card { min-height: 113px; }
-    }
     .tm-role-card:hover {
+      background: #ffffff;
       border-color: rgba(57, 99, 151, 0.28);
-      box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.14);
       transform: translateY(-1px);
     }
     .tm-role-card[aria-pressed="true"] {
+      background: #ffffff;
       border-color: rgba(57, 99, 151, 0.34);
-      box-shadow: 0 0 0 1px rgba(57, 99, 151, 0.14), 0 10px 24px -14px rgba(57, 99, 151, 0.28);
+      box-shadow: 0 0 0 1px rgba(57, 99, 151, 0.14), 0 8px 20px -14px rgba(57, 99, 151, 0.26);
     }
     .tm-role-card:focus-visible {
       outline: none;
@@ -1875,7 +1794,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      min-height: 21px;
+      min-height: 20px;
       min-width: 0;
     }
     .tm-role-title {
@@ -1892,7 +1811,7 @@
       display: inline-flex;
       align-items: center;
       padding: 2px 7px;
-      border-radius: 9999px;
+      border-radius: 6px;
       background: var(--tm-steel-soft);
       border: 1px solid rgba(57, 99, 151, 0.22);
       color: var(--tm-steel-deep);
@@ -1905,7 +1824,7 @@
     .tm-role-desc {
       margin-top: 3px;
       font-size: 12.5px;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--ink-muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1940,7 +1859,147 @@
       min-width: 0;
     }
 
-    /* S5 Closing — Dark Cosmic Commercial Conversion Chamber */
+    /* Horizontal rich rows for 1-3 role domains (zero blank void) */
+    @media (min-width: 640px) {
+      .tm-role-grid.is-cols-1 .tm-role-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 20px;
+      }
+      .tm-role-grid.is-cols-1 .tm-role-main {
+        align-items: center;
+        flex: 1 1 auto;
+      }
+      .tm-role-grid.is-cols-1 .tm-av.is-md {
+        width: 48px;
+        height: 48px;
+      }
+      .tm-role-grid.is-cols-1 .tm-role-title {
+        font-size: 15px;
+      }
+      .tm-role-grid.is-cols-1 .tm-role-desc {
+        font-size: 13px;
+        -webkit-line-clamp: 3;
+      }
+      .tm-role-grid.is-cols-1 .tm-role-deliv {
+        width: auto;
+        min-width: 196px;
+        flex-shrink: 0;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 4px;
+        padding-top: 0;
+        padding-left: 18px;
+        border-top: 0;
+        border-left: 1px solid var(--tm-hair-soft);
+      }
+      .tm-role-grid.is-cols-1 .tm-role-deliv strong {
+        white-space: normal;
+        font-size: 12.5px;
+      }
+    }
+
+    /* Desktop Split Rail (>= 960px): all 9 domains visible, right pane filled evenly */
+    @media (min-width: 960px) {
+      .tm-roster-stage {
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+        align-items: stretch;
+      }
+      .tm-roster-rail {
+        border-bottom: 0;
+        border-right: 1px solid var(--tm-hair-soft);
+        padding: 14px 12px;
+        gap: 6px;
+      }
+      .tm-rail-label {
+        padding: 2px 10px 6px;
+      }
+      .tm-roster-bar-wrap {
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+      }
+      .tm-roster-fade-l,
+      .tm-roster-fade-r {
+        display: none;
+      }
+      #tm-roster-tabs {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding-bottom: 0;
+      }
+      .tm-rtab {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        background: transparent;
+        border-color: transparent;
+      }
+      .tm-roster-main {
+        padding: 18px 20px;
+      }
+      .tm-role-grid.is-cols-1 {
+        flex: 1 1 auto;
+        grid-auto-rows: 1fr;
+        gap: 12px;
+      }
+      .tm-role-grid.is-cols-2 {
+        flex: 1 1 auto;
+        grid-auto-rows: 1fr;
+        gap: 12px;
+      }
+      .tm-role-grid.is-cols-2.is-airy {
+        gap: 14px;
+      }
+      .tm-role-grid.is-cols-2.is-airy .tm-role-card {
+        padding: 20px 18px 16px;
+      }
+      .tm-role-grid.is-cols-2.is-airy .tm-role-desc {
+        -webkit-line-clamp: 3;
+      }
+      .tm-role-grid.is-cols-2.is-dense {
+        gap: 10px;
+      }
+      .tm-role-grid.is-cols-2.is-dense .tm-role-card {
+        padding: 11px 14px 10px;
+        gap: 7px;
+      }
+      .tm-role-grid.is-cols-2.is-dense .tm-av.is-md {
+        width: 36px;
+        height: 36px;
+      }
+      .tm-role-grid.is-cols-2.is-dense .tm-role-desc {
+        font-size: 12px;
+        line-height: 1.4;
+        -webkit-line-clamp: 1;
+      }
+      .tm-role-grid.is-cols-2.is-dense .tm-role-deliv {
+        padding-top: 7px;
+      }
+    }
+
+    @media (max-width: 959px) {
+      .tm-problem-shell {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px;
+      }
+      .tm-prob-chip,
+      .tm-rtab {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 12.5px;
+      }
+    }
+
+    /* S4 Closing — Dark Cosmic Commercial Conversion Chamber */
     .tm-close-chamber {
       position: relative;
       overflow: hidden;
@@ -1980,7 +2039,7 @@
       align-items: center;
       gap: 6px;
       padding: 5px 12px;
-      border-radius: 9999px;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: rgba(241, 245, 249, 0.88);
@@ -2026,7 +2085,7 @@
       justify-content: center;
       height: 44px;
       padding: 0 26px;
-      border-radius: 10px;
+      border-radius: 9px;
       background: var(--tm-steel);
       color: #ffffff;
       font-size: 14.5px;
@@ -2046,7 +2105,7 @@
       justify-content: center;
       height: 44px;
       padding: 0 22px;
-      border-radius: 10px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #f4f7fb;
@@ -2098,13 +2157,8 @@
     <!-- S1 Hero: Sage 桌面工作台 3-Pane Dynamic Orchestration Canvas -->
     <section class="tm-hero" aria-labelledby="tm-hero-title">
       <div class="sage-ruler">
-        <h1 class="tm-h1" id="tm-hero-title">多位专家协作完成，关键处由你把关</h1>
-        <p class="tm-lead">围绕经营事项组织多专岗并行与确定性核算，关键修改经你审查确认。</p>
-        <div class="tm-facts" aria-label="团队编制与原则">
-          <span><i></i>3 位管理统筹</span>
-          <span><i></i>8 大专业域 50 个专岗</span>
-          <span><i></i>修改稿 Diff 确认后回写</span>
-        </div>
+        <h1 class="tm-h1" id="tm-hero-title">53 位跨境专家，一支随叫随到的经营团队</h1>
+        <p class="tm-lead">分布于经营、产品、供应、渠道、品牌、服务、财务与数据 8 大专业域；唯一主责对口汇报，算账与合规异岗复审。</p>
 
         <div class="tm-bezel" id="tm-orch">
           <div class="tm-orch-shell">
@@ -2214,7 +2268,7 @@
 
                   <!-- Col 4: Diff Review Card -->
                   <div class="tm-col">
-                    <div class="tm-col-head">老板终审放行</div>
+                    <div class="tm-col-head">结构化交付与落盘</div>
                     <div class="tm-node tm-gate is-await" id="tm-gate" data-nid="gate" tabindex="0">
                       <div class="tm-gate-head">
                         <span class="tm-gate-title"><span class="tm-gate-dot" aria-hidden="true"></span>文件修改稿审查卡</span>
@@ -2273,61 +2327,47 @@
       </div>
     </section>
 
-    <!-- S2 Three Collaboration & Control Contracts -->
-    <section class="tm-band-mist" aria-labelledby="tm-contracts-title">
+    <!-- S2 Roster: Split Directory (Left Vertical 9-Domain Rail + Adaptive Cards) -->
+    <section class="tm-band-mist" id="roster" aria-labelledby="tm-roster-title">
       <div class="sage-ruler">
         <div class="tm-sec-head">
-          <h2 class="tm-h2" id="tm-contracts-title">三大协作与控场契约</h2>
-          <p class="tm-sub">把分工、复核与拍板写成硬边界，多专家协同才能稳妥落地。</p>
+          <h2 class="tm-h2" id="tm-roster-title">53 席岗位专家，覆盖出海经营全链路</h2>
         </div>
 
-        <div class="tm-contracts-grid">
-          <!-- Contract 1 -->
-          <div class="tm-contract-card">
-            <div class="tm-contract-ui" aria-hidden="true">
-              <div class="tm-cu-row"><span>效果广告 · 定价 · 补货</span><span class="tm-cu-tag">并行取证</span></div>
-              <div style="text-align:center;font-size:11px;color:var(--ink-subtle);">↓ 汇总至唯一主责 ↓</div>
-              <div class="tm-cu-row" style="border-color:rgba(57,99,151,0.28);background:#f4f8fc;">
-                <span><strong>Amazon 业务经营</strong></span>
-                <span class="tm-cu-tag">单一出口</span>
-              </div>
-            </div>
-            <div>
-              <h3>单一主责对口汇报</h3>
-              <p>每个任务仅一位主责牵头拆解与交付，多专岗在后台并行取证，绝不向你多头刷屏。</p>
-            </div>
+        <div class="tm-problem-shell" role="region" aria-label="按常见经营难题点将">
+          <span class="tm-filter-label">按经营难题</span>
+          <div class="tm-problem-bar" role="group" aria-label="按常见经营难题点将">
+            <button type="button" class="tm-prob-chip" data-didx="2" data-ridx="0" aria-pressed="false">新品选品与 VOC 痛点</button>
+            <button type="button" class="tm-prob-chip" data-didx="3" data-ridx="2" aria-pressed="false">首批补货与断货预警</button>
+            <button type="button" class="tm-prob-chip" data-didx="4" data-ridx="5" aria-pressed="false">定价促销与 Listing 增长</button>
+            <button type="button" class="tm-prob-chip" data-didx="5" data-ridx="3" aria-pressed="false">广告投放与达人扩量</button>
+            <button type="button" class="tm-prob-chip" data-didx="7" data-ridx="0" aria-pressed="false">毛利对账与站点合规</button>
           </div>
+        </div>
 
-          <!-- Contract 2 -->
-          <div class="tm-contract-card">
-            <div class="tm-contract-ui" aria-hidden="true">
-              <div class="tm-cu-split">
-                <div class="tm-cu-box">执行岗<span>产出方案与测算</span></div>
-                <div class="tm-cu-bar"></div>
-                <div class="tm-cu-box is-steel">独立复核岗<span>财务 / 合规把关</span></div>
+        <div class="tm-roster-stage" role="region" aria-label="专业域岗位目录">
+          <aside class="tm-roster-rail" aria-label="按专业域切换">
+            <span class="tm-rail-label">按专业域</span>
+            <div class="tm-roster-scroll-shell" id="tm-roster-scroll-shell">
+              <div class="tm-roster-bar-wrap" id="tm-roster-bar-wrap">
+                <div id="tm-roster-tabs" role="tablist" aria-label="专业域岗位目录">
+                  <span class="tm-rline" id="tm-rline" aria-hidden="true"><span class="tm-rline-fill" id="tm-rline-fill"></span></span>
+                </div>
               </div>
-              <div style="text-align:center;font-size:11.5px;color:var(--ink-muted);">执行与复核严格分权，禁止自我审校</div>
+              <span class="tm-roster-fade-l" aria-hidden="true"></span>
+              <span class="tm-roster-fade-r" aria-hidden="true"></span>
             </div>
-            <div>
-              <h3>异岗独立交叉复核</h3>
-              <p>执行岗与复核岗严格分权——算账必过财务复核、上架必过合规复核，自己绝不审自己。</p>
-            </div>
-          </div>
+          </aside>
 
-          <!-- Contract 3 -->
-          <div class="tm-contract-card">
-            <div class="tm-contract-ui">
-              <div class="tm-ckpt-tabs" role="group" aria-label="三次拍板节点">
-                <button type="button" class="tm-ckpt-btn" aria-pressed="true" data-ckpt="pre">事前</button>
-                <button type="button" class="tm-ckpt-btn" aria-pressed="false" data-ckpt="mid">事中</button>
-                <button type="button" class="tm-ckpt-btn" aria-pressed="false" data-ckpt="post">事后</button>
+          <div class="tm-roster-main">
+            <div class="tm-roster-domain-head">
+              <div class="tm-domain-title-wrap">
+                <strong id="tm-domain-name">管理统筹</strong>
+                <span class="tm-domain-count tabular-nums" id="tm-domain-count">3 席</span>
               </div>
-              <div class="tm-ckpt-note" id="tm-ckpt-note">复杂任务开工前审阅并批准目标范围、参与专岗与验收标准。</div>
+              <span class="tm-domain-summary" id="tm-domain-summary">统筹经营方向、增长策略与组织治理边界</span>
             </div>
-            <div>
-              <h3>事前·事中·事后三次拍板</h3>
-              <p>复杂任务开工前批计划、执行遇阻异常时做决策、关键修改回写前审查 Diff 并单次确认。</p>
-            </div>
+            <div id="tm-roster-panel" role="tabpanel" aria-live="off"></div>
           </div>
         </div>
       </div>
@@ -2559,45 +2599,8 @@
       </div>
     </section>
 
-    <!-- S4 Roster: 3 Coordinators + 8 Domains (50 roles) with HD Portraits & ZERO Nicknames -->
-    <section class="tm-band-mist" id="roster" aria-labelledby="tm-roster-title">
-      <div class="sage-ruler">
-        <div class="tm-sec-head">
-          <h2 class="tm-h2" id="tm-roster-title">53 席岗位专家，覆盖出海经营全链路</h2>
-        </div>
-
-        <div class="tm-filter-shell" role="region" aria-label="专业域与经营难题筛选">
-          <div class="tm-filter-row">
-            <span class="tm-filter-label">按经营难题</span>
-            <div class="tm-problem-bar" role="group" aria-label="按常见经营难题点将">
-              <button type="button" class="tm-prob-chip" data-didx="2" data-ridx="0" aria-pressed="false">新品选品与 VOC 痛点</button>
-              <button type="button" class="tm-prob-chip" data-didx="3" data-ridx="2" aria-pressed="false">首批补货与断货预警</button>
-              <button type="button" class="tm-prob-chip" data-didx="4" data-ridx="5" aria-pressed="false">定价促销与 Listing 增长</button>
-              <button type="button" class="tm-prob-chip" data-didx="5" data-ridx="3" aria-pressed="false">广告投放与达人扩量</button>
-              <button type="button" class="tm-prob-chip" data-didx="7" data-ridx="0" aria-pressed="false">毛利对账与站点合规</button>
-            </div>
-          </div>
-
-          <div class="tm-filter-row tm-filter-row-domains">
-            <span class="tm-filter-label">按专业域</span>
-            <div class="tm-roster-scroll-shell" id="tm-roster-scroll-shell">
-              <div class="tm-roster-bar-wrap" id="tm-roster-bar-wrap">
-                <div id="tm-roster-tabs" role="tablist" aria-label="专业域岗位目录">
-                  <span class="tm-rline" id="tm-rline" aria-hidden="true"><span class="tm-rline-fill" id="tm-rline-fill"></span></span>
-                </div>
-              </div>
-              <span class="tm-roster-fade-l" aria-hidden="true"></span>
-              <span class="tm-roster-fade-r" aria-hidden="true"></span>
-            </div>
-          </div>
-        </div>
-
-        <div id="tm-roster-panel" role="tabpanel" aria-live="off"></div>
-      </div>
-    </section>
-
-    <!-- S5 Closing: Dark Cosmic Commercial Conversion Chamber -->
-    <section class="tm-band-white" aria-labelledby="tm-close-title">
+    <!-- S4 Closing: Dark Cosmic Commercial Conversion Chamber -->
+    <section class="tm-band-mist" aria-labelledby="tm-close-title">
       <div class="sage-ruler">
         <div class="tm-close-chamber">
           <div class="tm-close-chamber-in">
@@ -2606,7 +2609,7 @@
             <div class="tm-close-chips" aria-label="核心保障">
               <span><i aria-hidden="true"></i>53 位专岗开箱即用</span>
               <span><i aria-hidden="true"></i>本地核算器 0 Credit</span>
-              <span><i aria-hidden="true"></i>关键修改确认后再写回</span>
+              <span><i aria-hidden="true"></i>本机知识原文不出域</span>
             </div>
             <div class="tm-close-actions">
               <a href="trial.html" class="tm-btn-steel">免费体验</a>
@@ -2828,25 +2831,6 @@
       );
 
       /* -------------------------------------------------------------
-         S2: 3-Checkpoint Interactive Switcher
-         ------------------------------------------------------------- */
-      var CKPT_COPY = {
-        pre: "复杂任务开工前审阅并批准目标范围、参与专岗与验收标准。",
-        mid: "遇到数据缺口、库存冲突或指标异常时暂停推进，交由你做取舍。",
-        post: "涉及报价表、补货表或规则库等关键文件回写前，逐格审查修改稿 Diff 并单次确认后原子写入。"
-      };
-      var ckptNote = document.getElementById("tm-ckpt-note");
-      document.querySelectorAll("[data-ckpt]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var key = btn.getAttribute("data-ckpt");
-          document.querySelectorAll("[data-ckpt]").forEach(function (b) {
-            b.setAttribute("aria-pressed", String(b === btn));
-          });
-          if (ckptNote && CKPT_COPY[key]) ckptNote.textContent = CKPT_COPY[key];
-        });
-      });
-
-      /* -------------------------------------------------------------
          S3: 3 Full-Width Dynamic Vector Architecture Graphs
          ------------------------------------------------------------- */
       var REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3021,12 +3005,13 @@
       setTimeout(drawAll, 560);
 
       /* -------------------------------------------------------------
-         S4: Official 3 Coordinators + 8 Domains (50 roles)
+         S2: Official 3 Coordinators + 8 Domains (50 roles)
          100% Real HD Portraits · ZERO Nicknames
          ------------------------------------------------------------- */
       var ROSTER = [
         {
           id: "mgmt", name: "管理统筹",
+          summary: "统筹经营方向、增长策略与组织治理边界",
           rows: [
             ["首席执行官", "经营方向与全局资源统筹", "经营目标与资源决策", false, "MGMT-CEO.webp"],
             ["首席增长官", "市场判断与增长策略制定", "市场机会与增长策略", false, "MGMT-CGO.webp"],
@@ -3035,6 +3020,7 @@
         },
         {
           id: "org", name: "经营与组织",
+          summary: "负责目标拆解、任务编排、经营分析与内控审计",
           rows: [
             ["经营目标与资源统筹", "把 GMV 目标拆解为可执行优先级", "目标与资源决策包", false, "AGT-001.webp"],
             ["场景自主编排与异常协调", "管理场景装配、阶段门禁与异常协调", "装配依据与自治异常分析", false, "AGT-002.webp"],
@@ -3045,6 +3031,7 @@
         },
         {
           id: "prod", name: "产品与创新",
+          summary: "覆盖 VOC 洞察、竞品反证、新品立项与研发验证",
           rows: [
             ["消费者需求与 VOC 研究", "识别高价值未满足需求与痛点", "VOC 痛点依据与问题地图", false, "AGT-006.webp"],
             ["市场竞争与机会研究", "监测竞品变化并给出机会与反证", "机会证据与反证", false, "AGT-007.webp"],
@@ -3058,6 +3045,7 @@
         },
         {
           id: "sup", name: "供应与履约",
+          summary: "打通采购比价、需求补货、库存周期与跨境物流",
           rows: [
             ["OEM 供应商开发与协同", "评估供应商能力、交期与产能风险", "供应商能力与风险档案", false, "AGT-014.webp"],
             ["采购与合同履约", "跟进采购比价、订单与交期异常", "采购建议与交期异常", false, "AGT-015.webp"],
@@ -3070,6 +3058,7 @@
         },
         {
           id: "chn", name: "渠道经营",
+          summary: "精耕 Amazon、独立站、多平台拓展、定价与账号健康",
           rows: [
             ["Amazon 业务经营", "统筹站点增长、广告价格与库存协同", "Amazon 场景行动包", false, "AGT-021.webp"],
             ["Amazon 商品与搜索运营", "提升 Listing 质量与搜索可发现性", "商品与搜索优化包", false, "AGT-022.webp"],
@@ -3083,6 +3072,7 @@
         },
         {
           id: "brd", name: "品牌与增长",
+          summary: "驱动品牌定位、内容素材、效果广告、达人与留存复购",
           rows: [
             ["品牌战略与传播", "定义品牌原则与统一对外传播方案", "品牌原则与传播方案", false, "AGT-029.webp"],
             ["内容与创意策划", "策划带证据引用的内容与创意脚本", "内容方案与证据引用", false, "AGT-030.webp"],
@@ -3095,6 +3085,7 @@
         },
         {
           id: "svc", name: "服务与体验",
+          summary: "覆盖售前指导、售后补救、质量根因反馈与会员社区",
           rows: [
             ["售前服务与购买指导", "提供有依据的售前答复与线索跟进", "有依据的售前答复与线索", false, "AGT-036.webp"],
             ["售后客诉与服务补救", "分类客诉工单并制定补救方案", "客诉工单与补救建议", false, "AGT-037.webp"],
@@ -3104,6 +3095,7 @@
         },
         {
           id: "fin", name: "财务与合规",
+          summary: "守护结算对账、资金预算、税务实体、知产与产品合规",
           rows: [
             ["GMV 结算与会计对账", "核验结算、退货与仓储后的实净利", "对账表与差异处理", true, "AGT-040.webp"],
             ["经营财务与资金", "把控现金流约束与资源投放边界", "现金与资源约束方案", false, "AGT-041.webp"],
@@ -3114,6 +3106,7 @@
         },
         {
           id: "data", name: "数据与 AI 运行",
+          summary: "保障指标口径统一、数据质量、系统集成与权限安全",
           rows: [
             ["业务口径与主数据", "统一业务指标口径与主数据契约", "数据口径与对象关系契约", false, "AGT-045.webp"],
             ["数据工程与质量", "保障同步链路与数据质量状态", "带质量状态的数据产物", false, "AGT-046.webp"],
@@ -3133,11 +3126,14 @@
       var rLine = document.getElementById("tm-rline");
       var rLineFill = document.getElementById("tm-rline-fill");
       var rPanel = document.getElementById("tm-roster-panel");
+      var rDomName = document.getElementById("tm-domain-name");
+      var rDomCount = document.getElementById("tm-domain-count");
+      var rDomSummary = document.getElementById("tm-domain-summary");
       var rToggleBtn = document.getElementById("tm-roster-toggle");
       var rToggleTxt = document.getElementById("tm-roster-toggle-txt");
       var activeDom = 0;
       var activeRoleIdx = 0;
-      var ROSTER_INTERVAL = 2100;
+      var ROSTER_INTERVAL = 3200;
       var userPaused = REDUCED_MOTION;
       var isHoveringRoster = false;
       var isFocusInRoster = false;
@@ -3186,7 +3182,7 @@
 
       function startRosterTimer() {
         clearRosterTimer();
-        if (REDUCED_MOTION) return;
+        if (REDUCED_MOTION || userPaused) return;
         rosterTimer = setInterval(function () {
           if (!isAutoActive()) {
             if (rLineFill) rLineFill.classList.add("is-paused");
@@ -3198,6 +3194,10 @@
 
       function syncRosterFade() {
         if (!rBarWrap || !rScrollShell) return;
+        if (window.innerWidth >= 960) {
+          rScrollShell.classList.remove("has-fade-l", "has-fade-r");
+          return;
+        }
         var maxScroll = rBarWrap.scrollWidth - rBarWrap.clientWidth;
         rScrollShell.classList.toggle("has-fade-l", maxScroll > 4 && rBarWrap.scrollLeft > 4);
         rScrollShell.classList.toggle("has-fade-r", maxScroll > 4 && rBarWrap.scrollLeft < maxScroll - 4);
@@ -3206,13 +3206,15 @@
       function moveRLine() {
         var btn = rTabs.querySelector('[aria-selected="true"]');
         if (!btn) return;
-        rLine.style.width = btn.offsetWidth + "px";
-        rLine.style.transform = "translateX(" + btn.offsetLeft + "px)";
+        var inset = Math.min(8, Math.floor(btn.offsetWidth / 6));
+        rLine.style.width = Math.max(0, btn.offsetWidth - inset * 2) + "px";
+        rLine.style.transform =
+          "translate3d(" + (btn.offsetLeft + inset) + "px, " + (btn.offsetTop + btn.offsetHeight - 2) + "px, 0)";
         syncRosterFade();
       }
 
       function centerActiveTabInWrap() {
-        if (!rBarWrap) return;
+        if (!rBarWrap || window.innerWidth >= 960) return;
         var btn = rTabs.querySelector('[aria-selected="true"]');
         if (!btn) return;
         if (rBarWrap.scrollWidth <= rBarWrap.clientWidth + 2) return;
@@ -3238,9 +3240,11 @@
         var d = ROSTER[activeDom];
         if (!d || ridx < 0 || ridx >= d.rows.length) return;
         activeRoleIdx = ridx;
+        userPaused = true;
+        clearRosterTimer();
         syncRoleCardPressed();
-        startRosterTimer();
         restartProgressBar();
+        syncToggleUI();
       }
 
       function selectDomain(idx, isManual, ridx) {
@@ -3248,16 +3252,17 @@
         var d = ROSTER[activeDom];
         var nextRole = typeof ridx === "number" && ridx >= 0 && ridx < d.rows.length ? ridx : 0;
         activeRoleIdx = nextRole;
+        if (isManual) {
+          userPaused = true;
+          clearRosterTimer();
+        }
         rTabs.querySelectorAll(".tm-rtab").forEach(function (el, i) {
           el.setAttribute("aria-selected", String(i === idx));
         });
         syncProblemChips();
-        moveRLine();
-        centerActiveTabInWrap();
         renderRosterPanel();
-        if (isManual) {
-          startRosterTimer();
-        }
+        requestAnimationFrame(moveRLine);
+        centerActiveTabInWrap();
         restartProgressBar();
         syncToggleUI();
       }
@@ -3269,8 +3274,10 @@
           b.className = "tm-rtab";
           b.setAttribute("role", "tab");
           b.setAttribute("aria-selected", String(idx === activeDom));
-          b.textContent = d.name + " (" + d.rows.length + ")";
           b.dataset.didx = String(idx);
+          b.innerHTML =
+            '<span class="tm-rtab-name">' + esc(d.name) + '</span>' +
+            '<span class="tm-rtab-cnt tabular-nums">' + d.rows.length + '</span>';
           b.addEventListener("click", function () {
             selectDomain(idx, true, 0);
           });
@@ -3278,10 +3285,20 @@
         });
       }
 
+      function getGridClass(count) {
+        if (count <= 3) return "tm-role-grid is-cols-1";
+        if (count === 4) return "tm-role-grid is-cols-2 is-airy";
+        if (count >= 7) return "tm-role-grid is-cols-2 is-dense";
+        return "tm-role-grid is-cols-2";
+      }
+
       function renderRosterPanel() {
         var d = ROSTER[activeDom];
+        if (rDomName) rDomName.textContent = d.name;
+        if (rDomCount) rDomCount.textContent = d.rows.length + " 席";
+        if (rDomSummary) rDomSummary.textContent = d.summary || "";
         rPanel.innerHTML =
-          '<div class="tm-role-grid">' +
+          '<div class="' + getGridClass(d.rows.length) + '">' +
           d.rows.map(function (row, idx) {
             return '<button type="button" class="tm-role-card" data-ridx="' + idx + '" aria-pressed="' + String(idx === activeRoleIdx) + '">' +
               '<div class="tm-role-main">' +

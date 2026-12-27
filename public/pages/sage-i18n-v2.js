@@ -250,6 +250,25 @@ Sage 知识包	Sage Pack
 核准成果写回知识库，持续校准决策基线	Approved outputs calibrate future baselines
 悬停任意节点查看知识沉淀流向 · 本机优先索引，修改稿逐格确认后原子回写	Hover any node to trace knowledge flow · Local-first with atomic diff writes
 53 席岗位专家，覆盖出海经营全链路	53 AI Specialists Covering Full-Funnel Cross-Border Ops
+53 位跨境专家，一支随叫随到的经营团队	53 Cross-Border Specialists, One On-Demand AI Team
+分布于经营、产品、供应、渠道、品牌、服务、财务与数据 8 大专业域；唯一主责对口汇报，算账与合规异岗复审。	Across 8 domains—from product and supply to channels, finance, and data. One lead reports to you while finance and compliance cross-review.
+结构化交付与落盘	Structured Output & Write-Back
+本机知识原文不出域	Local files stay on device
+3 席	3 roles
+4 席	4 roles
+5 席	5 roles
+6 席	6 roles
+7 席	7 roles
+8 席	8 roles
+统筹经营方向、增长策略与组织治理边界	Aligns business direction, growth strategy, and governance boundaries
+负责目标拆解、任务编排、经营分析与内控审计	Handles goal decomposition, orchestration, FP&A, and internal audit
+覆盖 VOC 洞察、竞品反证、新品立项与研发验证	Covers VOC insights, competitive proofs, product briefs, and R&D QA
+打通采购比价、需求补货、库存周期与跨境物流	Connects sourcing quotes, replenishment, inventory cycles, and freight
+精耕 Amazon、独立站、多平台拓展、定价与账号健康	Runs Amazon, DTC, new channels, pricing, localization, and account health
+驱动品牌定位、内容素材、效果广告、达人与留存复购	Drives positioning, creative assets, paid ads, creators, and CRM retention
+覆盖售前指导、售后补救、质量根因反馈与会员社区	Covers pre-sales, ticket recovery, quality root causes, and community
+守护结算对账、资金预算、税务实体、知产与产品合规	Guards settlement recon, cash bounds, tax, IP, and product compliance
+保障指标口径统一、数据质量、系统集成与权限安全	Maintains metric contracts, data quality, integrations, and access security
 按经营难题	By Challenge
 新品选品与 VOC 痛点	Product Discovery & VOC
 首批补货与断货预警	Restock & Stockout Risk
