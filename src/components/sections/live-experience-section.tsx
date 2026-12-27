@@ -193,18 +193,18 @@ function CompactBlindspotCard({
         <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{summary}</p>
       </div>
 
-      <div data-blindspot-footer className="mt-3 border-t border-border pt-2.5">
-        <div className="grid grid-cols-2 items-baseline gap-3 tabular-nums xl:flex xl:items-baseline xl:justify-between xl:gap-4">
-          <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
-            <div className="text-xs text-muted-foreground">{impactLabel}</div>
-            <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-foreground xl:mt-0">
-              {impactValue}
+      <div data-blindspot-footer className="mt-4 border-t border-border pt-3">
+        <div className="flex flex-wrap items-end justify-between gap-4 tabular-nums">
+          <div>
+            <div className="text-micro font-medium text-muted-foreground">{lossLabel}</div>
+            <div className="mt-1 whitespace-nowrap text-3xl font-bold leading-none tracking-[-0.025em] text-foreground/75 sm:text-[36px]">
+              {lossValue}
             </div>
           </div>
-          <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
-            <div className="text-xs text-muted-foreground">{lossLabel}</div>
-            <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-foreground xl:mt-0">
-              {lossValue}
+          <div className="text-right">
+            <div className="text-micro font-medium text-muted-foreground">{impactLabel}</div>
+            <div className="mt-1 whitespace-nowrap text-lg font-semibold leading-tight text-foreground/80">
+              {impactValue}
             </div>
           </div>
         </div>
@@ -226,15 +226,27 @@ function StockConflictSandbox({
   const [selectedSageId, setSelectedSageId] = React.useState<string>(
     CASE_STOCK_CONFLICT.sageOptions[0].id,
   );
-  const [activeMilestoneId, setActiveMilestoneId] = React.useState<string>(
-    CASE_STOCK_CONFLICT.sageOptions[0].milestones[2].id,
-  );
+  const [activeDay, setActiveDay] = React.useState<number>(7);
 
   const singleMode = data.singleAiMode;
   const activeSage =
     data.sageOptions.find((o) => o.id === selectedSageId) ?? data.sageOptions[0];
   const activeMilestone =
-    activeSage.milestones.find((m) => m.id === activeMilestoneId) ?? activeSage.milestones[2];
+    activeSage.milestones.find(
+      (m) => activeDay >= m.dayRange[0] && activeDay <= m.dayRange[1],
+    ) ?? activeSage.milestones[2];
+
+  const handleSelectMilestone = (milestone: (typeof activeSage.milestones)[number]) => {
+    if (milestone.dayRange[0] === milestone.dayRange[1]) {
+      setActiveDay(milestone.dayRange[0]);
+    } else if (milestone.id === "d1-3") {
+      setActiveDay(3);
+    } else if (milestone.id === "d5-11") {
+      setActiveDay(7);
+    } else {
+      setActiveDay(12);
+    }
+  };
 
   const deltaVsSingleWan = Number((activeSage.netProfitWan - singleMode.netProfitWan).toFixed(1));
   const singleAbsWan = Math.abs(singleMode.netProfitWan);
@@ -266,7 +278,7 @@ function StockConflictSandbox({
 
           <div
             data-optimal-card
-            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-[var(--sage-steel)]/25 bg-background p-4 sm:px-5 sm:py-4"
+            className="surface-optical-ring sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border-t-2 border-t-primary bg-background p-4 sm:px-5 sm:py-4"
           >
             <div>
               <OptimalHeaderWithStrategyTabs
@@ -285,13 +297,13 @@ function StockConflictSandbox({
               </p>
             </div>
 
-            <div data-optimal-footer className="mt-3 border-t border-border pt-2.5">
-              <div className="grid grid-cols-3 items-baseline gap-3 tabular-nums xl:flex xl:items-baseline xl:justify-between xl:gap-4">
-                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
-                  <div className="text-xs text-muted-foreground">
+            <div data-optimal-footer className="mt-4 border-t border-border pt-3">
+              <div className="flex flex-wrap items-end justify-between gap-4 tabular-nums">
+                <div>
+                  <div className="text-micro font-medium text-muted-foreground">
                     {isEn ? "14-day net" : "14 天净贡献"}
                   </div>
-                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-primary xl:mt-0">
+                  <div className="mt-1 whitespace-nowrap text-3xl font-bold leading-none tracking-[-0.025em] text-primary sm:text-[36px]">
                     <SlidingNumber
                       value={isEn ? Math.round(activeSage.netProfitWan * 10) : activeSage.netProfitWan}
                       decimals={isEn ? 0 : 1}
@@ -300,33 +312,36 @@ function StockConflictSandbox({
                     />
                   </div>
                 </div>
-                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
-                  <div className="text-xs text-muted-foreground">
-                    {isEn ? "Stockout days" : "断货天数"}
+
+                <div className="flex flex-wrap items-end gap-4">
+                  <div>
+                    <div className="text-micro font-medium text-muted-foreground">
+                      {isEn ? "Stockout" : "断货天数"}
+                    </div>
+                    <div
+                      className={cn(
+                        "mt-1 whitespace-nowrap text-lg font-semibold leading-tight",
+                        activeSage.dayOutOfStock > 0 ? "text-muted-foreground" : "text-foreground",
+                      )}
+                    >
+                      <SlidingNumber
+                        value={activeSage.dayOutOfStock}
+                        suffix={isEn ? "d" : " 天"}
+                      />
+                    </div>
                   </div>
-                  <div
-                    className={cn(
-                      "mt-0.5 whitespace-nowrap text-lg font-bold leading-6 xl:mt-0",
-                      activeSage.dayOutOfStock > 0 ? "text-muted-foreground" : "text-foreground",
-                    )}
-                  >
-                    <SlidingNumber
-                      value={activeSage.dayOutOfStock}
-                      suffix={isEn ? "d" : " 天"}
-                    />
-                  </div>
-                </div>
-                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
-                  <div className="text-xs text-muted-foreground">
-                    {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
-                  </div>
-                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-primary xl:mt-0">
-                    <SlidingNumber
-                      value={isEn ? Math.round(deltaVsSingleWan * 10) : deltaVsSingleWan}
-                      decimals={isEn ? 0 : 1}
-                      prefix="+¥"
-                      suffix={isEn ? "K" : " 万"}
-                    />
+                  <div className="rounded-lg bg-primary-soft px-3 py-1.5 text-right ring-1 ring-primary/15">
+                    <div className="text-micro font-medium text-primary">
+                      {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
+                    </div>
+                    <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-tight text-primary">
+                      <SlidingNumber
+                        value={isEn ? Math.round(deltaVsSingleWan * 10) : deltaVsSingleWan}
+                        decimals={isEn ? 0 : 1}
+                        prefix="+¥"
+                        suffix={isEn ? "K" : " 万"}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -346,6 +361,8 @@ function StockConflictSandbox({
             sageOutOfStockDays={activeSage.dayOutOfStock}
             summaryTag={activeSage.summaryTag}
             dayRange={activeMilestone.dayRange}
+            activeDay={activeDay}
+            onChangeDay={setActiveDay}
             animateOnChange={!reducedMotion}
             reducedMotion={reducedMotion}
             isEn={isEn}
@@ -404,9 +421,9 @@ function StockConflictSandbox({
                   data-rhythm-card
                   type="button"
                   aria-pressed={selected}
-                  onMouseEnter={() => setActiveMilestoneId(milestone.id)}
-                  onFocus={() => setActiveMilestoneId(milestone.id)}
-                  onClick={() => setActiveMilestoneId(milestone.id)}
+                  onMouseEnter={() => handleSelectMilestone(milestone)}
+                  onFocus={() => handleSelectMilestone(milestone)}
+                  onClick={() => handleSelectMilestone(milestone)}
                   className={cn(
                     "rounded-[9px] border px-3 py-2.5 text-left transition-colors cursor-pointer",
                     selected
@@ -513,7 +530,7 @@ function VocInsightSandbox({
 
           <div
             data-optimal-card
-            className="surface-sheet-canvas sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border border-[var(--sage-steel)]/25 bg-background p-4 sm:px-5 sm:py-4"
+            className="surface-optical-ring sm-spot flex h-full min-w-0 flex-col justify-between rounded-[12px] border-t-2 border-t-primary bg-background p-4 sm:px-5 sm:py-4"
           >
             <div>
               <OptimalHeaderWithStrategyTabs
@@ -532,13 +549,13 @@ function VocInsightSandbox({
               </p>
             </div>
 
-            <div data-optimal-footer className="mt-3 border-t border-border pt-2.5">
-              <div className="grid grid-cols-3 items-baseline gap-3 tabular-nums xl:flex xl:items-baseline xl:justify-between xl:gap-4">
-                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
-                  <div className="text-xs text-muted-foreground">
+            <div data-optimal-footer className="mt-4 border-t border-border pt-3">
+              <div className="flex flex-wrap items-end justify-between gap-4 tabular-nums">
+                <div>
+                  <div className="text-micro font-medium text-muted-foreground">
                     {isEn ? "90-day net" : "90 天净贡献"}
                   </div>
-                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-primary xl:mt-0">
+                  <div className="mt-1 whitespace-nowrap text-3xl font-bold leading-none tracking-[-0.025em] text-primary sm:text-[36px]">
                     <SlidingNumber
                       value={isEn ? Math.round(activeSage.netProfitWan * 10) : activeSage.netProfitWan}
                       decimals={isEn ? 0 : 1}
@@ -547,25 +564,28 @@ function VocInsightSandbox({
                     />
                   </div>
                 </div>
-                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
-                  <div className="text-xs text-muted-foreground">
-                    {isEn ? "Est. return rate" : "预期退货率"}
+
+                <div className="flex flex-wrap items-end gap-4">
+                  <div>
+                    <div className="text-micro font-medium text-muted-foreground">
+                      {isEn ? "Est. return" : "预期退货率"}
+                    </div>
+                    <div className="mt-1 whitespace-nowrap text-lg font-semibold leading-tight text-foreground">
+                      <SlidingNumber value={activeSage.returnRatePct} decimals={1} suffix="%" />
+                    </div>
                   </div>
-                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-foreground xl:mt-0">
-                    <SlidingNumber value={activeSage.returnRatePct} decimals={1} suffix="%" />
-                  </div>
-                </div>
-                <div className="flex flex-col xl:flex-row xl:items-baseline xl:gap-1.5">
-                  <div className="text-xs text-muted-foreground">
-                    {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
-                  </div>
-                  <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-6 text-primary xl:mt-0">
-                    <SlidingNumber
-                      value={isEn ? Math.round(deltaVsSingleWan * 10) : deltaVsSingleWan}
-                      decimals={isEn ? 0 : 1}
-                      prefix="+¥"
-                      suffix={isEn ? "K" : " 万"}
-                    />
+                  <div className="rounded-lg bg-primary-soft px-3 py-1.5 text-right ring-1 ring-primary/15">
+                    <div className="text-micro font-medium text-primary">
+                      {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
+                    </div>
+                    <div className="mt-0.5 whitespace-nowrap text-lg font-bold leading-tight text-primary">
+                      <SlidingNumber
+                        value={isEn ? Math.round(deltaVsSingleWan * 10) : deltaVsSingleWan}
+                        decimals={isEn ? 0 : 1}
+                        prefix="+¥"
+                        suffix={isEn ? "K" : " 万"}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>

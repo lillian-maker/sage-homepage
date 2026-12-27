@@ -13,6 +13,8 @@ interface StockTrajectoryChartProps {
   sageOutOfStockDays: number;
   summaryTag: string;
   dayRange: [number, number];
+  activeDay: number;
+  onChangeDay: (day: number) => void;
   animateOnChange: boolean;
   reducedMotion: boolean;
   isEn: boolean;
@@ -52,10 +54,21 @@ export function StockTrajectoryChart({
   sageOutOfStockDays,
   summaryTag,
   dayRange,
+  activeDay,
+  onChangeDay,
   animateOnChange,
   reducedMotion,
   isEn,
 }: StockTrajectoryChartProps) {
+  const svgRef = React.useRef<SVGSVGElement>(null);
+  const draggingRef = React.useRef(false);
+
+  const safeDay = Math.max(1, Math.min(14, activeDay));
+  const dayIdx = safeDay - 1;
+  const cursorX = ptX(dayIdx);
+  const singleVal = singleTrajectory[dayIdx] ?? 0;
+  const sageVal = sageTrajectory[dayIdx] ?? 0;
+
   const [startDay, endDay] = dayRange;
   const bandRawX = startDay === endDay ? ptX(startDay - 1) - STEP * 0.45 : ptX(startDay - 1);
   const bandRawEnd = startDay === endDay ? ptX(endDay - 1) + STEP * 0.45 : ptX(endDay - 1);
@@ -103,6 +116,17 @@ export function StockTrajectoryChart({
   const callout1W = isEn ? 136 : sageOptionId === "expedite" ? 134 : 148;
   const callout2W = isEn ? 142 : 126;
 
+  const pickDayFromClientX = (clientX: number) => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width) return;
+    const vbX = ((clientX - rect.left) / rect.width) * VB_W;
+    const rawIdx = Math.round((vbX - X0) / STEP);
+    const clampedDay = Math.max(1, Math.min(14, rawIdx + 1));
+    onChangeDay(clampedDay);
+  };
+
   return (
     <div className="space-y-2.5">
       {/* Legend Row */}
@@ -131,9 +155,55 @@ export function StockTrajectoryChart({
         </span>
       </div>
 
-      {/* Responsive SVG Plot Wrapper */}
+      {/* Live Day-Scrubber HUD Strip */}
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-lg bg-background px-3 py-2 text-caption ring-1 ring-foreground/6 tabular-nums"
+      >
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="rounded-sm bg-primary px-2 py-0.5 font-mono text-micro font-semibold text-primary-foreground">
+            {isEn ? `Day ${safeDay}` : `第 ${safeDay} 天`}
+          </span>
+          <span className="text-muted-foreground">
+            {isEn ? "Siloed AI:" : "普通 AI："}{" "}
+            <strong className="font-semibold text-foreground">
+              {isEn ? `${singleVal} units` : `${singleVal} 件`}
+              {singleVal <= 0
+                ? isEn
+                  ? " (Stockout)"
+                  : "（断货失位）"
+                : ""}
+            </strong>
+          </span>
+          <span aria-hidden="true" className="text-border-strong">
+            |
+          </span>
+          <span className="text-muted-foreground">
+            {isEn ? "Sage:" : "Sage："}{" "}
+            <strong className="font-semibold text-primary">
+              {isEn ? `${sageVal} units` : `${sageVal} 件`}
+              {sageVal <= 0
+                ? isEn
+                  ? " (Stockout)"
+                  : "（断货）"
+                : isEn
+                  ? " (In stock)"
+                  : "（正常在售）"}
+            </strong>
+          </span>
+        </div>
+        <span className="text-micro font-medium text-muted-foreground whitespace-nowrap">
+          {isEn
+            ? `Spread: ${sageVal - singleVal >= 0 ? "+" : ""}${sageVal - singleVal} units`
+            : `库存差：${sageVal - singleVal >= 0 ? "+" : ""}${sageVal - singleVal} 件`}
+        </span>
+      </div>
+
+      {/* Interactive Scrubbable SVG Plot */}
       <div className="w-full overflow-x-auto">
         <svg
+          ref={svgRef}
           role="img"
           aria-label={
             isEn
@@ -141,7 +211,23 @@ export function StockTrajectoryChart({
               : `未来 14 天可售库存对比：${sageLabel}（断货 ${sageOutOfStockDays} 天）对比${singleLabel}（断货 ${singleOutOfStockDays} 天）`
           }
           viewBox={`0 0 ${VB_W} ${VB_H}`}
-          className="block h-[188px] w-full min-w-[600px] select-none"
+          onPointerDown={(e) => {
+            draggingRef.current = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            pickDayFromClientX(e.clientX);
+          }}
+          onPointerMove={(e) => {
+            if (draggingRef.current) {
+              pickDayFromClientX(e.clientX);
+            }
+          }}
+          onPointerUp={() => {
+            draggingRef.current = false;
+          }}
+          onPointerCancel={() => {
+            draggingRef.current = false;
+          }}
+          className="block h-[188px] w-full min-w-[600px] cursor-ew-resize select-none touch-none"
         >
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -204,8 +290,8 @@ export function StockTrajectoryChart({
                 fillOpacity={0.07}
               />
               <text
-                x={(ptX(zeroStartIdx) + ptX(zeroEndIdx)) / 2}
-                y={Y1 - 10}
+                x={(ptX(zeroStartIdx) + ptX(zeroEndIdx)) / 2 + 54}
+                y={Y1 - 12}
                 textAnchor="middle"
                 fill="var(--muted-foreground)"
                 fontSize={12}
@@ -279,12 +365,41 @@ export function StockTrajectoryChart({
                 key={`${sageOptionId}-dot-${idx}`}
                 cx={ptX(idx)}
                 cy={ptY(sageTrajectory[idx])}
-                r={4.5}
+                r={4}
                 fill="var(--background)"
                 stroke="var(--sage-steel)"
-                strokeWidth={2.5}
+                strokeWidth={2}
               />
             ))}
+
+          {/* Interactive vertical scrubber hairline + dual active marker rings */}
+          <g data-scrubber-day={safeDay}>
+            <line
+              x1={cursorX}
+              y1={Y0 - 4}
+              x2={cursorX}
+              y2={Y1}
+              stroke="var(--sage-steel)"
+              strokeWidth={1.75}
+              strokeOpacity={0.85}
+            />
+            <circle
+              cx={cursorX}
+              cy={ptY(singleVal)}
+              r={5.5}
+              fill="var(--background)"
+              stroke="var(--muted-foreground)"
+              strokeWidth={2.25}
+            />
+            <circle
+              cx={cursorX}
+              cy={ptY(sageVal)}
+              r={6.5}
+              fill="var(--sage-steel)"
+              stroke="var(--background)"
+              strokeWidth={2.5}
+            />
+          </g>
 
           {/* Top milestone badges cleanly above y=32 plot line */}
           <g>
@@ -329,19 +444,43 @@ export function StockTrajectoryChart({
           </g>
 
           {/* X-axis day ticks */}
-          {sageTrajectory.map((_, i) => (
-            <text
-              key={i}
-              x={ptX(i)}
-              y={182}
-              textAnchor="middle"
-              fill="var(--muted-foreground)"
-              fontSize={12}
-            >
-              D{i + 1}
-            </text>
-          ))}
+          {sageTrajectory.map((_, i) => {
+            const isCurrent = i + 1 === safeDay;
+            return (
+              <text
+                key={i}
+                x={ptX(i)}
+                y={182}
+                textAnchor="middle"
+                fill={isCurrent ? "var(--sage-steel-deep)" : "var(--muted-foreground)"}
+                fontWeight={isCurrent ? 700 : 400}
+                fontSize={12}
+              >
+                D{i + 1}
+              </text>
+            );
+          })}
         </svg>
+      </div>
+
+      {/* Native Accessible Precision Range Scrubber */}
+      <div className="flex items-center gap-3 px-0.5 pt-0.5">
+        <span className="shrink-0 text-micro font-medium text-muted-foreground whitespace-nowrap">
+          {isEn ? "Scrub Day 1–14" : "拖动查看 D1–D14"}
+        </span>
+        <input
+          type="range"
+          min={1}
+          max={14}
+          step={1}
+          value={safeDay}
+          aria-label={isEn ? "Select simulation day 1 to 14" : "拖动选择第 1 至 14 天模拟日期"}
+          onChange={(e) => onChangeDay(Number(e.target.value))}
+          className="chart-day-scrubber h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-surface-elevated accent-primary"
+        />
+        <span className="w-10 shrink-0 text-right font-mono text-micro font-semibold text-primary tabular-nums">
+          D{safeDay}
+        </span>
       </div>
     </div>
   );

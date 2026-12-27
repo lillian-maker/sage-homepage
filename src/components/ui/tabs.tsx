@@ -2,11 +2,19 @@
 
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const Tabs = TabsPrimitive.Root;
 
 type TabsVariant = "segmented" | "underline";
+
+interface TabsListContextValue {
+  indicatorId: string;
+  activeKey?: string;
+}
+
+const TabsListContext = React.createContext<TabsListContextValue | null>(null);
 
 interface TabsListProps
   extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.List> {
@@ -173,14 +181,22 @@ const TabsList = React.forwardRef<
           }
         : style;
 
+    const indicatorId = React.useId();
+    const listCtxValue = React.useMemo(
+      () => ({ indicatorId, activeKey }),
+      [indicatorId, activeKey],
+    );
+
     return (
-      <TabsPrimitive.List
-        ref={assignRef}
-        onFocusCapture={handleFocusCapture}
-        style={mergedStyle}
-        className={cn(baseClasses, scrollClasses, className)}
-        {...props}
-      />
+      <TabsListContext.Provider value={listCtxValue}>
+        <TabsPrimitive.List
+          ref={assignRef}
+          onFocusCapture={handleFocusCapture}
+          style={mergedStyle}
+          className={cn(baseClasses, scrollClasses, className)}
+          {...props}
+        />
+      </TabsListContext.Provider>
     );
   },
 );
@@ -194,19 +210,53 @@ interface TabsTriggerProps
 const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
   TabsTriggerProps
->(({ className, variant = "segmented", ...props }, ref) => (
-  <TabsPrimitive.Trigger
-    ref={ref}
-    className={cn(
-      "relative inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium transition-colors duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
-      variant === "segmented"
-        ? "h-8 min-h-8 rounded-md px-3 text-caption text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-0 data-[state=active]:border data-[state=active]:border-border/80 data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-primary"
-        : "min-h-11 gap-1.5 rounded-sm px-1.5 py-2.5 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:after:opacity-100",
-      className,
-    )}
-    {...props}
-  />
-));
+>(({ className, variant = "segmented", children, value, ...props }, ref) => {
+  const listCtx = React.useContext(TabsListContext);
+  const prefersReducedMotion = useReducedMotion();
+  const isSlidingActive =
+    variant === "segmented" &&
+    Boolean(listCtx?.activeKey) &&
+    listCtx?.activeKey === value;
+
+  return (
+    <TabsPrimitive.Trigger
+      ref={ref}
+      value={value}
+      className={cn(
+        "relative inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium transition-colors duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+        variant === "segmented"
+          ? cn(
+              "h-8 min-h-8 rounded-md px-3 text-caption text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-0 data-[state=active]:font-semibold data-[state=active]:text-primary",
+              !listCtx?.activeKey &&
+                "data-[state=active]:border data-[state=active]:border-border/80 data-[state=active]:bg-background",
+            )
+          : "min-h-11 gap-1.5 rounded-sm px-1.5 py-2.5 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:after:opacity-100",
+        className,
+      )}
+      {...props}
+    >
+      {isSlidingActive ? (
+        <motion.span
+          layoutId={`tabs-pill-${listCtx!.indicatorId}`}
+          aria-hidden="true"
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+          }
+          className="pointer-events-none absolute inset-0 rounded-[inherit] border border-border/80 bg-background shadow-[0_1px_3px_oklch(0.18_0.025_254/0.09),inset_0_1px_0_oklch(1_0_0/0.96)]"
+        />
+      ) : null}
+      {variant === "segmented" ? (
+        <span className="relative z-10 inline-flex items-center justify-center gap-[inherit]">
+          {children}
+        </span>
+      ) : (
+        children
+      )}
+    </TabsPrimitive.Trigger>
+  );
+});
 TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;
 
 const TabsContent = React.forwardRef<
