@@ -388,7 +388,7 @@ export function SiteHeader() {
                 >
                   {isEn
                     ? "Web workbench and Sage Store unlock with your plan—one account, data layer, and permission set."
-                    : "网页端工作台与 Sage Store 随账户订阅同步开通；三端共用一套账号、数据口径与权限。"}
+                    : "工作台和商店随订阅开通，账号、数据、权限三端通用。"}
                 </div>
               </motion.div>
             ) : null}
@@ -469,7 +469,7 @@ export function SiteHeader() {
               <path d="M2 12h20" />
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
             </svg>
-            <span data-lang-label>{lang === "zh" ? "EN" : "中文"}</span>
+            <span data-lang-label>{lang === "zh" ? "中文" : "EN"}</span>
           </button>
 
           <a
@@ -636,7 +636,7 @@ export function SiteHeader() {
                   <path d="M2 12h20" />
                   <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                 </svg>
-                <span data-lang-label>{lang === "zh" ? "EN" : "中文"}</span>
+                <span data-lang-label>{lang === "zh" ? "中文" : "EN"}</span>
               </button>
             </div>
             <a

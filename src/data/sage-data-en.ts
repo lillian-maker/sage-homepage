@@ -173,7 +173,7 @@ export const CASE_STOCK_CONFLICT_EN = {
   id: "inventory-conflict",
   codeLabel: "Case 01",
   title: "6 days of US stock left—ads suggest +20% budget",
-  subtitle: "Compare siloed AI blindspots against a cross-functional optimal plan on the same store data.",
+  subtitle: "Same data. A siloed AI and Sage reach two different answers.",
   facts: [
     { label: "US Stock", value: "600 units" },
     { label: "Daily Sales", value: "100/day (6d left)", alert: true },
@@ -208,7 +208,7 @@ export const CASE_STOCK_CONFLICT_EN = {
   sageOptions: [
     {
       id: "expedite",
-      label: "Sage Optimal · Air-freight 600 units",
+      label: "Recommended · Air-freight 600 units",
       shortLabel: "Optimal · Air Bridge",
       recommended: true,
       headline: "Hold ad spend, air-freight 600 units to bridge sea ETA",
@@ -268,7 +268,7 @@ export const CASE_STOCK_CONFLICT_EN = {
     },
     {
       id: "control",
-      label: "Sage Alt · Throttle ads & trim price",
+      label: "Alternative · Throttle ads & trim price",
       shortLabel: "Alt · Pace Stock",
       headline: "Trim long-tail spend and nudge price to stretch cover",
       rationale: "Zero air cash needed; slows velocity to stretch 6d stock to Day 12.",
@@ -391,7 +391,7 @@ export const CASE_VOC_INSIGHT_EN = {
   id: "voc-insight",
   codeLabel: "Case 02",
   title: "4.5★ bestseller: launch new colors or retool first?",
-  subtitle: "Compare chasing positive buzz vs. fixing return drivers across the same 1,840 reviews.",
+  subtitle: "Same 1,840 reviews. A siloed AI and Sage see two different problems.",
   facts: [
     { label: "Sample", value: "1,840 reviews (90d)" },
     { label: "Rating", value: "4.5 ★ (11.4% returns)", alert: true },
@@ -421,7 +421,7 @@ export const CASE_VOC_INSIGHT_EN = {
   sageOptions: [
     {
       id: "retool",
-      label: "Sage Optimal · Retool latch & seal first",
+      label: "Recommended · Retool latch & seal first",
       shortLabel: "Optimal · Retool First",
       recommended: true,
       headline: "Fix the 38% latch failure first; cut returns to 3.2%",
@@ -439,7 +439,7 @@ export const CASE_VOC_INSIGHT_EN = {
     },
     {
       id: "kit",
-      label: "Sage Alt · Add shim kit & guide card",
+      label: "Alternative · Add shim kit & guide card",
       shortLabel: "Alt · Shim Kit",
       headline: "Keep core mold; pack reinforced shim and quick guide",
       rationale: "Saves ¥24K tooling and ships in 7 days to curb setup returns fast.",
@@ -499,7 +499,7 @@ export const CASE_VOC_INSIGHT_EN = {
     },
     {
       id: "surface",
-      label: "Finish & compact size (decoy signal)",
+      label: "Finish & compact size",
       signalLabel: "1,324 praises · 3% of returns",
       sharePct: 72,
       kind: "blindspot",
@@ -595,7 +595,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "market-entry",
     indexLabel: "01",
     title: "Market Entry & Launch",
-    summary: "Align compliance, store setup, and product catalogs for compliant Day-1 launches.",
+    summary: "Sizing, setup, listings, and compliance in one pass — compliant from day one.",
     question: "How do we take a new market from sizing to compliant first listings?",
     workflowStages: ["Entry Sizing", "Store Setup", "Fact Sheet", "Compliance", "Draft Audit"],
     outputs: ["Compliance Checklist", "Multi-Channel Draft Pack"],
@@ -616,7 +616,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "product-opportunity",
     indexLabel: "02",
     title: "New Products & Retools",
-    summary: "Decide launches and fixes from real reviews and counter-evidence, never guesswork.",
+    summary: "Decide fixes and next launches with real reviews and competitor evidence.",
     question: "What should we build next—and which defects deserve retooling first?",
     workflowStages: ["Evidence Pool", "Comp Intel", "Defect Triage", "Unit Econ", "Gate Review"],
     outputs: ["Opportunity & Counter-Evidence", "Retool / Launch Brief"],
@@ -632,7 +632,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "store-growth",
     indexLabel: "03",
     title: "Store Growth & Promos",
-    summary: "Unite traffic, pricing, promos, CRO, and stock bounds around net contribution.",
+    summary: "Tune ads, price, and pages together — margin first, then volume.",
     question: "How do we scale sales inside strict margin and inventory limits?",
     workflowStages: ["Diagnostics", "Launch Pace", "Price Check", "Ad Tuning", "Lift Audit"],
     outputs: ["Growth Action Pack", "Margin-Safe Promo Plan"],
@@ -651,7 +651,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "service-quality",
     indexLabel: "04",
     title: "Support & Quality Events",
-    summary: "Draft compliant replies with zero unauthorized promises while flagging root causes.",
+    summary: "Draft-only replies, no over-promising; root causes chased to the end.",
     question: "How do we safely handle ticket spikes, returns, and account health alerts?",
     workflowStages: ["Risk Triage", "Policy Check", "Reply Draft", "Root Cause", "Health Guard"],
     outputs: ["Compliant Reply Drafts", "Quality & Appeal Pack"],
@@ -670,7 +670,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "replenishment",
     indexLabel: "05",
     title: "Replenishment & Logistics",
-    summary: "Balance demand forecasts, supplier quotes, freight timing, and channel quotas.",
+    summary: "No stockouts, no cash squeeze — replenishment planned to the day and the warehouse.",
     question: "How do we plan PO cadence and freight across multi-warehouse lead times?",
     workflowStages: ["Gap Alert", "RFQ Compare", "Allocation", "Freight Mix", "ETA Audit"],
     outputs: ["Channel Restock Plan", "Freight & Exception Brief"],
@@ -687,7 +687,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "review-finance",
     indexLabel: "06",
     title: "FP&A & Reconciliation",
-    summary: "Align multi-channel definitions to reconcile payouts, profit, and tax from one ledger.",
+    summary: "Every channel's books in one ledger; profit counted from real payouts.",
     question: "How do we reconcile cash, profit, tax, and targets in a single view?",
     workflowStages: ["Definitions", "Targets", "Variance", "Payout Match", "Profit Audit"],
     outputs: ["Cross-Channel P&L Digest", "Reconciliation & Tax Pack"],
@@ -703,7 +703,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "brand-building",
     indexLabel: "07",
     title: "Brand & Protection",
-    summary: "Standardize positioning, voice guidelines, PR response, and IP enforcement.",
+    summary: "One voice everywhere; hijackers and infringement handled.",
     question: "How do we keep one brand voice across channels while deterring knockoffs?",
     workflowStages: ["Positioning", "Sentiment", "PR Comms", "Impact Audit", "IP Shield"],
     outputs: ["Brand Voice Playbook", "PR & IP Takedown Drafts"],
@@ -719,7 +719,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "content-social",
     indexLabel: "08",
     title: "Content & Creators",
-    summary: "Scale social posts, ad storyboards, emails, and TikTok affiliates with pre-publish QA.",
+    summary: "Videos, posts, and emails at volume — reviewed before anything ships.",
     question: "How do we ship weekly video & social volume without crossing claim lines?",
     workflowStages: ["Angles", "Storyboards", "Production", "Creators", "Claim QA"],
     outputs: ["Social & Video Asset Pack", "Seeding & Attribution Log"],
@@ -736,7 +736,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "retention-member",
     indexLabel: "09",
     title: "Retention & Loyalty",
-    summary: "Replace blanket discounts with lifecycle tiers and margin-safe perks.",
+    summary: "Retention without blanket coupons: cohorts, alerts, perks — net profit first.",
     question: "How do we spot churn early and raise repeat profit without discounting margin?",
     workflowStages: ["Segmentation", "Churn Alert", "Perks Design", "Journeys", "Net Audit"],
     outputs: ["Cohort & Churn Pack", "Loyalty & Flow Blueprint"],
@@ -752,7 +752,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
     id: "global-readiness",
     indexLabel: "10",
     title: "Global Readiness & Policy",
-    summary: "Align tax entities, policy shifts, and tariffs before committing launch capital.",
+    summary: "Check taxes, rules, and tariffs before you commit a dollar.",
     question: "How do we validate entities, taxes, and policies at lowest risk before expanding?",
     workflowStages: ["Readiness", "Entity & Tax", "Tariff Watch", "Channel Open", "Go-Live QA"],
     outputs: ["Expansion Readiness Sheet", "Tariff & Policy Brief"],
@@ -767,7 +767,7 @@ export const BUSINESS_SCENARIOS_EN: BusinessScenarioNode[] = [
 
 export const TRUST_INSPECTOR_DATA_EN = {
   traceSample: {
-    decisionLine: "DE hero listing revision passed audit; 14-day projected net +¥36K",
+    decisionLine: "DE revision passed review; projected 14-day net +¥36K",
     evidenceItems: [
       { label: "Reviews & Compliance File", value: "Synthesized 412 verified 30d reviews; checked eco record DE-481029" },
       { label: "Risk Counter-Note", value: "Removing broad eco claims may dip generic long-tail CTR by 3–5%" },
@@ -778,13 +778,13 @@ export const TRUST_INSPECTOR_DATA_EN = {
     targetAction: "Awaiting approval: replace DE images, bullets, and raise budget +15%",
     scopeSummary: "Scoped to one live DE SKU; compliance and margin checks passed",
     lockedNote: "AI prepares drafts and proof only. Nothing changes live without your approval.",
-    unlockedNote: "Change approved for push. Before/after snapshots archived.",
+    unlockedNote: "Approved. Before/after snapshots archived.",
   },
   receiptTelemetry: {
     projectedWan: 3.6,
     actualWan: 4.1,
     deltaPercent: "+13.9%",
-    note: "Reconciles real payouts after 14 days; winning methods become reusable team playbooks.",
+    note: "Reconciled against real payouts on Day 14; what works becomes a reusable playbook.",
   },
 };
 
@@ -802,7 +802,7 @@ export const ONBOARDING_PATHS_EN: OnboardingPath[] = [
   },
   {
     title: "Enterprise Pilot",
-    summary: "Custom store & ERP integration",
+    summary: "Your stores and ERP, integrated and accepted",
     href: "pages/enterprise.html?path=fde",
   },
 ];

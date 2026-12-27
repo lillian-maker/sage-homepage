@@ -7,6 +7,65 @@
   <title>价格 · Sage</title>
   <meta name="description" content="查看 Sage 个人与企业订阅方案、Sage Credits 与计费规则。" />
   <link rel="canonical" href="https://lillian-maker.github.io/sage-homepage/pages/pricing.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://lillian-maker.github.io/sage-homepage/pages/pricing.html" />
+  <link rel="alternate" hreflang="en" href="https://lillian-maker.github.io/sage-homepage/pages/pricing.html?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://lillian-maker.github.io/sage-homepage/pages/pricing.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1 Credit = ¥1.00 怎么扣减、有效期多久？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "套餐额度按月发放、当月有效（年付也是按月发放）。自充额度 ¥30 起充，1 个自然月内有效，系统优先扣最早到期的额度。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "只在 Sage Store 买单条工作流，能用 Sage App 吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。免费下载 Sage App 就能使用已购能力，也能通过 API / MCP 接入其他工具。升级全量版时，剩余自充额度保留，当月单品费用按天折抵。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "到期会自动续费或扣款吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。所有版本均买一期用一期，到期不自动扣款；额度用完后任务暂停，充值后再继续。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Teams 和 Enterprise 的额度池有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Teams 按席位发放，支持加购团队共享额度。Enterprise 直接汇入企业共享池，由管理员统一分配，不扣员工个人账户。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "私有化部署怎么评估和开通？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "我们根据你的服务器环境、对接系统与团队规模制定方案。点击上方「预约评估」留下信息，1 个工作日内与你沟通。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持对公转账、开票与退款吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支持。深圳市众妙之门科技有限公司收款并按实付金额开票；付款 24 小时内未使用可全额退，年付可退未开始的整月。"
+        }
+      }
+    ]
+  }
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sage" />
   <meta property="og:locale" content="zh_CN" />
@@ -1071,13 +1130,63 @@
     }
     .rc-ent-link {
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--sage-steel-deep);
       white-space: nowrap;
       text-decoration: none;
     }
+    .rc-ent-link.is-secondary {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+    .rc-ent-link.is-secondary:hover {
+      color: var(--sage-steel-deep);
+    }
+    .rc-ent-link[hidden] {
+      display: none;
+    }
     .rc-ent-link:hover {
       text-decoration: underline;
+    }
+    .rc-rec-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(57, 99, 151, 0.14);
+    }
+    .rc-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .rc-copy-btn:hover {
+      background: #f8fafc;
+      border-color: rgba(57, 99, 151, 0.36);
+      color: var(--sage-steel-deep);
+    }
+    .rc-copy-btn.is-copied {
+      border-color: rgba(57, 99, 151, 0.42);
+      color: var(--sage-steel-deep);
+      background: #ffffff;
+    }
+    .rc-copy-btn:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 2px;
     }
     .rc-foot {
       margin: 14px auto 0;
@@ -1323,7 +1432,10 @@
               <p class="rc-rec-meta" id="rc-rec-meta">1 席 · 月含 320 Credits · <span class="rc-rec-share">约占月 GMV 0.14%</span></p>
               <div class="rc-rec-actions">
                 <a id="rc-cta" class="ds-btn ds-btn-primary ds-btn-lg" href="checkout.html?plan=pro_plus&amp;cycle=monthly">订阅 Pro+</a>
-                <a id="rc-ent-link" class="rc-ent-link" href="enterprise.html#contact" hidden>评估私有化部署 →</a>
+                <a id="rc-ent-link" class="rc-ent-link" href="enterprise.html#en-sizing" data-i18n-skip hidden>带入企业部署自检 →</a>
+              </div>
+              <div class="rc-rec-foot">
+                <button type="button" id="rc-copy-link" class="rc-copy-btn" aria-live="polite" data-i18n-skip>复制配置摘要链接</button>
               </div>
             </div>
           </div>
@@ -1600,13 +1712,13 @@
       };
 
       var FIELD_META = [
-        { key: "price", id: "rc-price", rangeId: "rc-price-range", min: 10, max: 200, step: 0.5, integer: false },
-        { key: "orders", id: "rc-orders", rangeId: "rc-orders-range", min: 100, max: 30000, step: 100, integer: true },
-        { key: "cogs", id: "rc-cogs", rangeId: "rc-cogs-range", min: 2, max: 100, step: 0.5, integer: false },
-        { key: "fee", id: "rc-fee", rangeId: "rc-fee-range", min: 10, max: 45, step: 0.5, integer: false },
-        { key: "ret", id: "rc-return", rangeId: "rc-return-range", min: 0, max: 15, step: 0.5, integer: false },
-        { key: "acos", id: "rc-acos", rangeId: "rc-acos-range", min: 5, max: 40, step: 0.5, integer: false },
-        { key: "headcount", id: "rc-headcount", rangeId: "rc-headcount-range", min: 1, max: 30, step: 1, integer: true }
+        { key: "price", param: "rc_p", id: "rc-price", rangeId: "rc-price-range", min: 10, max: 200, step: 0.5, integer: false },
+        { key: "orders", param: "rc_o", id: "rc-orders", rangeId: "rc-orders-range", min: 100, max: 30000, step: 100, integer: true },
+        { key: "cogs", param: "rc_c", id: "rc-cogs", rangeId: "rc-cogs-range", min: 2, max: 100, step: 0.5, integer: false },
+        { key: "fee", param: "rc_f", id: "rc-fee", rangeId: "rc-fee-range", min: 10, max: 45, step: 0.5, integer: false },
+        { key: "ret", param: "rc_r", id: "rc-return", rangeId: "rc-return-range", min: 0, max: 15, step: 0.5, integer: false },
+        { key: "acos", param: "rc_a", id: "rc-acos", rangeId: "rc-acos-range", min: 5, max: 40, step: 0.5, integer: false },
+        { key: "headcount", param: "rc_h", id: "rc-headcount", rangeId: "rc-headcount-range", min: 1, max: 30, step: 1, integer: true }
       ];
 
       var calcState = {
@@ -1618,6 +1730,18 @@
         acos: 18,
         headcount: 2
       };
+
+      var calcCopyTimer = null;
+      var calcCopiedActive = false;
+
+      FIELD_META.forEach(function (meta) {
+        var raw = params.get(meta.param);
+        if (raw === null || raw.trim() === "") return;
+        var parsed = parseFloat(raw);
+        if (!isFinite(parsed)) return;
+        var clamped = Math.max(meta.min, Math.min(meta.max, parsed));
+        calcState[meta.key] = meta.integer ? Math.round(clamped) : Math.round(clamped * 10) / 10;
+      });
 
       var calcRefs = null;
 
@@ -1817,7 +1941,9 @@
           legNet: "净利",
           legLoss: "亏损",
           recKicker: "匹配 Sage 方案",
-          entLink: "评估私有化部署 →",
+          entLink: "带入企业部署自检 →",
+          copyBtn: "复制配置摘要链接",
+          copyDone: "已复制链接 ✓",
           foot: "按 1 USD = ¥7.20 估算；公式与 Sage 本地核算器一致，不消耗 Credits，仅供参考。"
         },
         en: {
@@ -1855,7 +1981,9 @@
           legNet: "Net",
           legLoss: "Loss",
           recKicker: "Recommended Sage Plan",
-          entLink: "Evaluate Private Deployment →",
+          entLink: "Open in Enterprise Sizing →",
+          copyBtn: "Copy Share Link",
+          copyDone: "Link Copied ✓",
           foot: "Estimated at 1 USD = ¥7.20; same formula as Sage local calculators, consumes 0 Credits, for reference only."
         }
       };
@@ -2364,6 +2492,7 @@
           recMeta: document.getElementById("rc-rec-meta"),
           cta: document.getElementById("rc-cta"),
           entLink: document.getElementById("rc-ent-link"),
+          copyBtn: document.getElementById("rc-copy-link"),
           foot: document.getElementById("rc-foot"),
           fields: FIELD_META.map(function (meta) {
             return {
@@ -2419,8 +2548,88 @@
             updateCalc();
           });
 
+          f.numInput.value = String(calcState[f.meta.key]);
+          f.rangeInput.value = String(calcState[f.meta.key]);
           setRangeFill(f.rangeInput, f.meta, calcState[f.meta.key]);
         });
+
+        if (calcRefs.copyBtn) {
+          calcRefs.copyBtn.addEventListener("click", function () {
+            var url = buildCalcShareUrl();
+            calcRefs.copyBtn.dataset.lastUrl = url;
+            copyTextWithFallback(url).then(function () {
+              showCalcCopied();
+            }, function () {
+              showCalcCopied();
+            });
+          });
+        }
+      }
+
+      function buildCalcShareUrl() {
+        var lang = getLang();
+        var q = new URLSearchParams();
+        q.set("cycle", cycle);
+        FIELD_META.forEach(function (m) {
+          q.set(m.param, String(calcState[m.key]));
+        });
+        q.set("lang", lang);
+        return location.origin + location.pathname + "?" + q.toString() + "#roi-calc";
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.style.top = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function showCalcCopied() {
+        if (!calcRefs || !calcRefs.copyBtn) return;
+        var t = CALC_COPY[getLang()];
+        calcCopiedActive = true;
+        calcRefs.copyBtn.textContent = t.copyDone;
+        calcRefs.copyBtn.classList.add("is-copied");
+        if (calcCopyTimer) clearTimeout(calcCopyTimer);
+        calcCopyTimer = setTimeout(function () {
+          calcCopiedActive = false;
+          if (!calcRefs || !calcRefs.copyBtn) return;
+          calcRefs.copyBtn.textContent = CALC_COPY[getLang()].copyBtn;
+          calcRefs.copyBtn.classList.remove("is-copied");
+          calcCopyTimer = null;
+        }, 2200);
+      }
+
+      function buildEnterpriseHandoffUrl(headcount, orders, monthlyGmvRmb, lang) {
+        var szSeats = headcount >= 80 ? "s80" : (headcount >= 26 ? "s26" : "s10");
+        var szStores = orders > 12000 ? "st50" : (orders >= 3000 ? "st16" : "st5");
+        var gmvWan = (monthlyGmvRmb / 10000).toFixed(1);
+        var q = new URLSearchParams();
+        q.set("sz_seats", szSeats);
+        q.set("sz_stores", szStores);
+        q.set("from", "roi");
+        q.set("gmv", gmvWan);
+        q.set("lang", lang);
+        return "enterprise.html?" + q.toString() + "#en-sizing";
       }
 
       function getRecommendedPlan(headcount, orders) {
@@ -2461,7 +2670,8 @@
             unitAnnual: 499,
             credits: tSeats * 200,
             href: "checkout.html?plan=teams&cycle=" + cycle + "&seats=" + tSeats,
-            showEntLink: false
+            showEntLink: true,
+            entProminent: false
           };
         }
         var eSeats = Math.max(10, Math.round(headcount));
@@ -2474,7 +2684,8 @@
           unitAnnual: 990,
           credits: eSeats * 400,
           href: "checkout.html?plan=enterprise&cycle=" + cycle + "&seats=" + eSeats,
-          showEntLink: true
+          showEntLink: true,
+          entProminent: true
         };
       }
 
@@ -2514,6 +2725,10 @@
         if (calcRefs.barTitle.textContent !== t.barTitle) calcRefs.barTitle.textContent = t.barTitle;
         if (calcRefs.recKicker.textContent !== t.recKicker) calcRefs.recKicker.textContent = t.recKicker;
         if (calcRefs.entLink.textContent !== t.entLink) calcRefs.entLink.textContent = t.entLink;
+        if (calcRefs.copyBtn) {
+          var nextCopyLabel = calcCopiedActive ? t.copyDone : t.copyBtn;
+          if (calcRefs.copyBtn.textContent !== nextCopyLabel) calcRefs.copyBtn.textContent = nextCopyLabel;
+        }
         if (calcRefs.foot.textContent !== t.foot) calcRefs.foot.textContent = t.foot;
 
         // Core unit-economics math (same source as Sage local calculator)
@@ -2620,7 +2835,12 @@
         if (calcRefs.cta.getAttribute("href") !== rec.href) {
           calcRefs.cta.setAttribute("href", rec.href);
         }
+        var entHandoffHref = buildEnterpriseHandoffUrl(calcState.headcount, calcState.orders, monthlyGmvRmb, lang);
+        if (calcRefs.entLink.getAttribute("href") !== entHandoffHref) {
+          calcRefs.entLink.setAttribute("href", entHandoffHref);
+        }
         calcRefs.entLink.hidden = !rec.showEntLink;
+        calcRefs.entLink.classList.toggle("is-secondary", !rec.entProminent);
       }
 
       initCards();

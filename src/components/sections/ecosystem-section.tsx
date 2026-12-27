@@ -159,12 +159,12 @@ export function EcosystemSection() {
               id="ecosystem-title"
               className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-foreground lg:text-section"
             >
-              {isEn ? "Multi-surface collaboration on one live ledger" : "多端协同，基于同一套实时经营数据"}
+              {isEn ? "One account. The full Sage suite." : "一个账号，用上 Sage 生态全套产品"}
             </h2>
             <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
               {isEn
-                ? "Sage App orchestrates, Workbench executes specialist workflows, and Sage Store connects other AIs."
-                : "Sage App 协同推进，工作台专岗深耕，Sage Store 按需接入其他 AI。"}
+                ? "Desktop runs the team, web workbenches go deep, the Store adds skills by the piece."
+                : "桌面端管协同，网页端做专活，商店里按件加能力。"}
             </p>
           </div>
 
@@ -298,10 +298,10 @@ export function EcosystemSection() {
             >
               <div className="mb-2.5 flex items-baseline justify-between gap-2">
                 <span className="text-sm font-semibold text-foreground">
-                  {isEn ? "Ecosystem Topology" : "生态分工与协同流向"}
+                  {isEn ? "Three doors, one ledger" : "三个入口，同一本账"}
                 </span>
                 <span className="rounded-sm bg-primary-soft px-2 py-0.5 text-micro font-medium text-primary">
-                  {isEn ? "One plan, all surfaces" : "一次权益全端互通"}
+                  {isEn ? "One subscription, every surface" : "一次订阅，全端通用"}
                 </span>
               </div>
 
@@ -343,8 +343,8 @@ export function EcosystemSection() {
                   </div>
                   <p className="mt-1.5 pl-8 text-caption font-normal leading-snug text-muted-foreground">
                     {isEn
-                      ? "Multi-specialist orchestration & approval gates"
-                      : "承接多专家协同编排与关键变更待审"}
+                      ? "Assign, approve, and accept work here"
+                      : "任务在这里交办、审批和验收"}
                   </p>
                 </a>
 
@@ -366,13 +366,13 @@ export function EcosystemSection() {
                     <div className="flex justify-center">
                       <span className="eco-bus-pill">
                         <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                        <span>{isEn ? "Dispatch · Return results" : "调动专岗 · 成果回流"}</span>
+                        <span>{isEn ? "Work goes down · Results come back" : "派活下去 · 结果回来"}</span>
                       </span>
                     </div>
                     <div className="hidden justify-center sm:flex">
                       <span className="eco-bus-pill">
                         <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                        <span>{isEn ? "Equip skills · Shared access" : "装配能力 · 权益互通"}</span>
+                        <span>{isEn ? "Skills on demand · Shared access" : "装上能力 · 权益共用"}</span>
                       </span>
                     </div>
                   </div>
@@ -423,7 +423,7 @@ export function EcosystemSection() {
                     </svg>
                     <span className="eco-bus-pill">
                       <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                      <span>{isEn ? "Equip skills · Shared access" : "装配能力 · 权益互通"}</span>
+                      <span>{isEn ? "Skills on demand · Shared access" : "装上能力 · 权益共用"}</span>
                     </span>
                   </div>
 
@@ -444,11 +444,11 @@ export function EcosystemSection() {
                       </div>
                       <p className="mt-2.5 text-caption font-normal leading-relaxed text-muted-foreground">
                         {isEn ? (
-                          "Buy workflows individually; connect Sage App or other AIs via API."
+                          "Buy workflows by the piece — plug them into Sage App or your own AI."
                         ) : (
                           <>
-                            {"按工作流单买，支持 Sage App 和 API 接入"}
-                            <span className="whitespace-nowrap">其他 AI</span>
+                            {"按工作流单买，也能接进你自己的"}
+                            <span className="whitespace-nowrap">AI</span>
                           </>
                         )}
                       </p>
@@ -472,19 +472,19 @@ export function EcosystemSection() {
                   </svg>
                   <span className="eco-bus-pill">
                     <AppIcon name="arrow-up-down" size={12} className="shrink-0 text-primary" />
-                    <span>{isEn ? "Shared data · Unified auth" : "同口径供数 · 授权互通"}</span>
+                    <span>{isEn ? "One dataset · One permission set" : "同一套数据 · 同一套权限"}</span>
                   </span>
                 </div>
 
                 {/* Tier 3: Dark Architectural Pedestal (Centered) */}
                 <div className="eco-pedestal-dark text-center">
                   <div className="text-sm font-semibold text-hero-fg">
-                    {isEn ? "Unified Data & Permission Foundation" : "统一经营数据与权限底座"}
+                    {isEn ? "One data and permission foundation" : "一套数据，一套权限"}
                   </div>
                   <p className="mt-1 text-caption font-normal leading-snug text-hero-muted">
                     {isEn
-                      ? "Consistent metrics · Audit trail · Approval gates"
-                      : "同口径供数 · 任务编排与留痕 · 写前确认"}
+                      ? "Same numbers · Full audit trail · Approval before writes"
+                      : "口径一致 · 过程留痕 · 改动先确认"}
                   </p>
                 </div>
               </div>

@@ -130,12 +130,12 @@ export function ClosingContactSection() {
                     id="contact-title"
                     className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-hero-fg lg:text-section"
                   >
-                    {isEn ? "Bring us your hardest workflow" : "把你想解决的场景交给我们"}
+                    {isEn ? "Bring one real problem" : "先拿一个真实问题试试"}
                   </h2>
                   <p className="mt-3 max-w-[44ch] text-base leading-[1.65] text-hero-muted text-pretty lg:text-lg">
                     {isEn
-                      ? "Share your stores and goals. We’ll prepare an anonymized sandbox within 1 business day."
-                      : "留下你的站点和目标，1 个工作日内帮你搭好脱敏测试环境。"}
+                      ? "Leave your details — we’ll run it on anonymized data within one business day."
+                      : "留个联系方式，1 个工作日内用脱敏数据跑给你看。"}
                   </p>
 
                   <div className="mt-8 space-y-3 lg:mt-9">
@@ -173,7 +173,7 @@ export function ClosingContactSection() {
 
                 <div className="contact-selfserve-bar mt-6 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-caption font-medium text-hero-silver">
-                    {isEn ? "Validate with anonymized data" : "支持脱敏数据实测验证"}
+                    {isEn ? "Anonymized data supported" : "支持脱敏数据实测"}
                   </p>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <a href="pages/download.html" className="btn-contact-subtle">
@@ -189,7 +189,7 @@ export function ClosingContactSection() {
               {/* Right: Flagship Elevated Form Pod */}
               <div className="contact-form-pod flex h-full flex-col">
                 <h3 className="text-base font-semibold tracking-normal text-balance text-hero-fg">
-                  {isEn ? "Book a product demo" : "预约产品演示"}
+                  {isEn ? "Book a demo" : "预约演示"}
                 </h3>
 
                 {submitted ? (
@@ -329,7 +329,7 @@ export function ClosingContactSection() {
 
                     <div>
                       <Label htmlFor="contact-goal" className="text-hero-silver">
-                        {isEn ? "Target workflow" : "业务场景"}
+                        {isEn ? "What to solve" : "想解决的问题"}
                       </Label>
                       <Textarea
                         id="contact-goal"
@@ -338,7 +338,7 @@ export function ClosingContactSection() {
                         rows={2}
                         required
                         maxLength={2000}
-                        placeholder={isEn ? "Briefly describe what you want to solve" : "简述待解决场景"}
+                        placeholder={isEn ? "One sentence is enough" : "一句话说说你想解决什么"}
                         value={goal}
                         onChange={(e) => {
                           setGoal(e.target.value);
@@ -396,8 +396,8 @@ export function ClosingContactSection() {
               </a>
               <p className="text-caption leading-relaxed text-hero-muted">
                 {isEn
-                  ? "AI specialists grounded in live ops."
-                  : "AI 专家协同，立足真实经营。"}
+                  ? "Your AI team for cross-border business."
+                  : "出海生意，交给 AI 团队。"}
               </p>
             </div>
 

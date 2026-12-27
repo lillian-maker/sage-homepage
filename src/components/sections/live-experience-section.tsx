@@ -117,7 +117,7 @@ function OptimalHeaderWithStrategyTabs({
           {recommended
             ? isEn
               ? "Optimal Plan"
-              : "全局最优"
+              : "Sage 的方案"
             : isEn
               ? "Alternative"
               : "备选方案"}
@@ -181,7 +181,7 @@ function BlindspotFailureCard({
           >
             <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-muted-foreground">
               <AppIcon name="x" size={14} className="h-3.5 w-3.5 shrink-0" />
-              <span>{isEn ? "Siloed Blindspot" : "单点误判"}</span>
+              <span>{isEn ? "Siloed AI" : "普通 AI 的判断"}</span>
             </span>
             <span className="text-caption font-medium text-foreground">{label}</span>
           </div>
@@ -291,7 +291,7 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                   <div className="min-w-0">
                     <span className="font-semibold text-foreground">
-                      {isEn ? "Joint action: " : "多岗协同动作："}
+                      {isEn ? "How Sage acts: " : "Sage 怎么做："}
                     </span>
                     <span className="text-muted-foreground">{activeSage.rationale}</span>
                   </div>
@@ -300,7 +300,7 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                   <div className="min-w-0">
                     <span className="font-semibold text-foreground">
-                      {isEn ? "P&L delta: " : "盈亏对照测算："}
+                      {isEn ? "The math: " : "这笔账怎么算："}
                     </span>
                     <span className="text-muted-foreground">{activeSage.optimalReason}</span>
                   </div>
@@ -344,7 +344,7 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
                 </div>
                 <div>
                   <div className="text-micro text-muted-foreground">
-                    {isEn ? "vs. siloed AI" : "较单点多赚"}
+                    {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
                   </div>
                   <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
                     <SlidingNumber
@@ -367,10 +367,7 @@ function StockConflictSandbox({ switcher, isEn }: { switcher: React.ReactNode; i
               <span className="text-sm font-semibold text-foreground">
                 {isEn
                   ? "14-day pacing simulation (select a stage)"
-                  : "未来 14 天节奏推演（点击阶段对比）"}
-              </span>
-              <span className="text-caption text-muted-foreground">
-                {isEn ? "Bar: sellable stock cover" : "进度条：可售库存覆盖"}
+                  : "未来 14 天怎么走（点阶段看对比）"}
               </span>
             </div>
             <span className="text-caption text-muted-foreground tabular-nums">
@@ -514,7 +511,7 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                   <div className="min-w-0">
                     <span className="font-semibold text-foreground">
-                      {isEn ? "Cross-review: " : "跨岗复核动作："}
+                      {isEn ? "Cross-review: " : "多岗怎么核："}
                     </span>
                     <span className="text-muted-foreground">{activeSage.rationale}</span>
                   </div>
@@ -523,7 +520,7 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                   <div className="min-w-0">
                     <span className="font-semibold text-foreground">
-                      {isEn ? "P&L delta: " : "盈亏对照测算："}
+                      {isEn ? "The math: " : "这笔账怎么算："}
                     </span>
                     <span className="text-muted-foreground">{activeSage.optimalReason}</span>
                   </div>
@@ -559,7 +556,7 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
                 </div>
                 <div>
                   <div className="text-micro text-muted-foreground">
-                    {isEn ? "vs. siloed AI" : "较单点多赚"}
+                    {isEn ? "vs. siloed AI" : "比普通 AI 多赚"}
                   </div>
                   <div className="mt-0.5 whitespace-nowrap text-xl font-bold leading-7 text-primary">
                     <SlidingNumber
@@ -581,18 +578,18 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
             <span className="text-sm font-semibold text-foreground">
               {isEn ? (
                 <>
-                  <span data-sm-count="1840" className="tabular-nums">1,840</span> reviews &amp; tickets cross-attributed (bar: share)
+                  <span data-sm-count="1840" className="tabular-nums">1,840</span> reviews &amp; return tickets — what actually went wrong
                 </>
               ) : (
                 <>
-                  <span data-sm-count="1840" className="tabular-nums">1,840</span> 条评论与退货工单交叉归因（进度条：样本占比）
+                  <span data-sm-count="1840" className="tabular-nums">1,840</span> 条评论和退货单，问题出在哪
                 </>
               )}
             </span>
             <span className="text-caption text-muted-foreground">
               {isEn
                 ? "Select any cluster for buyer quotes & fix"
-                : "点击任意条目查看买家原声与当前方案处理方式"}
+                : "点任意一条，看买家原声和处理方式"}
             </span>
           </div>
 
@@ -622,10 +619,10 @@ function VocInsightSandbox({ switcher, isEn }: { switcher: React.ReactNode; isEn
                         {isRisk
                           ? isEn
                             ? "Defect driver"
-                            : "结构诱因"
+                            : "真问题"
                           : isEn
                             ? "Decoy signal"
-                            : "误导信号"}
+                            : "表面信号"}
                       </span>
                       <span
                         data-rhythm-metric
@@ -695,12 +692,12 @@ export function LiveExperienceSection() {
     {
       id: "inventory" as const,
       code: isEn ? "Case 01" : "案例 01",
-      label: isEn ? "Stockout vs. Ad Scale" : "缺货与扩量最优解",
+      label: isEn ? "Stockout vs. Ad Scale" : "断货边缘，广告还加吗",
     },
     {
       id: "voc" as const,
       code: isEn ? "Case 02" : "案例 02",
-      label: isEn ? "VOC Retool Decision" : "VOC 洞察与改款决策",
+      label: isEn ? "VOC Retool Decision" : "好评如潮，要不要出新色",
     },
   ];
 
@@ -748,13 +745,13 @@ export function LiveExperienceSection() {
                 className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-foreground lg:text-section"
               >
                 {isEn
-                  ? "Siloed tools miss the picture; teams find the optimum"
-                  : "单点只看局部，多岗联合算出最优解"}
+                  ? "A siloed AI answers one question. A team of specialists finds the optimum."
+                  : "普通 AI 只答一个问题，Sage 多岗联合找出最优解"}
               </h2>
               <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
                 {isEn
-                  ? "Compare siloed AI blindspots against cross-functional simulations across two live cases."
-                  : "以两组实景案例，直观对比单点 AI 盲区误判与多专家联合推演后的全局最优决策。"}
+                  ? "Two real cases: where a siloed AI misreads, and how Sage decides."
+                  : "两个真实场景：普通 AI 会怎么误判，Sage 会怎么算。"}
               </p>
             </div>
 

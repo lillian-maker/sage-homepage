@@ -211,24 +211,23 @@ export function TeamSection() {
             >
               {isEn ? (
                 <>
-                  10 business scenarios,{" "}
-                  <span data-sm-count="53" className="tabular-nums">53</span> AI specialists
+                  From launch to repeat purchase, every job has an owner.
                 </>
               ) : (
                 <>
-                  十大经营场景，<span data-sm-count="53" className="tabular-nums">53</span> 位 AI 专家动态协同
+                  从开店到复购，每件事都有专人接手
                 </>
               )}
             </h2>
             <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
               {isEn ? (
                 <>
-                  Covering <span data-sm-count="52" className="tabular-nums">52</span> focus areas and{" "}
-                  <span data-sm-count="117" className="tabular-nums">117</span> live workflows—staffed dynamically and cross-reviewed.
+                  <span data-sm-count="53" className="tabular-nums">53</span> AI specialists across <span data-sm-count="52" className="tabular-nums">52</span> focus areas and{" "}
+                  <span data-sm-count="117" className="tabular-nums">117</span> workflows — teamed per task, cross-checked before delivery.
                 </>
               ) : (
                 <>
-                  覆盖 <span data-sm-count="52" className="tabular-nums">52</span> 项细分业务与 <span data-sm-count="117" className="tabular-nums">117</span> 项实际工作，按任务实时组队接力、独立复核交付。
+                  <span data-sm-count="53" className="tabular-nums">53</span> 位 AI 专家，覆盖 <span data-sm-count="52" className="tabular-nums">52</span> 项业务、<span data-sm-count="117" className="tabular-nums">117</span> 项工作，按事组队、交叉复核后交付。
                 </>
               )}
             </p>
@@ -396,7 +395,7 @@ export function TeamSection() {
                         <strong className="font-semibold text-primary">
                           {isEn
                             ? `Led by ${leadNameDisplay} · Scope: `
-                            : `${activeFocus.lead}牵头 · 工作范围：`}
+                            : `${activeFocus.lead}牵头 · 负责：`}
                         </strong>
                         <span className="text-muted-foreground">{activeFocus.tasks}</span>
                       </span>
@@ -420,7 +419,7 @@ export function TeamSection() {
                     </div>
                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-caption text-muted-foreground">
                       <span className="shrink-0 font-medium text-muted-foreground">
-                        {isEn ? "Workflow:" : "协作步骤："}
+                        {isEn ? "How it runs:" : "怎么干："}
                       </span>
                       {activeScenario.workflowStages.map((stage, idx) => (
                         <React.Fragment key={stage}>
@@ -520,7 +519,7 @@ export function TeamSection() {
                   <div className="team-guardrail-box">
                     <div className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
                       <AppIcon name="shield-alert" size={14} className="shrink-0 text-[var(--gate-amber-deep)]" />
-                      <span>{isEn ? "Review Gate" : "复核要求"}</span>
+                      <span>{isEn ? "Quality Gate" : "交付前把关"}</span>
                     </div>
                     <p className="mt-1 text-caption leading-relaxed text-muted-foreground">
                       {activeFocus.guardNote}

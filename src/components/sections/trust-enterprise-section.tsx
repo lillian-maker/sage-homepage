@@ -31,9 +31,9 @@ export function TrustEnterpriseSection() {
   }, []);
 
   const trustTabs = [
-    { id: "gate" as const, label: isEn ? "Approval Gate" : "执行前你来确认" },
-    { id: "evidence" as const, label: isEn ? "Pro & Con Proof" : "原声与反证并列" },
-    { id: "receipt" as const, label: isEn ? "14-Day Receipt" : "14 天利润回执" },
+    { id: "gate" as const, label: isEn ? "Approve First" : "改动先问你" },
+    { id: "evidence" as const, label: isEn ? "Evidence Included" : "结论有出处" },
+    { id: "receipt" as const, label: isEn ? "14-Day Reconcile" : "14 天后对账" },
   ];
 
   const deployIcons: Array<Parameters<typeof AppIcon>[0]["name"]> = [
@@ -63,12 +63,12 @@ export function TrustEnterpriseSection() {
                   id="trust-title"
                   className="text-xl leading-[1.3] font-semibold tracking-normal text-balance text-foreground lg:text-section"
                 >
-                  {isEn ? "Built for live operations you can trust" : "为什么敢把真实执行交给 Sage"}
+                  {isEn ? "AI does the work. You make the calls." : "AI 干活，你说了算"}
                 </h2>
                 <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty xl:whitespace-nowrap lg:text-lg">
                   {isEn
-                    ? "AI drafts plans; humans own approvals, proof checks, and final P&L verification."
-                    : "分析与方案由 AI 产出，关键授权、依据复核与盈亏核验归人掌控。"}
+                    ? "AI drafts and analyzes. You approve every change. Fourteen days later, we reconcile the P&L."
+                    : "方案和草稿 AI 出；改不改、发不发，你拍板；赚没赚，14 天后对账。"}
                 </p>
               </div>
 
@@ -125,7 +125,7 @@ export function TrustEnterpriseSection() {
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-sm font-semibold text-foreground">
-                            {isEn ? "Approve before any live write" : "改写线上店铺先等你确认"}
+                            {isEn ? "Live changes wait for your go" : "改线上店铺，先等你点头"}
                           </span>
                           <span
                             data-status-badge
@@ -203,7 +203,7 @@ export function TrustEnterpriseSection() {
                                 : "已存改前改后记录，随时可查。"
                               : isEn
                                 ? "Executes only after you approve."
-                                : "你点击放行后，再执行写入。"}
+                                : "你点放行，它才动手。"}
                           </span>
                         </div>
                       </div>
@@ -232,7 +232,7 @@ export function TrustEnterpriseSection() {
                                 size={14}
                               />
                             </span>
-                            <span>{isEn ? "Live Write Guard" : "线上写入拦截"}</span>
+                            <span>{isEn ? "Write Guard" : "线上改动拦截"}</span>
                           </div>
                           <span
                             data-status-badge
@@ -253,7 +253,7 @@ export function TrustEnterpriseSection() {
                         <p className="mt-2.5 text-sm leading-relaxed text-hero-muted">
                           {isEn
                             ? "Price, budget, and launch writes never execute before approval."
-                            : "调价、改预算及上新在你确认前不会自动发出。"}
+                            : "调价、改预算、上新，你确认前都不会发出去。"}
                         </p>
 
                         <div className="trust-lock-telemetry mt-4 space-y-2 text-caption text-hero-fg tabular-nums">
@@ -293,7 +293,7 @@ export function TrustEnterpriseSection() {
                             className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-colors hover:bg-primary-hover cursor-pointer"
                           >
                             <AppIcon name="check" size={16} />
-                            <span>{isEn ? "Simulate Approval" : "模拟人工确认"}</span>
+                            <span>{isEn ? "Simulate Approval" : "点我模拟确认"}</span>
                           </button>
                         ) : (
                           <button
@@ -302,7 +302,7 @@ export function TrustEnterpriseSection() {
                             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-hero-silver/35 bg-primary/20 px-4 py-2 text-sm font-medium text-hero-fg transition-colors hover:bg-primary/30 cursor-pointer"
                           >
                             <AppIcon name="rotate-ccw" size={16} />
-                            <span>{isEn ? "Reset Gate" : "重置待确认状态"}</span>
+                            <span>{isEn ? "Reset" : "重置"}</span>
                           </button>
                         )}
                         <span
@@ -362,7 +362,7 @@ export function TrustEnterpriseSection() {
                         <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
                           <AppIcon name="shield-check" size={14} className="shrink-0" />
                           <span>
-                            {isEn ? "Audit passed · Immutable log" : "独立复核通过 · 留痕不可删改"}
+                            {isEn ? "Audit passed · Immutable log" : "复核通过 · 记录不可改"}
                           </span>
                         </span>
                         <span>
@@ -389,7 +389,7 @@ export function TrustEnterpriseSection() {
                       <h3 className="text-base font-semibold tracking-normal text-balance text-foreground">
                         {isEn
                           ? "14-day actual profit vs. projection"
-                          : "14 天实际利润对照当初预估"}
+                          : "14 天后，用真实回款对账"}
                       </h3>
                       <span data-status-badge className="badge-steel-ok tabular-nums">
                         <AppIcon name="check-circle" size={13} className="shrink-0" />
@@ -414,7 +414,7 @@ export function TrustEnterpriseSection() {
                           <AppIcon name="arrow-right" size={18} className="text-primary" />
                           <div>
                             <div className="text-caption font-medium text-primary">
-                              {isEn ? "14d actual net" : "14 天实算净贡献"}
+                              {isEn ? "14d actual net" : "14 天实际净赚"}
                             </div>
                             <div className="mt-0.5 text-2xl font-bold text-primary">
                               {isEn
@@ -466,7 +466,7 @@ export function TrustEnterpriseSection() {
                           <div className="mt-2 flex justify-between text-micro text-muted-foreground tabular-nums">
                             <span>{isEn ? "Start ¥0" : "起点 ¥0"}</span>
                             <span className="font-semibold text-primary">
-                              {isEn ? "14d actual: +¥41K" : "14 天实算：+¥4.1 万"}
+                              {isEn ? "14d actual: +¥41K" : "14 天实收：+¥4.1 万"}
                             </span>
                           </div>
                         </div>
@@ -501,7 +501,7 @@ export function TrustEnterpriseSection() {
             <a href="pages/enterprise.html" className="deploy-cta-card group">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-primary">
-                  {isEn ? "Deployment & Access" : "接入方案与部署"}
+                  {isEn ? "Deployment Options" : "部署方式"}
                 </span>
                 <AppIcon
                   name="arrow-right"

@@ -7,8 +7,8 @@ export type SageLang = "zh" | "en";
 const STORAGE_KEY = "sage_lang";
 
 const TITLES: Record<SageLang, string> = {
-  zh: "Sage · 出海品牌的 AI 原生团队",
-  en: "Sage · AI-Native Team for Cross-Border Brands",
+  zh: "Sage · 出海生意，交给 AI 团队",
+  en: "Sage · Your AI Team for Cross-Border Business",
 };
 
 interface LangContextValue {

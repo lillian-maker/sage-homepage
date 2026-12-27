@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import vm from "node:vm";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
@@ -76,6 +77,21 @@ const AUDIT_ROUTES = [
   "/pages/auth.html",
   "/pages/checkout.html?plan=pro&cycle=monthly",
 ];
+
+const LONG_TAIL_EN_ROUTES = [
+  "/pages/trial.html",
+  "/pages/billing.html",
+  "/pages/profile.html",
+  "/pages/notifications.html",
+];
+
+const BILINGUAL_ROUTES = [...AUDIT_ROUTES, ...LONG_TAIL_EN_ROUTES];
+
+const SITE_ORIGIN = "https://lillian-maker.github.io/sage-homepage/";
+const EXPECTED_SITEMAP_COUNT = 9;
+const EXPECTED_DOCS_COUNT = 44;
+const REQUIRED_HREFLANGS = ["zh-CN", "en", "x-default"];
+const FAQ_JSONLD_ROUTES = ["/pages/pricing.html", "/pages/enterprise.html"];
 
 const FOCUS_CONTRAST_ROUTES = [
   "/pages/auth.html",
@@ -606,11 +622,354 @@ async function runCwvSuite(browser, baseUrl) {
   return { failures, md: mdLines.join("\n") };
 }
 
-async function runEnBilingualSuite(browser, baseUrl) {
+function classifyDocBlock(block) {
+  if (typeof block === "string") return "string";
+  if (block && typeof block === "object") {
+    if (Array.isArray(block.list)) return "list";
+    if (block.table && typeof block.table === "object") return "table";
+    return `object:${Object.keys(block).sort().join(",")}`;
+  }
+  return typeof block;
+}
+
+function countCjkInValue(value, pathLabel, samples) {
+  const cjkGlobalRe = /[\u4e00-\u9fff]/g;
+  if (typeof value === "string") {
+    const matches = value.match(cjkGlobalRe);
+    if (matches && matches.length > 0) {
+      if (samples.length < 8) {
+        samples.push(`${pathLabel}: "${value.replace(/\s+/g, " ").slice(0, 48)}"`);
+      }
+      return matches.length;
+    }
+    return 0;
+  }
+  if (Array.isArray(value)) {
+    let total = 0;
+    for (let i = 0; i < value.length; i++) {
+      total += countCjkInValue(value[i], `${pathLabel}[${i}]`, samples);
+    }
+    return total;
+  }
+  if (value && typeof value === "object") {
+    let total = 0;
+    for (const [k, v] of Object.entries(value)) {
+      total += countCjkInValue(v, `${pathLabel}.${k}`, samples);
+    }
+    return total;
+  }
+  return 0;
+}
+
+function loadDocsCorpus(filePath, globalKey) {
+  const code = fs.readFileSync(filePath, "utf8");
+  const context = vm.createContext({ window: {} });
+  vm.runInContext(code, context, { filename: filePath, timeout: 5000 });
+  return context.window[globalKey];
+}
+
+function runDocsParityCheck() {
+  const failures = [];
+  const zhPath = path.join(OUT_DIR, "pages", "docs-articles-v2.js");
+  const enPath = path.join(OUT_DIR, "pages", "docs-articles-en-v2.js");
+  const mdLines = ["## Docs Corpus 1:1 Parity & EN Zero-CJK", ""];
+
+  if (!fs.existsSync(zhPath) || !fs.existsSync(enPath)) {
+    const missing = [];
+    if (!fs.existsSync(zhPath)) missing.push("out/pages/docs-articles-v2.js");
+    if (!fs.existsSync(enPath)) missing.push("out/pages/docs-articles-en-v2.js");
+    const msg = `Missing docs corpus file(s): ${missing.join(", ")}`;
+    failures.push(`[Docs-Parity] ${msg}`);
+    mdLines.push(`- **FAIL**: ${msg}`, "");
+    return { failures, md: mdLines.join("\n") };
+  }
+
+  let zhDocs;
+  let enDocs;
+  try {
+    zhDocs = loadDocsCorpus(zhPath, "SAGE_DOCS_V2");
+    enDocs = loadDocsCorpus(enPath, "SAGE_DOCS_EN_V2");
+  } catch (err) {
+    const msg = `VM load failed: ${err.message}`;
+    failures.push(`[Docs-Parity] ${msg}`);
+    mdLines.push(`- **FAIL**: ${msg}`, "");
+    return { failures, md: mdLines.join("\n") };
+  }
+
+  if (!Array.isArray(zhDocs) || !Array.isArray(enDocs)) {
+    const msg = `Expected arrays for SAGE_DOCS_V2 and SAGE_DOCS_EN_V2`;
+    failures.push(`[Docs-Parity] ${msg}`);
+    mdLines.push(`- **FAIL**: ${msg}`, "");
+    return { failures, md: mdLines.join("\n") };
+  }
+
+  const countOk =
+    zhDocs.length === EXPECTED_DOCS_COUNT && enDocs.length === EXPECTED_DOCS_COUNT;
+  if (!countOk) {
+    failures.push(
+      `[Docs-Parity] Article count mismatch: ZH=${zhDocs.length}, EN=${enDocs.length} (expected ${EXPECTED_DOCS_COUNT}/${EXPECTED_DOCS_COUNT})`
+    );
+  }
+
+  const maxLen = Math.max(zhDocs.length, enDocs.length);
+  let slugOrderMismatches = 0;
+  let sectionCountMismatches = 0;
+  let blockTypeMismatches = 0;
+  const diffSamples = [];
+
+  for (let i = 0; i < maxLen; i++) {
+    const zh = zhDocs[i];
+    const en = enDocs[i];
+    if (!zh || !en) {
+      slugOrderMismatches += 1;
+      if (diffSamples.length < 6) diffSamples.push(`idx=${i}: missing ${zh ? "EN" : "ZH"}`);
+      continue;
+    }
+    if (zh[0] !== en[0]) {
+      slugOrderMismatches += 1;
+      if (diffSamples.length < 6) diffSamples.push(`idx=${i}: slug "${zh[0]}" !== "${en[0]}"`);
+    }
+    const zhSecs = Array.isArray(zh[4]) ? zh[4] : [];
+    const enSecs = Array.isArray(en[4]) ? en[4] : [];
+    if (zhSecs.length !== enSecs.length) {
+      sectionCountMismatches += 1;
+      if (diffSamples.length < 6) {
+        diffSamples.push(`${zh[0]}: sections ZH=${zhSecs.length} !== EN=${enSecs.length}`);
+      }
+      continue;
+    }
+    for (let s = 0; s < zhSecs.length; s++) {
+      const zhBlocks = zhSecs[s].slice(1).map(classifyDocBlock);
+      const enBlocks = enSecs[s].slice(1).map(classifyDocBlock);
+      if (zhBlocks.join("|") !== enBlocks.join("|")) {
+        blockTypeMismatches += 1;
+        if (diffSamples.length < 6) {
+          diffSamples.push(
+            `${zh[0]}#sec-${s}: [${zhBlocks.join(",")}] !== [${enBlocks.join(",")}]`
+          );
+        }
+      }
+    }
+  }
+
+  if (slugOrderMismatches > 0) {
+    failures.push(`[Docs-Parity] ${slugOrderMismatches} slug/order mismatch(es): ${diffSamples.join("; ")}`);
+  }
+  if (sectionCountMismatches > 0) {
+    failures.push(`[Docs-Parity] ${sectionCountMismatches} section count mismatch(es): ${diffSamples.join("; ")}`);
+  }
+  if (blockTypeMismatches > 0) {
+    failures.push(`[Docs-Parity] ${blockTypeMismatches} block type mismatch(es): ${diffSamples.join("; ")}`);
+  }
+
+  const cjkSamples = [];
+  const enCjkChars = countCjkInValue(enDocs, "SAGE_DOCS_EN_V2", cjkSamples);
+  const cjkOk = enCjkChars === 0;
+  if (!cjkOk) {
+    failures.push(
+      `[Docs-Parity] SAGE_DOCS_EN_V2 contains ${enCjkChars} CJK char(s): ${cjkSamples.join(" | ")}`
+    );
+  }
+
+  mdLines.push("| Check | Actual | Expected | Status |");
+  mdLines.push("| --- | :---: | :---: | :---: |");
+  mdLines.push(
+    `| Article count (ZH / EN) | ${zhDocs.length} / ${enDocs.length} | ${EXPECTED_DOCS_COUNT} / ${EXPECTED_DOCS_COUNT} | ${countOk ? "PASS" : "FAIL"} |`
+  );
+  mdLines.push(
+    `| Slug order parity | ${slugOrderMismatches} mismatches | 0 | ${slugOrderMismatches === 0 ? "PASS" : "FAIL"} |`
+  );
+  mdLines.push(
+    `| Section count parity | ${sectionCountMismatches} mismatches | 0 | ${sectionCountMismatches === 0 ? "PASS" : "FAIL"} |`
+  );
+  mdLines.push(
+    `| Block type parity (\`string\`/\`list\`/\`table\`) | ${blockTypeMismatches} mismatches | 0 | ${blockTypeMismatches === 0 ? "PASS" : "FAIL"} |`
+  );
+  mdLines.push(
+    `| \`SAGE_DOCS_EN_V2\` CJK chars | ${enCjkChars} | 0 | ${cjkOk ? "PASS" : "FAIL"} |`
+  );
+  mdLines.push("");
+
+  return { failures, md: mdLines.join("\n") };
+}
+
+function parseLinkTags(html) {
+  const headMatch = html.match(/<head[\s\S]*?<\/head>/i);
+  const scope = headMatch ? headMatch[0] : html;
+  const tags = scope.match(/<link\b[^>]*>/gi) || [];
+  return tags.map((tag) => {
+    const attrs = {};
+    const attrRe = /([a-zA-Z0-9:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g;
+    let m;
+    while ((m = attrRe.exec(tag)) !== null) {
+      attrs[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4] ?? "";
+    }
+    return attrs;
+  });
+}
+
+function extractFaqPages(html) {
+  const scripts =
+    html.match(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi) ||
+    [];
+  const faqPages = [];
+  const parseErrors = [];
+
+  for (const tag of scripts) {
+    const innerMatch = tag.match(/<script\b[^>]*>([\s\S]*?)<\/script>/i);
+    if (!innerMatch) continue;
+    const raw = innerMatch[1].trim();
+    if (!raw) continue;
+    try {
+      const parsed = JSON.parse(raw);
+      const candidates = [];
+      if (Array.isArray(parsed)) {
+        candidates.push(...parsed);
+      } else if (parsed && typeof parsed === "object") {
+        candidates.push(parsed);
+        if (Array.isArray(parsed["@graph"])) {
+          candidates.push(...parsed["@graph"]);
+        }
+      }
+      for (const node of candidates) {
+        if (!node || typeof node !== "object") continue;
+        const type = node["@type"];
+        const isFaq =
+          type === "FAQPage" || (Array.isArray(type) && type.includes("FAQPage"));
+        if (isFaq) faqPages.push(node);
+      }
+    } catch (err) {
+      parseErrors.push(err.message);
+    }
+  }
+
+  return { faqPages, parseErrors };
+}
+
+async function runSeoIntegrityChecks(baseUrl) {
+  const failures = [];
+  const sitemapPath = path.join(OUT_DIR, "sitemap.xml");
+  const mdLines = ["## SEO Integrity (Sitemap 200, Canonical, hreflang & FAQPage JSON-LD)", ""];
+
+  if (!fs.existsSync(sitemapPath)) {
+    const msg = "Missing out/sitemap.xml";
+    failures.push(`[SEO] ${msg}`);
+    mdLines.push(`- **FAIL**: ${msg}`, "");
+    return { failures, md: mdLines.join("\n") };
+  }
+
+  const sitemapXml = fs.readFileSync(sitemapPath, "utf8");
+  const locMatches = [...sitemapXml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)];
+  const locs = locMatches.map((m) => m[1]);
+
+  if (locs.length !== EXPECTED_SITEMAP_COUNT) {
+    failures.push(
+      `[SEO] Expected ${EXPECTED_SITEMAP_COUNT} <loc> entries in out/sitemap.xml, found ${locs.length}`
+    );
+  }
+
+  mdLines.push(
+    "| Sitemap Route | HTTP | Canonical | `zh-CN` | `en` | `x-default` | FAQ JSON-LD | Status |"
+  );
+  mdLines.push("| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |");
+
+  for (const loc of locs) {
+    const localUrl = loc.startsWith(SITE_ORIGIN)
+      ? `${baseUrl}/${loc.slice(SITE_ORIGIN.length)}`
+      : loc;
+    const displayPath = loc.startsWith(SITE_ORIGIN)
+      ? `/${loc.slice(SITE_ORIGIN.length)}`
+      : loc;
+
+    let status = 0;
+    let body = "";
+    try {
+      const res = await fetch(localUrl, { redirect: "manual" });
+      status = res.status;
+      if (status === 200) {
+        body = await res.text();
+      }
+    } catch (err) {
+      failures.push(`[SEO] GET ${displayPath} failed: ${err.message}`);
+    }
+
+    const httpOk = status === 200;
+    if (!httpOk) {
+      failures.push(`[SEO] ${displayPath} returned HTTP ${status} (expected 200)`);
+    }
+
+    const links = httpOk ? parseLinkTags(body) : [];
+    const hasCanonical = links.some(
+      (l) => l.rel && l.rel.toLowerCase().split(/\s+/).includes("canonical") && Boolean(l.href)
+    );
+    const hreflangPresent = {};
+    for (const lang of REQUIRED_HREFLANGS) {
+      hreflangPresent[lang] = links.some(
+        (l) =>
+          l.rel &&
+          l.rel.toLowerCase().split(/\s+/).includes("alternate") &&
+          l.hreflang === lang &&
+          Boolean(l.href)
+      );
+    }
+
+    if (httpOk && !hasCanonical) {
+      failures.push(`[SEO] ${displayPath} missing <link rel="canonical">`);
+    }
+    const missingHreflangs = REQUIRED_HREFLANGS.filter((lang) => !hreflangPresent[lang]);
+    if (httpOk && missingHreflangs.length > 0) {
+      failures.push(`[SEO] ${displayPath} missing hreflang(s): ${missingHreflangs.join(", ")}`);
+    }
+
+    let faqCell = "n/a";
+    let faqOk = true;
+    if (FAQ_JSONLD_ROUTES.includes(displayPath)) {
+      if (!httpOk) {
+        faqCell = "FAIL (no HTML)";
+        faqOk = false;
+      } else {
+        const { faqPages, parseErrors } = extractFaqPages(body);
+        if (parseErrors.length > 0) {
+          faqCell = "FAIL (parse)";
+          faqOk = false;
+          failures.push(
+            `[SEO] ${displayPath} has unparseable JSON-LD: ${parseErrors.join("; ")}`
+          );
+        } else {
+          const best = faqPages.reduce(
+            (max, node) =>
+              Math.max(max, Array.isArray(node.mainEntity) ? node.mainEntity.length : 0),
+            -1
+          );
+          if (faqPages.length === 0 || best < 4) {
+            faqCell = best < 0 ? "FAIL (missing)" : `FAIL (${best})`;
+            faqOk = false;
+            failures.push(
+              `[SEO] ${displayPath} FAQPage JSON-LD invalid (found=${faqPages.length}, maxMainEntity=${best}, need >= 4)`
+            );
+          } else {
+            faqCell = `PASS (${best} Q&A)`;
+          }
+        }
+      }
+    }
+
+    const rowOk =
+      httpOk && hasCanonical && missingHreflangs.length === 0 && faqOk;
+    mdLines.push(
+      `| \`${displayPath}\` | ${status || "ERR"} | ${hasCanonical ? "PASS" : "FAIL"} | ${hreflangPresent["zh-CN"] ? "PASS" : "FAIL"} | ${hreflangPresent.en ? "PASS" : "FAIL"} | ${hreflangPresent["x-default"] ? "PASS" : "FAIL"} | ${faqCell} | ${rowOk ? "PASS" : "FAIL"} |`
+    );
+  }
+
+  mdLines.push("");
+  return { failures, md: mdLines.join("\n") };
+}
+
+async function runBilingualGuards(browser, baseUrl) {
   const failures = [];
   const rows = [];
 
-  for (const route of AUDIT_ROUTES) {
+  for (const route of BILINGUAL_ROUTES) {
     const enUrl = buildEnUrl(baseUrl, route);
     const issueList = [];
 
@@ -1078,13 +1437,15 @@ async function runBrowserChecks() {
 
   try {
     browser = await chromium.launch({ headless: true, executablePath });
+    const seoResult = await runSeoIntegrityChecks(baseUrl);
     const cwvResult = await runCwvSuite(browser, baseUrl);
-    const enResult = await runEnBilingualSuite(browser, baseUrl);
+    const enResult = await runBilingualGuards(browser, baseUrl);
     const focusResult = await runFocusContrastSuite(browser, baseUrl);
 
     return {
-      sections: [cwvResult.md, enResult.md, focusResult.md],
+      sections: [seoResult.md, cwvResult.md, enResult.md, focusResult.md],
       failures: [
+        ...seoResult.failures,
         ...cwvResult.failures,
         ...enResult.failures,
         ...focusResult.failures,
@@ -1104,6 +1465,10 @@ async function main() {
   sections.push(bundleResult.md);
   allFailures.push(...bundleResult.failures);
 
+  const docsParityResult = runDocsParityCheck();
+  sections.push(docsParityResult.md);
+  allFailures.push(...docsParityResult.failures);
+
   if (!BUNDLE_ONLY) {
     if (fs.existsSync(OUT_DIR)) {
       const browserResult = await runBrowserChecks();
@@ -1111,13 +1476,14 @@ async function main() {
       allFailures.push(...browserResult.failures);
     } else {
       sections.push(
+        "## SEO Integrity (Sitemap 200, Canonical, hreflang & FAQPage JSON-LD)\n\nSkipped because `out/` is missing.\n",
         "## Core Web Vitals & Route Health (16 pairs)\n\nSkipped because `out/` is missing.\n",
-        "## Bilingual EN Zero-CJK & 390px Overflow (8 routes)\n\nSkipped because `out/` is missing.\n",
+        `## Bilingual EN Zero-CJK & 390px Overflow (${BILINGUAL_ROUTES.length} routes)\n\nSkipped because \`out/\` is missing.\n`,
         "## Keyboard Focus & Contrast Sanity (5 routes)\n\nSkipped because `out/` is missing.\n"
       );
     }
   } else {
-    sections.push("> Real-browser CWV, EN i18n, and focus/contrast checks skipped (`--bundle-only`).\n");
+    sections.push("> Real-browser SEO, CWV, EN i18n, and focus/contrast checks skipped (`--bundle-only`).\n");
   }
 
   const summaryHeader =

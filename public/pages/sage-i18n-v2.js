@@ -1144,11 +1144,124 @@ Sage Credits 加购与有效期	Credit Top-Ups & Expiry
 先扣最早到期的	Soonest-expiring deducted first
 可开票范围	Invoice eligibility
 重发机制	Resend support
-企业采购与对公签约	Enterprise Procurement & Wires`;
+企业采购与对公签约	Enterprise Procurement & Wires
+VOC 机会洞察	VOC Insights
+准备 VOC 机会洞察对象	Set VOC Insights Target
+输入品牌或品类名称。真实任务在验证身份后启动，不会自动转为付费。	Enter a brand or category. The run starts after sign-in and never converts to paid.
+便携咖啡机	Portable coffee maker
+智能宠物饮水机	Smart pet water fountain
+高频痛点 · 样本占比 31%	Top Pain Point · 31% of sample
+单手卡扣松动与渗漏反馈集中	Loose one-hand latch & leaking complaints
+多条低星评论指出包内倾斜后渗水，主因集中在二段卡扣回弹公差；相反证据显示家庭桌面使用人群对该结构无明显抱怨。	Low-star reviews report leaks when tilted in bags due to two-stage latch rebound tolerance; counter-evidence shows desk users rarely report issues.
+预期偏差 · 样本占比 18%	Expectation Gap · 18% of sample
+电量显示在强光与低温下不易辨认	Battery display unreadable in sunlight & cold
+户外通勤人群希望增大屏幕对比度并补充实体状态提示，而非仅靠顶部隐藏灯环。	Outdoor commuters want higher screen contrast and a physical status cue instead of a hidden top light ring.
+待确认行动 · 经授权后再改	Pending Action · Approval Required
+优先改版卡扣公差与详情页使用指引	Revise latch tolerance & PDP care guide
+输出结构复核清单与详情页说明草稿，涉及供应商模具变更或线上商品页更新均需人工确认放行。	Outputs a tolerance checklist and PDP copy draft; tooling changes and live listing edits require human sign-off.
+导航与转化 · 首页 / 集合页	Navigation & Conversion · Home / Collection
+首屏价值主张清晰但缺乏场景筛选	Clear hero value prop, missing use-case filters
+主视觉突出材质卖点，但新访客需 3 次点击才可按使用容量或配送区域筛选；建议增加 2 组轻筛选入口。	Hero highlights materials, yet new visitors need 3 clicks to filter by capacity or shipping region; add 2 lightweight filter pills.
+信任信息 · 商品详情页	Trust Signals · PDP
+退换与质保说明折叠过深	Returns & warranty buried too deep
+欧洲站点访客在结账前高度关注 30 天退换与免税条款，当前仅存于页脚 FAQ，建议在加购按钮下方补充一行摘要。	EU shoppers look for 30-day returns and duty-free terms before checkout; currently buried in footer FAQ—add a one-line summary below Add to Cart.
+证据边界 · 仅限公开面	Evidence Boundary · Public Pages Only
+需授权只读连接器方可核对转化率	Read-only connector needed for conversion data
+公开诊断不推断真实订单量或 ROAS；如进一步分析弃单与广告毛利，需单独完成后台只读连接授权。	Public audits never estimate real order volume or ROAS; analyzing abandoned carts or ad margin requires separate read-only backend authorization.
+同一用户可拥有个人账户并加入企业账户，订阅、订单与 Sage Credits 严格隔离。	One user can hold a personal account and join an org; subscriptions, orders, and Sage Credits stay strictly isolated.
+Sage Credits 用完任务会暂停，你加购后手动继续。	Runs pause when Sage Credits reach zero and resume manually after you top up.
+登录查看账户数据	Sign in to view account data
+阅读完整计费文档	Read full billing docs
+查看当前档位、按月或按年的购买周期与已付服务截止日期。	View your current plan, monthly or annual term, and paid service end date.
+买一期用一期，到期不自动续费，不自动扣款。	Pay per term—no auto-renewal and no automatic charges.
+付款 24 小时内且没有使用可全额退；按年购买可退还未开始的整月。	Full refund within 24 hours if unused; annual plans refund unstarted full months.
+1 Credit = ¥1.00。自充额度自付款起 1 个自然月有效，和套餐赠送额度分开计。	1 Credit = ¥1.00. Top-ups last 1 calendar month from payment and track separately from plan grants.
+套餐赠送与自充额度按到期时间先后扣。Enterprise 与私有化部署采用全企共享池，不扣员工个人账户余额。	Soonest-expiring Credits deduct first. Enterprise and private deployments use a shared org pool, never personal balances.
+到期与退款	Expiry & Refunds
+套餐赠送额度按月发放、当月有效不结转，按年购买也是逐月发放。没用完的自充额度按比例退。	Plan grants issue monthly and do not roll over (including on annual terms). Unused top-ups refund pro-rata.
+套餐发放、按需加购、任务结算与退款冻结来源独立记录，支持按批次核对。	Plan grants, top-ups, task settlements, and refund holds record separately for batch reconciliation.
+零重复扣减	Zero double-charging
+按任务实际消耗结算，不因重复回调事件二次扣减。	Billed on actual run usage; duplicate webhooks never charge twice.
+查看明细	View ledger
+请先登录后查看对应计费账户的完整流水。	Sign in to view the full ledger for this billing account.
+订单创建不等于支付成功；支付中或状态未知时请查询原订单，勿重复付款。	Order creation does not confirm payment; check the original order if pending to avoid paying twice.
+状态分离	Decoupled states
+订单支付状态、权益开通状态与退款状态分别记录。	Payment, entitlement, and refund states are tracked independently.
+记录留存	Record retention
+依《电子商务法》等相关规定，交易记录不少于三年。	Transaction records are retained for at least 3 years under applicable e-commerce law.
+支持从真实实付订单申请开票，填写抬头、税号与收票邮箱，审核开具后发送电子发票。	Request invoices from paid orders with company title, tax ID, and email; e-invoices send after review.
+不含已退款金额与已开票部分；企业对公合同开票由财务审核处理。	Excludes refunded and already-invoiced amounts; enterprise contract invoices are processed by finance.
+收票邮箱发送失败时支持重新发送，不会重复开具。	If delivery fails, you can resend the e-invoice without issuing a duplicate.
+在线支付正在开通，渠道为支付宝和微信支付。企业可以对公签约。	Online payments (Alipay & WeChat Pay) are launching soon. Enterprises can pay via bank wire.
+在线支付	Online payments
+正在开通。开通前可在结账页留下联系方式，开通当天通知你。	Launching soon. Leave your contact on checkout to be notified on day one.
+对公付款	Bank wire
+企业合同客户走对公转账，按合同与实付开票。	Contract customers pay by bank transfer; invoices match contract and paid amounts.
+Enterprise 10 席起，支持官网直接订阅或企业对公合同签约；私有化部署按范围单独评估。	Enterprise starts at 10 seats via online checkout or contract; private deployment is scoped separately.
+签约与开通主体	Contracting entity
+深圳市众妙之门科技有限公司提供合同签约、对公核验与发票开具；不启用自动续费，按合同续购。	Shenzhen Zhongmiao Zhimen Tech Co., Ltd. handles contracts, wire verification, and invoicing; zero auto-renewal.
+登记企业评估	Request enterprise review
+需要正式席位报价或专项实施方案，请到企业服务页留下系统与场景信息。	For formal seat quotes or custom rollout plans, share your stack and goals on the Enterprise page.
+前往企业服务登记评估 →	Request Enterprise Review →
+管理昵称、头像、联系方式与服务协议同意记录。	Manage display name, avatar, contact info, and service agreement records.
+登录状态	Sign-in status
+未登录（请先验证身份）	Signed out (verify identity first)
+账户绑定	Linked accounts
+支持邮箱 / 手机号 / Google 身份验证	Email, mobile, or Google verification supported
+数据存储	Data residency
+腾讯云上海地域（企业支持私有化）	Tencent Cloud Shanghai (private option for Enterprise)
+协议版本	Agreement version
+管理登录设备、会话下线、连接器授权与随时撤权。	Manage signed-in devices, session sign-out, connector scopes, and instant revocation.
+活跃设备	Active devices
+登录后可查看并手动踢出下线	Sign in to view and revoke active sessions
+外部授权	External access
+集中管理 SP-API / Shopify 只读连接范围	Manage SP-API / Shopify read-only scopes in one place
+密码与验证	Password & verification
+仅保存不可逆加密摘要	Only irreversible salted hashes are stored
+异常提醒	Anomaly alerts
+异地登录或权限变更即时记录通知	New-location sign-ins and scope changes notify immediately
+用于将 Sage Store 工作流接入其他 AI 工具或内部系统。	Connect Sage Store workflows to external AI tools or internal systems.
+密钥归属	Key ownership
+严格绑定所在计费账户与 Sage Credits 余额	Bound strictly to the active billing account and Sage Credits balance
+调用边界	Invocation boundary
+遵循只读优先与写前单次确认原则	Read-only by default with one-time pre-write confirmation
+安全轮换	Key rotation
+登录后可创建、限制作用域与随时吊销	Sign in to create, scope, and revoke keys anytime
+接入文档	Integration docs
+支持 MCP 协议与标准 REST 调用	Supports MCP protocol and standard REST APIs
+按任务与时间窗查看实际 Sage Credits 消耗。	Review actual Sage Credits usage by task and time window.
+计量原则	Metering principle
+按实际执行结算，防重复回调扣减	Metered on real execution; protected from duplicate webhooks
+来源区分	Source tracking
+订阅月度额度与加购批次分开记录	Monthly plan grants and top-up batches track separately
+余额保护	Balance protection
+额度耗尽即暂停，不产生超额账单	Runs pause at zero balance with zero overage charges
+管理企业成员席位、角色权限与工作区规则。	Manage org seats, role permissions, and workspace policies.
+成员权限	Member roles
+编辑权与外部执行权分开，外部动作按确认卡单独授权	Editing and external execution are separate; writes need confirmation cards
+空间隔离	Workspace isolation
+支持按品牌、站点与角色隔离可见范围	Isolate visibility by brand, marketplace, and role
+席位区分	Seat model
+53 位 AI 专家不占真人席位	53 AI experts never count against human seats
+查看历史任务执行状态、版本产物与外部回执。	Inspect past run statuses, versioned artifacts, and external receipts.
+状态说明	Status labels
+排队 / 进行中 / 待你处理 / 已暂停 / 已完成	Queued / Running / Needs Action / Paused / Completed
+断点恢复	Resume support
+网络中断后可从最近确认节点恢复	Resume from the latest confirmed step after network drops
+结果核验	Receipt verification
+外部动作以真实平台回执为准	External actions verify against real platform receipts
+集中处理待确认验收的成果与异常复核申诉。	Review deliverables awaiting sign-off and exception appeals.
+验收机制	Acceptance checks
+按清单逐条附依据，全部满足后验收	Evidence maps item-by-item; approve once all checks pass
+返工保留	Revision history
+退回仅返工对应部分并保留历史版本	Rejections rework only affected items and keep prior versions
+人工复核	Human review
+涉及毛利底线与违规申诉强制人工签收	Margin-floor alerts and policy appeals require human sign-off`;
 var EXACT_MAP=Object.create(null);
 DICT_RAW.split("\n").forEach(function(line){var i=line.indexOf("\t");if(i>0)EXACT_MAP[line.slice(0,i)]=line.slice(i+1);});
 DICT_RAW="";
 var REGEX_MAP=[
+[/^「(.+?)」已就绪。登录后锁定并启动本次体验，不自动转付费。$/,"\"$1\" is ready. Sign in to lock and start your trial—no auto-conversion to paid."],
 [/^(\d+)\s*席合计\s*(¥[\d,]+)\s*\/\s*月$/,"$1 seats · $2 / mo"],
 [/^(\d+)\s*席合计\s*(¥[\d,]+)\s*\/\s*年$/,"$1 seats · $2 / yr"],
 [/^(\d+)\s*席起，已按\s*(\d+)\s*席计费$/,"Min $1 seats · billed for $2"],
@@ -1253,7 +1366,7 @@ var btns=document.querySelectorAll("[data-lang-toggle]");
 for(var i=0;i<btns.length;i++){
 var b=btns[i];b.setAttribute("aria-label",lang==="zh"?"Switch to English":"切换为中文");
 var lbl=b.querySelector("[data-lang-label]");
-if(lbl)lbl.textContent=lang==="zh"?"EN":"中文";
+if(lbl)lbl.textContent=lang==="zh"?"中文":"EN";
 var opts=b.querySelectorAll("[data-lang-opt]");
 for(var j=0;j<opts.length;j++)opts[j].classList.toggle("is-active",opts[j].getAttribute("data-lang-opt")===lang);
 }

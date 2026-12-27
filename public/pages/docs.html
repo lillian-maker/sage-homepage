@@ -7,6 +7,9 @@
   <title>文档中心 · Sage</title>
   <meta name="description" content="Sage 产品文档：产品一览、桌面客户端与只读连接器、53 位 AI 专家与制衡机制、关键行动写前确认、企业工作区治理与 Sage Credits 规则。" />
   <link rel="canonical" href="https://lillian-maker.github.io/sage-homepage/pages/docs.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://lillian-maker.github.io/sage-homepage/pages/docs.html" />
+  <link rel="alternate" hreflang="en" href="https://lillian-maker.github.io/sage-homepage/pages/docs.html?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://lillian-maker.github.io/sage-homepage/pages/docs.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sage" />
   <meta property="og:locale" content="zh_CN" />
@@ -351,6 +354,60 @@
       color: var(--ink-primary);
       scroll-margin-top: calc(var(--topbar-h) + 24px);
     }
+    .docs-article h2.docs-h2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+    }
+    .docs-h2-text {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .docs-h2-anchor {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-subtle);
+      opacity: 0.55;
+      cursor: pointer;
+      flex-shrink: 0;
+      vertical-align: middle;
+      transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    }
+    .docs-article h2.docs-h2:hover .docs-h2-anchor,
+    .docs-h2-anchor:hover,
+    .docs-h2-anchor:focus-visible,
+    .docs-h2-anchor.is-copied {
+      opacity: 1;
+      color: var(--sage-steel);
+      background: var(--sage-steel-soft);
+      border-color: var(--sage-steel-rim);
+    }
+    .docs-h2-anchor:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.14);
+    }
+    .docs-h2-anchor.is-copied .docs-h2-anchor-icon {
+      display: none;
+    }
+    .docs-h2-copied {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--sage-steel-deep);
+      white-space: nowrap;
+    }
+    .docs-h2-copied:empty {
+      display: none;
+    }
     .docs-article p {
       margin: 10px 0;
       font-size: 15px;
@@ -459,8 +516,81 @@
       color: var(--ink-muted) !important;
     }
 
-    .docs-pager {
+    .docs-related {
       margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .docs-related-heading {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+    .docs-related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .docs-related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+    .docs-related-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .docs-related-card:hover {
+      border-color: var(--sage-steel-rim);
+      background: var(--bg-mist);
+    }
+    .docs-related-card:focus-visible {
+      outline: none;
+      border-color: var(--sage-steel);
+      box-shadow: 0 0 0 3px rgba(57, 99, 151, 0.14);
+    }
+    .docs-related-chapter {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .docs-related-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink-primary);
+      overflow-wrap: anywhere;
+    }
+    .docs-related-card:hover .docs-related-title {
+      color: var(--sage-steel-deep);
+    }
+    .docs-related-lead {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .docs-pager {
+      margin-top: 20px;
       padding-top: 20px;
       border-top: 1px solid var(--border-hairline);
       display: grid;
@@ -555,6 +685,8 @@
       .docs-sr-item,
       .docs-chapters summary::after,
       .docs-dir-link,
+      .docs-h2-anchor,
+      .docs-related-card,
       .docs-pager-card,
       .docs-table-fade,
       .docs-toc a {
@@ -639,6 +771,9 @@
           prevDir: "← 上一篇",
           nextDir: "下一篇 →",
           pagerLabel: "上下篇导航",
+          relatedHeading: "相关阅读",
+          copySectionLabel: (title) => `复制「${title}」链接`,
+          copiedPill: "已复制 ✓",
           tableHint: "左右滑动查看完整表格 →",
           noSubsections: "本篇无二级小节",
           note: "本文说明产品机制与已确认规则；实际开放范围、最终价格及正式权益以产品状态与生效协议为准。",
@@ -663,6 +798,9 @@
           prevDir: "← Previous",
           nextDir: "Next →",
           pagerLabel: "Article navigation",
+          relatedHeading: "Related Docs",
+          copySectionLabel: (title) => `Copy link to "${title}"`,
+          copiedPill: "Copied ✓",
           tableHint: "Scroll sideways to view full table →",
           noSubsections: "No subsections in this article",
           note: "This documentation describes product mechanics and confirmed policies. Actual availability, final pricing, and active entitlements follow live product status and applicable agreements.",
@@ -676,6 +814,48 @@
           notFoundBack: "Back to Docs Home"
         }
       };
+
+      const SEARCH_ALIASES = {
+        zh: {
+          roas: ["roi", "毛利", "投放"],
+          refund: ["退款"],
+          price: ["套餐", "计费", "credits"],
+          pricing: ["套餐", "计费", "credits"],
+          plan: ["套餐", "计费", "credits"],
+          oauth: ["只读", "连接器"],
+          privacy: ["隐私", "零训练", "数据"],
+          nda: ["隐私", "零训练", "数据"],
+          restock: ["补货", "库存"],
+          approval: ["确认卡", "授权"]
+        },
+        en: {
+          "退款": ["refund"],
+          "定价": ["plan", "pricing", "credits"],
+          "套餐": ["plan", "pricing", "credits"],
+          "计费": ["plan", "pricing", "credits"],
+          "补货": ["restock", "inventory", "supply"],
+          "库存": ["restock", "inventory", "supply"],
+          "授权": ["approval", "confirmation"],
+          "审批": ["approval", "confirmation"],
+          "确认卡": ["approval", "confirmation"],
+          "只读": ["read-only", "connector", "oauth"],
+          "连接器": ["read-only", "connector", "oauth"],
+          "毛利": ["margin", "settlement", "reconcil"],
+          "对账": ["margin", "settlement", "reconcil"]
+        }
+      };
+
+      const EN_STOPWORDS = new Set([
+        "the", "and", "for", "with", "from", "that", "this", "your", "are", "not",
+        "how", "what", "into", "over", "when", "all", "can", "our", "who", "has",
+        "have", "per", "one", "via", "its", "you", "more", "why", "will", "any",
+        "use", "used", "using", "only", "but", "about", "before", "after", "each"
+      ]);
+
+      const ZH_STOP_BIGRAMS = new Set([
+        "什么", "如何", "怎么", "了解", "是否", "可以", "不会", "以及", "通过", "进行",
+        "包括", "用于", "避免", "之间", "说明", "我们", "你的", "需要", "支持", "确保"
+      ]);
 
       let waitTries = 0;
 
@@ -777,6 +957,119 @@
           return q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
         }
 
+        function getAliasTerms(tok, lang) {
+          const dict = SEARCH_ALIASES[lang] || {};
+          const list = dict[tok];
+          return Array.isArray(list) ? list.map((s) => s.toLocaleLowerCase()).filter(Boolean) : [];
+        }
+
+        function extractDocTokens(text) {
+          const out = new Set();
+          const lower = String(text || "").toLocaleLowerCase();
+          const latin = lower.match(/[a-z0-9][a-z0-9._-]{1,}/g) || [];
+          for (const w of latin) {
+            if (w.length >= 2 && !EN_STOPWORDS.has(w)) out.add(w);
+          }
+          const cjkRuns = lower.match(/[\u4e00-\u9fff]{2,}/g) || [];
+          for (const run of cjkRuns) {
+            for (let i = 0; i <= run.length - 2; i += 1) {
+              const bg = run.slice(i, i + 2);
+              if (!ZH_STOP_BIGRAMS.has(bg)) out.add(bg);
+            }
+          }
+          return out;
+        }
+
+        function getRelatedArticles(currentIdx, prevSlug, nextSlug) {
+          const current = articles[currentIdx];
+          if (!current) return [];
+          const exclude = new Set([current[0], prevSlug, nextSlug].filter(Boolean));
+          const curChapter = current[1];
+          const curTitleToks = extractDocTokens(current[2]);
+          const curLeadToks = extractDocTokens(current[3]);
+          const curHeadToks = extractDocTokens(current[4].map((s) => s[0] || "").join(" "));
+
+          const candidates = [];
+          for (let i = 0; i < articles.length; i += 1) {
+            const art = articles[i];
+            if (exclude.has(art[0])) continue;
+            let score = art[1] === curChapter ? 40 : 0;
+            const tToks = extractDocTokens(art[2]);
+            const lToks = extractDocTokens(art[3]);
+            const hToks = extractDocTokens(art[4].map((s) => s[0] || "").join(" "));
+            const allCur = new Set([...curTitleToks, ...curLeadToks, ...curHeadToks]);
+            const allCand = new Set([...tToks, ...lToks, ...hToks]);
+
+            for (const tok of allCand) {
+              if (!allCur.has(tok)) continue;
+              const inBothTitles = curTitleToks.has(tok) && tToks.has(tok);
+              const inTitleOrHead = (curTitleToks.has(tok) || curHeadToks.has(tok)) && (tToks.has(tok) || hToks.has(tok));
+              score += inBothTitles ? 6 : inTitleOrHead ? 4 : 2;
+            }
+            candidates.push({ article: art, score, dist: Math.abs(i - currentIdx) });
+          }
+
+          candidates.sort((a, b) => b.score - a.score || a.dist - b.dist);
+          return candidates.slice(0, 3).map((c) => c.article);
+        }
+
+        function copyTextFallback(text) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          ta.style.left = "-9999px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          let ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (_) {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function copySectionAnchor(btn) {
+          const secId = btn.getAttribute("data-copy-anchor");
+          if (!secId || !activeSlug) return;
+          const langParam = currentLang === "en" ? "en" : "zh";
+          const qs = `?article=${encodeURIComponent(activeSlug)}&lang=${encodeURIComponent(langParam)}`;
+          const relUrl = `${location.pathname}${qs}#${secId}`;
+          const origin = (location.origin && location.origin !== "null") ? location.origin : "";
+          const fullUrl = `${origin}${relUrl}`;
+
+          history.replaceState(null, "", relUrl);
+          btn.dataset.lastUrl = fullUrl;
+
+          const showCopied = () => {
+            const c = t();
+            const pill = btn.querySelector(".docs-h2-copied");
+            btn.classList.add("is-copied");
+            if (pill) pill.textContent = c.copiedPill;
+            if (btn._copyTimer) clearTimeout(btn._copyTimer);
+            btn._copyTimer = setTimeout(() => {
+              btn.classList.remove("is-copied");
+              if (pill) pill.textContent = "";
+              btn._copyTimer = null;
+            }, 1800);
+          };
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(fullUrl).then(showCopied, () => {
+              copyTextFallback(fullUrl);
+              showCopied();
+            });
+          } else {
+            copyTextFallback(fullUrl);
+            showCopied();
+          }
+        }
+
         function highlightText(rawText, tokens) {
           const text = String(rawText || "");
           if (!text || !tokens.length) return esc(text);
@@ -846,73 +1139,121 @@
           }));
           secTexts.forEach((s) => { s.bodyL = s.body.toLocaleLowerCase(); });
 
-          let totalScore = 0;
-          let matchedTokenCount = 0;
-          let bestSecId = "";
-          let bestSecScore = 0;
-          let snippetSource = lead;
-          let snippetFoundInBody = false;
+          function scoreTerm(term, allowFuzzy) {
+            let termScore = 0;
+            let bestSec = "";
+            let bestSecScore = 0;
+            let snippet = "";
+            let snippetFromBody = false;
 
-          for (const tok of tokens) {
-            let tokScore = 0;
-            if (titleL.includes(tok)) {
-              tokScore += 100;
+            if (titleL.includes(term)) termScore += 100;
+            if (leadL.includes(term)) {
+              termScore += 35;
+              snippet = lead;
             }
-            if (leadL.includes(tok)) {
-              tokScore += 35;
-              if (!snippetFoundInBody) snippetSource = lead;
-            }
-            if (chapterL.includes(tok)) {
-              tokScore += 15;
-            }
+            if (chapterL.includes(term)) termScore += 15;
 
-            let headingHit = false;
             for (const s of secTexts) {
               let secHitScore = 0;
-              if (s.headingL && s.headingL.includes(tok)) {
-                tokScore += 50;
+              if (s.headingL && s.headingL.includes(term)) {
+                termScore += 50;
                 secHitScore += 50;
-                headingHit = true;
-                if (!snippetFoundInBody && s.body) {
-                  snippetSource = s.body;
-                  snippetFoundInBody = true;
+                if (!snippetFromBody && s.body) {
+                  snippet = s.body;
+                  snippetFromBody = true;
                 }
               }
-              if (s.bodyL && s.bodyL.includes(tok)) {
-                tokScore += 20;
+              if (s.bodyL && s.bodyL.includes(term)) {
+                termScore += 20;
                 secHitScore += 20;
-                if (!snippetFoundInBody) {
-                  snippetSource = s.body;
-                  snippetFoundInBody = true;
+                if (!snippetFromBody) {
+                  snippet = s.body;
+                  snippetFromBody = true;
                 }
               }
               if (secHitScore > bestSecScore && s.id) {
                 bestSecScore = secHitScore;
-                bestSecId = s.id;
+                bestSec = s.id;
               }
             }
 
-            if (tokScore === 0) {
-              if (isFuzzySubsequence(titleL, tok)) {
-                tokScore += 12;
+            if (termScore === 0 && allowFuzzy) {
+              if (isFuzzySubsequence(titleL, term)) {
+                termScore += 12;
               } else {
                 for (const s of secTexts) {
-                  if (s.headingL && isFuzzySubsequence(s.headingL, tok)) {
-                    tokScore += 12;
-                    if (s.id && !bestSecId) bestSecId = s.id;
-                    if (!snippetFoundInBody && s.body) {
-                      snippetSource = s.body;
-                      snippetFoundInBody = true;
+                  if (s.headingL && isFuzzySubsequence(s.headingL, term)) {
+                    termScore += 12;
+                    if (s.id && !bestSec) bestSec = s.id;
+                    if (!snippetFromBody && s.body) {
+                      snippet = s.body;
+                      snippetFromBody = true;
                     }
                     break;
                   }
                 }
               }
-            } else if (!headingHit && !snippetFoundInBody && leadL.includes(tok)) {
-              snippetSource = lead;
             }
 
-            if (tokScore > 0) {
+            return { score: termScore, secId: bestSec, secScore: bestSecScore, snippet, snippetFromBody };
+          }
+
+          let totalScore = 0;
+          let matchedTokenCount = 0;
+          let directMatchedCount = 0;
+          let bestSecId = "";
+          let bestSecScore = 0;
+          let snippetSource = lead;
+          let snippetFoundInBody = false;
+          const matchedAliases = [];
+
+          for (const tok of tokens) {
+            const direct = scoreTerm(tok, true);
+            let tokScore = direct.score;
+            let matchedThisTok = direct.score > 0;
+
+            if (direct.score > 0) {
+              directMatchedCount += 1;
+              if (direct.secScore > bestSecScore && direct.secId) {
+                bestSecScore = direct.secScore;
+                bestSecId = direct.secId;
+              } else if (!bestSecId && direct.secId) {
+                bestSecId = direct.secId;
+              }
+              if (direct.snippetFromBody && (!snippetFoundInBody || direct.score > 0)) {
+                snippetSource = direct.snippet;
+                snippetFoundInBody = true;
+              } else if (!snippetFoundInBody && direct.snippet) {
+                snippetSource = direct.snippet;
+              }
+            }
+
+            const aliases = getAliasTerms(tok, currentLang);
+            for (const aTok of aliases) {
+              if (aTok === tok) continue;
+              const hit = scoreTerm(aTok, false);
+              if (hit.score > 0) {
+                matchedThisTok = true;
+                if (!matchedAliases.includes(aTok)) matchedAliases.push(aTok);
+                const weightedScore = hit.score * 0.6;
+                const weightedSecScore = hit.secScore * 0.6;
+                tokScore += weightedScore;
+                if (weightedSecScore > bestSecScore && hit.secId) {
+                  bestSecScore = weightedSecScore;
+                  bestSecId = hit.secId;
+                } else if (!bestSecId && hit.secId) {
+                  bestSecId = hit.secId;
+                }
+                if (hit.snippetFromBody && !snippetFoundInBody) {
+                  snippetSource = hit.snippet;
+                  snippetFoundInBody = true;
+                } else if (!snippetFoundInBody && hit.snippet && direct.score === 0) {
+                  snippetSource = hit.snippet;
+                }
+              }
+            }
+
+            if (matchedThisTok) {
               matchedTokenCount += 1;
               totalScore += tokScore;
             }
@@ -923,14 +1264,18 @@
             totalScore += 40;
           }
 
+          const highlightTokens = [...new Set([...tokens, ...matchedAliases])];
+
           return {
             slug,
             chapter,
             title,
             score: totalScore,
+            directMatchedCount,
             matchedTokenCount,
+            highlightTokens,
             secId: bestSecId,
-            snippet: makeSnippet(snippetSource || lead, tokens)
+            snippet: makeSnippet(snippetSource || lead, highlightTokens)
           };
         }
 
@@ -956,7 +1301,8 @@
 
         function navigateToArticle(slug, secId) {
           const hash = secId ? `#${secId}` : "";
-          const nextUrl = `${location.pathname}?article=${encodeURIComponent(slug)}${hash}`;
+          const langQs = currentLang === "en" ? "&lang=en" : "";
+          const nextUrl = `${location.pathname}?article=${encodeURIComponent(slug)}${langQs}${hash}`;
           history.pushState(null, "", nextUrl);
           renderArticle(!secId);
           if (secId) {
@@ -1017,7 +1363,11 @@
           searchMatches = articles
             .map((a) => scoreArticle(a, tokens))
             .filter(Boolean)
-            .sort((a, b) => b.matchedTokenCount - a.matchedTokenCount || b.score - a.score);
+            .sort((a, b) =>
+              b.directMatchedCount - a.directMatchedCount ||
+              b.matchedTokenCount - a.matchedTokenCount ||
+              b.score - a.score
+            );
 
           if (!searchMatches.length) {
             activeResultIdx = -1;
@@ -1043,8 +1393,8 @@
               data-sr-sec="${esc(m.secId)}"
             >
               <span class="docs-sr-chapter">${esc(m.chapter)}</span>
-              <span class="docs-sr-title">${highlightText(m.title, tokens)}</span>
-              <span class="docs-sr-excerpt">${highlightText(m.snippet, tokens)}</span>
+              <span class="docs-sr-title">${highlightText(m.title, m.highlightTokens)}</span>
+              <span class="docs-sr-excerpt">${highlightText(m.snippet, m.highlightTokens)}</span>
             </a>
           `).join("");
           setActiveSearchResult(0, false);
@@ -1100,10 +1450,12 @@
 
           const prev = idx > 0 ? articles[idx - 1] : null;
           const next = idx < articles.length - 1 ? articles[idx + 1] : null;
+          const related = getRelatedArticles(idx, prev ? prev[0] : "", next ? next[0] : "");
+          const langQs = currentLang === "en" ? "&lang=en" : "";
 
           articleEl.innerHTML = `
             <div class="docs-crumb">
-              <a href="docs.html">${esc(c.docsCrumb)}</a>
+              <a href="docs.html${currentLang === "en" ? "?lang=en" : ""}">${esc(c.docsCrumb)}</a>
               <span>/</span>
               <span>${esc(article[1])}</span>
             </div>
@@ -1111,20 +1463,37 @@
             <p class="docs-article-lead">${esc(article[3])}</p>
             ${article[4].map((sec, i) => `
               <section>
-                ${sec[0] ? `<h2 id="sec-${i}">${esc(sec[0])}</h2>` : ""}
+                ${sec[0] ? `<h2 id="sec-${i}" class="docs-h2"><span class="docs-h2-text">${esc(sec[0])}</span><button type="button" class="docs-h2-anchor" data-copy-anchor="sec-${i}" aria-label="${esc(c.copySectionLabel(sec[0]))}"><svg class="docs-h2-anchor-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg><span class="docs-h2-copied" role="status" aria-live="polite"></span></button></h2>` : ""}
                 ${sec.slice(1).map(renderBlock).join("")}
               </section>
             `).join("")}
             <p class="docs-note">${esc(c.note)}</p>
+            ${related.length ? `
+            <section class="docs-related" aria-labelledby="sd-related-heading">
+              <h3 id="sd-related-heading" class="docs-related-heading">${esc(c.relatedHeading)}</h3>
+              <div class="docs-related-grid">
+                ${related.map((r) => `
+                  <a class="docs-related-card" href="?article=${encodeURIComponent(r[0])}${langQs}" data-related-slug="${esc(r[0])}">
+                    <span class="docs-related-chapter">${esc(r[1])}</span>
+                    <span class="docs-related-title">${esc(r[2])}</span>
+                    <span class="docs-related-lead">${esc(r[3])}</span>
+                  </a>
+                `).join("")}
+              </div>
+            </section>` : ""}
             <div class="docs-pager" aria-label="${esc(c.pagerLabel)}">
-              ${prev ? `<a class="docs-pager-card" href="?article=${encodeURIComponent(prev[0])}"><span class="docs-pager-dir">${esc(c.prevDir)}</span><span class="docs-pager-title">${esc(prev[2])}</span></a>` : `<span></span>`}
-              ${next ? `<a class="docs-pager-card is-next" href="?article=${encodeURIComponent(next[0])}"><span class="docs-pager-dir">${esc(c.nextDir)}</span><span class="docs-pager-title">${esc(next[2])}</span></a>` : `<span></span>`}
+              ${prev ? `<a class="docs-pager-card" href="?article=${encodeURIComponent(prev[0])}${langQs}"><span class="docs-pager-dir">${esc(c.prevDir)}</span><span class="docs-pager-title">${esc(prev[2])}</span></a>` : `<span></span>`}
+              ${next ? `<a class="docs-pager-card is-next" href="?article=${encodeURIComponent(next[0])}${langQs}"><span class="docs-pager-dir">${esc(c.nextDir)}</span><span class="docs-pager-title">${esc(next[2])}</span></a>` : `<span></span>`}
             </div>
           `;
 
-          const headings = [...articleEl.querySelectorAll("h2[id]")];
+          const headings = [...articleEl.querySelectorAll("section:not(.docs-related) > h2[id]")];
           tocEl.innerHTML = headings.length
-            ? headings.map((h, i) => `<a href="#${h.id}"${i === 0 ? ' class="is-active"' : ""}>${esc(h.textContent)}</a>`).join("")
+            ? headings.map((h, i) => {
+                const textEl = h.querySelector(".docs-h2-text");
+                const label = textEl ? textEl.textContent : h.textContent;
+                return `<a href="#${h.id}"${i === 0 ? ' class="is-active"' : ""}>${esc(label)}</a>`;
+              }).join("")
             : `<span style="font-size:12px;color:var(--ink-subtle);">${esc(c.noSubsections)}</span>`;
 
           if (tocObserver) tocObserver.disconnect();
@@ -1172,6 +1541,21 @@
         }
 
         document.addEventListener("click", (e) => {
+          const copyBtn = e.target.closest("[data-copy-anchor]");
+          if (copyBtn) {
+            e.preventDefault();
+            copySectionAnchor(copyBtn);
+            return;
+          }
+
+          const relatedCard = e.target.closest(".docs-related-card");
+          if (relatedCard && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+            e.preventDefault();
+            const slug = relatedCard.getAttribute("data-related-slug");
+            if (slug) navigateToArticle(slug, "");
+            return;
+          }
+
           const srItem = e.target.closest(".docs-sr-item");
           if (srItem && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
             e.preventDefault();

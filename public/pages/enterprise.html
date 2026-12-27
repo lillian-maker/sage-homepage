@@ -7,6 +7,49 @@
   <title>企业服务 · Sage</title>
   <meta name="description" content="了解 Sage 标准产品与专项实施的合作方式、阶段成果及验收安排。" />
   <link rel="canonical" href="https://lillian-maker.github.io/sage-homepage/pages/enterprise.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://lillian-maker.github.io/sage-homepage/pages/enterprise.html" />
+  <link rel="alternate" hreflang="en" href="https://lillian-maker.github.io/sage-homepage/pages/enterprise.html?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://lillian-maker.github.io/sage-homepage/pages/enterprise.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Sage 如何以只读方式接入企业系统？业务数据会用于公共模型训练吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sage 通过官方 OAuth 只读接口连接 Amazon、Shopify、领星 / 赛盒 ERP 与财务账套，零密码托管、零买家 PII，所有外部写入须经审批确认。企业业务数据与私有知识 100% 隔离，绝不用于任何公共大模型训练。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "企业接入的四周实施阶段分别交付什么？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "第 1 周使用主力类目近 30 天脱敏账单完成历史回测并输出损益对比报告；第 2 周接入只读 ERP 与店铺接口，沉淀统一经营数据字典与净利规则库；第 3 周配置核心流程并将确认卡接入飞书或企微审批；第 4 周分岗带教并通过 14 天试运行验收单移交。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持云端专享空间与 VPC / 本地私有化部署吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支持。Sage 支持 10 席起企业专享云隔离空间、企业专有云 VPC 私有云，以及部署在企业自有服务器上的本地同构部署，数据与知识库可保留在企业内网闭环中。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "脱敏实测前是否签署保密协议？测试数据如何处理？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "是的。评估前先行签署双向保密协议（NDA），全链路读取与确认卡审批日志留痕可审计，脱敏测试数据在 90 天后自动清除。"
+        }
+      }
+    ]
+  }
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sage" />
   <meta property="og:locale" content="zh_CN" />
@@ -1217,6 +1260,57 @@
       flex-shrink: 0;
       margin-top: 2px;
     }
+    .en-sz-from-roi {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 20px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(57, 99, 151, 0.22);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+    .en-sz-from-roi[hidden] { display: none; }
+    .en-sz-from-roi-text strong {
+      color: var(--en-steel-deep);
+      font-weight: 600;
+    }
+    .en-sz-from-roi-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .en-sz-from-roi-close:hover {
+      background: #f8fafc;
+      border-color: rgba(57, 99, 151, 0.36);
+      color: var(--ink-primary);
+    }
+    .en-sz-from-roi-close:focus-visible {
+      outline: 2px solid var(--en-steel);
+      outline-offset: 2px;
+    }
+    .en-sz-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .en-sz-apply {
       display: inline-flex;
       align-items: center;
@@ -1240,6 +1334,37 @@
       transform: translateY(-1px);
     }
     .en-sz-apply:focus-visible {
+      outline: 2px solid var(--en-steel);
+      outline-offset: 2px;
+    }
+    .en-sz-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .en-sz-copy:hover {
+      background: #f8fafc;
+      border-color: rgba(57, 99, 151, 0.36);
+      color: var(--en-steel-deep);
+    }
+    .en-sz-copy.is-copied {
+      border-color: rgba(57, 99, 151, 0.42);
+      background: var(--en-steel-soft);
+      color: var(--en-steel-deep);
+    }
+    .en-sz-copy:focus-visible {
       outline: 2px solid var(--en-steel);
       outline-offset: 2px;
     }
@@ -1747,6 +1872,11 @@
           <p class="en-sub" id="en-sizing-sub">勾选团队规模、接入系统与合规要求，自动匹配部署路径并一键带入下方评估表单。</p>
         </div>
 
+        <div class="en-sz-from-roi" id="en-sz-from-roi" role="status" aria-live="polite" hidden>
+          <span class="en-sz-from-roi-text" id="en-sz-from-roi-text"></span>
+          <button type="button" class="en-sz-from-roi-close" id="en-sz-from-roi-close" aria-label="关闭提示">×</button>
+        </div>
+
         <div class="en-sz-grid">
           <div class="en-sz-controls">
             <div class="en-sz-group">
@@ -1827,7 +1957,10 @@
               </div>
             </div>
 
-            <button type="button" class="en-sz-apply" id="en-sizing-apply">带入配置并预约评估 ↓</button>
+            <div class="en-sz-actions">
+              <button type="button" class="en-sz-apply" id="en-sizing-apply">带入配置并预约评估 ↓</button>
+              <button type="button" class="en-sz-copy" id="en-sz-copy-link" aria-live="polite">复制自检配置链接</button>
+            </div>
             <p class="en-sz-note" id="en-sz-note">带入后仍可在下方自由调整，评估阶段不产生任何费用。</p>
           </aside>
         </div>
@@ -2400,6 +2533,10 @@
           sceneLbl: "匹配关注场景",
           sgLbl: "已匹配安全与治理保障",
           applyBtn: "带入配置并预约评估 ↓",
+          copyBtn: "复制自检配置链接",
+          copyDone: "已复制链接 ✓",
+          fromRoiBase: "已从毛利测算器带入规模口径",
+          fromRoiDismissAria: "关闭提示",
           note: "带入后仍可在下方自由调整，评估阶段不产生任何费用。",
           modeTagPrefix: "对应表单：",
           clearBtn: "清除带入",
@@ -2464,6 +2601,10 @@
           sceneLbl: "Matched Focus Scene",
           sgLbl: "Matched Security Safeguards",
           applyBtn: "Apply Config & Request Assessment ↓",
+          copyBtn: "Copy Checklist Link",
+          copyDone: "Link Copied ✓",
+          fromRoiBase: "Pre-filled from ROI Calculator",
+          fromRoiDismissAria: "Dismiss",
           note: "You can freely adjust any field below. Scoping carries zero fee.",
           modeTagPrefix: "Form track: ",
           clearBtn: "Clear",
@@ -2520,6 +2661,153 @@
       var CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
       var sizingEl = document.getElementById("en-sizing");
       var szApplyBtn = document.getElementById("en-sizing-apply");
+      var szCopyBtn = document.getElementById("en-sz-copy-link");
+      var szFromRoiBanner = document.getElementById("en-sz-from-roi");
+      var szFromRoiText = document.getElementById("en-sz-from-roi-text");
+      var szFromRoiClose = document.getElementById("en-sz-from-roi-close");
+      var szCopyTimer = null;
+      var szCopiedActive = false;
+      var roiHandoffActive = false;
+      var roiHandoffGmv = null;
+
+      var STACK_TOKEN_TO_VAL = {
+        amz: "Amazon",
+        shp: "Shopify",
+        lx: "领星 / 赛盒",
+        kd: "金蝶 / 自研库",
+        im: "飞书 / 企微 / 钉钉"
+      };
+      var STACK_VAL_TO_TOKEN = {
+        "Amazon": "amz",
+        "Shopify": "shp",
+        "领星 / 赛盒": "lx",
+        "金蝶 / 自研库": "kd",
+        "飞书 / 企微 / 钉钉": "im"
+      };
+      var VALID_SEATS = { s10: 1, s26: 1, s80: 1 };
+      var VALID_STORES = { st5: 1, st16: 1, st50: 1 };
+      var VALID_SEC = { iso: 1, im: 1, vpc: 1, eu: 1, nda: 1 };
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.style.top = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function hydrateSizingFromUrl() {
+        if (!sizingEl) return;
+        var q = new URLSearchParams(location.search);
+        var seatParam = q.get("sz_seats");
+        if (seatParam && VALID_SEATS[seatParam]) {
+          var sr = sizingEl.querySelector('input[name="sz-seats"][value="' + seatParam + '"]');
+          if (sr) sr.checked = true;
+        }
+        var storeParam = q.get("sz_stores");
+        if (storeParam && VALID_STORES[storeParam]) {
+          var tr = sizingEl.querySelector('input[name="sz-stores"][value="' + storeParam + '"]');
+          if (tr) tr.checked = true;
+        }
+        if (q.has("sz_stack")) {
+          var rawStacks = (q.get("sz_stack") || "").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+          var wantedStacks = {};
+          rawStacks.forEach(function (tok) {
+            if (STACK_TOKEN_TO_VAL[tok]) wantedStacks[STACK_TOKEN_TO_VAL[tok]] = 1;
+          });
+          sizingEl.querySelectorAll('input[name="sz-stack"]').forEach(function (cb) {
+            cb.checked = !!wantedStacks[cb.value];
+          });
+        }
+        if (q.has("sz_sec")) {
+          var rawSecs = (q.get("sz_sec") || "").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+          var wantedSecs = {};
+          rawSecs.forEach(function (tok) {
+            if (VALID_SEC[tok]) wantedSecs[tok] = 1;
+          });
+          sizingEl.querySelectorAll('input[name="sz-sec"]').forEach(function (cb) {
+            cb.checked = !!wantedSecs[cb.value];
+          });
+        }
+        if (q.get("from") === "roi") {
+          roiHandoffActive = true;
+          var rawGmv = q.get("gmv");
+          if (rawGmv !== null && rawGmv.trim() !== "") {
+            var parsedGmv = parseFloat(rawGmv);
+            if (isFinite(parsedGmv) && parsedGmv > 0) {
+              roiHandoffGmv = parsedGmv;
+            }
+          }
+        }
+      }
+
+      function renderFromRoiBanner() {
+        if (!szFromRoiBanner || !szFromRoiText || !szFromRoiClose) return;
+        if (!roiHandoffActive) {
+          szFromRoiBanner.hidden = true;
+          return;
+        }
+        var lang = getLang();
+        var dict = SIZING_I18N[lang] || SIZING_I18N.zh;
+        var html = "<strong>" + esc(dict.fromRoiBase) + "</strong>";
+        if (roiHandoffGmv !== null) {
+          if (lang === "en") {
+            var rmb = roiHandoffGmv * 10000;
+            var gmvLabel = rmb >= 1000000
+              ? "¥" + (rmb / 1000000).toFixed(2) + "M"
+              : "¥" + (rmb / 1000).toFixed(1) + "K";
+            html += " · Est. Monthly GMV " + esc(gmvLabel);
+          } else {
+            html += " · 预估月 GMV ¥" + esc(roiHandoffGmv.toFixed(1)) + " 万";
+          }
+        }
+        szFromRoiText.innerHTML = html;
+        szFromRoiClose.setAttribute("aria-label", dict.fromRoiDismissAria);
+        szFromRoiBanner.hidden = false;
+      }
+
+      function buildSizingShareUrl() {
+        var st = getSizingState();
+        var stackTokens = st.stacks.map(function (v) { return STACK_VAL_TO_TOKEN[v]; }).filter(Boolean);
+        var q = new URLSearchParams();
+        q.set("sz_seats", st.seats);
+        q.set("sz_stores", st.stores);
+        q.set("sz_stack", stackTokens.join(","));
+        q.set("sz_sec", st.secs.join(","));
+        q.set("lang", getLang());
+        return location.origin + location.pathname + "?" + q.toString() + "#en-sizing";
+      }
+
+      function showSizingCopied() {
+        if (!szCopyBtn) return;
+        var dict = SIZING_I18N[getLang()] || SIZING_I18N.zh;
+        szCopiedActive = true;
+        szCopyBtn.textContent = dict.copyDone;
+        szCopyBtn.classList.add("is-copied");
+        if (szCopyTimer) clearTimeout(szCopyTimer);
+        szCopyTimer = setTimeout(function () {
+          szCopiedActive = false;
+          if (!szCopyBtn) return;
+          var d = SIZING_I18N[getLang()] || SIZING_I18N.zh;
+          szCopyBtn.textContent = d.copyBtn;
+          szCopyBtn.classList.remove("is-copied");
+          szCopyTimer = null;
+        }, 2200);
+      }
 
       function getSizingState() {
         var seatsEl = sizingEl ? sizingEl.querySelector('input[name="sz-seats"]:checked') : null;
@@ -2581,7 +2869,9 @@
         document.getElementById("en-sz-scene").textContent = sceneLabel;
         document.getElementById("en-sz-sg-lbl").textContent = dict.sgLbl;
         document.getElementById("en-sizing-apply").textContent = dict.applyBtn;
+        if (szCopyBtn) szCopyBtn.textContent = szCopiedActive ? dict.copyDone : dict.copyBtn;
         document.getElementById("en-sz-note").textContent = dict.note;
+        renderFromRoiBanner();
 
         var labelMap = {
           "seats.s10": dict.seats.s10,
@@ -2641,10 +2931,28 @@
       }
 
       if (sizingEl) {
+        hydrateSizingFromUrl();
         sizingEl.addEventListener("change", function () {
           renderSizing();
         });
         renderSizing();
+      }
+      if (szFromRoiClose) {
+        szFromRoiClose.addEventListener("click", function () {
+          roiHandoffActive = false;
+          renderFromRoiBanner();
+        });
+      }
+      if (szCopyBtn) {
+        szCopyBtn.addEventListener("click", function () {
+          var url = buildSizingShareUrl();
+          szCopyBtn.dataset.lastUrl = url;
+          copyTextWithFallback(url).then(function () {
+            showSizingCopied();
+          }, function () {
+            showSizingCopied();
+          });
+        });
       }
 
       function setMode(val) {

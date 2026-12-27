@@ -123,7 +123,7 @@
         </nav>
 
         <div class="sage-actions">
-          <button type="button" class="sage-lang-btn" id="sage-lang-toggle" data-lang-toggle="true" aria-label="Switch to English">${ICONS.globe}<span data-lang-label>EN</span></button>
+          <button type="button" class="sage-lang-btn" id="sage-lang-toggle" data-lang-toggle="true" aria-label="Switch to English">${ICONS.globe}<span data-lang-label>中文</span></button>
           <a class="sage-action-login" href="auth.html?return=${returnEncoded}">登录</a>
           <a class="sage-action-download" href="download.html">下载 Sage</a>
           <button type="button" class="sage-mobile-btn" id="sage-mobile-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="sage-mobile-menu">
@@ -149,7 +149,7 @@
         <a href="billing.html">订阅与账单</a>
         <div class="sage-mobile-lang-row">
           <span class="sage-mobile-lang-label">语言</span>
-          <button type="button" class="sage-lang-btn" id="sage-mobile-lang-toggle" data-lang-toggle="true" aria-label="Switch to English">${ICONS.globe}<span data-lang-label>EN</span></button>
+          <button type="button" class="sage-lang-btn" id="sage-mobile-lang-toggle" data-lang-toggle="true" aria-label="Switch to English">${ICONS.globe}<span data-lang-label>中文</span></button>
         </div>
         <a href="auth.html?return=${returnEncoded}">登录</a>
         <div class="sage-mobile-cta-row">
@@ -187,7 +187,7 @@
         btn.setAttribute("aria-label", next === "zh" ? "Switch to English" : "切换为中文");
         const label = btn.querySelector("[data-lang-label]");
         if (label) {
-          label.textContent = next === "zh" ? "EN" : "中文";
+          label.textContent = next === "zh" ? "中文" : "EN";
         }
       });
     }

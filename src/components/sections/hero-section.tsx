@@ -41,13 +41,13 @@ export function HeroSection() {
           <TextEffect id="hero-title" className="hero-h1-single">
             {isEn ? (
               <span className="block whitespace-normal text-[clamp(27px,3.1vw,44px)] leading-[1.12] tracking-[-0.02em]">
-                <span className="hero-title-core block">AI-Native Team</span>
-                <span className="hero-title-prefix block">for Cross-Border Brands</span>
+                <span className="hero-title-core block">Your AI Team</span>
+                <span className="hero-title-prefix block">for Cross-Border Business</span>
               </span>
             ) : (
               <>
-                <span className="hero-title-prefix">出海品牌的 </span>
-                <span className="hero-title-core">AI 原生团队</span>
+                <span className="hero-title-prefix">出海生意，</span>
+                <span className="hero-title-core">交给 AI 团队</span>
               </>
             )}
           </TextEffect>
@@ -56,18 +56,17 @@ export function HeroSection() {
             <p className="hero-subtitle text-base text-pretty sm:text-lg">
               {isEn ? (
                 <>
-                  <span className="block">From sourcing and launch to growth, restock, and P&amp;L close.</span>
+                  <span className="block">Sourcing, launch, ads, restock, and P&amp;L — 53 AI specialists get it done.</span>
                   <span className="block">
-                    <span className="inline-block">53 AI specialists collaborate and cross-check—</span>
-                    <span className="inline-block">backed by evidence, approved by you.</span>
+                    <span className="inline-block">Every call shows its evidence. Every change waits for your go.</span>
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="block">帮你接手选品、建站、增长、补货到利润复盘等经营日常。</span>
+                  <span className="block">选品、上架、投放、补货、对账，53 位 AI 专家替你把事做完。</span>
                   <span className="block">
-                    <span className="inline-block">53 位 AI 专家分工协同、交叉复核，</span>
-                    <span className="inline-block">判断有据可查，关键行动由你确认。</span>
+                    <span className="inline-block">结论有出处，</span>
+                    <span className="inline-block">改动等你点头。</span>
                   </span>
                 </>
               )}
@@ -144,7 +143,7 @@ export function HeroSection() {
           href="#ecosystem"
           className="hero-scroll-cue pointer-events-auto inline-flex flex-col items-center px-3 py-0.5 text-caption font-medium text-hero-muted transition-colors hover:text-hero-fg"
         >
-          {isEn ? "Explore Sage Ecosystem" : "向下探索 Sage 生态"}
+          {isEn ? "See how Sage works" : "看看 Sage 怎么做生意"}
         </a>
       </div>
       <div

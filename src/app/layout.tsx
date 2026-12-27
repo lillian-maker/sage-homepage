@@ -13,14 +13,19 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE_TITLE = "Sage · 出海品牌的 AI 原生团队";
+const SITE_TITLE = "Sage · 出海生意，交给 AI 团队";
 const SITE_DESCRIPTION =
-  "Sage 是出海品牌的 AI 原生团队：Sage App、Sage Store 与工作台共享实时经营数据与权限体系。53 位 AI 专家分工协同、交叉复核，判断有据可查，关键行动由你确认。";
+  "Sage 是一支 53 位 AI 专家组成的出海团队：选品、上架、投放、补货、对账都能接手。结论有出处，改动等你确认。";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lillian-maker.github.io/sage-homepage/"),
   alternates: {
     canonical: "./",
+    languages: {
+      "zh-CN": "./",
+      en: "./?lang=en",
+      "x-default": "./",
+    },
   },
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
@@ -39,7 +44,7 @@ export const metadata: Metadata = {
         url: "assets/og/sage-share.jpg",
         width: 1200,
         height: 630,
-        alt: "Sage · 出海品牌的 AI 原生团队",
+        alt: "Sage · 出海生意，交给 AI 团队",
       },
     ],
   },
