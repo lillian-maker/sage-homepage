@@ -211,24 +211,24 @@ export function TeamSection() {
             >
               {isEn ? (
                 <>
-                  10 business scenarios,{" "}
-                  <span data-sm-count="53" className="tabular-nums">53</span> AI specialists
+                  10 business scenarios across{" "}
+                  <span data-sm-count="52" className="tabular-nums">52</span> daily workflows
                 </>
               ) : (
                 <>
-                  十大经营场景，<span data-sm-count="53" className="tabular-nums">53</span> 位 AI 专家动态协同
+                  十大经营场景，覆盖 <span data-sm-count="52" className="tabular-nums">52</span> 项跨境日常业务
                 </>
               )}
             </h2>
-            <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty lg:whitespace-nowrap lg:text-lg">
+            <p className="mt-3 text-base leading-[1.65] text-muted-foreground text-pretty xl:whitespace-nowrap lg:text-lg">
               {isEn ? (
                 <>
-                  Covering <span data-sm-count="52" className="tabular-nums">52</span> focus areas and{" "}
-                  <span data-sm-count="117" className="tabular-nums">117</span> live workflows—staffed dynamically and cross-reviewed.
+                  Across Amazon, Shopify, and TikTok Shop—<span data-sm-count="117" className="tabular-nums">117</span>{" "}
+                  workflows delivered as ready plans and sheets.
                 </>
               ) : (
                 <>
-                  覆盖 <span data-sm-count="52" className="tabular-nums">52</span> 项细分业务与 <span data-sm-count="117" className="tabular-nums">117</span> 项实际工作，按任务实时组队接力、独立复核交付。
+                  横跨 Amazon、Shopify 与 TikTok Shop，<span data-sm-count="117" className="tabular-nums">117</span> 项实务直接交付可用方案与表格。
                 </>
               )}
             </p>
@@ -442,14 +442,12 @@ export function TeamSection() {
                   <div className="mt-5 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 sm:auto-rows-fr">
                     {activeExperts.map((expert) => {
                       const isLead = expert.duty === "牵头";
-                      const isReview = expert.duty === "独立复核";
                       return (
                         <div
                           key={`${activeFocus.id}-${expert.name}-${expert.duty}`}
                           className={cn(
                             "team-expert-card h-full",
                             isLead && "duty-lead-card",
-                            isReview && "duty-review-card",
                           )}
                         >
                           <img
@@ -461,11 +459,7 @@ export function TeamSection() {
                             decoding="async"
                             className={cn(
                               "h-10 w-10 shrink-0 rounded-full object-cover",
-                              isLead
-                                ? "team-avatar-lead"
-                                : isReview
-                                  ? "team-avatar-review"
-                                  : "team-avatar-collab",
+                              isLead ? "team-avatar-lead" : "team-avatar-collab",
                             )}
                           />
                           <div className="min-w-0 flex-1">
@@ -473,18 +467,11 @@ export function TeamSection() {
                               <span className="text-sm font-semibold leading-tight text-foreground">
                                 {expert.name}
                               </span>
-                              <span
-                                className={cn(
-                                  "inline-flex items-center rounded-sm px-1.5 py-0.5 text-micro font-medium leading-none",
-                                  isLead
-                                    ? "duty-badge-lead"
-                                    : isReview
-                                      ? "duty-badge-review"
-                                      : "duty-badge-collab",
-                                )}
-                              >
-                                {isEn ? DUTY_LABEL_EN[expert.duty] : expert.duty}
-                              </span>
+                              {isLead ? (
+                                <span className="duty-badge-lead inline-flex items-center rounded-sm px-1.5 py-0.5 text-micro font-medium leading-none">
+                                  {isEn ? DUTY_LABEL_EN[expert.duty] : expert.duty}
+                                </span>
+                              ) : null}
                             </div>
                             <span className="mt-1 block truncate text-caption leading-snug text-muted-foreground">
                               {expert.role}
@@ -520,7 +507,7 @@ export function TeamSection() {
                   <div className="team-guardrail-box">
                     <div className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
                       <AppIcon name="shield-alert" size={14} className="shrink-0 text-[var(--gate-amber-deep)]" />
-                      <span>{isEn ? "Quality Gate" : "交付前把关"}</span>
+                      <span>{isEn ? "Operating Guardrails" : "经营红线"}</span>
                     </div>
                     <p className="mt-1 text-caption leading-relaxed text-muted-foreground">
                       {activeFocus.guardNote}
@@ -528,6 +515,22 @@ export function TeamSection() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div className="mt-4 flex items-center justify-end border-t border-border/70 pt-3">
+              <a
+                href="pages/team.html#roster"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-hover"
+              >
+                <span>
+                  {isEn ? "Explore all 53 AI specialists" : "查看全部 53 位岗位专家与分工"}
+                </span>
+                <AppIcon
+                  name="arrow-right"
+                  size={14}
+                  className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                />
+              </a>
             </div>
           </div>
         </InView>

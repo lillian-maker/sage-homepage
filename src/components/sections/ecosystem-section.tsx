@@ -343,8 +343,8 @@ export function EcosystemSection() {
                   </div>
                   <p className="mt-1.5 pl-8 text-caption font-normal leading-snug text-muted-foreground">
                     {isEn
-                      ? "Assign, approve, and accept work here"
-                      : "任务在这里交办、审批和验收"}
+                      ? "Dispatch work across surfaces and track outcomes in one view"
+                      : "跨端任务统一派发，进展与成果一屏汇总"}
                   </p>
                 </a>
 
@@ -483,8 +483,8 @@ export function EcosystemSection() {
                   </div>
                   <p className="mt-1 text-caption font-normal leading-snug text-hero-muted">
                     {isEn
-                      ? "Same numbers · Full audit trail · Approval before writes"
-                      : "口径一致 · 过程留痕 · 改动先确认"}
+                      ? "Single data source · Live sync · Shared plan access"
+                      : "数据同源 · 进度实时同步 · 权益跨端通用"}
                   </p>
                 </div>
               </div>
