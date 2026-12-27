@@ -73,6 +73,16 @@ const AUDIT_ROUTES = [
   "/pages/pricing.html",
   "/pages/download.html",
   "/pages/docs.html",
+  "/pages/auth.html",
+  "/pages/checkout.html?plan=pro&cycle=monthly",
+];
+
+const FOCUS_CONTRAST_ROUTES = [
+  "/pages/auth.html",
+  "/pages/checkout.html?plan=pro&cycle=monthly",
+  "/pages/enterprise.html",
+  "/pages/docs.html",
+  "/pages/pricing.html",
 ];
 
 const VIEWPORTS = [
@@ -86,6 +96,12 @@ const CWV_BUDGETS = {
   fcpMs: 2500,
   overflowPx: 1,
 };
+
+const PRESERVED_CJK_STRINGS = ["粤ICP备2026173751号"];
+const SKIP_LINK_SELECTOR = 'a[href="#main"], .au-skip-link, .sage-skip-link';
+const CONTRAST_TARGET_SELECTOR =
+  "h1, h2, .ds-btn-primary, .au-submit-btn, #au-submit-btn, .en-track-btn.is-steel, .sage-action-download";
+const TAB_CHECK_STEPS = 5;
 
 const IGNORED_404_SUBSTRINGS = ["Sage-0.3.0-arm64.dmg"];
 
@@ -108,6 +124,47 @@ function formatMs(val) {
 
 function formatCls(val) {
   return val === null || val === undefined ? "n/a" : Number(val).toFixed(3);
+}
+
+function formatErrCount(consoleCount, pageCount, httpCount) {
+  const total = consoleCount + pageCount + httpCount;
+  if (total === 0) return "0";
+  const parts = [];
+  if (consoleCount > 0) parts.push(`${consoleCount}c`);
+  if (pageCount > 0) parts.push(`${pageCount}p`);
+  if (httpCount > 0) parts.push(`${httpCount}h`);
+  return `${total} (${parts.join("/")})`;
+}
+
+function buildEnUrl(baseUrl, route) {
+  const url = new URL(route, baseUrl);
+  url.searchParams.set("lang", "en");
+  return url.toString();
+}
+
+function attachErrorListeners(page) {
+  const consoleErrors = [];
+  const pageErrors = [];
+  const httpErrors = [];
+
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text());
+  });
+  page.on("pageerror", (err) => {
+    pageErrors.push(String(err));
+  });
+  page.on("response", (res) => {
+    const status = res.status();
+    const url = res.url();
+    if (
+      status >= 400 &&
+      !IGNORED_404_SUBSTRINGS.some((needle) => url.includes(needle))
+    ) {
+      httpErrors.push(`${status} ${url}`);
+    }
+  });
+
+  return { consoleErrors, pageErrors, httpErrors };
 }
 
 function walkFiles(dir) {
@@ -336,233 +393,202 @@ async function closeServer(server) {
   });
 }
 
-async function runCwvChecks() {
+async function runCwvSuite(browser, baseUrl) {
   const failures = [];
   const rows = [];
-  const { chromium } = loadPlaywright();
-  const executablePath = findChromiumExecutable();
-  const { server, baseUrl } = await startStaticServer(OUT_DIR);
-  let browser;
 
-  try {
-    browser = await chromium.launch({ headless: true, executablePath });
+  for (const vp of VIEWPORTS) {
+    for (const route of AUDIT_ROUTES) {
+      const context = await browser.newContext({
+        viewport: { width: vp.width, height: vp.height },
+      });
+      const page = await context.newPage();
+      const { consoleErrors, pageErrors, httpErrors } = attachErrorListeners(page);
 
-    for (const vp of VIEWPORTS) {
-      for (const route of AUDIT_ROUTES) {
-        const context = await browser.newContext({
-          viewport: { width: vp.width, height: vp.height },
-        });
-        const page = await context.newPage();
+      await page.addInitScript(() => {
+        window.__cwv = { fcp: null, lcp: null, cls: 0 };
+        try {
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (entry.name === "first-contentful-paint") {
+                window.__cwv.fcp = entry.startTime;
+              }
+            }
+          }).observe({ type: "paint", buffered: true });
+        } catch {}
+        try {
+          new PerformanceObserver((list) => {
+            const entries = list.getEntries();
+            if (entries.length > 0) {
+              window.__cwv.lcp = entries[entries.length - 1].startTime;
+            }
+          }).observe({ type: "largest-contentful-paint", buffered: true });
+        } catch {}
+        try {
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (!entry.hadRecentInput) {
+                window.__cwv.cls += entry.value;
+              }
+            }
+          }).observe({ type: "layout-shift", buffered: true });
+        } catch {}
+      });
 
-        const consoleErrors = [];
-        const pageErrors = [];
-        const httpErrors = [];
+      await page.goto(baseUrl + route, {
+        waitUntil: "networkidle",
+        timeout: 30000,
+      });
+      await page.evaluate(() =>
+        document.fonts && document.fonts.ready ? document.fonts.ready : undefined
+      );
+      await page.waitForTimeout(350);
 
-        page.on("console", (msg) => {
-          if (msg.type() === "error") consoleErrors.push(msg.text());
-        });
-        page.on("pageerror", (err) => {
-          pageErrors.push(String(err));
-        });
-        page.on("response", (res) => {
-          const status = res.status();
-          const url = res.url();
-          if (
-            status >= 400 &&
-            !IGNORED_404_SUBSTRINGS.some((needle) => url.includes(needle))
-          ) {
-            httpErrors.push(`${status} ${url}`);
+      const metrics = await page.evaluate(() => {
+        const nav = performance.getEntriesByType("navigation")[0];
+        const resources = performance.getEntriesByType("resource");
+        const navBytes = nav ? nav.transferSize || nav.encodedBodySize || 0 : 0;
+        const resBytes = resources.reduce(
+          (sum, r) => sum + (r.transferSize || r.encodedBodySize || 0),
+          0
+        );
+        const fcpEntry = performance
+          .getEntriesByType("paint")
+          .find((e) => e.name === "first-contentful-paint");
+        const fcp =
+          window.__cwv && window.__cwv.fcp !== null
+            ? window.__cwv.fcp
+            : fcpEntry
+              ? fcpEntry.startTime
+              : null;
+        const lcp = window.__cwv ? window.__cwv.lcp : null;
+        const cls = window.__cwv ? window.__cwv.cls : 0;
+        const dcl = nav ? nav.domContentLoadedEventEnd : null;
+        const overflowPx = Math.max(
+          0,
+          Math.round(document.documentElement.scrollWidth - window.innerWidth)
+        );
+        return {
+          fcp,
+          lcp,
+          cls,
+          dcl,
+          totalKiB: (navBytes + resBytes) / 1024,
+          overflowPx,
+        };
+      });
+
+      // Scroll through page if lazy images exist so below-the-fold images trigger and finish loading
+      const hasLazyImgs = await page.evaluate(
+        () => document.querySelectorAll('img[loading="lazy"]').length > 0
+      );
+      if (hasLazyImgs) {
+        await page.evaluate(async () => {
+          const step = Math.max(400, window.innerHeight - 100);
+          for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+            window.scrollTo({ top: y, behavior: "instant" });
+            await new Promise((r) => setTimeout(r, 80));
           }
-        });
-
-        await page.addInitScript(() => {
-          window.__cwv = { fcp: null, lcp: null, cls: 0 };
-          try {
-            new PerformanceObserver((list) => {
-              for (const entry of list.getEntries()) {
-                if (entry.name === "first-contentful-paint") {
-                  window.__cwv.fcp = entry.startTime;
-                }
-              }
-            }).observe({ type: "paint", buffered: true });
-          } catch {}
-          try {
-            new PerformanceObserver((list) => {
-              const entries = list.getEntries();
-              if (entries.length > 0) {
-                window.__cwv.lcp = entries[entries.length - 1].startTime;
-              }
-            }).observe({ type: "largest-contentful-paint", buffered: true });
-          } catch {}
-          try {
-            new PerformanceObserver((list) => {
-              for (const entry of list.getEntries()) {
-                if (!entry.hadRecentInput) {
-                  window.__cwv.cls += entry.value;
-                }
-              }
-            }).observe({ type: "layout-shift", buffered: true });
-          } catch {}
-        });
-
-        await page.goto(baseUrl + route, {
-          waitUntil: "networkidle",
-          timeout: 30000,
-        });
-        await page.evaluate(() =>
-          document.fonts && document.fonts.ready ? document.fonts.ready : undefined
-        );
-        await page.waitForTimeout(350);
-
-        const metrics = await page.evaluate(() => {
-          const nav = performance.getEntriesByType("navigation")[0];
-          const resources = performance.getEntriesByType("resource");
-          const navBytes = nav ? nav.transferSize || nav.encodedBodySize || 0 : 0;
-          const resBytes = resources.reduce(
-            (sum, r) => sum + (r.transferSize || r.encodedBodySize || 0),
-            0
-          );
-          const fcpEntry = performance
-            .getEntriesByType("paint")
-            .find((e) => e.name === "first-contentful-paint");
-          const fcp =
-            window.__cwv && window.__cwv.fcp !== null
-              ? window.__cwv.fcp
-              : fcpEntry
-                ? fcpEntry.startTime
-                : null;
-          const lcp = window.__cwv ? window.__cwv.lcp : null;
-          const cls = window.__cwv ? window.__cwv.cls : 0;
-          const dcl = nav ? nav.domContentLoadedEventEnd : null;
-          const overflowPx = Math.max(
-            0,
-            Math.round(document.documentElement.scrollWidth - window.innerWidth)
-          );
-          return {
-            fcp,
-            lcp,
-            cls,
-            dcl,
-            totalKiB: (navBytes + resBytes) / 1024,
-            overflowPx,
-          };
-        });
-
-        // Scroll through page if lazy images exist so below-the-fold images trigger and finish loading
-        const hasLazyImgs = await page.evaluate(
-          () => document.querySelectorAll('img[loading="lazy"]').length > 0
-        );
-        if (hasLazyImgs) {
-          await page.evaluate(async () => {
-            const step = Math.max(400, window.innerHeight - 100);
-            for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
-              window.scrollTo({ top: y, behavior: "instant" });
-              await new Promise((r) => setTimeout(r, 80));
-            }
-            window.scrollTo({
-              top: document.documentElement.scrollHeight,
-              behavior: "instant",
-            });
-            await new Promise((r) => setTimeout(r, 150));
-            const pending = Array.from(document.querySelectorAll("img")).filter(
-              (img) => img.getClientRects().length > 0 && !img.complete
-            );
-            if (pending.length > 0) {
-              await Promise.race([
-                Promise.all(
-                  pending.map(
-                    (img) =>
-                      new Promise((resolve) => {
-                        img.addEventListener("load", resolve, { once: true });
-                        img.addEventListener("error", resolve, { once: true });
-                      })
-                  )
-                ),
-                new Promise((r) => setTimeout(r, 5000)),
-              ]);
-            }
-            window.scrollTo({ top: 0, behavior: "instant" });
+          window.scrollTo({
+            top: document.documentElement.scrollHeight,
+            behavior: "instant",
           });
-          await page
-            .waitForLoadState("networkidle", { timeout: 5000 })
-            .catch(() => {});
-          await page.waitForTimeout(200);
-        }
-
-        const brokenImages = await page.evaluate(() => {
-          const imgs = Array.from(document.querySelectorAll("img"));
-          return imgs
-            .filter((img) => {
-              const src = img.getAttribute("src") || img.currentSrc || "";
-              if (!src) return false;
-              // Display-none responsive duplicates / hidden menus are intentionally deferred by loading="lazy"
-              if (
-                img.getAttribute("loading") === "lazy" &&
-                img.getClientRects().length === 0
-              ) {
-                return false;
-              }
-              return !img.complete || img.naturalWidth === 0;
-            })
-            .map((img) => img.currentSrc || img.getAttribute("src") || "(empty)");
+          await new Promise((r) => setTimeout(r, 150));
+          const pending = Array.from(document.querySelectorAll("img")).filter(
+            (img) => img.getClientRects().length > 0 && !img.complete
+          );
+          if (pending.length > 0) {
+            await Promise.race([
+              Promise.all(
+                pending.map(
+                  (img) =>
+                    new Promise((resolve) => {
+                      img.addEventListener("load", resolve, { once: true });
+                      img.addEventListener("error", resolve, { once: true });
+                    })
+                )
+              ),
+              new Promise((r) => setTimeout(r, 5000)),
+            ]);
+          }
+          window.scrollTo({ top: 0, behavior: "instant" });
         });
-
-        const issueList = [];
-        if (metrics.cls > CWV_BUDGETS.cls) {
-          issueList.push(`CLS ${formatCls(metrics.cls)} > ${CWV_BUDGETS.cls.toFixed(2)}`);
-        }
-        if (metrics.lcp !== null && metrics.lcp > CWV_BUDGETS.lcpMs) {
-          issueList.push(`LCP ${formatMs(metrics.lcp)} > ${CWV_BUDGETS.lcpMs} ms`);
-        }
-        if (metrics.fcp !== null && metrics.fcp > CWV_BUDGETS.fcpMs) {
-          issueList.push(`FCP ${formatMs(metrics.fcp)} > ${CWV_BUDGETS.fcpMs} ms`);
-        }
-        if (brokenImages.length > 0) {
-          issueList.push(`broken imgs: ${brokenImages.join(", ")}`);
-        }
-        if (consoleErrors.length > 0) {
-          issueList.push(`console errors (${consoleErrors.length}): ${consoleErrors[0]}`);
-        }
-        if (pageErrors.length > 0) {
-          issueList.push(`page errors (${pageErrors.length}): ${pageErrors[0]}`);
-        }
-        if (httpErrors.length > 0) {
-          issueList.push(`HTTP>=400 (${httpErrors.length}): ${httpErrors[0]}`);
-        }
-        if (metrics.overflowPx > CWV_BUDGETS.overflowPx) {
-          issueList.push(`overflow ${metrics.overflowPx}px > ${CWV_BUDGETS.overflowPx}px`);
-        }
-
-        if (issueList.length > 0) {
-          failures.push(`${route} @ ${vp.width}×${vp.height}: ${issueList.join("; ")}`);
-        }
-
-        rows.push({
-          route,
-          viewport: `${vp.width}×${vp.height}`,
-          fcp: metrics.fcp,
-          lcp: metrics.lcp,
-          cls: metrics.cls,
-          dcl: metrics.dcl,
-          totalKiB: metrics.totalKiB,
-          brokenCount: brokenImages.length,
-          consoleCount: consoleErrors.length,
-          pageCount: pageErrors.length,
-          httpCount: httpErrors.length,
-          overflowPx: metrics.overflowPx,
-          ok: issueList.length === 0,
-        });
-
-        await context.close();
+        await page
+          .waitForLoadState("networkidle", { timeout: 5000 })
+          .catch(() => {});
+        await page.waitForTimeout(200);
       }
+
+      const brokenImages = await page.evaluate(() => {
+        const imgs = Array.from(document.querySelectorAll("img"));
+        return imgs
+          .filter((img) => {
+            const src = img.getAttribute("src") || img.currentSrc || "";
+            if (!src) return false;
+            // Display-none responsive duplicates / hidden menus are intentionally deferred by loading="lazy"
+            if (
+              img.getAttribute("loading") === "lazy" &&
+              img.getClientRects().length === 0
+            ) {
+              return false;
+            }
+            return !img.complete || img.naturalWidth === 0;
+          })
+          .map((img) => img.currentSrc || img.getAttribute("src") || "(empty)");
+      });
+
+      const issueList = [];
+      if (metrics.cls > CWV_BUDGETS.cls) {
+        issueList.push(`CLS ${formatCls(metrics.cls)} > ${CWV_BUDGETS.cls.toFixed(2)}`);
+      }
+      if (metrics.lcp !== null && metrics.lcp > CWV_BUDGETS.lcpMs) {
+        issueList.push(`LCP ${formatMs(metrics.lcp)} > ${CWV_BUDGETS.lcpMs} ms`);
+      }
+      if (metrics.fcp !== null && metrics.fcp > CWV_BUDGETS.fcpMs) {
+        issueList.push(`FCP ${formatMs(metrics.fcp)} > ${CWV_BUDGETS.fcpMs} ms`);
+      }
+      if (brokenImages.length > 0) {
+        issueList.push(`broken imgs: ${brokenImages.join(", ")}`);
+      }
+      if (consoleErrors.length > 0) {
+        issueList.push(`console errors (${consoleErrors.length}): ${consoleErrors[0]}`);
+      }
+      if (pageErrors.length > 0) {
+        issueList.push(`page errors (${pageErrors.length}): ${pageErrors[0]}`);
+      }
+      if (httpErrors.length > 0) {
+        issueList.push(`HTTP>=400 (${httpErrors.length}): ${httpErrors[0]}`);
+      }
+      if (metrics.overflowPx > CWV_BUDGETS.overflowPx) {
+        issueList.push(`overflow ${metrics.overflowPx}px > ${CWV_BUDGETS.overflowPx}px`);
+      }
+
+      if (issueList.length > 0) {
+        failures.push(`[CWV] ${route} @ ${vp.width}×${vp.height}: ${issueList.join("; ")}`);
+      }
+
+      rows.push({
+        route,
+        viewport: `${vp.width}×${vp.height}`,
+        fcp: metrics.fcp,
+        lcp: metrics.lcp,
+        cls: metrics.cls,
+        dcl: metrics.dcl,
+        totalKiB: metrics.totalKiB,
+        brokenCount: brokenImages.length,
+        consoleCount: consoleErrors.length,
+        pageCount: pageErrors.length,
+        httpCount: httpErrors.length,
+        overflowPx: metrics.overflowPx,
+        ok: issueList.length === 0,
+      });
+
+      await context.close();
     }
-  } finally {
-    if (browser) await browser.close();
-    await closeServer(server);
   }
 
   const mdLines = [
-    "## Real-Browser CWV & Health Check",
+    `## Core Web Vitals & Route Health (${rows.length} pairs)`,
     "",
     `Budgets: \`FCP <= ${CWV_BUDGETS.fcpMs} ms\`, \`LCP <= ${CWV_BUDGETS.lcpMs} ms\`, \`CLS <= ${CWV_BUDGETS.cls.toFixed(2)}\`, \`overflow <= ${CWV_BUDGETS.overflowPx} px\`, \`0\` broken imgs / console / page / HTTP >= 400 errors.`,
     "",
@@ -580,6 +606,496 @@ async function runCwvChecks() {
   return { failures, md: mdLines.join("\n") };
 }
 
+async function runEnBilingualSuite(browser, baseUrl) {
+  const failures = [];
+  const rows = [];
+
+  for (const route of AUDIT_ROUTES) {
+    const enUrl = buildEnUrl(baseUrl, route);
+    const issueList = [];
+
+    // Desktop 1440×900: lang="en", zero CJK leak, zero errors
+    const dCtx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+    });
+    const dPage = await dCtx.newPage();
+    const dErrs = attachErrorListeners(dPage);
+
+    await dPage.goto(enUrl, { waitUntil: "networkidle", timeout: 30000 });
+    await dPage.evaluate(() =>
+      document.fonts && document.fonts.ready ? document.fonts.ready : undefined
+    );
+    await dPage.waitForTimeout(350);
+
+    const enAudit = await dPage.evaluate((preservedList) => {
+      const lang = document.documentElement.lang || "";
+      const cjkGlobalRe = /[\u4e00-\u9fff]/g;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let cjkCharCount = 0;
+      const samples = [];
+      const seenSamples = new Set();
+
+      let node = walker.nextNode();
+      while (node) {
+        const raw = node.nodeValue || "";
+        if (raw.trim()) {
+          const el = node.parentElement;
+          if (
+            el &&
+            !el.closest("script, style, noscript, template, [hidden], [data-lang-toggle]")
+          ) {
+            const rects = el.getClientRects();
+            if (rects.length > 0) {
+              const cs = getComputedStyle(el);
+              if (
+                cs.display !== "none" &&
+                cs.visibility !== "hidden" &&
+                cs.visibility !== "collapse"
+              ) {
+                let cleaned = raw;
+                for (const preserved of preservedList) {
+                  if (cleaned.includes(preserved)) {
+                    cleaned = cleaned.split(preserved).join("");
+                  }
+                }
+                const matches = cleaned.match(cjkGlobalRe);
+                if (matches && matches.length > 0) {
+                  cjkCharCount += matches.length;
+                  const snippet = cleaned.trim().replace(/\s+/g, " ").slice(0, 60);
+                  const tag = el.tagName.toLowerCase();
+                  const key = `${tag}:${snippet}`;
+                  if (samples.length < 5 && !seenSamples.has(key)) {
+                    seenSamples.add(key);
+                    samples.push(`<${tag}> "${snippet}"`);
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = walker.nextNode();
+      }
+
+      return { lang, cjkCharCount, samples };
+    }, PRESERVED_CJK_STRINGS);
+
+    await dCtx.close();
+
+    if (enAudit.lang !== "en") {
+      issueList.push(`html[lang]="${enAudit.lang}" !== "en"`);
+    }
+    if (enAudit.cjkCharCount > 0) {
+      issueList.push(
+        `CJK leak (${enAudit.cjkCharCount} chars): ${enAudit.samples.join(" | ")}`
+      );
+    }
+    if (dErrs.consoleErrors.length > 0) {
+      issueList.push(`desktop console (${dErrs.consoleErrors.length}): ${dErrs.consoleErrors[0]}`);
+    }
+    if (dErrs.pageErrors.length > 0) {
+      issueList.push(`desktop pageerr (${dErrs.pageErrors.length}): ${dErrs.pageErrors[0]}`);
+    }
+    if (dErrs.httpErrors.length > 0) {
+      issueList.push(`desktop HTTP>=400 (${dErrs.httpErrors.length}): ${dErrs.httpErrors[0]}`);
+    }
+
+    // Mobile 390×844: overflow <= 1px, zero errors
+    const mCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+    });
+    const mPage = await mCtx.newPage();
+    const mErrs = attachErrorListeners(mPage);
+
+    await mPage.goto(enUrl, { waitUntil: "networkidle", timeout: 30000 });
+    await mPage.evaluate(() =>
+      document.fonts && document.fonts.ready ? document.fonts.ready : undefined
+    );
+    await mPage.waitForTimeout(350);
+
+    const mobileOverflowPx = await mPage.evaluate(() =>
+      Math.max(0, Math.round(document.documentElement.scrollWidth - window.innerWidth))
+    );
+
+    await mCtx.close();
+
+    if (mobileOverflowPx > CWV_BUDGETS.overflowPx) {
+      issueList.push(
+        `mobile 390px overflow ${mobileOverflowPx}px > ${CWV_BUDGETS.overflowPx}px`
+      );
+    }
+    if (mErrs.consoleErrors.length > 0) {
+      issueList.push(`mobile console (${mErrs.consoleErrors.length}): ${mErrs.consoleErrors[0]}`);
+    }
+    if (mErrs.pageErrors.length > 0) {
+      issueList.push(`mobile pageerr (${mErrs.pageErrors.length}): ${mErrs.pageErrors[0]}`);
+    }
+    if (mErrs.httpErrors.length > 0) {
+      issueList.push(`mobile HTTP>=400 (${mErrs.httpErrors.length}): ${mErrs.httpErrors[0]}`);
+    }
+
+    if (issueList.length > 0) {
+      failures.push(`[EN-i18n] ${route}: ${issueList.join("; ")}`);
+    }
+
+    rows.push({
+      route,
+      lang: enAudit.lang,
+      cjkCharCount: enAudit.cjkCharCount,
+      desktopErr: formatErrCount(
+        dErrs.consoleErrors.length,
+        dErrs.pageErrors.length,
+        dErrs.httpErrors.length
+      ),
+      mobileOverflowPx,
+      mobileErr: formatErrCount(
+        mErrs.consoleErrors.length,
+        mErrs.pageErrors.length,
+        mErrs.httpErrors.length
+      ),
+      ok: issueList.length === 0,
+    });
+  }
+
+  const mdLines = [
+    `## Bilingual EN Zero-CJK & 390px Overflow (${rows.length} routes)`,
+    "",
+    `Checks (\`?lang=en\` / \`&lang=en\`): \`html.lang === "en"\`, \`0\` visible CJK chars (\`[\\u4e00-\\u9fff]\`, excluding \`[data-lang-toggle]\` and \`${PRESERVED_CJK_STRINGS.join(", ")}\`), mobile \`390px\` overflow \`<= ${CWV_BUDGETS.overflowPx} px\`, \`0\` console / page / HTTP >= 400 errors.`,
+    "",
+    "| Route | `lang` | CJK Leaks | Desktop Err | 390px Overflow | Mobile Err | Status |",
+    "| --- | :---: | ---: | :---: | ---: | :---: | :---: |",
+  ];
+
+  for (const r of rows) {
+    mdLines.push(
+      `| \`${r.route}\` | \`${r.lang || "(empty)"}\` | ${r.cjkCharCount} | ${r.desktopErr} | ${r.mobileOverflowPx}px | ${r.mobileErr} | ${r.ok ? "PASS" : "FAIL"} |`
+    );
+  }
+  mdLines.push("");
+
+  return { failures, md: mdLines.join("\n") };
+}
+
+async function runFocusContrastSuite(browser, baseUrl) {
+  const failures = [];
+  const rows = [];
+
+  for (const route of FOCUS_CONTRAST_ROUTES) {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+    });
+    const page = await context.newPage();
+    const issueList = [];
+
+    await page.goto(baseUrl + route, { waitUntil: "networkidle", timeout: 30000 });
+    await page.evaluate(() =>
+      document.fonts && document.fonts.ready ? document.fonts.ready : undefined
+    );
+    await page.waitForTimeout(250);
+
+    // 1. Skip link existence + first Tab focus + visible bounding box
+    const skipExists = await page.evaluate(
+      (sel) => Boolean(document.querySelector(sel)),
+      SKIP_LINK_SELECTOR
+    );
+    await page.keyboard.press("Tab");
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+    );
+
+    const firstFocus = await page.evaluate((sel) => {
+      const el = document.activeElement;
+      if (!el || el === document.body || el === document.documentElement) {
+        return { matched: false, visible: false, tag: "body", width: 0, height: 0 };
+      }
+      const rect = el.getBoundingClientRect();
+      return {
+        matched: el.matches(sel),
+        visible: rect.width > 0 && rect.height > 0,
+        tag: el.tagName.toLowerCase(),
+        width: Math.round(rect.width),
+        height: Math.round(rect.height),
+      };
+    }, SKIP_LINK_SELECTOR);
+
+    const skipOk = skipExists && firstFocus.matched && firstFocus.visible;
+    if (!skipExists) {
+      issueList.push(`missing skip link (${SKIP_LINK_SELECTOR})`);
+    } else if (!firstFocus.matched) {
+      issueList.push(`first Tab focused <${firstFocus.tag}> instead of skip link`);
+    } else if (!firstFocus.visible) {
+      issueList.push(`skip link focused but bounding box is ${firstFocus.width}×${firstFocus.height}`);
+    }
+
+    // 2. Press Tab 5 times and verify focus moves across valid focusable elements without getting trapped on body
+    const tabTrace = [];
+    for (let i = 0; i < TAB_CHECK_STEPS; i++) {
+      await page.keyboard.press("Tab");
+      const info = await page.evaluate(() => {
+        const el = document.activeElement;
+        if (!el || el === document.body || el === document.documentElement) {
+          return { isBody: true, sig: "body" };
+        }
+        const tag = el.tagName.toLowerCase();
+        const id = el.id ? `#${el.id}` : "";
+        const href = el.getAttribute("href") ? `[href=${el.getAttribute("href")}]` : "";
+        const text = (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 20);
+        return { isBody: false, sig: `${tag}${id}${href}:${text}` };
+      });
+      tabTrace.push(info);
+    }
+
+    const bodyStops = tabTrace.filter((t) => t.isBody).length;
+    const distinctFocusCount = new Set(tabTrace.filter((t) => !t.isBody).map((t) => t.sig)).size;
+    const tabOk = bodyStops === 0 && distinctFocusCount >= 2;
+    if (!tabOk) {
+      issueList.push(
+        `Tab ${TAB_CHECK_STEPS}x check failed (bodyStops=${bodyStops}, distinct=${distinctFocusCount})`
+      );
+    }
+
+    // 3. Deterministic WCAG 2.1 contrast sanity check
+    const contrastResult = await page.evaluate((selector) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = 1;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+      function parseColor(str) {
+        if (!str || str === "transparent") return [0, 0, 0, 0];
+        const rgbMatch = str.match(
+          /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[\s,/]+([\d.]+)(%?)?)?\s*\)$/i
+        );
+        if (rgbMatch) {
+          const r = Number.parseFloat(rgbMatch[1]);
+          const g = Number.parseFloat(rgbMatch[2]);
+          const b = Number.parseFloat(rgbMatch[3]);
+          let a = rgbMatch[4] !== undefined ? Number.parseFloat(rgbMatch[4]) : 1;
+          if (rgbMatch[5] === "%") a /= 100;
+          return [r, g, b, Math.min(1, Math.max(0, a))];
+        }
+        const srgbMatch = str.match(
+          /^color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+)(%?)?)?\s*\)$/i
+        );
+        if (srgbMatch) {
+          const r = Number.parseFloat(srgbMatch[1]) * 255;
+          const g = Number.parseFloat(srgbMatch[2]) * 255;
+          const b = Number.parseFloat(srgbMatch[3]) * 255;
+          let a = srgbMatch[4] !== undefined ? Number.parseFloat(srgbMatch[4]) : 1;
+          if (srgbMatch[5] === "%") a /= 100;
+          return [r, g, b, Math.min(1, Math.max(0, a))];
+        }
+        if (ctx) {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = "rgba(0, 0, 0, 0)";
+          ctx.fillStyle = str;
+          ctx.fillRect(0, 0, 1, 1);
+          const data = ctx.getImageData(0, 0, 1, 1).data;
+          return [data[0], data[1], data[2], data[3] / 255];
+        }
+        return [0, 0, 0, 0];
+      }
+
+      function compositeOver(fg, bg) {
+        const a = fg[3];
+        if (a >= 0.999) return [fg[0], fg[1], fg[2], 1];
+        if (a <= 0.001) return bg;
+        const outA = a + bg[3] * (1 - a);
+        if (outA <= 0.001) return [0, 0, 0, 0];
+        return [
+          (fg[0] * a + bg[0] * bg[3] * (1 - a)) / outA,
+          (fg[1] * a + bg[1] * bg[3] * (1 - a)) / outA,
+          (fg[2] * a + bg[2] * bg[3] * (1 - a)) / outA,
+          outA,
+        ];
+      }
+
+      function srgbToLinear(c) {
+        const s = Math.min(255, Math.max(0, c)) / 255;
+        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      }
+
+      function luminance(rgb) {
+        return (
+          0.2126 * srgbToLinear(rgb[0]) +
+          0.7152 * srgbToLinear(rgb[1]) +
+          0.0722 * srgbToLinear(rgb[2])
+        );
+      }
+
+      function contrastRatio(c1, c2) {
+        const l1 = luminance(c1);
+        const l2 = luminance(c2);
+        const hi = Math.max(l1, l2);
+        const lo = Math.min(l1, l2);
+        return (hi + 0.05) / (lo + 0.05);
+      }
+
+      function isHiddenByAncestor(el) {
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+          if (cur.hasAttribute("hidden")) return true;
+          const cs = getComputedStyle(cur);
+          if (
+            cs.display === "none" ||
+            cs.visibility === "hidden" ||
+            cs.visibility === "collapse" ||
+            Number.parseFloat(cs.opacity) === 0
+          ) {
+            return true;
+          }
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+
+      function resolveBackground(el) {
+        const layers = [];
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+          const cs = getComputedStyle(cur);
+          if (cs.backgroundImage && cs.backgroundImage !== "none") {
+            return { skipReason: "bg-image" };
+          }
+          const bg = parseColor(cs.backgroundColor);
+          if (bg[3] > 0.001) {
+            layers.push(bg);
+            if (bg[3] >= 0.999) break;
+          }
+          cur = cur.parentElement;
+        }
+        let result = [255, 255, 255, 1];
+        for (let i = layers.length - 1; i >= 0; i--) {
+          result = compositeOver(layers[i], result);
+        }
+        return { rgb: result };
+      }
+
+      const elements = Array.from(document.querySelectorAll(selector));
+      let checked = 0;
+      let skipped = 0;
+      let minRatio = null;
+      const contrastFailures = [];
+
+      for (const el of elements) {
+        if (el.disabled || el.getAttribute("aria-disabled") === "true") continue;
+        if (!(el.textContent || "").trim()) continue;
+        if (isHiddenByAncestor(el)) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0 || el.getClientRects().length === 0) continue;
+
+        const bgRes = resolveBackground(el);
+        if (bgRes.skipReason) {
+          skipped += 1;
+          continue;
+        }
+
+        const cs = getComputedStyle(el);
+        const fgRaw = parseColor(cs.color);
+        const fg = compositeOver(fgRaw, bgRes.rgb);
+        const ratio = contrastRatio(fg, bgRes.rgb);
+        const fontSize = Number.parseFloat(cs.fontSize) || 16;
+        const weightStr = cs.fontWeight;
+        const fontWeight =
+          weightStr === "bold"
+            ? 700
+            : weightStr === "normal"
+              ? 400
+              : Number.parseFloat(weightStr) || 400;
+        const isLarge = fontSize >= 24 || (fontSize >= 18.66 && fontWeight >= 700);
+        const minReq = isLarge ? 3.0 : 4.5;
+
+        checked += 1;
+        if (minRatio === null || ratio < minRatio) minRatio = ratio;
+
+        if (ratio < minReq) {
+          const tag = el.tagName.toLowerCase();
+          const idPart = el.id ? `#${el.id}` : "";
+          const label = (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 28);
+          contrastFailures.push(
+            `<${tag}${idPart}> "${label}" ratio=${ratio.toFixed(2)} < ${minReq.toFixed(1)} (${fontSize.toFixed(1)}px/${fontWeight})`
+          );
+        }
+      }
+
+      return { checked, skipped, minRatio, contrastFailures };
+    }, CONTRAST_TARGET_SELECTOR);
+
+    if (contrastResult.contrastFailures.length > 0) {
+      issueList.push(
+        `contrast failures (${contrastResult.contrastFailures.length}): ${contrastResult.contrastFailures[0]}`
+      );
+    }
+
+    if (issueList.length > 0) {
+      failures.push(`[A11y] ${route}: ${issueList.join("; ")}`);
+    }
+
+    rows.push({
+      route,
+      skipStatus: skipOk
+        ? `PASS (${firstFocus.width}×${firstFocus.height})`
+        : skipExists
+          ? "FAIL (focus/box)"
+          : "FAIL (missing)",
+      tabStatus: tabOk
+        ? `PASS (${distinctFocusCount} distinct)`
+        : `FAIL (body=${bodyStops}, d=${distinctFocusCount})`,
+      checked: contrastResult.checked,
+      skipped: contrastResult.skipped,
+      minRatio:
+        contrastResult.minRatio !== null ? `${contrastResult.minRatio.toFixed(2)}:1` : "n/a",
+      failCount: contrastResult.contrastFailures.length,
+      ok: issueList.length === 0,
+    });
+
+    await context.close();
+  }
+
+  const mdLines = [
+    `## Keyboard Focus & Contrast Sanity (${rows.length} routes)`,
+    "",
+    "Checks: skip link exists + focused on 1st `Tab` + visible bbox, 5× `Tab` progression without trapping on `body`, WCAG 2.1 contrast (`>= 4.5:1`, or `>= 3.0:1` for large text `>= 24px` or `>= 18.66px && weight >= 700`; gradient/bg-image elements skipped).",
+    "",
+    "| Route | Skip Link | Tab (5×) | Contrast Checked | Skipped (bg-img) | Min Ratio | Fails | Status |",
+    "| --- | :---: | :---: | ---: | ---: | ---: | ---: | :---: |",
+  ];
+
+  for (const r of rows) {
+    mdLines.push(
+      `| \`${r.route}\` | ${r.skipStatus} | ${r.tabStatus} | ${r.checked} | ${r.skipped} | ${r.minRatio} | ${r.failCount} | ${r.ok ? "PASS" : "FAIL"} |`
+    );
+  }
+  mdLines.push("");
+
+  return { failures, md: mdLines.join("\n") };
+}
+
+async function runBrowserChecks() {
+  const { chromium } = loadPlaywright();
+  const executablePath = findChromiumExecutable();
+  const { server, baseUrl } = await startStaticServer(OUT_DIR);
+  let browser;
+
+  try {
+    browser = await chromium.launch({ headless: true, executablePath });
+    const cwvResult = await runCwvSuite(browser, baseUrl);
+    const enResult = await runEnBilingualSuite(browser, baseUrl);
+    const focusResult = await runFocusContrastSuite(browser, baseUrl);
+
+    return {
+      sections: [cwvResult.md, enResult.md, focusResult.md],
+      failures: [
+        ...cwvResult.failures,
+        ...enResult.failures,
+        ...focusResult.failures,
+      ],
+    };
+  } finally {
+    if (browser) await browser.close();
+    await closeServer(server);
+  }
+}
+
 async function main() {
   const sections = [];
   const allFailures = [];
@@ -590,14 +1106,18 @@ async function main() {
 
   if (!BUNDLE_ONLY) {
     if (fs.existsSync(OUT_DIR)) {
-      const cwvResult = await runCwvChecks();
-      sections.push(cwvResult.md);
-      allFailures.push(...cwvResult.failures);
+      const browserResult = await runBrowserChecks();
+      sections.push(...browserResult.sections);
+      allFailures.push(...browserResult.failures);
     } else {
-      sections.push("## Real-Browser CWV & Health Check\n\nSkipped because `out/` is missing.\n");
+      sections.push(
+        "## Core Web Vitals & Route Health (16 pairs)\n\nSkipped because `out/` is missing.\n",
+        "## Bilingual EN Zero-CJK & 390px Overflow (8 routes)\n\nSkipped because `out/` is missing.\n",
+        "## Keyboard Focus & Contrast Sanity (5 routes)\n\nSkipped because `out/` is missing.\n"
+      );
     }
   } else {
-    sections.push("> Real-browser CWV check skipped (`--bundle-only`).\n");
+    sections.push("> Real-browser CWV, EN i18n, and focus/contrast checks skipped (`--bundle-only`).\n");
   }
 
   const summaryHeader =

@@ -447,37 +447,29 @@ export function SiteHeader() {
             data-lang-toggle="true"
             aria-label={lang === "zh" ? "Switch to English" : "切换为中文"}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center gap-1 rounded-md border px-2.5 text-caption font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-150 cursor-pointer",
+              "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer",
               isLightNav
-                ? "border-border bg-background/80 text-muted-foreground hover:border-primary/35 hover:bg-surface-subtle hover:text-foreground"
-                : "border-[var(--glass-ocean-border)] bg-[var(--hero-glass)] text-hero-silver/80 hover:border-hero-silver/40 hover:text-hero-fg",
+                ? "text-foreground hover:bg-surface-subtle hover:text-primary"
+                : "text-hero-fg/90 hover:bg-[var(--hero-glass)] hover:text-hero-fg",
             )}
           >
-            <span
-              className={cn(
-                lang === "zh"
-                  ? isLightNav
-                    ? "font-semibold text-foreground"
-                    : "font-semibold text-hero-fg"
-                  : "opacity-70",
-              )}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="shrink-0"
             >
-              中
-            </span>
-            <span aria-hidden="true" className="opacity-45">
-              /
-            </span>
-            <span
-              className={cn(
-                lang === "en"
-                  ? isLightNav
-                    ? "font-semibold text-foreground"
-                    : "font-semibold text-hero-fg"
-                  : "opacity-70",
-              )}
-            >
-              EN
-            </span>
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span data-lang-label>{lang === "zh" ? "EN" : "中文"}</span>
           </button>
 
           <a
@@ -622,37 +614,29 @@ export function SiteHeader() {
                 onClick={toggleLang}
                 aria-label={lang === "zh" ? "Switch to English" : "切换为中文"}
                 className={cn(
-                  "inline-flex h-8 shrink-0 items-center gap-1 rounded-md border px-2.5 text-caption font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-150 cursor-pointer",
+                  "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer",
                   isLightNav
-                    ? "border-border bg-background/80 text-muted-foreground hover:border-primary/35 hover:bg-surface-subtle hover:text-foreground"
-                    : "border-[var(--glass-ocean-border)] bg-[var(--hero-glass)] text-hero-silver/80 hover:border-hero-silver/40 hover:text-hero-fg",
+                    ? "text-foreground hover:bg-surface-subtle hover:text-primary"
+                    : "text-hero-fg/90 hover:bg-[var(--hero-glass)] hover:text-hero-fg",
                 )}
               >
-                <span
-                  className={cn(
-                    lang === "zh"
-                      ? isLightNav
-                        ? "font-semibold text-foreground"
-                        : "font-semibold text-hero-fg"
-                      : "opacity-70",
-                  )}
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="shrink-0"
                 >
-                  中
-                </span>
-                <span aria-hidden="true" className="opacity-45">
-                  /
-                </span>
-                <span
-                  className={cn(
-                    lang === "en"
-                      ? isLightNav
-                        ? "font-semibold text-foreground"
-                        : "font-semibold text-hero-fg"
-                      : "opacity-70",
-                  )}
-                >
-                  EN
-                </span>
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span data-lang-label>{lang === "zh" ? "EN" : "中文"}</span>
               </button>
             </div>
             <a

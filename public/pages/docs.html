@@ -26,7 +26,10 @@
   <script src="sage-i18n-v2.js" defer></script>
   <script src="sage-shell-v2.js" defer></script>
   <script src="docs-articles-v2.js" defer></script>
+  <script src="docs-articles-en-v2.js" defer></script>
   <style>
+    html[lang="en"] .mv-nw { white-space: normal; }
+
     /* Pure 3-column documentation reader directly beneath the 76px light topbar.
        Zero hero banners, zero marketing titles, zero top CTA buttons. */
     .docs-main {
@@ -131,6 +134,12 @@
       outline: none;
     }
     .docs-search-wrap input::placeholder { color: #94a3b8; }
+    #sd-search::-webkit-search-cancel-button,
+    #sd-search::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
     .docs-search-clear {
       border: 0;
       background: transparent;
@@ -156,6 +165,77 @@
       font-size: 12px;
       color: var(--ink-subtle);
       min-height: 16px;
+    }
+
+    .docs-search-results {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 4px 0 14px;
+      padding: 0;
+      list-style: none;
+    }
+    .docs-sr-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .docs-sr-item:hover {
+      background: var(--bg-mist);
+      border-color: var(--border-strong);
+    }
+    .docs-sr-item.is-active {
+      background: var(--sage-steel-soft);
+      border-color: var(--sage-steel-rim);
+    }
+    .docs-sr-chapter {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ink-subtle);
+      line-height: 1.3;
+    }
+    .docs-sr-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+    .docs-sr-item.is-active .docs-sr-title {
+      color: var(--sage-steel-deep);
+    }
+    .docs-sr-excerpt {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      overflow-wrap: anywhere;
+    }
+    .docs-mark {
+      background: var(--sage-steel-soft);
+      color: var(--sage-steel-deep);
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 600;
+    }
+    .docs-sr-item.is-active .docs-mark {
+      background: var(--sage-steel-tint);
+      color: var(--sage-steel-deep);
+    }
+    .docs-sr-empty {
+      margin: 4px 2px 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-subtle);
     }
 
     .docs-chapters details {
@@ -472,6 +552,7 @@
         scroll-behavior: auto !important;
       }
       .docs-search-wrap,
+      .docs-sr-item,
       .docs-chapters summary::after,
       .docs-dir-link,
       .docs-pager-card,
@@ -485,34 +566,35 @@
 <body data-nav-active="docs">
   <header id="sage-shell-header"></header>
 
-  <main id="main" class="docs-main">
+  <main id="main" class="docs-main" data-i18n-skip>
     <!-- Mobile Compact Directory Trigger -->
-    <div class="docs-mobile-bar">
-      <button type="button" class="docs-mobile-toggle" id="sd-directory-toggle" aria-expanded="false" aria-controls="sd-directory">
+    <div class="docs-mobile-bar" data-i18n-skip>
+      <button type="button" class="docs-mobile-toggle" id="sd-directory-toggle" aria-expanded="false" aria-controls="sd-directory" data-i18n-skip>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h14"/></svg>
-        <span>文档目录</span>
+        <span id="sd-mobile-toggle-label">文档目录</span>
       </button>
       <span id="sd-mobile-current" style="font-size:13px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">什么是 Sage</span>
     </div>
 
     <div class="docs-shell">
       <!-- Left Sticky Directory -->
-      <aside id="sd-directory" class="docs-dir" aria-label="文档目录">
+      <aside id="sd-directory" class="docs-dir" aria-label="文档目录" data-i18n-skip>
         <form id="sd-search-form" role="search" onsubmit="return false;">
-          <label for="sd-search" class="sr-only">搜索文档</label>
+          <label for="sd-search" id="sd-search-label" class="sr-only">搜索文档</label>
           <div class="docs-search-wrap">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="sd-search" type="search" placeholder="搜索文档…" autocomplete="off" />
-            <button id="sd-search-clear" type="button" class="docs-search-clear" aria-label="清空搜索" hidden>×</button>
-            <kbd class="docs-search-kbd">⌘K</kbd>
+            <input id="sd-search" type="search" placeholder="搜索文档…" autocomplete="off" aria-autocomplete="list" aria-controls="sd-search-results" aria-expanded="false" data-i18n-skip />
+            <button id="sd-search-clear" type="button" class="docs-search-clear" aria-label="清空搜索" hidden data-i18n-skip>×</button>
+            <kbd class="docs-search-kbd" aria-hidden="true">⌘K</kbd>
           </div>
         </form>
         <div id="sd-search-status" class="docs-search-status" role="status" aria-live="polite"></div>
+        <div id="sd-search-results" class="docs-search-results" role="listbox" aria-label="搜索结果" hidden data-i18n-skip></div>
         <div id="sd-chapters" class="docs-chapters"></div>
       </aside>
 
       <!-- Center Reader -->
-      <article id="sd-article" class="docs-article" tabindex="-1">
+      <article id="sd-article" class="docs-article" tabindex="-1" data-i18n-skip>
         <div class="docs-crumb"><span>文档</span><span>/</span><span>快速开始</span></div>
         <h1>什么是 Sage</h1>
         <p class="docs-article-lead">了解 Sage 的产品组成、统一经营底座与使用边界。</p>
@@ -531,9 +613,9 @@
       </article>
 
       <!-- Right Sticky TOC -->
-      <aside class="docs-toc" aria-label="本页内容">
-        <div class="docs-toc-label">本页内容</div>
-        <nav id="sd-toc-links" aria-label="本页目录"></nav>
+      <aside id="sd-toc-aside" class="docs-toc" aria-label="本页内容" data-i18n-skip>
+        <div id="sd-toc-label" class="docs-toc-label">本页内容</div>
+        <nav id="sd-toc-links" aria-label="本页目录" data-i18n-skip></nav>
       </aside>
     </div>
   </main>
@@ -543,9 +625,77 @@
   <script>
     (function () {
       "use strict";
+
+      const UI_COPY = {
+        zh: {
+          dirLabel: "文档目录",
+          searchLabel: "搜索文档",
+          searchPlaceholder: "搜索文档…",
+          clearSearch: "清空搜索",
+          resultsLabel: "搜索结果",
+          tocLabel: "本页内容",
+          tocNavLabel: "本页目录",
+          docsCrumb: "文档",
+          prevDir: "← 上一篇",
+          nextDir: "下一篇 →",
+          pagerLabel: "上下篇导航",
+          tableHint: "左右滑动查看完整表格 →",
+          noSubsections: "本篇无二级小节",
+          note: "本文说明产品机制与已确认规则；实际开放范围、最终价格及正式权益以产品状态与生效协议为准。",
+          emptySearch: "未找到匹配文档，试试“连接器”“授权”或“Credits”。",
+          zeroMatches: "0 篇匹配结果",
+          matchCount: (n) => `找到 ${n} 篇相关文档`,
+          titleSuffix: "Sage 文档",
+          notFoundDocTitle: "文档未找到 · Sage 文档",
+          notFoundH1: "文档未找到",
+          notFoundLead: "未找到对应路径，请从左侧目录选择文档。",
+          notFoundBack: "返回文档首页"
+        },
+        en: {
+          dirLabel: "Documentation",
+          searchLabel: "Search documentation",
+          searchPlaceholder: "Search docs…",
+          clearSearch: "Clear search",
+          resultsLabel: "Search results",
+          tocLabel: "On this page",
+          tocNavLabel: "Page outline",
+          docsCrumb: "Docs",
+          prevDir: "← Previous",
+          nextDir: "Next →",
+          pagerLabel: "Article navigation",
+          tableHint: "Scroll sideways to view full table →",
+          noSubsections: "No subsections in this article",
+          note: "This documentation describes product mechanics and confirmed policies. Actual availability, final pricing, and active entitlements follow live product status and applicable agreements.",
+          emptySearch: 'No matching articles. Try "connector", "approval", or "Credits".',
+          zeroMatches: "0 matching articles",
+          matchCount: (n) => `${n} matching ${n === 1 ? "article" : "articles"}`,
+          titleSuffix: "Sage Docs",
+          notFoundDocTitle: "Article Not Found · Sage Docs",
+          notFoundH1: "Article Not Found",
+          notFoundLead: "That path could not be found. Please choose an article from the directory.",
+          notFoundBack: "Back to Docs Home"
+        }
+      };
+
+      let waitTries = 0;
+
+      function getLang() {
+        return (window.SageI18n && typeof window.SageI18n.getLang === "function" && window.SageI18n.getLang()) === "en" ? "en" : "zh";
+      }
+
+      function getArticles(lang) {
+        if (lang === "en" && Array.isArray(window.SAGE_DOCS_EN_V2) && window.SAGE_DOCS_EN_V2.length) {
+          return window.SAGE_DOCS_EN_V2;
+        }
+        return window.SAGE_DOCS_V2;
+      }
+
       function init() {
-        const articles = window.SAGE_DOCS_V2;
-        if (!Array.isArray(articles) || !articles.length) {
+        const lang0 = getLang();
+        const zhReady = Array.isArray(window.SAGE_DOCS_V2) && window.SAGE_DOCS_V2.length > 0;
+        const enReady = Array.isArray(window.SAGE_DOCS_EN_V2) && window.SAGE_DOCS_EN_V2.length > 0;
+        if (!zhReady || (lang0 === "en" && !enReady && waitTries < 40)) {
+          waitTries += 1;
           setTimeout(init, 30);
           return;
         }
@@ -554,25 +704,275 @@
         const chaptersEl = document.getElementById("sd-chapters");
         const articleEl = document.getElementById("sd-article");
         const tocEl = document.getElementById("sd-toc-links");
+        const tocAside = document.getElementById("sd-toc-aside");
+        const tocLabelEl = document.getElementById("sd-toc-label");
         const searchInput = document.getElementById("sd-search");
+        const searchLabel = document.getElementById("sd-search-label");
+        const searchClear = document.getElementById("sd-search-clear");
         const statusEl = document.getElementById("sd-search-status");
+        const resultsEl = document.getElementById("sd-search-results");
         const mobileBtn = document.getElementById("sd-directory-toggle");
+        const mobileToggleLabel = document.getElementById("sd-mobile-toggle-label");
         const mobileCurrent = document.getElementById("sd-mobile-current");
 
+        let currentLang = getLang();
+        let articles = getArticles(currentLang);
         let activeSlug = articles[0][0];
         let query = "";
+        let searchMatches = [];
+        let activeResultIdx = -1;
         let tocObserver = null;
+
         const prefersReducedMotion = window.matchMedia
           ? window.matchMedia("(prefers-reduced-motion: reduce)")
           : { matches: false };
 
         const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+        function t() {
+          return UI_COPY[currentLang] || UI_COPY.zh;
+        }
+
+        function applyChromeCopy() {
+          const c = t();
+          if (dirEl) dirEl.setAttribute("aria-label", c.dirLabel);
+          if (mobileToggleLabel) mobileToggleLabel.textContent = c.dirLabel;
+          if (searchLabel) searchLabel.textContent = c.searchLabel;
+          if (searchInput) searchInput.setAttribute("placeholder", c.searchPlaceholder);
+          if (searchClear) searchClear.setAttribute("aria-label", c.clearSearch);
+          if (resultsEl) resultsEl.setAttribute("aria-label", c.resultsLabel);
+          if (tocAside) tocAside.setAttribute("aria-label", c.tocLabel);
+          if (tocLabelEl) tocLabelEl.textContent = c.tocLabel;
+          if (tocEl) tocEl.setAttribute("aria-label", c.tocNavLabel);
+        }
+
+        function isEditableTarget(el) {
+          if (!el) return false;
+          const tag = el.tagName;
+          return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(el.isContentEditable);
+        }
+
+        function flattenBlockText(item) {
+          if (typeof item === "string") return item;
+          if (item && Array.isArray(item.list)) return item.list.join(" ");
+          if (item && item.table) {
+            return [
+              item.table.headers.join(" "),
+              ...item.table.rows.map((r) => r.join(" "))
+            ].join(" ");
+          }
+          return "";
+        }
+
+        function isFuzzySubsequence(textLower, token) {
+          if (!token || token.length < 2) return false;
+          let ti = 0;
+          for (let i = 0; i < textLower.length && ti < token.length; i += 1) {
+            if (textLower.charCodeAt(i) === token.charCodeAt(ti)) ti += 1;
+          }
+          return ti === token.length;
+        }
+
+        function tokenize(q) {
+          return q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+        }
+
+        function highlightText(rawText, tokens) {
+          const text = String(rawText || "");
+          if (!text || !tokens.length) return esc(text);
+          const lower = text.toLocaleLowerCase();
+          const ranges = [];
+          for (const tok of tokens) {
+            if (!tok) continue;
+            let pos = 0;
+            while (pos < lower.length) {
+              const found = lower.indexOf(tok, pos);
+              if (found === -1) break;
+              ranges.push([found, found + tok.length]);
+              pos = found + tok.length;
+            }
+          }
+          if (!ranges.length) return esc(text);
+          ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+          const merged = [ranges[0].slice()];
+          for (let i = 1; i < ranges.length; i += 1) {
+            const prev = merged[merged.length - 1];
+            if (ranges[i][0] <= prev[1]) {
+              if (ranges[i][1] > prev[1]) prev[1] = ranges[i][1];
+            } else {
+              merged.push(ranges[i].slice());
+            }
+          }
+          let out = "";
+          let cursor = 0;
+          for (const [start, end] of merged) {
+            if (start > cursor) out += esc(text.slice(cursor, start));
+            out += `<mark class="docs-mark">${esc(text.slice(start, end))}</mark>`;
+            cursor = end;
+          }
+          if (cursor < text.length) out += esc(text.slice(cursor));
+          return out;
+        }
+
+        function makeSnippet(rawText, tokens) {
+          const clean = String(rawText || "").replace(/\s+/g, " ").trim();
+          if (!clean) return "";
+          const lower = clean.toLocaleLowerCase();
+          let firstIdx = -1;
+          for (const tok of tokens) {
+            const idx = lower.indexOf(tok);
+            if (idx !== -1 && (firstIdx === -1 || idx < firstIdx)) firstIdx = idx;
+          }
+          const maxLen = 84;
+          if (clean.length <= maxLen) return clean;
+          let start = firstIdx === -1 ? 0 : Math.max(0, firstIdx - 28);
+          let end = Math.min(clean.length, start + maxLen);
+          if (end - start < maxLen) start = Math.max(0, end - maxLen);
+          const prefix = start > 0 ? "…" : "";
+          const suffix = end < clean.length ? "…" : "";
+          return prefix + clean.slice(start, end).trim() + suffix;
+        }
+
+        function scoreArticle(article, tokens) {
+          const [slug, chapter, title, lead, sections] = article;
+          const titleL = title.toLocaleLowerCase();
+          const chapterL = chapter.toLocaleLowerCase();
+          const leadL = lead.toLocaleLowerCase();
+          const secTexts = sections.map((sec, i) => ({
+            id: sec[0] ? `sec-${i}` : "",
+            heading: sec[0] || "",
+            headingL: (sec[0] || "").toLocaleLowerCase(),
+            body: sec.slice(1).map(flattenBlockText).join(" ").replace(/\s+/g, " ").trim()
+          }));
+          secTexts.forEach((s) => { s.bodyL = s.body.toLocaleLowerCase(); });
+
+          let totalScore = 0;
+          let matchedTokenCount = 0;
+          let bestSecId = "";
+          let bestSecScore = 0;
+          let snippetSource = lead;
+          let snippetFoundInBody = false;
+
+          for (const tok of tokens) {
+            let tokScore = 0;
+            if (titleL.includes(tok)) {
+              tokScore += 100;
+            }
+            if (leadL.includes(tok)) {
+              tokScore += 35;
+              if (!snippetFoundInBody) snippetSource = lead;
+            }
+            if (chapterL.includes(tok)) {
+              tokScore += 15;
+            }
+
+            let headingHit = false;
+            for (const s of secTexts) {
+              let secHitScore = 0;
+              if (s.headingL && s.headingL.includes(tok)) {
+                tokScore += 50;
+                secHitScore += 50;
+                headingHit = true;
+                if (!snippetFoundInBody && s.body) {
+                  snippetSource = s.body;
+                  snippetFoundInBody = true;
+                }
+              }
+              if (s.bodyL && s.bodyL.includes(tok)) {
+                tokScore += 20;
+                secHitScore += 20;
+                if (!snippetFoundInBody) {
+                  snippetSource = s.body;
+                  snippetFoundInBody = true;
+                }
+              }
+              if (secHitScore > bestSecScore && s.id) {
+                bestSecScore = secHitScore;
+                bestSecId = s.id;
+              }
+            }
+
+            if (tokScore === 0) {
+              if (isFuzzySubsequence(titleL, tok)) {
+                tokScore += 12;
+              } else {
+                for (const s of secTexts) {
+                  if (s.headingL && isFuzzySubsequence(s.headingL, tok)) {
+                    tokScore += 12;
+                    if (s.id && !bestSecId) bestSecId = s.id;
+                    if (!snippetFoundInBody && s.body) {
+                      snippetSource = s.body;
+                      snippetFoundInBody = true;
+                    }
+                    break;
+                  }
+                }
+              }
+            } else if (!headingHit && !snippetFoundInBody && leadL.includes(tok)) {
+              snippetSource = lead;
+            }
+
+            if (tokScore > 0) {
+              matchedTokenCount += 1;
+              totalScore += tokScore;
+            }
+          }
+
+          if (totalScore <= 0) return null;
+          if (tokens.length > 1 && matchedTokenCount === tokens.length) {
+            totalScore += 40;
+          }
+
+          return {
+            slug,
+            chapter,
+            title,
+            score: totalScore,
+            matchedTokenCount,
+            secId: bestSecId,
+            snippet: makeSnippet(snippetSource || lead, tokens)
+          };
+        }
+
+        function setActiveSearchResult(idx, shouldScroll) {
+          if (!searchMatches.length) {
+            activeResultIdx = -1;
+            searchInput.removeAttribute("aria-activedescendant");
+            return;
+          }
+          const len = searchMatches.length;
+          activeResultIdx = ((idx % len) + len) % len;
+          const items = resultsEl.querySelectorAll(".docs-sr-item");
+          items.forEach((el, i) => {
+            const active = i === activeResultIdx;
+            el.classList.toggle("is-active", active);
+            el.setAttribute("aria-selected", active ? "true" : "false");
+            if (active) {
+              searchInput.setAttribute("aria-activedescendant", el.id);
+              if (shouldScroll) el.scrollIntoView({ block: "nearest" });
+            }
+          });
+        }
+
+        function navigateToArticle(slug, secId) {
+          const hash = secId ? `#${secId}` : "";
+          const nextUrl = `${location.pathname}?article=${encodeURIComponent(slug)}${hash}`;
+          history.pushState(null, "", nextUrl);
+          renderArticle(!secId);
+          if (secId) {
+            const target = articleEl.querySelector('[id="' + CSS.escape(secId) + '"]');
+            if (target) {
+              target.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+            }
+          }
+        }
+
         function renderBlock(item) {
+          const c = t();
           if (typeof item === "string") return `<p>${esc(item)}</p>`;
           if (item && item.list) {
             const tag = item.ordered ? "ol" : "ul";
-            return `<${tag}>${item.list.map((t) => `<li>${esc(t)}</li>`).join("")}</${tag}>`;
+            return `<${tag}>${item.list.map((txt) => `<li>${esc(txt)}</li>`).join("")}</${tag}>`;
           }
           if (item && item.table) {
             const colCount = item.table.headers.length;
@@ -582,7 +982,7 @@
             }</tr></thead><tbody>${
               item.table.rows.map((r) => `<tr>${r.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")
             }</tbody></table>`;
-            return `<div class="docs-table-shell"><div class="docs-table-stage"><div class="docs-article-table-wrap ${isCompact ? "is-compact-2col" : "is-wide-table"}">${tableHtml}</div>${isCompact ? "" : `<span class="docs-table-fade" aria-hidden="true"></span>`}</div>${isCompact ? "" : `<p class="docs-table-hint" hidden>左右滑动查看完整表格 →</p>`}</div>`;
+            return `<div class="docs-table-shell"><div class="docs-table-stage"><div class="docs-article-table-wrap ${isCompact ? "is-compact-2col" : "is-wide-table"}">${tableHtml}</div>${isCompact ? "" : `<span class="docs-table-fade" aria-hidden="true"></span>`}</div>${isCompact ? "" : `<p class="docs-table-hint" hidden>${esc(c.tableHint)}</p>`}</div>`;
           }
           return "";
         }
@@ -600,25 +1000,69 @@
           });
         }
 
-        function renderDirectory() {
-          const q = query.trim().toLocaleLowerCase();
-          const filtered = q
-            ? articles.filter((a) => JSON.stringify(a).toLocaleLowerCase().includes(q))
-            : articles;
-          const groups = [...new Set(articles.map((a) => a[1]))];
-
-          if (!filtered.length) {
-            chaptersEl.innerHTML = `<p style="font-size:13px;color:var(--ink-subtle);padding:12px 6px;">未找到匹配文档，试试“连接器”“授权”或“Credits”。</p>`;
-            statusEl.textContent = "0 篇匹配结果";
-            return;
+        function renderSearchResults() {
+          const c = t();
+          const tokens = tokenize(query);
+          if (!tokens.length) {
+            searchMatches = [];
+            activeResultIdx = -1;
+            resultsEl.hidden = true;
+            resultsEl.innerHTML = "";
+            searchInput.setAttribute("aria-expanded", "false");
+            searchInput.removeAttribute("aria-activedescendant");
+            statusEl.textContent = "";
+            return false;
           }
 
-          statusEl.textContent = q ? `找到 ${filtered.length} 篇相关文档` : "";
+          searchMatches = articles
+            .map((a) => scoreArticle(a, tokens))
+            .filter(Boolean)
+            .sort((a, b) => b.matchedTokenCount - a.matchedTokenCount || b.score - a.score);
+
+          if (!searchMatches.length) {
+            activeResultIdx = -1;
+            resultsEl.hidden = false;
+            resultsEl.innerHTML = `<p class="docs-sr-empty">${esc(c.emptySearch)}</p>`;
+            searchInput.setAttribute("aria-expanded", "true");
+            searchInput.removeAttribute("aria-activedescendant");
+            statusEl.textContent = c.zeroMatches;
+            return true;
+          }
+
+          statusEl.textContent = c.matchCount(searchMatches.length);
+          resultsEl.hidden = false;
+          searchInput.setAttribute("aria-expanded", "true");
+          resultsEl.innerHTML = searchMatches.map((m, i) => `
+            <a
+              id="sd-sr-${i}"
+              class="docs-sr-item${i === 0 ? " is-active" : ""}"
+              role="option"
+              aria-selected="${i === 0 ? "true" : "false"}"
+              href="?article=${encodeURIComponent(m.slug)}${m.secId ? "#" + encodeURIComponent(m.secId) : ""}"
+              data-sr-slug="${esc(m.slug)}"
+              data-sr-sec="${esc(m.secId)}"
+            >
+              <span class="docs-sr-chapter">${esc(m.chapter)}</span>
+              <span class="docs-sr-title">${highlightText(m.title, tokens)}</span>
+              <span class="docs-sr-excerpt">${highlightText(m.snippet, tokens)}</span>
+            </a>
+          `).join("");
+          setActiveSearchResult(0, false);
+          return true;
+        }
+
+        function renderDirectory() {
+          const hasQuery = renderSearchResults();
+          const groups = [...new Set(articles.map((a) => a[1]))];
+          const defaultOpenSet = new Set([groups[0], groups[1], groups[3]].filter(Boolean));
+          chaptersEl.hidden = hasQuery;
+          if (hasQuery) return;
+
           chaptersEl.innerHTML = groups.map((group) => {
-            const items = filtered.filter((a) => a[1] === group);
+            const items = articles.filter((a) => a[1] === group);
             if (!items.length) return "";
             const hasActive = items.some((a) => a[0] === activeSlug);
-            const open = Boolean(q || hasActive || group === "快速开始" || group === "客户端与连接器" || group === "安全与授权");
+            const open = Boolean(hasActive || defaultOpenSet.has(group));
             return `<details${open ? " open" : ""}>
               <summary>${esc(group)}</summary>
               <nav aria-label="${esc(group)}">
@@ -634,13 +1078,16 @@
         }
 
         function renderArticle(scrollTop) {
+          const c = t();
+          applyChromeCopy();
           const params = new URLSearchParams(location.search);
           const req = params.get("article") || params.get("doc");
           const idx = req ? articles.findIndex((a) => a[0] === req) : 0;
           if (idx === -1) {
             activeSlug = "";
-            document.title = "文档未找到 · Sage 文档";
-            articleEl.innerHTML = `<h1>文档未找到</h1><p class="docs-article-lead">未找到对应路径，请从左侧目录选择文档。</p><a class="ds-btn ds-btn-secondary" href="docs.html">返回文档首页</a>`;
+            document.title = c.notFoundDocTitle;
+            if (mobileCurrent) mobileCurrent.textContent = c.notFoundH1;
+            articleEl.innerHTML = `<h1>${esc(c.notFoundH1)}</h1><p class="docs-article-lead">${esc(c.notFoundLead)}</p><a class="ds-btn ds-btn-secondary" href="docs.html">${esc(c.notFoundBack)}</a>`;
             tocEl.innerHTML = "";
             renderDirectory();
             return;
@@ -648,7 +1095,7 @@
 
           const article = articles[idx];
           activeSlug = article[0];
-          document.title = `${article[2]} · Sage 文档`;
+          document.title = `${article[2]} · ${c.titleSuffix}`;
           if (mobileCurrent) mobileCurrent.textContent = article[2];
 
           const prev = idx > 0 ? articles[idx - 1] : null;
@@ -656,7 +1103,7 @@
 
           articleEl.innerHTML = `
             <div class="docs-crumb">
-              <a href="docs.html">文档</a>
+              <a href="docs.html">${esc(c.docsCrumb)}</a>
               <span>/</span>
               <span>${esc(article[1])}</span>
             </div>
@@ -668,17 +1115,17 @@
                 ${sec.slice(1).map(renderBlock).join("")}
               </section>
             `).join("")}
-            <p class="docs-note">本文说明产品机制与已确认规则；实际开放范围、最终价格及正式权益以产品状态与生效协议为准。</p>
-            <div class="docs-pager" aria-label="上下篇导航">
-              ${prev ? `<a class="docs-pager-card" href="?article=${encodeURIComponent(prev[0])}"><span class="docs-pager-dir">← 上一篇</span><span class="docs-pager-title">${esc(prev[2])}</span></a>` : `<span></span>`}
-              ${next ? `<a class="docs-pager-card is-next" href="?article=${encodeURIComponent(next[0])}"><span class="docs-pager-dir">下一篇 →</span><span class="docs-pager-title">${esc(next[2])}</span></a>` : `<span></span>`}
+            <p class="docs-note">${esc(c.note)}</p>
+            <div class="docs-pager" aria-label="${esc(c.pagerLabel)}">
+              ${prev ? `<a class="docs-pager-card" href="?article=${encodeURIComponent(prev[0])}"><span class="docs-pager-dir">${esc(c.prevDir)}</span><span class="docs-pager-title">${esc(prev[2])}</span></a>` : `<span></span>`}
+              ${next ? `<a class="docs-pager-card is-next" href="?article=${encodeURIComponent(next[0])}"><span class="docs-pager-dir">${esc(c.nextDir)}</span><span class="docs-pager-title">${esc(next[2])}</span></a>` : `<span></span>`}
             </div>
           `;
 
           const headings = [...articleEl.querySelectorAll("h2[id]")];
           tocEl.innerHTML = headings.length
             ? headings.map((h, i) => `<a href="#${h.id}"${i === 0 ? ' class="is-active"' : ""}>${esc(h.textContent)}</a>`).join("")
-            : `<span style="font-size:12px;color:var(--ink-subtle);">本篇无二级小节</span>`;
+            : `<span style="font-size:12px;color:var(--ink-subtle);">${esc(c.noSubsections)}</span>`;
 
           if (tocObserver) tocObserver.disconnect();
           if (headings.length && "IntersectionObserver" in window) {
@@ -708,7 +1155,32 @@
           requestAnimationFrame(syncTableHints);
         }
 
+        function clearSearch() {
+          searchInput.value = "";
+          query = "";
+          if (searchClear) searchClear.hidden = true;
+          renderDirectory();
+        }
+
+        function openAndFocusSearch() {
+          if (window.innerWidth < 960 || getComputedStyle(dirEl).display === "none") {
+            dirEl.classList.add("is-open");
+            mobileBtn.setAttribute("aria-expanded", "true");
+          }
+          searchInput.focus();
+          searchInput.select();
+        }
+
         document.addEventListener("click", (e) => {
+          const srItem = e.target.closest(".docs-sr-item");
+          if (srItem && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+            e.preventDefault();
+            const slug = srItem.getAttribute("data-sr-slug");
+            const secId = srItem.getAttribute("data-sr-sec") || "";
+            if (slug) navigateToArticle(slug, secId);
+            return;
+          }
+
           const tocLink = e.target.closest("#sd-toc-links a");
           if (tocLink && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
             const hash = tocLink.getAttribute("href") || "";
@@ -727,6 +1199,7 @@
               }
             }
           }
+
           const link = e.target.closest("a");
           if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           const url = new URL(link.href, location.href);
@@ -737,18 +1210,40 @@
           }
         });
 
-        const searchClear = document.getElementById("sd-search-clear");
         searchInput.addEventListener("input", () => {
           query = searchInput.value;
           if (searchClear) searchClear.hidden = !query.length;
           renderDirectory();
         });
+
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown" && searchMatches.length) {
+            e.preventDefault();
+            setActiveSearchResult(activeResultIdx + 1, true);
+          } else if (e.key === "ArrowUp" && searchMatches.length) {
+            e.preventDefault();
+            setActiveSearchResult(activeResultIdx - 1, true);
+          } else if (e.key === "Enter" && query.trim().length) {
+            if (searchMatches.length) {
+              e.preventDefault();
+              const chosen = searchMatches[activeResultIdx >= 0 ? activeResultIdx : 0];
+              if (chosen) navigateToArticle(chosen.slug, chosen.secId);
+            }
+          } else if (e.key === "Escape") {
+            if (query.length) {
+              e.preventDefault();
+              clearSearch();
+            } else if (dirEl.classList.contains("is-open")) {
+              e.preventDefault();
+              closeMobileDir();
+              mobileBtn.focus();
+            }
+          }
+        });
+
         if (searchClear) {
           searchClear.addEventListener("click", () => {
-            searchInput.value = "";
-            query = "";
-            searchClear.hidden = true;
-            renderDirectory();
+            clearSearch();
             searchInput.focus();
           });
         }
@@ -756,15 +1251,24 @@
         document.addEventListener("keydown", (e) => {
           if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
             e.preventDefault();
-            if (getComputedStyle(dirEl).display === "none") {
-              dirEl.classList.add("is-open");
-              mobileBtn.setAttribute("aria-expanded", "true");
+            openAndFocusSearch();
+          } else if (
+            e.key === "/" &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.altKey &&
+            !isEditableTarget(document.activeElement)
+          ) {
+            e.preventDefault();
+            openAndFocusSearch();
+          } else if (e.key === "Escape") {
+            if (query.length && document.activeElement === searchInput) {
+              e.preventDefault();
+              clearSearch();
+            } else if (dirEl.classList.contains("is-open")) {
+              closeMobileDir();
+              mobileBtn.focus();
             }
-            searchInput.focus();
-            searchInput.select();
-          } else if (e.key === "Escape" && dirEl.classList.contains("is-open")) {
-            closeMobileDir();
-            mobileBtn.focus();
           }
         });
 
@@ -772,6 +1276,13 @@
           const open = !dirEl.classList.contains("is-open");
           dirEl.classList.toggle("is-open", open);
           mobileBtn.setAttribute("aria-expanded", String(open));
+        });
+
+        window.addEventListener("sage:lang-change", (e) => {
+          const next = (e && e.detail && e.detail.lang === "en") ? "en" : getLang();
+          currentLang = next;
+          articles = getArticles(currentLang);
+          renderArticle(false);
         });
 
         window.addEventListener("resize", syncTableHints, { passive: true });

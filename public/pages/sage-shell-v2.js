@@ -18,6 +18,7 @@
     shopify: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
     audit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
     social: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    globe: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
     video: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>'
   };
 
@@ -122,7 +123,7 @@
         </nav>
 
         <div class="sage-actions">
-          <button type="button" class="sage-lang-btn" id="sage-lang-toggle" data-lang-toggle="true" aria-label="Switch to English"><span data-lang-opt="zh" class="is-active">中</span><span class="sage-lang-sep" aria-hidden="true">/</span><span data-lang-opt="en">EN</span></button>
+          <button type="button" class="sage-lang-btn" id="sage-lang-toggle" data-lang-toggle="true" aria-label="Switch to English">${ICONS.globe}<span data-lang-label>EN</span></button>
           <a class="sage-action-login" href="auth.html?return=${returnEncoded}">登录</a>
           <a class="sage-action-download" href="download.html">下载 Sage</a>
           <button type="button" class="sage-mobile-btn" id="sage-mobile-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="sage-mobile-menu">
@@ -148,7 +149,7 @@
         <a href="billing.html">订阅与账单</a>
         <div class="sage-mobile-lang-row">
           <span class="sage-mobile-lang-label">语言</span>
-          <button type="button" class="sage-lang-btn" id="sage-mobile-lang-toggle" data-lang-toggle="true" aria-label="Switch to English"><span data-lang-opt="zh" class="is-active">中</span><span class="sage-lang-sep" aria-hidden="true">/</span><span data-lang-opt="en">EN</span></button>
+          <button type="button" class="sage-lang-btn" id="sage-mobile-lang-toggle" data-lang-toggle="true" aria-label="Switch to English">${ICONS.globe}<span data-lang-label>EN</span></button>
         </div>
         <a href="auth.html?return=${returnEncoded}">登录</a>
         <div class="sage-mobile-cta-row">
@@ -184,9 +185,10 @@
       const next = lang === "en" ? "en" : "zh";
       header.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
         btn.setAttribute("aria-label", next === "zh" ? "Switch to English" : "切换为中文");
-        btn.querySelectorAll("[data-lang-opt]").forEach((opt) => {
-          opt.classList.toggle("is-active", opt.getAttribute("data-lang-opt") === next);
-        });
+        const label = btn.querySelector("[data-lang-label]");
+        if (label) {
+          label.textContent = next === "zh" ? "EN" : "中文";
+        }
       });
     }
 

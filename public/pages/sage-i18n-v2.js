@@ -54,6 +54,7 @@ AI 专家协同，立足真实经营。	Coordinated AI specialists built for rea
 经营场景	Use Cases
 资源	Assets
 API 与 MCP 接入	API & MCP
+API / MCP 接入	API / MCP access
 预约演示	Book a Demo
 账户	Account
 免费体验	Free Trial
@@ -829,6 +830,7 @@ macOS 13 及以上（Apple Silicon）已开放下载；Intel 机型与 Windows 6
 先看架构与编排	Explore Architecture
 查看三端架构	View 3-Surface Architecture
 查看编排流程 →	View Orchestration Flow →
+想先了解多端协同与专家分工，	Want to explore multi-surface collaboration and specialist roles first? 
 免费体验一次诊断	Run One Free Diagnostic
 每个账号一次，在「VOC 机会洞察」和「Shopify 店铺诊断」里选一个。不用绑卡，不会转成付费。	One per account: choose VOC Insights or Shopify Audit. No card required, no auto-charge.
 体验通道 01	Track 01
@@ -1203,7 +1205,7 @@ return raw;
 function t(zh,en){return currentLang==="en"?(en!==undefined?en:translateStr(zh)):zh;}
 function shouldSkipNode(node){
 var el=node.nodeType===1?node:node.parentElement;
-while(el){if(SKIP_TAGS[el.tagName])return true;if(el.hasAttribute&&(el.hasAttribute("data-lang-opt")||el.hasAttribute("data-i18n-skip")))return true;el=el.parentElement;}
+while(el){if(SKIP_TAGS[el.tagName])return true;if(el.hasAttribute&&(el.hasAttribute("data-lang-toggle")||el.hasAttribute("data-lang-opt")||el.hasAttribute("data-lang-label")||el.hasAttribute("data-i18n-skip")))return true;el=el.parentElement;}
 return false;
 }
 function applyTextNode(node,lang){
@@ -1250,6 +1252,8 @@ function syncToggleButtons(lang){
 var btns=document.querySelectorAll("[data-lang-toggle]");
 for(var i=0;i<btns.length;i++){
 var b=btns[i];b.setAttribute("aria-label",lang==="zh"?"Switch to English":"切换为中文");
+var lbl=b.querySelector("[data-lang-label]");
+if(lbl)lbl.textContent=lang==="zh"?"EN":"中文";
 var opts=b.querySelectorAll("[data-lang-opt]");
 for(var j=0;j<opts.length;j++)opts[j].classList.toggle("is-active",opts[j].getAttribute("data-lang-opt")===lang);
 }

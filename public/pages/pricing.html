@@ -147,15 +147,18 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       align-items: stretch;
+      min-height: 2035px;
     }
     @media (min-width: 720px) {
       .pr-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: 1010px;
       }
     }
     @media (min-width: 1180px) {
       .pr-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        min-height: 497px;
       }
     }
     .pr-card {
@@ -1921,10 +1924,13 @@
       }
 
       function syncURL() {
-        var q = new URLSearchParams();
+        var q = new URLSearchParams(location.search);
         if (cycle === "annual") q.set("cycle", "annual");
+        else q.delete("cycle");
         if (teamsSeats !== 3) q.set("seats", String(teamsSeats));
+        else q.delete("seats");
         if (entSeats !== 10) q.set("entSeats", String(entSeats));
+        else q.delete("entSeats");
         var str = q.toString();
         history.replaceState(null, "", location.pathname + (str ? "?" + str : "") + location.hash);
       }
