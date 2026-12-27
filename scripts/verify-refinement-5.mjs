@@ -348,50 +348,65 @@ async function settlePage(page) {
   // 4. PRICING (1440)
   await page.goto(BASE + "/pages/pricing.html", { waitUntil: "networkidle" });
   await settlePage(page);
+  const measureVisibleCards = async () =>
+    page.evaluate(() => {
+      const cards = [...document.querySelectorAll("#plans-grid .pr-card")].filter((c) => !c.hidden);
+      const heights = cards.map((c) => c.getBoundingClientRect().height);
+      const btnTops = cards.map((c) => c.querySelector(".pr-actions a").getBoundingClientRect().top);
+      return {
+        count: cards.length,
+        names: cards.map((c) => c.dataset.planCard),
+        cardDiff: Number((Math.max(...heights) - Math.min(...heights)).toFixed(1)),
+        btnTopDiff: Number((Math.max(...btnTops) - Math.min(...btnTops)).toFixed(1)),
+        cardNotes: cards.map((c) => ({
+          name: c.dataset.planCard,
+          price: c.querySelector(".pr-price-val")?.textContent.trim(),
+          note: c.querySelector(".pr-price-note")?.textContent.trim(),
+        })),
+      };
+    });
   const prMonthly = await page.evaluate(() => {
-    const seg = document.querySelector(".pr-seg");
-    const segRect = seg.getBoundingClientRect();
-    const centerDiff = Math.abs(segRect.left + segRect.width / 2 - window.innerWidth / 2);
+    const audSeg = document.querySelector(".pr-aud-seg");
+    const audRect = audSeg.getBoundingClientRect();
+    const centerDiff = Math.abs(audRect.left + audRect.width / 2 - window.innerWidth / 2);
+    const audBtns = [...document.querySelectorAll(".pr-aud-btn")].map((b) => b.textContent.trim());
     const btns = [...document.querySelectorAll(".pr-seg-btn")].map((b) => b.textContent.trim());
     const badge = document.querySelector(".pr-annual-badge")?.textContent.trim();
-    const cards = [...document.querySelectorAll("#plans-grid .pr-card")];
-    const heights = cards.map((c) => c.getBoundingClientRect().height);
-    const btnTops = cards.map((c) => c.querySelector(".pr-actions a").getBoundingClientRect().top);
-    const cardNotes = cards.map((c) => ({
-      name: c.dataset.planCard,
-      note: c.querySelector(".pr-price-note")?.textContent.trim(),
-    }));
-    return {
-      centerDiff: Number(centerDiff.toFixed(1)),
-      btns,
-      badge,
-      cardDiff: Number((Math.max(...heights) - Math.min(...heights)).toFixed(1)),
-      btnTopDiff: Number((Math.max(...btnTops) - Math.min(...btnTops)).toFixed(1)),
-      cardNotes,
-    };
+    const heading = document.querySelector("#pr-tier-heading")?.textContent.trim();
+    return { centerDiff: Number(centerDiff.toFixed(1)), audBtns, btns, badge, heading };
   });
+  const prPersonalMonthly = await measureVisibleCards();
   await page.locator('[data-cycle="annual"]').click();
   await page.waitForTimeout(260);
-  const prAnnualNotes = await page.evaluate(() =>
-    [...document.querySelectorAll("#plans-grid .pr-card")].map((c) => ({
-      name: c.dataset.planCard,
-      price: c.querySelector(".pr-price-val")?.textContent.trim(),
-      note: c.querySelector(".pr-price-note")?.textContent.trim(),
-    })),
-  );
-  await page.screenshot({ path: path.join(OUT, "06-pricing-annual-top-1440.png"), clip: { x: 0, y: 0, width: 1440, height: 820 } });
+  const prPersonalAnnual = await measureVisibleCards();
+  await page.screenshot({ path: path.join(OUT, "06-pricing-annual-top-1440.png"), clip: { x: 0, y: 0, width: 1440, height: 860 } });
   await page.locator('[data-cycle="monthly"]').click();
   await page.waitForTimeout(240);
-  await page.screenshot({ path: path.join(OUT, "06b-pricing-monthly-top-1440.png"), clip: { x: 0, y: 0, width: 1440, height: 820 } });
-  report.pricing = { ...prMonthly, prAnnualNotes };
+  await page.screenshot({ path: path.join(OUT, "06b-pricing-monthly-top-1440.png"), clip: { x: 0, y: 0, width: 1440, height: 860 } });
+  await page.locator('[data-audience="business"]').click();
+  await page.waitForTimeout(260);
+  const prBusinessMonthly = await measureVisibleCards();
+  const bizHeading = await page.textContent("#pr-tier-heading");
+  const bizBadge = await page.textContent(".pr-annual-badge");
+  report.pricing = {
+    ...prMonthly,
+    personal: { monthly: prPersonalMonthly, annual: prPersonalAnnual },
+    business: { heading: bizHeading?.trim(), badge: bizBadge?.trim(), monthly: prBusinessMonthly },
+  };
   report.shots.push("06-pricing-annual-top-1440.png", "06b-pricing-monthly-top-1440.png");
 
-  if (prMonthly.centerDiff > 3) failures.push(`Pricing switcher not centered: diff=${prMonthly.centerDiff}px`);
+  if (prMonthly.centerDiff > 3) failures.push(`Pricing audience switcher not centered: diff=${prMonthly.centerDiff}px`);
+  if (JSON.stringify(prMonthly.audBtns) !== JSON.stringify(["个人版", "企业版"])) {
+    failures.push(`Pricing audience buttons mismatch: ${JSON.stringify(prMonthly.audBtns)}`);
+  }
   if (JSON.stringify(prMonthly.btns) !== JSON.stringify(["按月计费", "按年计费"])) {
     failures.push(`Pricing switcher buttons impure: ${JSON.stringify(prMonthly.btns)}`);
   }
-  if (prMonthly.cardDiff > 2 || prMonthly.btnTopDiff > 2) {
-    failures.push(`Pricing card parity broken: cardDiff=${prMonthly.cardDiff}, btnTopDiff=${prMonthly.btnTopDiff}`);
+  if (prPersonalMonthly.count !== 4 || prPersonalMonthly.cardDiff > 2 || prPersonalMonthly.btnTopDiff > 2) {
+    failures.push(`Pricing personal parity broken: count=${prPersonalMonthly.count}, cardDiff=${prPersonalMonthly.cardDiff}, btnTopDiff=${prPersonalMonthly.btnTopDiff}`);
+  }
+  if (prBusinessMonthly.count !== 3 || prBusinessMonthly.cardDiff > 2 || prBusinessMonthly.btnTopDiff > 2) {
+    failures.push(`Pricing business parity broken: count=${prBusinessMonthly.count}, cardDiff=${prBusinessMonthly.cardDiff}, btnTopDiff=${prBusinessMonthly.btnTopDiff}`);
   }
   await ctx.close();
 

@@ -88,32 +88,82 @@
   <script src="sage-shell-v2.js" defer></script>
   <script src="../assets/js/motion.js" defer></script>
   <style>
-    /* Centered Monumental Pricing — Equal-weight pure porcelain cards, zero background grids */
-    .pr-switch-wrap {
+    /* Centered Monumental Pricing — Audience-first switcher + Monthly/Annual bar, pure porcelain cards */
+    .pr-aud-wrap {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      margin: 34px 0 40px;
+      justify-content: center;
+      margin: 30px 0 36px;
     }
-    .pr-seg-outer {
-      position: relative;
+    .pr-aud-seg {
       display: inline-flex;
-      flex-direction: column;
+      align-items: center;
+      padding: 4px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      gap: 2px;
+    }
+    .pr-aud-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      min-width: 112px;
+      height: 40px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
     }
-    @media (min-width: 640px) {
-      .pr-seg-outer {
-        flex-direction: row;
-      }
+    .pr-aud-btn:hover {
+      color: var(--ink-primary);
+    }
+    .pr-aud-btn:focus-visible {
+      outline: 2px solid var(--sage-steel);
+      outline-offset: 1px;
+      position: relative;
+      z-index: 1;
+    }
+    .pr-aud-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--sage-steel-deep);
+      font-weight: 600;
+      box-shadow: var(--shadow-control);
+    }
+    .pr-tier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      padding-top: 28px;
+      margin-bottom: 18px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .pr-tier-heading {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+    .pr-cycle-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
     }
     .pr-seg {
       display: inline-flex;
       align-items: center;
       padding: 4px;
-      border-radius: 11px;
+      border-radius: 9999px;
       background: #f1f5f9;
       gap: 2px;
     }
@@ -121,11 +171,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 98px;
+      min-width: 96px;
       height: 36px;
       padding: 0 18px;
       border: 0;
-      border-radius: 8px;
+      border-radius: 9999px;
       background: transparent;
       color: var(--ink-muted);
       font-size: 13.5px;
@@ -162,12 +212,15 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    @media (min-width: 640px) {
-      .pr-annual-badge {
-        position: absolute;
-        left: calc(100% + 12px);
-        top: 50%;
-        transform: translateY(-50%);
+    @media (max-width: 639px) {
+      .pr-tier-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-top: 22px;
+      }
+      .pr-cycle-bar {
+        justify-content: center;
       }
     }
     .pr-discount-tag {
@@ -186,11 +239,17 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 6px 22px;
+      justify-content: flex-start;
+      gap: 6px 20px;
+      margin: 0 0 22px;
       font-size: 13px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 639px) {
+      .pr-anchor-strip {
+        justify-content: center;
+      }
     }
     .pr-anchor-strip strong {
       color: var(--ink-primary);
@@ -200,7 +259,7 @@
       color: rgba(15, 23, 42, 0.2);
     }
 
-    /* 4 Equal-Weight Flagship Cards — ZERO colored border, ZERO top beam, ZERO featured bias */
+    /* Equal-Weight Flagship Cards — ZERO colored border, ZERO top beam, ZERO featured bias */
     .pr-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -219,6 +278,15 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         min-height: 497px;
       }
+    }
+    @media (min-width: 920px) {
+      .pr-grid.is-business {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        min-height: 497px;
+      }
+    }
+    .pr-card[hidden] {
+      display: none;
     }
     .pr-card {
       position: relative;
@@ -420,69 +488,6 @@
       color: var(--sage-steel);
     }
 
-    /* Supplementary personal tiers strip — open frameless horizontal line */
-    .pr-extra-strip {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      margin-top: 36px;
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-      background: transparent;
-    }
-    @media (min-width: 900px) {
-      .pr-extra-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    .pr-extra-item {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 20px 22px;
-      text-align: left;
-      text-decoration: none;
-      color: inherit;
-      transition: background-color 140ms ease;
-    }
-    .pr-extra-item:hover {
-      background: #f8fafc;
-    }
-    @media (min-width: 900px) {
-      .pr-extra-item + .pr-extra-item {
-        border-left: 1px solid rgba(15, 23, 42, 0.08);
-      }
-    }
-    @media (max-width: 899px) {
-      .pr-extra-item + .pr-extra-item {
-        border-top: 1px solid rgba(15, 23, 42, 0.08);
-      }
-    }
-    .pr-extra-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      font-variant-numeric: tabular-nums;
-    }
-    .pr-extra-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-    .pr-extra-price {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-primary);
-      white-space: nowrap;
-    }
-    .pr-extra-desc {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-    }
 
     /* Section 2: Open-canvas dual columns (zero box noise) */
     .pr-dual {
@@ -1222,48 +1227,33 @@
           <p class="mv-lead">从个人到企业，选择适合你的方案。</p>
         </div>
 
-        <div class="pr-switch-wrap">
-          <div class="pr-seg-outer">
+        <div class="pr-aud-wrap">
+          <div class="pr-aud-seg" role="group" aria-label="适用对象">
+            <button type="button" class="pr-aud-btn" data-audience="personal" aria-pressed="true">个人版</button>
+            <button type="button" class="pr-aud-btn" data-audience="business" aria-pressed="false">企业版</button>
+          </div>
+        </div>
+
+        <div class="pr-tier-bar">
+          <h2 class="pr-tier-heading" id="pr-tier-heading">个人方案</h2>
+          <div class="pr-cycle-bar">
+            <span class="pr-annual-badge">年付享 9 折</span>
             <div class="pr-seg" role="group" aria-label="计费周期">
               <button type="button" class="pr-seg-btn" data-cycle="monthly" aria-pressed="true">按月计费</button>
               <button type="button" class="pr-seg-btn" data-cycle="annual" aria-pressed="false">按年计费</button>
             </div>
-            <span class="pr-annual-badge">年付最高省 2 个月</span>
-          </div>
-          <div class="pr-anchor-strip">
-            <span><strong>1 Credit = ¥1.00</strong></span>
-            <span>人民币含税价</span>
-            <span>买一期用一期，不自动续费</span>
-            <a href="#roi-calc" class="ds-link" style="font-size:13px;">毛利与回本测算器 ↓</a>
-            <a href="#credits" class="ds-link" style="font-size:13px;">本地核算器 0 Credit · 查看任务消耗参考 ↓</a>
           </div>
         </div>
 
-        <div class="pr-grid" id="plans-grid" aria-live="polite" style="margin-top:8px;"></div>
-
-        <div class="pr-extra-strip" id="extra-tiers" aria-label="免费体验与进阶个人版">
-          <a class="pr-extra-item" href="trial.html">
-            <div class="pr-extra-top">
-              <span class="pr-extra-name">免费体验</span>
-              <span class="pr-extra-price">¥0</span>
-            </div>
-            <p class="pr-extra-desc">含一次性 10 Credits，可承载已购 <span class="mv-nw">Store 能力。</span></p>
-          </a>
-          <a class="pr-extra-item" data-extra-plan="pro_plus" href="checkout.html?plan=pro_plus&cycle=monthly">
-            <div class="pr-extra-top">
-              <span class="pr-extra-name">Pro+ 个人进阶</span>
-              <span class="pr-extra-price" data-extra-price="pro_plus">¥499 / 月</span>
-            </div>
-            <p class="pr-extra-desc" data-extra-desc="pro_plus">月含 320 Credits · 3 个店铺与 3 款监测商品。</p>
-          </a>
-          <a class="pr-extra-item" data-extra-plan="ultra" href="checkout.html?plan=ultra&cycle=monthly">
-            <div class="pr-extra-top">
-              <span class="pr-extra-name">Ultra 个人旗舰</span>
-              <span class="pr-extra-price" data-extra-price="ultra">¥1,990 / 月</span>
-            </div>
-            <p class="pr-extra-desc" data-extra-desc="ultra">月含 1,300 Credits · 10 个店铺、15 款商品与自有模型密钥。</p>
-          </a>
+        <div class="pr-anchor-strip">
+          <span><strong>1 Credit = ¥1.00</strong></span>
+          <span>人民币含税价</span>
+          <span>买一期用一期，不自动续费</span>
+          <a href="#roi-calc" class="ds-link" style="font-size:13px;">毛利与回本测算器 ↓</a>
+          <a href="#credits" class="ds-link" style="font-size:13px;">本地核算器 0 Credit · 查看任务消耗参考 ↓</a>
         </div>
+
+        <div class="pr-grid" id="plans-grid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1696,6 +1686,12 @@
       var rawEntSeats = params.get("entSeats");
       var hasEntSeats = rawEntSeats !== null && rawEntSeats.trim() !== "";
       var hasSeats = rawSeats !== null && rawSeats.trim() !== "";
+      var audParam = (params.get("audience") || "").toLowerCase();
+      var audience = (audParam === "business" || audParam === "enterprise")
+        ? "business"
+        : (audParam === "personal"
+          ? "personal"
+          : ((planParam === "teams" || planParam === "enterprise" || hasEntSeats) ? "business" : "personal"));
       var seedEntFromSeats = planParam === "enterprise" && !hasEntSeats && hasSeats;
       var teamsSeats = Math.max(3, Math.min(1000, parseInt(seedEntFromSeats ? "3" : (rawSeats || "3"), 10) || 3));
       var entSeats = Math.max(10, Math.min(1000, parseInt(hasEntSeats ? rawEntSeats : (seedEntFromSeats ? rawSeats : "10"), 10) || 10));
@@ -1754,6 +1750,21 @@
 
       var CARD_COPY = {
         zh: {
+          trial: {
+            name: "体验版",
+            desc: "先体验一次真实任务协作",
+            priceVal: "¥0",
+            note: "无需绑卡 · 不自动扣费",
+            metaLabel: "1 席 · 一次性含",
+            metaStrong: "10 Credits",
+            cta: "免费体验",
+            features: [
+              "含一次性 10 Credits 体验额度",
+              "可免费下载并使用 Sage App",
+              "可承载已购 Sage Store 能力",
+              "本地核算工具不消耗 Credits"
+            ]
+          },
           pro: {
             name: "Pro",
             desc: "单人全量版",
@@ -1765,6 +1776,34 @@
               "包含 Sage Store 全部官方能力",
               "53 位 AI 专家在本机协同",
               "含 1 个店铺接入与本地核算工具",
+              "支持 API / MCP 调用与按需充值"
+            ]
+          },
+          pro_plus: {
+            name: "Pro+",
+            desc: "高频个人经营进阶版",
+            unit: "/ 月",
+            metaLabel: "1 席 · 每月含",
+            metaStrong: "320 Credits",
+            cta: "订阅 Pro+",
+            features: [
+              "含 Pro 全部权益与 Store 能力",
+              "53 位 AI 专家在本机协同",
+              "含 3 个店铺与 3 款监测商品",
+              "支持 API / MCP 调用与按需充值"
+            ]
+          },
+          ultra: {
+            name: "Ultra",
+            desc: "重度个人旗舰版",
+            unit: "/ 月",
+            metaLabel: "1 席 · 每月含",
+            metaStrong: "1,300 Credits",
+            cta: "订阅 Ultra",
+            features: [
+              "含 Pro+ 全部权益与 Store 能力",
+              "含 10 个店铺与 15 款监测商品",
+              "支持配置自有模型密钥",
               "支持 API / MCP 调用与按需充值"
             ]
           },
@@ -1814,21 +1853,38 @@
             ]
           },
           chrome: {
+            audAria: "适用对象",
+            personal: "个人版",
+            business: "企业版",
+            personalHeading: "个人方案",
+            businessHeading: "企业方案",
+            personalBadge: "年付享 9 折",
+            businessBadge: "年付免 2 个月",
             segAria: "计费周期",
             monthly: "按月计费",
             annual: "按年计费",
-            annualBadge: "年付最高省 2 个月",
             taxLabel: "人民币含税价",
             noRenewLabel: "买一期用一期，不自动续费",
             calcLink: "毛利与回本测算器 ↓",
-            creditsLink: "本地核算器 0 Credit · 查看任务消耗参考 ↓",
-            freeName: "免费体验",
-            freeDesc: '含一次性 10 Credits，可承载已购 <span class="mv-nw">Store 能力。</span>',
-            proPlusName: "Pro+ 个人进阶",
-            ultraName: "Ultra 个人旗舰"
+            creditsLink: "本地核算器 0 Credit · 查看任务消耗参考 ↓"
           }
         },
         en: {
+          trial: {
+            name: "Free Trial",
+            desc: "Try a real task workflow first",
+            priceVal: "¥0",
+            note: "No card required · no auto-renewal",
+            metaLabel: "1 seat · one-time",
+            metaStrong: "10 Credits",
+            cta: "Start Free",
+            features: [
+              "10 one-time Credits included",
+              "Free download & use of Sage App",
+              "Runs purchased Sage Store skills",
+              "Local calculators consume 0 Credits"
+            ]
+          },
           pro: {
             name: "Pro",
             desc: "Solo full edition",
@@ -1840,6 +1896,34 @@
               "Includes all official Sage Store skills",
               "53 AI specialists collaborating locally",
               "1 store connection & local calculators",
+              "API / MCP access & pay-as-you-go top-ups"
+            ]
+          },
+          pro_plus: {
+            name: "Pro+",
+            desc: "Higher-frequency solo workflows",
+            unit: "/ mo",
+            metaLabel: "1 seat · monthly",
+            metaStrong: "320 Credits",
+            cta: "Subscribe to Pro+",
+            features: [
+              "All Pro features & Store skills",
+              "53 AI specialists collaborating locally",
+              "3 stores & 3 tracked products",
+              "API / MCP access & pay-as-you-go top-ups"
+            ]
+          },
+          ultra: {
+            name: "Ultra",
+            desc: "Flagship edition for heavy solo use",
+            unit: "/ mo",
+            metaLabel: "1 seat · monthly",
+            metaStrong: "1,300 Credits",
+            cta: "Subscribe to Ultra",
+            features: [
+              "All Pro+ features & Store skills",
+              "10 stores & 15 tracked products",
+              "Bring your own model API key",
               "API / MCP access & pay-as-you-go top-ups"
             ]
           },
@@ -1889,18 +1973,20 @@
             ]
           },
           chrome: {
+            audAria: "Plan audience",
+            personal: "Personal",
+            business: "Business",
+            personalHeading: "Personal Plans",
+            businessHeading: "Business Plans",
+            personalBadge: "10% off annual",
+            businessBadge: "2 months free annual",
             segAria: "Billing cycle",
             monthly: "Monthly",
             annual: "Annual",
-            annualBadge: "Save up to 2 months annually",
             taxLabel: "RMB tax-inclusive",
             noRenewLabel: "Prepaid, no auto-renewal",
             calcLink: "Margin & ROI Calculator ↓",
-            creditsLink: "Local calc 0 Credit · Credit guide ↓",
-            freeName: "Free Trial",
-            freeDesc: "Includes 10 one-time Credits and runs purchased Store skills.",
-            proPlusName: "Pro+ Personal Plus",
-            ultraName: "Ultra Personal Flagship"
+            creditsLink: "Local calc 0 Credit · Credit guide ↓"
           }
         }
       };
@@ -2053,6 +2139,8 @@
 
       function syncURL() {
         var q = new URLSearchParams(location.search);
+        if (audience === "business") q.set("audience", "business");
+        else q.delete("audience");
         if (cycle === "annual") q.set("cycle", "annual");
         else q.delete("cycle");
         if (teamsSeats !== 3) q.set("seats", String(teamsSeats));
@@ -2066,7 +2154,21 @@
       function initCards() {
         var defs = [
           {
+            key: "trial",
+            aud: "personal",
+            cardId: "体验版",
+            name: "体验版",
+            desc: "先体验一次真实任务协作",
+            priceHtml: '<span class="pr-price-val">¥0</span>',
+            note: "无需绑卡 · 不自动扣费",
+            metaHtml: '<span class="pr-meta-label">1 席 · 一次性含</span><strong>10 Credits</strong>',
+            cta: "免费体验",
+            href: "trial.html",
+            features: CARD_COPY.zh.trial.features
+          },
+          {
             key: "pro",
+            aud: "personal",
             cardId: "Pro",
             name: "Pro",
             desc: "单人全量版",
@@ -2076,7 +2178,30 @@
             features: CARD_COPY.zh.pro.features
           },
           {
+            key: "pro_plus",
+            aud: "personal",
+            cardId: "Pro+",
+            name: "Pro+",
+            desc: "高频个人经营进阶版",
+            priceHtml: '<span class="pr-price-val"></span><span class="pr-price-unit">/ 月</span>',
+            metaHtml: '<span class="pr-meta-label">1 席 · 每月含</span><strong>320 Credits</strong>',
+            cta: "订阅 Pro+",
+            features: CARD_COPY.zh.pro_plus.features
+          },
+          {
+            key: "ultra",
+            aud: "personal",
+            cardId: "Ultra",
+            name: "Ultra",
+            desc: "重度个人旗舰版",
+            priceHtml: '<span class="pr-price-val"></span><span class="pr-price-unit">/ 月</span>',
+            metaHtml: '<span class="pr-meta-label">1 席 · 每月含</span><strong>1,300 Credits</strong>',
+            cta: "订阅 Ultra",
+            features: CARD_COPY.zh.ultra.features
+          },
+          {
             key: "teams",
+            aud: "business",
             cardId: "Teams",
             name: "Teams",
             desc: "成长型团队 · 3 席起",
@@ -2093,6 +2218,7 @@
           },
           {
             key: "enterprise",
+            aud: "business",
             cardId: "Enterprise",
             name: "Enterprise",
             desc: "多品牌企业 · 10 席起",
@@ -2109,6 +2235,7 @@
           },
           {
             key: "custom",
+            aud: "business",
             cardId: "私有化部署",
             name: "私有化部署",
             desc: "大型企业与自有服务器",
@@ -2122,7 +2249,8 @@
         ];
 
         grid.innerHTML = defs.map(function (c) {
-          return '<article class="pr-card" data-plan-card="' + c.cardId + '">' +
+          var isHidden = c.aud !== audience;
+          return '<article class="pr-card" data-plan-card="' + c.cardId + '" data-card-audience="' + c.aud + '"' + (isHidden ? " hidden" : "") + '>' +
             '<h3 class="pr-card-name">' + c.name + '</h3>' +
             '<p class="pr-card-desc">' + c.desc + '</p>' +
             '<div class="pr-price-block">' +
@@ -2137,15 +2265,43 @@
           '</article>';
         }).join("");
 
-        var proCard = grid.querySelector('[data-plan-card="Pro"]');
-        var teamsCard = grid.querySelector('[data-plan-card="Teams"]');
-        var entCard = grid.querySelector('[data-plan-card="Enterprise"]');
-        var customCard = grid.querySelector('[data-plan-card="私有化部署"]');
+        function pickCard(id) {
+          var card = grid.querySelector('[data-plan-card="' + id + '"]');
+          return {
+            card: card,
+            name: card.querySelector(".pr-card-name"),
+            desc: card.querySelector(".pr-card-desc"),
+            unit: card.querySelector(".pr-price-unit"),
+            priceVal: card.querySelector(".pr-price-val"),
+            note: card.querySelector(".pr-price-note"),
+            metaLabel: card.querySelector(".pr-meta-label"),
+            metaStrong: card.querySelector(".pr-meta-slot strong"),
+            cta: card.querySelector(".pr-btn-equal"),
+            list: card.querySelector(".pr-list")
+          };
+        }
+
+        var teamsRef = pickCard("Teams");
+        teamsRef.stepper = teamsRef.card.querySelector(".pr-stepper");
+        teamsRef.stepVal = teamsRef.card.querySelector(".pr-step-val");
+        teamsRef.dec = document.getElementById("pr-seat-dec");
+        teamsRef.inc = document.getElementById("pr-seat-inc");
+        teamsRef.credits = teamsRef.metaStrong;
+
+        var entRef = pickCard("Enterprise");
+        entRef.stepper = entRef.card.querySelector(".pr-stepper");
+        entRef.stepVal = entRef.card.querySelector(".pr-step-val");
+        entRef.dec = document.getElementById("pr-ent-seat-dec");
+        entRef.inc = document.getElementById("pr-ent-seat-inc");
+        entRef.credits = entRef.metaStrong;
+
         var anchorLinks = Array.prototype.slice.call(document.querySelectorAll(".pr-anchor-strip a"));
         var anchorSpans = Array.prototype.slice.call(document.querySelectorAll(".pr-anchor-strip > span"));
-        var extraItems = Array.prototype.slice.call(document.querySelectorAll("#extra-tiers .pr-extra-item"));
 
         refs = {
+          audGroup: document.querySelector(".pr-aud-seg"),
+          audBtns: Array.prototype.slice.call(document.querySelectorAll("[data-audience]")),
+          tierHeading: document.getElementById("pr-tier-heading"),
           segGroup: document.querySelector(".pr-seg"),
           cycleBtns: Array.prototype.slice.call(document.querySelectorAll("[data-cycle]")),
           annualBadge: document.querySelector(".pr-annual-badge"),
@@ -2153,73 +2309,23 @@
           noRenewSpan: anchorSpans[2] || null,
           calcAnchor: anchorLinks.filter(function (a) { return a.getAttribute("href") === "#roi-calc"; })[0] || null,
           creditsAnchor: anchorLinks.filter(function (a) { return a.getAttribute("href") === "#credits"; })[0] || null,
-          freeName: extraItems[0] ? extraItems[0].querySelector(".pr-extra-name") : null,
-          freeDesc: extraItems[0] ? extraItems[0].querySelector(".pr-extra-desc") : null,
-          proPlusName: extraItems[1] ? extraItems[1].querySelector(".pr-extra-name") : null,
-          ultraName: extraItems[2] ? extraItems[2].querySelector(".pr-extra-name") : null,
-          extras: ["pro_plus", "ultra"].map(function (code) {
-            return {
-              code: code,
-              link: document.querySelector('[data-extra-plan="' + code + '"]'),
-              price: document.querySelector('[data-extra-price="' + code + '"]'),
-              desc: document.querySelector('[data-extra-desc="' + code + '"]')
-            };
-          }),
-          pro: {
-            card: proCard,
-            name: proCard.querySelector(".pr-card-name"),
-            desc: proCard.querySelector(".pr-card-desc"),
-            unit: proCard.querySelector(".pr-price-unit"),
-            priceVal: proCard.querySelector(".pr-price-val"),
-            note: proCard.querySelector(".pr-price-note"),
-            metaLabel: proCard.querySelector(".pr-meta-label"),
-            metaStrong: proCard.querySelector(".pr-meta-slot strong"),
-            cta: proCard.querySelector(".pr-btn-equal"),
-            list: proCard.querySelector(".pr-list")
-          },
-          teams: {
-            card: teamsCard,
-            name: teamsCard.querySelector(".pr-card-name"),
-            desc: teamsCard.querySelector(".pr-card-desc"),
-            unit: teamsCard.querySelector(".pr-price-unit"),
-            priceVal: teamsCard.querySelector(".pr-price-val"),
-            note: teamsCard.querySelector(".pr-price-note"),
-            stepper: teamsCard.querySelector(".pr-stepper"),
-            stepVal: teamsCard.querySelector(".pr-step-val"),
-            dec: document.getElementById("pr-seat-dec"),
-            inc: document.getElementById("pr-seat-inc"),
-            credits: teamsCard.querySelector(".pr-meta-slot strong"),
-            cta: teamsCard.querySelector(".pr-btn-equal"),
-            list: teamsCard.querySelector(".pr-list")
-          },
-          enterprise: {
-            card: entCard,
-            name: entCard.querySelector(".pr-card-name"),
-            desc: entCard.querySelector(".pr-card-desc"),
-            unit: entCard.querySelector(".pr-price-unit"),
-            priceVal: entCard.querySelector(".pr-price-val"),
-            note: entCard.querySelector(".pr-price-note"),
-            stepper: entCard.querySelector(".pr-stepper"),
-            stepVal: entCard.querySelector(".pr-step-val"),
-            dec: document.getElementById("pr-ent-seat-dec"),
-            inc: document.getElementById("pr-ent-seat-inc"),
-            credits: entCard.querySelector(".pr-meta-slot strong"),
-            cta: entCard.querySelector(".pr-btn-equal"),
-            list: entCard.querySelector(".pr-list")
-          },
-          custom: {
-            card: customCard,
-            name: customCard.querySelector(".pr-card-name"),
-            desc: customCard.querySelector(".pr-card-desc"),
-            priceVal: customCard.querySelector(".pr-price-val"),
-            note: customCard.querySelector(".pr-price-note"),
-            metaLabel: customCard.querySelector(".pr-meta-label"),
-            metaStrong: customCard.querySelector(".pr-meta-slot strong"),
-            cta: customCard.querySelector(".pr-btn-equal"),
-            list: customCard.querySelector(".pr-list")
-          }
+          trial: pickCard("体验版"),
+          pro: pickCard("Pro"),
+          pro_plus: pickCard("Pro+"),
+          ultra: pickCard("Ultra"),
+          teams: teamsRef,
+          enterprise: entRef,
+          custom: pickCard("私有化部署")
         };
 
+        refs.audBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var next = btn.dataset.audience === "business" ? "business" : "personal";
+            if (next === audience) return;
+            audience = next;
+            updateCards(true);
+          });
+        });
         refs.teams.dec.addEventListener("click", function () {
           var next = Math.max(3, teamsSeats - 1);
           if (next === teamsSeats) return;
@@ -2264,6 +2370,30 @@
         if (!refs) return;
         var lang = getLang();
         var cc = CARD_COPY[lang];
+        var isBiz = audience === "business";
+
+        if (refs.audGroup) refs.audGroup.setAttribute("aria-label", cc.chrome.audAria);
+        refs.audBtns.forEach(function (btn) {
+          var pressed = String(btn.dataset.audience === audience);
+          if (btn.getAttribute("aria-pressed") !== pressed) {
+            btn.setAttribute("aria-pressed", pressed);
+          }
+          var nextLabel = btn.dataset.audience === "business" ? cc.chrome.business : cc.chrome.personal;
+          if (btn.textContent !== nextLabel) btn.textContent = nextLabel;
+        });
+
+        var headingText = isBiz ? cc.chrome.businessHeading : cc.chrome.personalHeading;
+        if (refs.tierHeading && refs.tierHeading.textContent !== headingText) {
+          refs.tierHeading.textContent = headingText;
+        }
+        grid.classList.toggle("is-business", isBiz);
+
+        ["trial", "pro", "pro_plus", "ultra"].forEach(function (k) {
+          if (refs[k] && refs[k].card) refs[k].card.hidden = isBiz;
+        });
+        ["teams", "enterprise", "custom"].forEach(function (k) {
+          if (refs[k] && refs[k].card) refs[k].card.hidden = !isBiz;
+        });
 
         if (refs.segGroup) refs.segGroup.setAttribute("aria-label", cc.chrome.segAria);
         refs.cycleBtns.forEach(function (btn) {
@@ -2274,107 +2404,72 @@
           var nextLabel = btn.dataset.cycle === "annual" ? cc.chrome.annual : cc.chrome.monthly;
           if (btn.textContent !== nextLabel) btn.textContent = nextLabel;
         });
-        if (refs.annualBadge && refs.annualBadge.textContent !== cc.chrome.annualBadge) {
-          refs.annualBadge.textContent = cc.chrome.annualBadge;
+        var badgeText = isBiz ? cc.chrome.businessBadge : cc.chrome.personalBadge;
+        if (refs.annualBadge && refs.annualBadge.textContent !== badgeText) {
+          refs.annualBadge.textContent = badgeText;
         }
         if (refs.taxSpan && refs.taxSpan.textContent !== cc.chrome.taxLabel) refs.taxSpan.textContent = cc.chrome.taxLabel;
         if (refs.noRenewSpan && refs.noRenewSpan.textContent !== cc.chrome.noRenewLabel) refs.noRenewSpan.textContent = cc.chrome.noRenewLabel;
         if (refs.calcAnchor && refs.calcAnchor.textContent !== cc.chrome.calcLink) refs.calcAnchor.textContent = cc.chrome.calcLink;
         if (refs.creditsAnchor && refs.creditsAnchor.textContent !== cc.chrome.creditsLink) refs.creditsAnchor.textContent = cc.chrome.creditsLink;
 
-        if (refs.freeName && refs.freeName.textContent !== cc.chrome.freeName) refs.freeName.textContent = cc.chrome.freeName;
-        if (refs.freeDesc && refs.freeDesc.innerHTML !== cc.chrome.freeDesc) refs.freeDesc.innerHTML = cc.chrome.freeDesc;
-        if (refs.proPlusName && refs.proPlusName.textContent !== cc.chrome.proPlusName) refs.proPlusName.textContent = cc.chrome.proPlusName;
-        if (refs.ultraName && refs.ultraName.textContent !== cc.chrome.ultraName) refs.ultraName.textContent = cc.chrome.ultraName;
-
         // Static card text sync for both zh & en
-        if (refs.pro.desc.textContent !== cc.pro.desc) refs.pro.desc.textContent = cc.pro.desc;
-        if (refs.pro.unit.textContent !== cc.pro.unit) refs.pro.unit.textContent = cc.pro.unit;
-        if (refs.pro.metaLabel.textContent !== cc.pro.metaLabel) refs.pro.metaLabel.textContent = cc.pro.metaLabel;
-        if (refs.pro.metaStrong.textContent !== cc.pro.metaStrong) refs.pro.metaStrong.textContent = cc.pro.metaStrong;
-        if (refs.pro.cta.textContent !== cc.pro.cta) refs.pro.cta.textContent = cc.pro.cta;
-        renderFeatureList(refs.pro.list, cc.pro.features);
+        ["trial", "pro", "pro_plus", "ultra", "teams", "enterprise", "custom"].forEach(function (k) {
+          var r = refs[k];
+          var copy = cc[k];
+          if (r.name.textContent !== copy.name) r.name.textContent = copy.name;
+          if (r.desc.textContent !== copy.desc) r.desc.textContent = copy.desc;
+          if (r.unit && copy.unit && r.unit.textContent !== copy.unit) r.unit.textContent = copy.unit;
+          if (r.metaLabel && copy.metaLabel && r.metaLabel.textContent !== copy.metaLabel) r.metaLabel.textContent = copy.metaLabel;
+          if (r.metaStrong && copy.metaStrong && r.metaStrong.textContent !== copy.metaStrong) r.metaStrong.textContent = copy.metaStrong;
+          if (r.cta.textContent !== copy.cta) r.cta.textContent = copy.cta;
+          renderFeatureList(r.list, copy.features);
+        });
 
-        if (refs.teams.desc.textContent !== cc.teams.desc) refs.teams.desc.textContent = cc.teams.desc;
-        if (refs.teams.unit.textContent !== cc.teams.unit) refs.teams.unit.textContent = cc.teams.unit;
+        if (refs.trial.priceVal.textContent !== cc.trial.priceVal) refs.trial.priceVal.textContent = cc.trial.priceVal;
+        if (refs.trial.note.textContent !== cc.trial.note) refs.trial.note.textContent = cc.trial.note;
+
         refs.teams.stepper.setAttribute("aria-label", cc.teams.stepGroupAria);
         refs.teams.dec.setAttribute("aria-label", cc.teams.decAria);
         refs.teams.inc.setAttribute("aria-label", cc.teams.incAria);
-        if (refs.teams.cta.textContent !== cc.teams.cta) refs.teams.cta.textContent = cc.teams.cta;
-        renderFeatureList(refs.teams.list, cc.teams.features);
-
-        if (refs.enterprise.desc.textContent !== cc.enterprise.desc) refs.enterprise.desc.textContent = cc.enterprise.desc;
-        if (refs.enterprise.unit.textContent !== cc.enterprise.unit) refs.enterprise.unit.textContent = cc.enterprise.unit;
         refs.enterprise.stepper.setAttribute("aria-label", cc.enterprise.stepGroupAria);
         refs.enterprise.dec.setAttribute("aria-label", cc.enterprise.decAria);
         refs.enterprise.inc.setAttribute("aria-label", cc.enterprise.incAria);
-        if (refs.enterprise.cta.textContent !== cc.enterprise.cta) refs.enterprise.cta.textContent = cc.enterprise.cta;
-        renderFeatureList(refs.enterprise.list, cc.enterprise.features);
 
-        if (refs.custom.name.textContent !== cc.custom.name) refs.custom.name.textContent = cc.custom.name;
-        if (refs.custom.desc.textContent !== cc.custom.desc) refs.custom.desc.textContent = cc.custom.desc;
         if (refs.custom.priceVal.textContent !== cc.custom.priceVal) refs.custom.priceVal.textContent = cc.custom.priceVal;
         if (refs.custom.note.textContent !== cc.custom.note) refs.custom.note.textContent = cc.custom.note;
-        if (refs.custom.metaLabel.textContent !== cc.custom.metaLabel) refs.custom.metaLabel.textContent = cc.custom.metaLabel;
-        if (refs.custom.metaStrong.textContent !== cc.custom.metaStrong) refs.custom.metaStrong.textContent = cc.custom.metaStrong;
-        if (refs.custom.cta.textContent !== cc.custom.cta) refs.custom.cta.textContent = cc.custom.cta;
-        renderFeatureList(refs.custom.list, cc.custom.features);
 
-        var extraMeta = lang === "en" ? {
-          pro_plus: {
-            price: cycle === "annual" ? "¥449 / mo" : "¥499 / mo",
-            desc: cycle === "annual"
-              ? "10% off annual ¥5,388 / yr · 320 Credits / mo · 3 stores."
-              : "320 Credits / mo · 3 stores & 3 tracked products."
-          },
-          ultra: {
-            price: cycle === "annual" ? "¥1,790 / mo" : "¥1,990 / mo",
-            desc: cycle === "annual"
-              ? "10% off annual ¥21,480 / yr · 1,300 Credits / mo · BYO key."
-              : "1,300 Credits / mo · 10 stores, 15 products & BYO key."
+        var soloNote = lang === "en"
+          ? function (annualTotal) {
+            return cycle === "annual"
+              ? annualTotal + ' / yr<span class="pr-discount-tag">10% off</span>'
+              : "Monthly billing · 10% off annual";
           }
-        } : {
-          pro_plus: {
-            price: cycle === "annual" ? "¥449 / 月" : "¥499 / 月",
-            desc: cycle === "annual"
-              ? "年付 9 折 ¥5,388 / 年 · 月含 320 Credits · 3 个店铺。"
-              : "月含 320 Credits · 3 个店铺与 3 款监测商品。"
-          },
-          ultra: {
-            price: cycle === "annual" ? "¥1,790 / 月" : "¥1,990 / 月",
-            desc: cycle === "annual"
-              ? "年付 9 折 ¥21,480 / 年 · 月含 1,300 Credits · 自有模型密钥。"
-              : "月含 1,300 Credits · 10 个店铺、15 款商品与自有模型密钥。"
-          }
-        };
-        refs.extras.forEach(function (item) {
-          var nextHref = "checkout.html?plan=" + item.code + "&cycle=" + cycle;
-          if (item.link && item.link.getAttribute("href") !== nextHref) item.link.setAttribute("href", nextHref);
-          setText(item.price, extraMeta[item.code].price, animate);
-          if (item.desc && item.desc.textContent !== extraMeta[item.code].desc) {
-            item.desc.textContent = extraMeta[item.code].desc;
-          }
-        });
+          : function (annualTotal) {
+            return cycle === "annual"
+              ? annualTotal + ' / 年<span class="pr-discount-tag">年付享 9 折</span>'
+              : "按月购买 · 年付享 9 折";
+          };
+
+        setText(refs.pro.priceVal, cycle === "annual" ? "¥179" : "¥199", animate);
+        setHtml(refs.pro.note, soloNote("¥2,148"), animate);
+        var proHref = "checkout.html?plan=pro&cycle=" + cycle;
+        if (refs.pro.cta.getAttribute("href") !== proHref) refs.pro.cta.setAttribute("href", proHref);
+
+        setText(refs.pro_plus.priceVal, cycle === "annual" ? "¥449" : "¥499", animate);
+        setHtml(refs.pro_plus.note, soloNote("¥5,388"), animate);
+        var proPlusHref = "checkout.html?plan=pro_plus&cycle=" + cycle;
+        if (refs.pro_plus.cta.getAttribute("href") !== proPlusHref) refs.pro_plus.cta.setAttribute("href", proPlusHref);
+
+        setText(refs.ultra.priceVal, cycle === "annual" ? "¥1,790" : "¥1,990", animate);
+        setHtml(refs.ultra.note, soloNote("¥21,480"), animate);
+        var ultraHref = "checkout.html?plan=ultra&cycle=" + cycle;
+        if (refs.ultra.cta.getAttribute("href") !== ultraHref) refs.ultra.cta.setAttribute("href", ultraHref);
 
         var teamsUnit = cycle === "annual" ? 499 : 599;
         var teamsTotal = cycle === "annual" ? 5988 * teamsSeats : 599 * teamsSeats;
         var entUnit = cycle === "annual" ? 990 : 1190;
         var entTotal = cycle === "annual" ? 11880 * entSeats : 1190 * entSeats;
-
-        setText(refs.pro.priceVal, cycle === "annual" ? "¥179" : "¥199", animate);
-        setHtml(
-          refs.pro.note,
-          lang === "en"
-            ? (cycle === "annual"
-              ? '¥2,148 / yr<span class="pr-discount-tag">10% off</span>'
-              : "Monthly billing · 10% off annual")
-            : (cycle === "annual"
-              ? '¥2,148 / 年<span class="pr-discount-tag">年付享 9 折</span>'
-              : "按月购买 · 年付享 9 折"),
-          animate
-        );
-        var proHref = "checkout.html?plan=pro&cycle=" + cycle;
-        if (refs.pro.cta.getAttribute("href") !== proHref) refs.pro.cta.setAttribute("href", proHref);
 
         setText(refs.teams.priceVal, yuan(teamsUnit), animate);
         setHtml(

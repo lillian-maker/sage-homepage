@@ -122,15 +122,29 @@ function findChrome() {
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(OUT, "05-roster-1440.png") });
 
-  // 3. pricing.html Enterprise direct subscription (图6) & checkout.html?plan=enterprise&seats=10
+  // 3. pricing.html Personal 4-card + Business 3-card direct subscription & checkout.html?plan=enterprise&seats=10
   await page.goto(BASE + "/pages/pricing.html", { waitUntil: "networkidle" });
   await page.waitForTimeout(300);
-  const pricingCheck = await page.evaluate(() => {
-    const cards = [...document.querySelectorAll("#plans-grid .pr-card")];
+  const personalCheck = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll("#plans-grid .pr-card")].filter((c) => !c.hidden);
+    const heights = cards.map((c) => c.getBoundingClientRect().height);
+    const btnTops = cards.map((c) => c.querySelector(".pr-actions a").getBoundingClientRect().top);
+    return {
+      personalCount: cards.length,
+      personalCardDiff: Number((Math.max(...heights) - Math.min(...heights)).toFixed(1)),
+      personalBtnTopDiff: Number((Math.max(...btnTops) - Math.min(...btnTops)).toFixed(1)),
+    };
+  });
+  await page.locator('[data-audience="business"]').click();
+  await page.waitForTimeout(250);
+  const pricingCheck = await page.evaluate((pCheck) => {
+    const cards = [...document.querySelectorAll("#plans-grid .pr-card")].filter((c) => !c.hidden);
     const heights = cards.map((c) => c.getBoundingClientRect().height);
     const btnTops = cards.map((c) => c.querySelector(".pr-actions a").getBoundingClientRect().top);
     const ent = document.querySelector('[data-plan-card="Enterprise"]');
     return {
+      ...pCheck,
+      businessCount: cards.length,
       cardDiff: Number((Math.max(...heights) - Math.min(...heights)).toFixed(1)),
       btnTopDiff: Number((Math.max(...btnTops) - Math.min(...btnTops)).toFixed(1)),
       entCta: ent?.querySelector(".pr-actions a")?.textContent?.trim(),
@@ -138,7 +152,7 @@ function findChrome() {
       entCredits: ent?.querySelector(".pr-meta-slot strong")?.textContent?.trim(),
       prGlideCount: document.querySelectorAll(".pr-seg .sm-glide-bar").length,
     };
-  });
+  }, personalCheck);
   await page.screenshot({ path: path.join(OUT, "06-pricing-1440.png"), clip: { x: 0, y: 0, width: 1440, height: 820 } });
 
   await page.goto(BASE + "/pages/checkout.html?plan=enterprise&cycle=monthly&seats=10", { waitUntil: "networkidle" });
